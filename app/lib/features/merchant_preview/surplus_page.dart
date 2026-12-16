@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
 const _ink = Color(0xFF102638);
@@ -77,38 +81,7 @@ class _SurplusPageState extends State<SurplusPage> {
         ],
       ),
     ),
-    bottomNavigationBar: const _SellerBottomNav(),
-  );
-}
-
-class _SellerBottomNav extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => NavigationBar(
-    onDestinationSelected: (index) {
-      if (index == 0) return;
-      DemoNotice.show(context, 'Halaman toko ini belum tersedia.');
-    },
-    destinations: const [
-      NavigationDestination(
-        icon: Icon(Icons.inventory_2_outlined),
-        selectedIcon: Icon(Icons.inventory_2),
-        label: 'Surplus',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.shopping_bag_outlined),
-        label: 'Pesanan',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.bar_chart_outlined),
-        label: 'Hasil',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.storefront_outlined),
-        label: 'Toko',
-      ),
-    ],
+    bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
   );
 }
 
@@ -139,10 +112,10 @@ class _SurplusOverview extends StatelessWidget {
       ),
       const SizedBox(height: 15),
       _OrderAlert(
-        onTap: () => DemoNotice.show(
+        onTap: () => Navigator.pushReplacementNamed(
           context,
-          'Pesanan toko belum tersedia dalam pratinjau ini.',
-        ),
+          AppRoutes.merchantOrdersPreview,
+        ).ignore(),
       ),
       const SizedBox(height: 12),
       const _ExpiryNotice(),

@@ -82,6 +82,9 @@ abstract final class AppRoutes {
   /// Illustrative merchant surplus dashboard; no inventory is connected.
   static const merchantSurplusPreview = '/merchant/surplus-preview';
 
+  /// Illustrative merchant order queue; no orders or pickup codes exist.
+  static const merchantOrdersPreview = '/merchant/orders-preview';
+
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';
 
