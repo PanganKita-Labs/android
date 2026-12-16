@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
+import 'package:pangankita/i18n/i18n_text.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
 const _ink = Color(0xFF142638);
@@ -33,7 +34,7 @@ class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
         children: [
           const _OrdersHeader(),
           const SizedBox(height: 23),
-          Text(
+          I18nText(
             'Senin, 14 Desember 2026',
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
@@ -77,7 +78,7 @@ class _OrdersHeader extends StatelessWidget {
       Row(
         children: [
           Expanded(
-            child: Text(
+            child: I18nText(
               'Pesanan toko',
               style: Theme.of(context).textTheme.headlineLarge
                   ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
@@ -91,18 +92,18 @@ class _OrdersHeader extends StatelessWidget {
                 'Scan QR belum tersedia; tidak ada kode pickup sungguhan.',
               ),
               icon: const Icon(Icons.qr_code_scanner),
-              label: const Text('Scan QR'),
+              label: const I18nText('Scan QR'),
             ),
           ),
         ],
       ),
       const SizedBox(height: 3),
-      const Text(
+      const I18nText(
         'Toko Roti Sore · Medan',
         style: TextStyle(color: _muted, fontSize: 15),
       ),
       const SizedBox(height: 6),
-      const Text(
+      const I18nText(
         'Pratinjau toko · semua pesanan adalah contoh',
         style: TextStyle(color: _muted, fontSize: 12),
       ),
@@ -190,7 +191,7 @@ class _SortLabel extends StatelessWidget {
         Icon(Icons.swap_vert, size: 19, color: _ink),
         SizedBox(width: 6),
         Flexible(
-          child: Text(
+          child: I18nText(
             'Urutkan: Batas pengambilan terdekat',
             style: TextStyle(color: _ink, fontSize: 12),
           ),
@@ -253,12 +254,12 @@ class _OrderCard extends StatelessWidget {
         if (highlighted)
           FilledButton(
             onPressed: () => _showUnavailable(context),
-            child: const Text('Tandai siap diambil'),
+            child: const I18nText('Tandai siap diambil'),
           )
         else
           OutlinedButton(
             onPressed: () => _showUnavailable(context),
-            child: const Text('Tandai siap diambil'),
+            child: const I18nText('Tandai siap diambil'),
           ),
       ],
     ),
@@ -293,7 +294,7 @@ class _OrderCardHeader extends StatelessWidget {
         child: _OrderSummary(product: product, price: price),
       ),
       IconButton(
-        tooltip: 'Chat pesanan contoh',
+        tooltip: translateDisplayText(context, 'Chat pesanan contoh'),
         onPressed: () => DemoNotice.show(
           context,
           'Chat pesanan toko belum tersedia dalam pratinjau ini.',
@@ -314,7 +315,7 @@ class _OrderSummary extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text(
+      const I18nText(
         'Pesanan contoh · pembeli contoh',
         style: TextStyle(color: _muted, fontSize: 11),
       ),

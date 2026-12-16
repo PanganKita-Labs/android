@@ -1478,6 +1478,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiMerchantPreviewLink => '查看商家预览';
+
+  @override
+  String get uiManageSurplus => '管理剩余食品';
+
+  @override
+  String get uiAddFood => '添加食品';
+
+  @override
+  String get uiDemoStoreMedan => '晚间面包店 · 棉兰';
+
+  @override
+  String get uiMerchantDemoStock => '商家预览 · 示例数据与库存';
+
+  @override
+  String get uiDemoDate => '2026年12月14日，星期一';
+
+  @override
+  String get uiEightPackagesToday => '今日共有8份可用';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3笔待准备订单 · 示例';
+
+  @override
+  String get uiNearestDeadline => '最近截止时间 19:00 WIB';
+
+  @override
+  String get uiView => '查看';
+
+  @override
+  String get uiEightPackagesExpire => '8份剩余食品于20:00 WIB到期';
+
+  @override
+  String get uiEditOffer => '编辑商品';
+
+  @override
+  String get uiSaveFiftyPercent => '节省50%';
+
+  @override
+  String get uiPickupTimeDemo => '18:00–20:00 WIB取货';
+
+  @override
+  String get uiBackToCustomerHome => '返回顾客首页';
+
+  @override
+  String get uiDemoStore => '示例商家';
+
+  @override
+  String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get uiMerchantOrdersTitle => '店铺订单';
+
+  @override
+  String get uiMerchantScanQr => '扫描二维码';
+
+  @override
+  String get uiMerchantOrdersDemo => '店铺预览 · 所有订单均为示例';
+
+  @override
+  String get uiMerchantOrdersSort => '排序：最近取货截止时间';
+
+  @override
+  String get uiMerchantReadyAction => '标记为可取货';
+
+  @override
+  String get uiMerchantSampleBuyer => '示例订单 · 示例买家';
+
+  @override
+  String get uiMerchantChatTooltip => '示例订单聊天';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2953,4 +3025,76 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiMerchantPreviewLink => '查看商家预览';
+
+  @override
+  String get uiManageSurplus => '管理剩余食品';
+
+  @override
+  String get uiAddFood => '添加食品';
+
+  @override
+  String get uiDemoStoreMedan => '晚间面包店 · 棉兰';
+
+  @override
+  String get uiMerchantDemoStock => '商家预览 · 示例数据与库存';
+
+  @override
+  String get uiDemoDate => '2026年12月14日，星期一';
+
+  @override
+  String get uiEightPackagesToday => '今日共有8份可用';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3笔待准备订单 · 示例';
+
+  @override
+  String get uiNearestDeadline => '最近截止时间 19:00 WIB';
+
+  @override
+  String get uiView => '查看';
+
+  @override
+  String get uiEightPackagesExpire => '8份剩余食品于20:00 WIB到期';
+
+  @override
+  String get uiEditOffer => '编辑商品';
+
+  @override
+  String get uiSaveFiftyPercent => '节省50%';
+
+  @override
+  String get uiPickupTimeDemo => '18:00–20:00 WIB取货';
+
+  @override
+  String get uiBackToCustomerHome => '返回顾客首页';
+
+  @override
+  String get uiDemoStore => '示例商家';
+
+  @override
+  String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get uiMerchantOrdersTitle => '店铺订单';
+
+  @override
+  String get uiMerchantScanQr => '扫描二维码';
+
+  @override
+  String get uiMerchantOrdersDemo => '店铺预览 · 所有订单均为示例';
+
+  @override
+  String get uiMerchantOrdersSort => '排序：最近取货截止时间';
+
+  @override
+  String get uiMerchantReadyAction => '标记为可取货';
+
+  @override
+  String get uiMerchantSampleBuyer => '示例订单 · 示例买家';
+
+  @override
+  String get uiMerchantChatTooltip => '示例订单聊天';
 }

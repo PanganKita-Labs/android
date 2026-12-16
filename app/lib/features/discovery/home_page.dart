@@ -8,6 +8,7 @@ import 'package:pangankita/features/discovery/food_card.dart';
 import 'package:pangankita/features/discovery/hero_banner.dart';
 import 'package:pangankita/features/discovery/home_header.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/i18n/i18n_text.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/reference_icon.dart';

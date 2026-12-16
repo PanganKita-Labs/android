@@ -1921,5 +1921,101 @@
   "uiTryAnotherSearchTerm": "Coba kata kunci lain.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiMerchantPreviewLink": "Lihat pratinjau untuk toko",
+  "@uiMerchantPreviewLink": {
+    "description": "Merchant preview label."
+  },
+  "uiManageSurplus": "Kelola surplus",
+  "@uiManageSurplus": {
+    "description": "Merchant preview label."
+  },
+  "uiAddFood": "Tambah makanan",
+  "@uiAddFood": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStoreMedan": "Toko Roti Sore · Medan",
+  "@uiDemoStoreMedan": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantDemoStock": "Pratinjau toko · data dan stok contoh",
+  "@uiMerchantDemoStock": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoDate": "Senin, 14 Desember 2026",
+  "@uiDemoDate": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesToday": "Total 8 paket tersedia hari ini",
+  "@uiEightPackagesToday": {
+    "description": "Merchant preview label."
+  },
+  "uiThreeOrdersToPrepare": "3 pesanan perlu disiapkan · contoh",
+  "@uiThreeOrdersToPrepare": {
+    "description": "Merchant preview label."
+  },
+  "uiNearestDeadline": "Batas terdekat 19.00 WIB",
+  "@uiNearestDeadline": {
+    "description": "Merchant preview label."
+  },
+  "uiView": "Lihat",
+  "@uiView": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesExpire": "8 paket surplus berakhir pukul 20.00 WIB",
+  "@uiEightPackagesExpire": {
+    "description": "Merchant preview label."
+  },
+  "uiEditOffer": "Edit penawaran",
+  "@uiEditOffer": {
+    "description": "Merchant preview label."
+  },
+  "uiSaveFiftyPercent": "Hemat 50%",
+  "@uiSaveFiftyPercent": {
+    "description": "Merchant preview label."
+  },
+  "uiPickupTimeDemo": "Ambil 18.00–20.00 WIB",
+  "@uiPickupTimeDemo": {
+    "description": "Merchant preview label."
+  },
+  "uiBackToCustomerHome": "Kembali ke Home pembeli",
+  "@uiBackToCustomerHome": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStore": "Toko contoh",
+  "@uiDemoStore": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoOfferOptions": "Opsi penawaran contoh",
+  "@uiDemoOfferOptions": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantOrdersTitle": "Pesanan toko",
+  "@uiMerchantOrdersTitle": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantScanQr": "Scan QR",
+  "@uiMerchantScanQr": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersDemo": "Pratinjau toko · semua pesanan adalah contoh",
+  "@uiMerchantOrdersDemo": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersSort": "Urutkan: Batas pengambilan terdekat",
+  "@uiMerchantOrdersSort": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantReadyAction": "Tandai siap diambil",
+  "@uiMerchantReadyAction": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantSampleBuyer": "Pesanan contoh · pembeli contoh",
+  "@uiMerchantSampleBuyer": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantChatTooltip": "Chat pesanan contoh",
+  "@uiMerchantChatTooltip": {
+    "description": "Merchant orders preview label."
   }
 }

@@ -56,6 +56,31 @@ final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
 String translateI18nPresentation(AppLocalizations? strings, String value) {
   if (strings == null) return value;
   final literal = switch (value) {
+    "Pesanan toko" => strings.uiMerchantOrdersTitle,
+    "Scan QR" => strings.uiMerchantScanQr,
+    "Pratinjau toko · semua pesanan adalah contoh" =>
+      strings.uiMerchantOrdersDemo,
+    "Urutkan: Batas pengambilan terdekat" => strings.uiMerchantOrdersSort,
+    "Tandai siap diambil" => strings.uiMerchantReadyAction,
+    "Pesanan contoh · pembeli contoh" => strings.uiMerchantSampleBuyer,
+    "Chat pesanan contoh" => strings.uiMerchantChatTooltip,
+    "Lihat pratinjau untuk toko" => strings.uiMerchantPreviewLink,
+    "Kelola surplus" => strings.uiManageSurplus,
+    "Tambah makanan" => strings.uiAddFood,
+    "Toko Roti Sore · Medan" => strings.uiDemoStoreMedan,
+    "Pratinjau toko · data dan stok contoh" => strings.uiMerchantDemoStock,
+    "Senin, 14 Desember 2026" => strings.uiDemoDate,
+    "Total 8 paket tersedia hari ini" => strings.uiEightPackagesToday,
+    "3 pesanan perlu disiapkan · contoh" => strings.uiThreeOrdersToPrepare,
+    "Batas terdekat 19.00 WIB" => strings.uiNearestDeadline,
+    "Lihat" => strings.uiView,
+    "8 paket surplus berakhir pukul 20.00 WIB" => strings.uiEightPackagesExpire,
+    "Edit penawaran" => strings.uiEditOffer,
+    "Hemat 50%" => strings.uiSaveFiftyPercent,
+    "Ambil 18.00–20.00 WIB" => strings.uiPickupTimeDemo,
+    "Kembali ke Home pembeli" => strings.uiBackToCustomerHome,
+    "Toko contoh" => strings.uiDemoStore,
+    "Opsi penawaran contoh" => strings.uiDemoOfferOptions,
     "Contoh pesanan tidak tersedia." => strings.uiExampleOrderUnavailable,
     "Contoh chat toko tidak tersedia." =>
       strings.uiExampleMerchantChatUnavailable,

@@ -1921,5 +1921,101 @@
   "uiTryAnotherSearchTerm": "Try another search term.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiMerchantPreviewLink": "View merchant preview",
+  "@uiMerchantPreviewLink": {
+    "description": "Merchant preview label."
+  },
+  "uiManageSurplus": "Manage surplus",
+  "@uiManageSurplus": {
+    "description": "Merchant preview label."
+  },
+  "uiAddFood": "Add food",
+  "@uiAddFood": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStoreMedan": "Toko Roti Sore in Medan",
+  "@uiDemoStoreMedan": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantDemoStock": "Merchant preview · sample data and stock",
+  "@uiMerchantDemoStock": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoDate": "Monday, 14 December 2026",
+  "@uiDemoDate": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesToday": "8 packages available today",
+  "@uiEightPackagesToday": {
+    "description": "Merchant preview label."
+  },
+  "uiThreeOrdersToPrepare": "3 orders to prepare · sample",
+  "@uiThreeOrdersToPrepare": {
+    "description": "Merchant preview label."
+  },
+  "uiNearestDeadline": "Nearest deadline 19:00 WIB",
+  "@uiNearestDeadline": {
+    "description": "Merchant preview label."
+  },
+  "uiView": "View",
+  "@uiView": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesExpire": "8 surplus packages expire at 20:00 WIB",
+  "@uiEightPackagesExpire": {
+    "description": "Merchant preview label."
+  },
+  "uiEditOffer": "Edit offer",
+  "@uiEditOffer": {
+    "description": "Merchant preview label."
+  },
+  "uiSaveFiftyPercent": "Save 50%",
+  "@uiSaveFiftyPercent": {
+    "description": "Merchant preview label."
+  },
+  "uiPickupTimeDemo": "Pick up 18:00–20:00 WIB",
+  "@uiPickupTimeDemo": {
+    "description": "Merchant preview label."
+  },
+  "uiBackToCustomerHome": "Back to customer home",
+  "@uiBackToCustomerHome": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStore": "Sample store",
+  "@uiDemoStore": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoOfferOptions": "Sample offer options",
+  "@uiDemoOfferOptions": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantOrdersTitle": "Store orders",
+  "@uiMerchantOrdersTitle": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantScanQr": "Scan QR code",
+  "@uiMerchantScanQr": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersDemo": "Store preview · all orders are samples",
+  "@uiMerchantOrdersDemo": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersSort": "Sort: Earliest pickup deadline",
+  "@uiMerchantOrdersSort": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantReadyAction": "Mark ready for pickup",
+  "@uiMerchantReadyAction": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantSampleBuyer": "Sample order · sample buyer",
+  "@uiMerchantSampleBuyer": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantChatTooltip": "Chat about sample order",
+  "@uiMerchantChatTooltip": {
+    "description": "Merchant orders preview label."
   }
 }
