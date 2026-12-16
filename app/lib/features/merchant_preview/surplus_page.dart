@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/i18n/i18n_text.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
 const _ink = Color(0xFF102638);
@@ -38,11 +39,11 @@ class _SurplusPageState extends State<SurplusPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       leading: IconButton(
-        tooltip: 'Kembali ke Home pembeli',
+        tooltip: translateDisplayText(context, 'Kembali ke Home pembeli'),
         onPressed: () => Navigator.pop(context),
         icon: const Icon(Icons.arrow_back),
       ),
-      title: const Text('Kelola surplus'),
+      title: const I18nText('Kelola surplus'),
       titleTextStyle: const TextStyle(
         fontFamily: PanganKitaTheme.emphasisFontFamily,
         fontSize: 25,
@@ -51,7 +52,7 @@ class _SurplusPageState extends State<SurplusPage> {
       ),
       actions: [
         IconButton(
-          tooltip: 'Toko contoh',
+          tooltip: translateDisplayText(context, 'Toko contoh'),
           onPressed: _storeUnavailable,
           icon: const Icon(Icons.storefront_outlined),
         ),
@@ -71,7 +72,7 @@ class _SurplusPageState extends State<SurplusPage> {
             child: FilledButton.icon(
               onPressed: _createUnavailable,
               icon: const Icon(Icons.add),
-              label: const Text('Tambah makanan'),
+              label: const I18nText('Tambah makanan'),
             ),
           ),
         ],
@@ -122,17 +123,17 @@ class _SurplusOverview extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
     children: [
-      const Text(
+      const I18nText(
         'Toko Roti Sore · Medan',
         style: TextStyle(color: _muted, fontSize: 16),
       ),
       const SizedBox(height: 16),
-      const Text(
+      const I18nText(
         'Pratinjau toko · data dan stok contoh',
         style: TextStyle(color: _muted, fontSize: 12),
       ),
       const SizedBox(height: 22),
-      Text(
+      I18nText(
         'Senin, 14 Desember 2026',
         style: Theme.of(context).textTheme.titleLarge
             ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
@@ -196,7 +197,7 @@ class _ActiveListings extends StatelessWidget {
           Icon(Icons.inventory_2_outlined, color: _muted),
           SizedBox(width: 10),
           Expanded(
-            child: Text(
+            child: I18nText(
               'Total 8 paket tersedia hari ini',
               style: TextStyle(color: _muted),
             ),
@@ -229,21 +230,21 @@ class _OrderAlert extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  I18nText(
                     '3 pesanan perlu disiapkan · contoh',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: Color(0xFF884316),
                     ),
                   ),
-                  Text(
+                  I18nText(
                     'Batas terdekat 19.00 WIB',
                     style: TextStyle(color: Color(0xFF884316)),
                   ),
                 ],
               ),
             ),
-            Text(
+            I18nText(
               'Lihat',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
@@ -273,7 +274,7 @@ class _ExpiryNotice extends StatelessWidget {
         Icon(Icons.inventory_2_outlined, color: _muted),
         SizedBox(width: 10),
         Expanded(
-          child: Text(
+          child: I18nText(
             '8 paket surplus berakhir pukul 20.00 WIB',
             style: TextStyle(color: _muted),
           ),
@@ -354,13 +355,13 @@ class _SurplusItem extends StatelessWidget {
         ),
       ),
       PopupMenuButton<String>(
-        tooltip: 'Opsi penawaran contoh',
+        tooltip: translateDisplayText(context, 'Opsi penawaran contoh'),
         onSelected: (_) => DemoNotice.show(
           context,
           'Mengelola penawaran belum tersedia dalam pratinjau ini.',
         ),
         itemBuilder: (context) => [
-          const PopupMenuItem(value: 'edit', child: Text('Edit penawaran')),
+          const PopupMenuItem(value: 'edit', child: I18nText('Edit penawaran')),
         ],
       ),
     ],
@@ -416,9 +417,12 @@ class _SurplusItemDetails extends StatelessWidget {
           ),
         ],
       ),
-      const Text('Hemat 50%', style: TextStyle(color: _green, fontSize: 12)),
+      const I18nText(
+        'Hemat 50%',
+        style: TextStyle(color: _green, fontSize: 12),
+      ),
       Text(count, style: const TextStyle(color: _ink, fontSize: 12)),
-      const Text(
+      const I18nText(
         'Ambil 18.00–20.00 WIB',
         style: TextStyle(color: _muted, fontSize: 12),
       ),

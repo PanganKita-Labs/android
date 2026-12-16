@@ -2855,6 +2855,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View merchant preview'**
+  String get uiMerchantPreviewLink;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage surplus'**
+  String get uiManageSurplus;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get uiAddFood;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get uiDemoStoreMedan;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview · sample data and stock'**
+  String get uiMerchantDemoStock;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday, 14 December 2026'**
+  String get uiDemoDate;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'8 packages available today'**
+  String get uiEightPackagesToday;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'3 orders to prepare · sample'**
+  String get uiThreeOrdersToPrepare;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest deadline 19:00 WIB'**
+  String get uiNearestDeadline;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get uiView;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'8 surplus packages expire at 20:00 WIB'**
+  String get uiEightPackagesExpire;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit offer'**
+  String get uiEditOffer;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Save 50%'**
+  String get uiSaveFiftyPercent;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up 18:00–20:00 WIB'**
+  String get uiPickupTimeDemo;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to customer home'**
+  String get uiBackToCustomerHome;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store'**
+  String get uiDemoStore;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer options'**
+  String get uiDemoOfferOptions;
 }
 
 class _AppLocalizationsDelegate

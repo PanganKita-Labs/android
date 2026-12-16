@@ -1541,4 +1541,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Try another search term.';
+
+  @override
+  String get uiMerchantPreviewLink => 'View merchant preview';
+
+  @override
+  String get uiManageSurplus => 'Manage surplus';
+
+  @override
+  String get uiAddFood => 'Add food';
+
+  @override
+  String get uiDemoStoreMedan => 'Toko Roti Sore in Medan';
+
+  @override
+  String get uiMerchantDemoStock => 'Merchant preview · sample data and stock';
+
+  @override
+  String get uiDemoDate => 'Monday, 14 December 2026';
+
+  @override
+  String get uiEightPackagesToday => '8 packages available today';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3 orders to prepare · sample';
+
+  @override
+  String get uiNearestDeadline => 'Nearest deadline 19:00 WIB';
+
+  @override
+  String get uiView => 'View';
+
+  @override
+  String get uiEightPackagesExpire => '8 surplus packages expire at 20:00 WIB';
+
+  @override
+  String get uiEditOffer => 'Edit offer';
+
+  @override
+  String get uiSaveFiftyPercent => 'Save 50%';
+
+  @override
+  String get uiPickupTimeDemo => 'Pick up 18:00–20:00 WIB';
+
+  @override
+  String get uiBackToCustomerHome => 'Back to customer home';
+
+  @override
+  String get uiDemoStore => 'Sample store';
+
+  @override
+  String get uiDemoOfferOptions => 'Sample offer options';
 }

@@ -1549,4 +1549,56 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
+
+  @override
+  String get uiMerchantPreviewLink => 'Lihat pratinjau untuk toko';
+
+  @override
+  String get uiManageSurplus => 'Kelola surplus';
+
+  @override
+  String get uiAddFood => 'Tambah makanan';
+
+  @override
+  String get uiDemoStoreMedan => 'Toko Roti Sore · Medan';
+
+  @override
+  String get uiMerchantDemoStock => 'Pratinjau toko · data dan stok contoh';
+
+  @override
+  String get uiDemoDate => 'Senin, 14 Desember 2026';
+
+  @override
+  String get uiEightPackagesToday => 'Total 8 paket tersedia hari ini';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3 pesanan perlu disiapkan · contoh';
+
+  @override
+  String get uiNearestDeadline => 'Batas terdekat 19.00 WIB';
+
+  @override
+  String get uiView => 'Lihat';
+
+  @override
+  String get uiEightPackagesExpire =>
+      '8 paket surplus berakhir pukul 20.00 WIB';
+
+  @override
+  String get uiEditOffer => 'Edit penawaran';
+
+  @override
+  String get uiSaveFiftyPercent => 'Hemat 50%';
+
+  @override
+  String get uiPickupTimeDemo => 'Ambil 18.00–20.00 WIB';
+
+  @override
+  String get uiBackToCustomerHome => 'Kembali ke Home pembeli';
+
+  @override
+  String get uiDemoStore => 'Toko contoh';
+
+  @override
+  String get uiDemoOfferOptions => 'Opsi penawaran contoh';
 }
