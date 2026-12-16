@@ -170,6 +170,7 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 8),
             const _MerchantBanner(),
+            const _SellerPreviewLink(),
             const SizedBox(height: 12),
             const _HomeDemoDisclaimer(),
           ],
@@ -355,6 +356,17 @@ class _MerchantBanner extends StatelessWidget {
         ReferenceIcon('chevron', size: 17),
       ],
     ),
+  );
+}
+
+class _SellerPreviewLink extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: () =>
+        Navigator.pushNamed(context, AppRoutes.merchantSurplusPreview).ignore(),
+    child: const I18nText('Lihat pratinjau untuk toko'),
   );
 }
 

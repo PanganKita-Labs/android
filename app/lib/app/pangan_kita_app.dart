@@ -5,6 +5,7 @@ import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
+import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
 import 'package:pangankita/features/merchants/nearby_map_page.dart';
 import 'package:pangankita/features/merchants/nearby_stores_page.dart';
@@ -124,6 +125,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
         onLocationChanged: (selected) => _selectedArea.value = selected,
       ),
     ),
+    AppRoutes.merchantSurplusPreview: (context) => const SurplusPage(),
     AppRoutes.profile: (context) => ProfilePage(
       readLocation: () => _selectedArea.value,
       onLocationChanged: (area) => _selectedArea.value = area,

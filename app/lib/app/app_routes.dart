@@ -79,6 +79,9 @@ abstract final class AppRoutes {
   /// Local food examples.
   static const home = '/home';
 
+  /// Illustrative merchant surplus dashboard; no inventory is connected.
+  static const merchantSurplusPreview = '/merchant/surplus-preview';
+
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';
 
