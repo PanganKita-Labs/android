@@ -1592,4 +1592,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiDemoOfferOptions => 'Sample offer options';
+
+  @override
+  String get merchantOfferTitle => 'Add food';
+
+  @override
+  String get merchantOfferPreview => 'Merchant preview · sample data';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore in Medan';
+
+  @override
+  String get merchantOfferStep => 'Step 1 of 3 · Offer details';
+
+  @override
+  String get merchantOfferChangePhoto => 'Change photo';
+
+  @override
+  String get merchantOfferPhotoHelp =>
+      'Choose a sample photo for this preview.';
+
+  @override
+  String get merchantOfferCroissant => 'Cream-filled croissant';
+
+  @override
+  String get merchantOfferChocolateBread => 'Chocolate-filled bun';
+
+  @override
+  String get merchantOfferSampleContents => '1 cream-filled croissant';
+
+  @override
+  String get merchantOfferFoodName => 'Food name';
+
+  @override
+  String get merchantOfferCategory => 'Category';
+
+  @override
+  String get merchantOfferBakery => 'Bread & pastries';
+
+  @override
+  String get merchantOfferRice => 'Rice dishes';
+
+  @override
+  String get merchantOfferSnacks => 'Snacks';
+
+  @override
+  String get merchantOfferOriginalPrice => 'Original price';
+
+  @override
+  String get merchantOfferSurplusPrice => 'Surplus price';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => 'Available packs';
+
+  @override
+  String get merchantOfferPackagesHelp => 'Unreserved packs only (example).';
+
+  @override
+  String get merchantOfferAddPack => 'Add one pack';
+
+  @override
+  String get merchantOfferRemovePack => 'Remove one pack';
+
+  @override
+  String get merchantOfferContents => 'Contents per pack';
+
+  @override
+  String get merchantOfferContentsHint => 'Example: 1 croissant, 2 buns, etc.';
+
+  @override
+  String get merchantOfferSaveDraft => 'Save draft';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return 'Draft saved for this session · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly =>
+      'Drafts are kept only in the preview session.';
+
+  @override
+  String get merchantOfferNext => 'Continue to timing & storage';
+
+  @override
+  String get merchantOfferNextUnavailable =>
+      'Timing and storage are not available yet. No offer was published.';
+
+  @override
+  String get merchantOfferRequired => 'Required.';
+
+  @override
+  String get merchantOfferPriceError => 'Enter a positive whole-rupiah price.';
+
+  @override
+  String get merchantOfferDiscountError =>
+      'Surplus price must be below the original price.';
 }

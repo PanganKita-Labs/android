@@ -1989,5 +1989,139 @@
   "uiDemoOfferOptions": "Sample offer options",
   "@uiDemoOfferOptions": {
     "description": "Merchant preview label."
+  },
+  "merchantOfferTitle": "Add food",
+  "@merchantOfferTitle": {
+    "description": "Merchant offer editor preview: Title."
+  },
+  "merchantOfferPreview": "Merchant preview · sample data",
+  "@merchantOfferPreview": {
+    "description": "Merchant offer editor preview: Preview."
+  },
+  "merchantOfferMerchant": "Toko Roti Sore in Medan",
+  "@merchantOfferMerchant": {
+    "description": "Merchant offer editor preview: Merchant."
+  },
+  "merchantOfferStep": "Step 1 of 3 · Offer details",
+  "@merchantOfferStep": {
+    "description": "Merchant offer editor preview: Step."
+  },
+  "merchantOfferChangePhoto": "Change photo",
+  "@merchantOfferChangePhoto": {
+    "description": "Merchant offer editor preview: ChangePhoto."
+  },
+  "merchantOfferPhotoHelp": "Choose a sample photo for this preview.",
+  "@merchantOfferPhotoHelp": {
+    "description": "Merchant offer editor preview: PhotoHelp."
+  },
+  "merchantOfferCroissant": "Cream-filled croissant",
+  "@merchantOfferCroissant": {
+    "description": "Merchant offer editor preview: Croissant."
+  },
+  "merchantOfferChocolateBread": "Chocolate-filled bun",
+  "@merchantOfferChocolateBread": {
+    "description": "Merchant offer editor preview: ChocolateBread."
+  },
+  "merchantOfferSampleContents": "1 cream-filled croissant",
+  "@merchantOfferSampleContents": {
+    "description": "Merchant offer editor preview: SampleContents."
+  },
+  "merchantOfferFoodName": "Food name",
+  "@merchantOfferFoodName": {
+    "description": "Merchant offer editor preview: FoodName."
+  },
+  "merchantOfferCategory": "Category",
+  "@merchantOfferCategory": {
+    "description": "Merchant offer editor preview: Category."
+  },
+  "merchantOfferBakery": "Bread & pastries",
+  "@merchantOfferBakery": {
+    "description": "Merchant offer editor preview: Bakery."
+  },
+  "merchantOfferRice": "Rice dishes",
+  "@merchantOfferRice": {
+    "description": "Merchant offer editor preview: Rice."
+  },
+  "merchantOfferSnacks": "Snacks",
+  "@merchantOfferSnacks": {
+    "description": "Merchant offer editor preview: Snacks."
+  },
+  "merchantOfferOriginalPrice": "Original price",
+  "@merchantOfferOriginalPrice": {
+    "description": "Merchant offer editor preview: OriginalPrice."
+  },
+  "merchantOfferSurplusPrice": "Surplus price",
+  "@merchantOfferSurplusPrice": {
+    "description": "Merchant offer editor preview: SurplusPrice."
+  },
+  "merchantOfferSavings": "Save {percent}%",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfferPackages": "Available packs",
+  "@merchantOfferPackages": {
+    "description": "Merchant offer editor preview: Packages."
+  },
+  "merchantOfferPackagesHelp": "Unreserved packs only (example).",
+  "@merchantOfferPackagesHelp": {
+    "description": "Merchant offer editor preview: PackagesHelp."
+  },
+  "merchantOfferAddPack": "Add one pack",
+  "@merchantOfferAddPack": {
+    "description": "Merchant offer editor preview: AddPack."
+  },
+  "merchantOfferRemovePack": "Remove one pack",
+  "@merchantOfferRemovePack": {
+    "description": "Merchant offer editor preview: RemovePack."
+  },
+  "merchantOfferContents": "Contents per pack",
+  "@merchantOfferContents": {
+    "description": "Merchant offer editor preview: Contents."
+  },
+  "merchantOfferContentsHint": "Example: 1 croissant, 2 buns, etc.",
+  "@merchantOfferContentsHint": {
+    "description": "Merchant offer editor preview: ContentsHint."
+  },
+  "merchantOfferSaveDraft": "Save draft",
+  "@merchantOfferSaveDraft": {
+    "description": "Merchant offer editor preview: SaveDraft."
+  },
+  "merchantOfferSaved": "Draft saved for this session · {time}",
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantOfferLocalOnly": "Drafts are kept only in the preview session.",
+  "@merchantOfferLocalOnly": {
+    "description": "Merchant offer editor preview: LocalOnly."
+  },
+  "merchantOfferNext": "Continue to timing & storage",
+  "@merchantOfferNext": {
+    "description": "Merchant offer editor preview: Next."
+  },
+  "merchantOfferNextUnavailable": "Timing and storage are not available yet. No offer was published.",
+  "@merchantOfferNextUnavailable": {
+    "description": "Merchant offer editor preview: NextUnavailable."
+  },
+  "merchantOfferRequired": "Required.",
+  "@merchantOfferRequired": {
+    "description": "Merchant offer editor preview: Required."
+  },
+  "merchantOfferPriceError": "Enter a positive whole-rupiah price.",
+  "@merchantOfferPriceError": {
+    "description": "Merchant offer editor preview: PriceError."
+  },
+  "merchantOfferDiscountError": "Surplus price must be below the original price.",
+  "@merchantOfferDiscountError": {
+    "description": "Merchant offer editor preview: DiscountError."
   }
 }

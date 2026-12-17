@@ -2957,6 +2957,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample offer options'**
   String get uiDemoOfferOptions;
+
+  /// Merchant offer editor preview: Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get merchantOfferTitle;
+
+  /// Merchant offer editor preview: Preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview · sample data'**
+  String get merchantOfferPreview;
+
+  /// Merchant offer editor preview: Merchant.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get merchantOfferMerchant;
+
+  /// Merchant offer editor preview: Step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3 · Offer details'**
+  String get merchantOfferStep;
+
+  /// Merchant offer editor preview: ChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get merchantOfferChangePhoto;
+
+  /// Merchant offer editor preview: PhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sample photo for this preview.'**
+  String get merchantOfferPhotoHelp;
+
+  /// Merchant offer editor preview: Croissant.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantOfferCroissant;
+
+  /// Merchant offer editor preview: ChocolateBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bun'**
+  String get merchantOfferChocolateBread;
+
+  /// Merchant offer editor preview: SampleContents.
+  ///
+  /// In en, this message translates to:
+  /// **'1 cream-filled croissant'**
+  String get merchantOfferSampleContents;
+
+  /// Merchant offer editor preview: FoodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Food name'**
+  String get merchantOfferFoodName;
+
+  /// Merchant offer editor preview: Category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get merchantOfferCategory;
+
+  /// Merchant offer editor preview: Bakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread & pastries'**
+  String get merchantOfferBakery;
+
+  /// Merchant offer editor preview: Rice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice dishes'**
+  String get merchantOfferRice;
+
+  /// Merchant offer editor preview: Snacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get merchantOfferSnacks;
+
+  /// Merchant offer editor preview: OriginalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Original price'**
+  String get merchantOfferOriginalPrice;
+
+  /// Merchant offer editor preview: SurplusPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus price'**
+  String get merchantOfferSurplusPrice;
+
+  /// Merchant offer editor preview: Savings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String merchantOfferSavings(int percent);
+
+  /// Merchant offer editor preview: Packages.
+  ///
+  /// In en, this message translates to:
+  /// **'Available packs'**
+  String get merchantOfferPackages;
+
+  /// Merchant offer editor preview: PackagesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreserved packs only (example).'**
+  String get merchantOfferPackagesHelp;
+
+  /// Merchant offer editor preview: AddPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one pack'**
+  String get merchantOfferAddPack;
+
+  /// Merchant offer editor preview: RemovePack.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one pack'**
+  String get merchantOfferRemovePack;
+
+  /// Merchant offer editor preview: Contents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents per pack'**
+  String get merchantOfferContents;
+
+  /// Merchant offer editor preview: ContentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: 1 croissant, 2 buns, etc.'**
+  String get merchantOfferContentsHint;
+
+  /// Merchant offer editor preview: SaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get merchantOfferSaveDraft;
+
+  /// Merchant offer editor preview: Saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved for this session · {time}'**
+  String merchantOfferSaved(String time);
+
+  /// Merchant offer editor preview: LocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts are kept only in the preview session.'**
+  String get merchantOfferLocalOnly;
+
+  /// Merchant offer editor preview: Next.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to timing & storage'**
+  String get merchantOfferNext;
+
+  /// Merchant offer editor preview: NextUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing and storage are not available yet. No offer was published.'**
+  String get merchantOfferNextUnavailable;
+
+  /// Merchant offer editor preview: Required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required.'**
+  String get merchantOfferRequired;
+
+  /// Merchant offer editor preview: PriceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole-rupiah price.'**
+  String get merchantOfferPriceError;
+
+  /// Merchant offer editor preview: DiscountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus price must be below the original price.'**
+  String get merchantOfferDiscountError;
 }
 
 class _AppLocalizationsDelegate

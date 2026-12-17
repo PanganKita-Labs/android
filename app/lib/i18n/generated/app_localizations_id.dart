@@ -1601,4 +1601,106 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiDemoOfferOptions => 'Opsi penawaran contoh';
+
+  @override
+  String get merchantOfferTitle => 'Tambah makanan';
+
+  @override
+  String get merchantOfferPreview => 'Pratinjau toko · data contoh';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantOfferStep => 'Langkah 1 dari 3 · Detail penawaran';
+
+  @override
+  String get merchantOfferChangePhoto => 'Ubah foto';
+
+  @override
+  String get merchantOfferPhotoHelp => 'Pilih foto contoh untuk pratinjau ini.';
+
+  @override
+  String get merchantOfferCroissant => 'Croissant isi krim';
+
+  @override
+  String get merchantOfferChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String get merchantOfferSampleContents => '1 croissant';
+
+  @override
+  String get merchantOfferFoodName => 'Nama makanan';
+
+  @override
+  String get merchantOfferCategory => 'Kategori';
+
+  @override
+  String get merchantOfferBakery => 'Roti & kue';
+
+  @override
+  String get merchantOfferRice => 'Aneka nasi';
+
+  @override
+  String get merchantOfferSnacks => 'Camilan';
+
+  @override
+  String get merchantOfferOriginalPrice => 'Harga awal';
+
+  @override
+  String get merchantOfferSurplusPrice => 'Harga surplus';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return 'Hemat $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => 'Paket yang tersedia';
+
+  @override
+  String get merchantOfferPackagesHelp =>
+      'Hanya jumlah yang belum dipesan (contoh).';
+
+  @override
+  String get merchantOfferAddPack => 'Tambah satu paket';
+
+  @override
+  String get merchantOfferRemovePack => 'Kurangi satu paket';
+
+  @override
+  String get merchantOfferContents => 'Isi per paket';
+
+  @override
+  String get merchantOfferContentsHint => 'Misal: 1 croissant, 2 roti, dll.';
+
+  @override
+  String get merchantOfferSaveDraft => 'Simpan draf';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return 'Draf tersimpan untuk sesi ini · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly =>
+      'Draf hanya berlaku dalam sesi pratinjau.';
+
+  @override
+  String get merchantOfferNext => 'Lanjut ke waktu & penyimpanan';
+
+  @override
+  String get merchantOfferNextUnavailable =>
+      'Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.';
+
+  @override
+  String get merchantOfferRequired => 'Wajib diisi.';
+
+  @override
+  String get merchantOfferPriceError =>
+      'Masukkan harga rupiah bulat di atas nol.';
+
+  @override
+  String get merchantOfferDiscountError =>
+      'Harga surplus harus di bawah harga awal.';
 }

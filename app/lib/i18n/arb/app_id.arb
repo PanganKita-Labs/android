@@ -1989,5 +1989,52 @@
   "uiDemoOfferOptions": "Opsi penawaran contoh",
   "@uiDemoOfferOptions": {
     "description": "Merchant preview label."
+  },
+  "merchantOfferTitle": "Tambah makanan",
+  "merchantOfferPreview": "Pratinjau toko · data contoh",
+  "merchantOfferMerchant": "Toko Roti Sore · Medan",
+  "merchantOfferStep": "Langkah 1 dari 3 · Detail penawaran",
+  "merchantOfferChangePhoto": "Ubah foto",
+  "merchantOfferPhotoHelp": "Pilih foto contoh untuk pratinjau ini.",
+  "merchantOfferCroissant": "Croissant isi krim",
+  "merchantOfferChocolateBread": "Roti isi cokelat",
+  "merchantOfferSampleContents": "1 croissant",
+  "merchantOfferFoodName": "Nama makanan",
+  "merchantOfferCategory": "Kategori",
+  "merchantOfferBakery": "Roti & kue",
+  "merchantOfferRice": "Aneka nasi",
+  "merchantOfferSnacks": "Camilan",
+  "merchantOfferOriginalPrice": "Harga awal",
+  "merchantOfferSurplusPrice": "Harga surplus",
+  "merchantOfferSavings": "Hemat {percent}%",
+  "merchantOfferPackages": "Paket yang tersedia",
+  "merchantOfferPackagesHelp": "Hanya jumlah yang belum dipesan (contoh).",
+  "merchantOfferAddPack": "Tambah satu paket",
+  "merchantOfferRemovePack": "Kurangi satu paket",
+  "merchantOfferContents": "Isi per paket",
+  "merchantOfferContentsHint": "Misal: 1 croissant, 2 roti, dll.",
+  "merchantOfferSaveDraft": "Simpan draf",
+  "merchantOfferSaved": "Draf tersimpan untuk sesi ini · {time}",
+  "merchantOfferLocalOnly": "Draf hanya berlaku dalam sesi pratinjau.",
+  "merchantOfferNext": "Lanjut ke waktu & penyimpanan",
+  "merchantOfferNextUnavailable": "Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.",
+  "merchantOfferRequired": "Wajib diisi.",
+  "merchantOfferPriceError": "Masukkan harga rupiah bulat di atas nol.",
+  "merchantOfferDiscountError": "Harga surplus harus di bawah harga awal.",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

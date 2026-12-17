@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/i18n/i18n_text.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
@@ -24,16 +26,24 @@ class SurplusPage extends StatefulWidget {
 
 class _SurplusPageState extends State<SurplusPage> {
   int _tab = 0;
+  final _offerDraft = ValueNotifier<MerchantOfferDraft?>(null);
+
+  @override
+  void dispose() {
+    _offerDraft.dispose();
+    super.dispose();
+  }
 
   void _storeUnavailable() => DemoNotice.show(
     context,
     'Profil toko belum tersedia dalam pratinjau ini.',
   );
 
-  void _createUnavailable() => DemoNotice.show(
+  void _openOfferEditor() => Navigator.pushNamed<void>(
     context,
-    'Membuat penawaran toko belum tersedia dalam pratinjau ini.',
-  );
+    AppRoutes.merchantOfferEditorPreview,
+    arguments: _offerDraft,
+  ).ignore();
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -70,7 +80,7 @@ class _SurplusPageState extends State<SurplusPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
             child: FilledButton.icon(
-              onPressed: _createUnavailable,
+              onPressed: _openOfferEditor,
               icon: const Icon(Icons.add),
               label: const I18nText('Tambah makanan'),
             ),

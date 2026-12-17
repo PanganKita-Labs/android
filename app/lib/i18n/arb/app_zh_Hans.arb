@@ -1989,5 +1989,52 @@
   "uiDemoOfferOptions": "示例商品选项",
   "@uiDemoOfferOptions": {
     "description": "Merchant preview label."
+  },
+  "merchantOfferTitle": "添加食品",
+  "merchantOfferPreview": "商家预览 · 示例数据",
+  "merchantOfferMerchant": "Toko Roti Sore · 棉兰",
+  "merchantOfferStep": "第 1 步，共 3 步 · 优惠详情",
+  "merchantOfferChangePhoto": "更换照片",
+  "merchantOfferPhotoHelp": "为此预览选择一张示例照片。",
+  "merchantOfferCroissant": "奶油夹心可颂",
+  "merchantOfferChocolateBread": "巧克力夹心面包",
+  "merchantOfferSampleContents": "1 个可颂",
+  "merchantOfferFoodName": "食品名称",
+  "merchantOfferCategory": "类别",
+  "merchantOfferBakery": "面包和糕点",
+  "merchantOfferRice": "米饭类",
+  "merchantOfferSnacks": "小吃",
+  "merchantOfferOriginalPrice": "原价",
+  "merchantOfferSurplusPrice": "余量食品价",
+  "merchantOfferSavings": "节省 {percent}%",
+  "merchantOfferPackages": "可售份数",
+  "merchantOfferPackagesHelp": "仅填写未预订的份数（示例）。",
+  "merchantOfferAddPack": "增加一份",
+  "merchantOfferRemovePack": "减少一份",
+  "merchantOfferContents": "每份内容",
+  "merchantOfferContentsHint": "例如：1 个可颂、2 个面包等。",
+  "merchantOfferSaveDraft": "保存草稿",
+  "merchantOfferSaved": "草稿已在本次会话中保存 · {time}",
+  "merchantOfferLocalOnly": "草稿仅在本次预览会话中保留。",
+  "merchantOfferNext": "继续设置时间和储存条件",
+  "merchantOfferNextUnavailable": "暂未提供时间和储存设置。优惠未发布。",
+  "merchantOfferRequired": "必填。",
+  "merchantOfferPriceError": "请输入大于零的整数印尼盾金额。",
+  "merchantOfferDiscountError": "余量食品价必须低于原价。",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

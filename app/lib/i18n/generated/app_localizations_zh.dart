@@ -1529,6 +1529,103 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get merchantOfferTitle => '添加食品';
+
+  @override
+  String get merchantOfferPreview => '商家预览 · 示例数据';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+
+  @override
+  String get merchantOfferChangePhoto => '更换照片';
+
+  @override
+  String get merchantOfferPhotoHelp => '为此预览选择一张示例照片。';
+
+  @override
+  String get merchantOfferCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOfferChocolateBread => '巧克力夹心面包';
+
+  @override
+  String get merchantOfferSampleContents => '1 个可颂';
+
+  @override
+  String get merchantOfferFoodName => '食品名称';
+
+  @override
+  String get merchantOfferCategory => '类别';
+
+  @override
+  String get merchantOfferBakery => '面包和糕点';
+
+  @override
+  String get merchantOfferRice => '米饭类';
+
+  @override
+  String get merchantOfferSnacks => '小吃';
+
+  @override
+  String get merchantOfferOriginalPrice => '原价';
+
+  @override
+  String get merchantOfferSurplusPrice => '余量食品价';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return '节省 $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => '可售份数';
+
+  @override
+  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+
+  @override
+  String get merchantOfferAddPack => '增加一份';
+
+  @override
+  String get merchantOfferRemovePack => '减少一份';
+
+  @override
+  String get merchantOfferContents => '每份内容';
+
+  @override
+  String get merchantOfferContentsHint => '例如：1 个可颂、2 个面包等。';
+
+  @override
+  String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return '草稿已在本次会话中保存 · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly => '草稿仅在本次预览会话中保留。';
+
+  @override
+  String get merchantOfferNext => '继续设置时间和储存条件';
+
+  @override
+  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+
+  @override
+  String get merchantOfferRequired => '必填。';
+
+  @override
+  String get merchantOfferPriceError => '请输入大于零的整数印尼盾金额。';
+
+  @override
+  String get merchantOfferDiscountError => '余量食品价必须低于原价。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -3055,4 +3152,101 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get merchantOfferTitle => '添加食品';
+
+  @override
+  String get merchantOfferPreview => '商家预览 · 示例数据';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+
+  @override
+  String get merchantOfferChangePhoto => '更换照片';
+
+  @override
+  String get merchantOfferPhotoHelp => '为此预览选择一张示例照片。';
+
+  @override
+  String get merchantOfferCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOfferChocolateBread => '巧克力夹心面包';
+
+  @override
+  String get merchantOfferSampleContents => '1 个可颂';
+
+  @override
+  String get merchantOfferFoodName => '食品名称';
+
+  @override
+  String get merchantOfferCategory => '类别';
+
+  @override
+  String get merchantOfferBakery => '面包和糕点';
+
+  @override
+  String get merchantOfferRice => '米饭类';
+
+  @override
+  String get merchantOfferSnacks => '小吃';
+
+  @override
+  String get merchantOfferOriginalPrice => '原价';
+
+  @override
+  String get merchantOfferSurplusPrice => '余量食品价';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return '节省 $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => '可售份数';
+
+  @override
+  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+
+  @override
+  String get merchantOfferAddPack => '增加一份';
+
+  @override
+  String get merchantOfferRemovePack => '减少一份';
+
+  @override
+  String get merchantOfferContents => '每份内容';
+
+  @override
+  String get merchantOfferContentsHint => '例如：1 个可颂、2 个面包等。';
+
+  @override
+  String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return '草稿已在本次会话中保存 · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly => '草稿仅在本次预览会话中保留。';
+
+  @override
+  String get merchantOfferNext => '继续设置时间和储存条件';
+
+  @override
+  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+
+  @override
+  String get merchantOfferRequired => '必填。';
+
+  @override
+  String get merchantOfferPriceError => '请输入大于零的整数印尼盾金额。';
+
+  @override
+  String get merchantOfferDiscountError => '余量食品价必须低于原价。';
 }
