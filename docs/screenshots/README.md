@@ -1,6 +1,7 @@
 # PanganKita screenshot catalog
 
-**37 unique captures**, all 1080 x 2338 physical pixels, grouped by user-facing flow.
+**39 unique captures** grouped by user-facing flow. The customer report examples
+are 780 × 1786 physical pixels; the previous 37 captures are 1080 × 2338.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -20,7 +21,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Product details](#product-details) (1)
 - [Merchants and stores](#merchants-and-stores) (6)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (8)
+- [Order previews, pickup and review](#order-previews-pickup-and-review) (10)
 - [Messaging previews](#messaging-previews) (2)
 - [Notifications](#notifications) (1)
 - [Profile, settings and support](#profile-settings-and-support) (6)
@@ -73,6 +74,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [order-search-preview.png](orders/order-search-preview.png)
 - [order-detail-preview.png](orders/order-detail-preview.png)
 - [order-help-preview.png](orders/order-help-preview.png)
+- [customer-report-status-preview.png](orders/customer-report-status-preview.png)
+- [customer-report-status-sample-attachment.png](orders/customer-report-status-sample-attachment.png)
 - [pickup-preview.png](orders/pickup-preview.png)
 - [review-preview.png](orders/review-preview.png)
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -165,6 +166,7 @@ class _HelpQuestions extends StatelessWidget {
       _HelpQuestion(
         title: 'Pesanan tidak sesuai',
         answer: 'Pelaporan masalah pesanan belum tersedia dalam demo offline.',
+        action: _OpenReportPreview(),
       ),
       SizedBox(height: 8),
       _HelpQuestion(
@@ -183,11 +185,13 @@ class _HelpQuestion extends StatelessWidget {
     required this.title,
     required this.answer,
     this.initiallyExpanded = false,
+    this.action,
   });
 
   final String title;
   final String answer;
   final bool initiallyExpanded;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -205,7 +209,22 @@ class _HelpQuestion extends StatelessWidget {
       childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
       children: [
         Align(alignment: Alignment.centerLeft, child: I18nText(answer)),
+        if (action case final button?)
+          Align(alignment: Alignment.centerLeft, child: button),
       ],
     ),
+  );
+}
+
+class _OpenReportPreview extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: () => Navigator.pushNamed<void>(
+      context,
+      AppRoutes.orderReportStatusPreview,
+    ).ignore(),
+    child: const I18nText('Lihat contoh status laporan'),
   );
 }

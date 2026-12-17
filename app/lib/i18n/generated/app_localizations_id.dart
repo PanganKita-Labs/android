@@ -1549,4 +1549,87 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
+
+  @override
+  String get uiOrderReportStatusEntry => 'Lihat contoh status laporan';
+
+  @override
+  String get uiOrderReportStatusTitle => 'Status laporan';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · Pesanan #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer =>
+      'Pratinjau offline · bukan laporan nyata';
+
+  @override
+  String get uiOrderReportStatusPhoto => 'Lampiran contoh';
+
+  @override
+  String get uiOrderReportStatusReviewed => 'Sedang ditinjau';
+
+  @override
+  String get uiOrderReportStatusReviewedHint =>
+      'Contoh saat laporan diterima dan sedang diproses.';
+
+  @override
+  String get uiOrderReportStatusRequest => 'Permintaan contoh';
+
+  @override
+  String get uiOrderReportStatusRefund => 'Pengembalian dana · Rp30.000';
+
+  @override
+  String get uiOrderReportStatusPending => 'Belum diputuskan';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 lampiran contoh';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => 'Ada informasi tambahan?';
+
+  @override
+  String get uiOrderReportStatusNoUpload =>
+      'Informasi dan foto tidak dapat dikirim dalam pratinjau offline.';
+
+  @override
+  String get uiOrderReportStatusAddInfo => 'Tambahkan informasi';
+
+  @override
+  String get uiOrderReportStatusNoSupport =>
+      'Bantuan langsung tidak terhubung dalam pratinjau offline.';
+
+  @override
+  String get uiOrderReportStatusContact => 'Hubungi bantuan';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer =>
+      'Hanya ilustrasi. Tidak ada foto yang diunggah.';
+
+  @override
+  String get uiOrderReportStatusReceived => 'Laporan diterima';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '14 Des · 19.32 WIB';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => 'Bukti sedang diperiksa';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '14 Des · 19.40 WIB';
+
+  @override
+  String get uiOrderReportStatusReviewNote =>
+      'Dalam contoh ini, rincian diperiksa bersama toko.';
+
+  @override
+  String get uiOrderReportStatusDecision => 'Keputusan laporan';
+
+  @override
+  String get uiOrderReportStatusDecisionNote =>
+      'Belum ada keputusan dalam contoh ini.';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => 'Lihat';
 }

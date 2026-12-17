@@ -1478,6 +1478,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiOrderReportStatusEntry => '查看示例报告状态';
+
+  @override
+  String get uiOrderReportStatusTitle => '报告状态';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · 订单 #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer => '离线预览 · 并非真实报告';
+
+  @override
+  String get uiOrderReportStatusPhoto => '示例附件';
+
+  @override
+  String get uiOrderReportStatusReviewed => '审核中';
+
+  @override
+  String get uiOrderReportStatusReviewedHint => '此示例展示报告已收到并正在处理的状态。';
+
+  @override
+  String get uiOrderReportStatusRequest => '示例请求';
+
+  @override
+  String get uiOrderReportStatusRefund => '退款申请 · 30,000 印尼盾';
+
+  @override
+  String get uiOrderReportStatusPending => '尚未作出决定';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 个示例附件';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => '还有补充信息吗？';
+
+  @override
+  String get uiOrderReportStatusNoUpload => '离线预览无法发送信息或照片。';
+
+  @override
+  String get uiOrderReportStatusAddInfo => '补充信息';
+
+  @override
+  String get uiOrderReportStatusNoSupport => '离线预览未连接实时客服。';
+
+  @override
+  String get uiOrderReportStatusContact => '联系支持';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer => '仅为示意图，未上传任何照片。';
+
+  @override
+  String get uiOrderReportStatusReceived => '已收到报告';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '12 月 14 日 · 19:32（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => '正在核查证据';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '12 月 14 日 · 19:40（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusReviewNote => '在此示例中，与店铺一起核查详情。';
+
+  @override
+  String get uiOrderReportStatusDecision => '报告处理结果';
+
+  @override
+  String get uiOrderReportStatusDecisionNote => '此示例尚未作出决定。';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => '查看';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2953,4 +3029,80 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiOrderReportStatusEntry => '查看示例报告状态';
+
+  @override
+  String get uiOrderReportStatusTitle => '报告状态';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · 订单 #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer => '离线预览 · 并非真实报告';
+
+  @override
+  String get uiOrderReportStatusPhoto => '示例附件';
+
+  @override
+  String get uiOrderReportStatusReviewed => '审核中';
+
+  @override
+  String get uiOrderReportStatusReviewedHint => '此示例展示报告已收到并正在处理的状态。';
+
+  @override
+  String get uiOrderReportStatusRequest => '示例请求';
+
+  @override
+  String get uiOrderReportStatusRefund => '退款申请 · 30,000 印尼盾';
+
+  @override
+  String get uiOrderReportStatusPending => '尚未作出决定';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 个示例附件';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => '还有补充信息吗？';
+
+  @override
+  String get uiOrderReportStatusNoUpload => '离线预览无法发送信息或照片。';
+
+  @override
+  String get uiOrderReportStatusAddInfo => '补充信息';
+
+  @override
+  String get uiOrderReportStatusNoSupport => '离线预览未连接实时客服。';
+
+  @override
+  String get uiOrderReportStatusContact => '联系支持';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer => '仅为示意图，未上传任何照片。';
+
+  @override
+  String get uiOrderReportStatusReceived => '已收到报告';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '12 月 14 日 · 19:32（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => '正在核查证据';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '12 月 14 日 · 19:40（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusReviewNote => '在此示例中，与店铺一起核查详情。';
+
+  @override
+  String get uiOrderReportStatusDecision => '报告处理结果';
+
+  @override
+  String get uiOrderReportStatusDecisionNote => '此示例尚未作出决定。';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => '查看';
 }

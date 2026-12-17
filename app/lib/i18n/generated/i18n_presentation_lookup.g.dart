@@ -56,6 +56,39 @@ final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
 String translateI18nPresentation(AppLocalizations? strings, String value) {
   if (strings == null) return value;
   final literal = switch (value) {
+    "Lihat" => strings.uiOrderReportStatusViewPhoto,
+    "Lihat contoh status laporan" => strings.uiOrderReportStatusEntry,
+    "Status laporan" => strings.uiOrderReportStatusTitle,
+    "#LP-DEMO-0241 · Pesanan #PK-DEMO-1042" =>
+      strings.uiOrderReportStatusIdentifiers,
+    "Pratinjau offline · bukan laporan nyata" =>
+      strings.uiOrderReportStatusDisclaimer,
+    "Lampiran contoh" => strings.uiOrderReportStatusPhoto,
+    "Sedang ditinjau" => strings.uiOrderReportStatusReviewed,
+    "Contoh saat laporan diterima dan sedang diproses." =>
+      strings.uiOrderReportStatusReviewedHint,
+    "Permintaan contoh" => strings.uiOrderReportStatusRequest,
+    "Pengembalian dana · Rp30.000" => strings.uiOrderReportStatusRefund,
+    "Belum diputuskan" => strings.uiOrderReportStatusPending,
+    "1 lampiran contoh" => strings.uiOrderReportStatusSampleAttachment,
+    "Ada informasi tambahan?" => strings.uiOrderReportStatusMoreInfo,
+    "Informasi dan foto tidak dapat dikirim dalam pratinjau offline." =>
+      strings.uiOrderReportStatusNoUpload,
+    "Tambahkan informasi" => strings.uiOrderReportStatusAddInfo,
+    "Bantuan langsung tidak terhubung dalam pratinjau offline." =>
+      strings.uiOrderReportStatusNoSupport,
+    "Hubungi bantuan" => strings.uiOrderReportStatusContact,
+    "Hanya ilustrasi. Tidak ada foto yang diunggah." =>
+      strings.uiOrderReportStatusPhotoDisclaimer,
+    "Laporan diterima" => strings.uiOrderReportStatusReceived,
+    "14 Des · 19.32 WIB" => strings.uiOrderReportStatusReceivedTime,
+    "Bukti sedang diperiksa" => strings.uiOrderReportStatusEvidenceReview,
+    "14 Des · 19.40 WIB" => strings.uiOrderReportStatusReviewTime,
+    "Dalam contoh ini, rincian diperiksa bersama toko." =>
+      strings.uiOrderReportStatusReviewNote,
+    "Keputusan laporan" => strings.uiOrderReportStatusDecision,
+    "Belum ada keputusan dalam contoh ini." =>
+      strings.uiOrderReportStatusDecisionNote,
     "Contoh pesanan tidak tersedia." => strings.uiExampleOrderUnavailable,
     "Contoh chat toko tidak tersedia." =>
       strings.uiExampleMerchantChatUnavailable,

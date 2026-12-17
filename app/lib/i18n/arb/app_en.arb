@@ -1921,5 +1921,105 @@
   "uiTryAnotherSearchTerm": "Try another search term.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiOrderReportStatusEntry": "View sample report status",
+  "@uiOrderReportStatusEntry": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusTitle": "Report status",
+  "@uiOrderReportStatusTitle": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusIdentifiers": "#LP-DEMO-0241 · Order #PK-DEMO-1042",
+  "@uiOrderReportStatusIdentifiers": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDisclaimer": "Offline preview · not a real report",
+  "@uiOrderReportStatusDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhoto": "Sample attachment",
+  "@uiOrderReportStatusPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewed": "Under review",
+  "@uiOrderReportStatusReviewed": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewedHint": "Example of a report received and being processed.",
+  "@uiOrderReportStatusReviewedHint": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRequest": "Sample request",
+  "@uiOrderReportStatusRequest": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRefund": "Refund request · Rp30,000",
+  "@uiOrderReportStatusRefund": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPending": "Decision pending",
+  "@uiOrderReportStatusPending": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusSampleAttachment": "1 sample attachment",
+  "@uiOrderReportStatusSampleAttachment": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusMoreInfo": "Have more information?",
+  "@uiOrderReportStatusMoreInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoUpload": "Details and photos cannot be sent in the offline preview.",
+  "@uiOrderReportStatusNoUpload": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusAddInfo": "Add information",
+  "@uiOrderReportStatusAddInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoSupport": "Live support is not connected in the offline preview.",
+  "@uiOrderReportStatusNoSupport": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusContact": "Contact support",
+  "@uiOrderReportStatusContact": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhotoDisclaimer": "Illustration only. No photo was uploaded.",
+  "@uiOrderReportStatusPhotoDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceived": "Report received",
+  "@uiOrderReportStatusReceived": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceivedTime": "14 Dec · 19:32 WIB",
+  "@uiOrderReportStatusReceivedTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusEvidenceReview": "Evidence under review",
+  "@uiOrderReportStatusEvidenceReview": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewTime": "14 Dec · 19:40 WIB",
+  "@uiOrderReportStatusReviewTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewNote": "In this example, the details are reviewed with the store.",
+  "@uiOrderReportStatusReviewNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecision": "Report decision",
+  "@uiOrderReportStatusDecision": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecisionNote": "There is no decision in this example yet.",
+  "@uiOrderReportStatusDecisionNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusViewPhoto": "View",
+  "@uiOrderReportStatusViewPhoto": {
+    "description": "Customer report status preview label."
   }
 }

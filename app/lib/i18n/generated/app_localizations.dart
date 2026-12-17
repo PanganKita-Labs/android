@@ -2855,6 +2855,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View sample report status'**
+  String get uiOrderReportStatusEntry;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report status'**
+  String get uiOrderReportStatusTitle;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'#LP-DEMO-0241 · Order #PK-DEMO-1042'**
+  String get uiOrderReportStatusIdentifiers;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview · not a real report'**
+  String get uiOrderReportStatusDisclaimer;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample attachment'**
+  String get uiOrderReportStatusPhoto;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get uiOrderReportStatusReviewed;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of a report received and being processed.'**
+  String get uiOrderReportStatusReviewedHint;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample request'**
+  String get uiOrderReportStatusRequest;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund request · Rp30,000'**
+  String get uiOrderReportStatusRefund;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision pending'**
+  String get uiOrderReportStatusPending;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'1 sample attachment'**
+  String get uiOrderReportStatusSampleAttachment;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Have more information?'**
+  String get uiOrderReportStatusMoreInfo;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and photos cannot be sent in the offline preview.'**
+  String get uiOrderReportStatusNoUpload;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add information'**
+  String get uiOrderReportStatusAddInfo;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Live support is not connected in the offline preview.'**
+  String get uiOrderReportStatusNoSupport;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get uiOrderReportStatusContact;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustration only. No photo was uploaded.'**
+  String get uiOrderReportStatusPhotoDisclaimer;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report received'**
+  String get uiOrderReportStatusReceived;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:32 WIB'**
+  String get uiOrderReportStatusReceivedTime;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence under review'**
+  String get uiOrderReportStatusEvidenceReview;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:40 WIB'**
+  String get uiOrderReportStatusReviewTime;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'In this example, the details are reviewed with the store.'**
+  String get uiOrderReportStatusReviewNote;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report decision'**
+  String get uiOrderReportStatusDecision;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no decision in this example yet.'**
+  String get uiOrderReportStatusDecisionNote;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get uiOrderReportStatusViewPhoto;
 }
 
 class _AppLocalizationsDelegate

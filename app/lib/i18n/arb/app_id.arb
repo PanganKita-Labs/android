@@ -1921,5 +1921,105 @@
   "uiTryAnotherSearchTerm": "Coba kata kunci lain.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiOrderReportStatusEntry": "Lihat contoh status laporan",
+  "@uiOrderReportStatusEntry": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusTitle": "Status laporan",
+  "@uiOrderReportStatusTitle": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusIdentifiers": "#LP-DEMO-0241 · Pesanan #PK-DEMO-1042",
+  "@uiOrderReportStatusIdentifiers": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDisclaimer": "Pratinjau offline · bukan laporan nyata",
+  "@uiOrderReportStatusDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhoto": "Lampiran contoh",
+  "@uiOrderReportStatusPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewed": "Sedang ditinjau",
+  "@uiOrderReportStatusReviewed": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewedHint": "Contoh saat laporan diterima dan sedang diproses.",
+  "@uiOrderReportStatusReviewedHint": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRequest": "Permintaan contoh",
+  "@uiOrderReportStatusRequest": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRefund": "Pengembalian dana · Rp30.000",
+  "@uiOrderReportStatusRefund": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPending": "Belum diputuskan",
+  "@uiOrderReportStatusPending": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusSampleAttachment": "1 lampiran contoh",
+  "@uiOrderReportStatusSampleAttachment": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusMoreInfo": "Ada informasi tambahan?",
+  "@uiOrderReportStatusMoreInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoUpload": "Informasi dan foto tidak dapat dikirim dalam pratinjau offline.",
+  "@uiOrderReportStatusNoUpload": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusAddInfo": "Tambahkan informasi",
+  "@uiOrderReportStatusAddInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoSupport": "Bantuan langsung tidak terhubung dalam pratinjau offline.",
+  "@uiOrderReportStatusNoSupport": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusContact": "Hubungi bantuan",
+  "@uiOrderReportStatusContact": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhotoDisclaimer": "Hanya ilustrasi. Tidak ada foto yang diunggah.",
+  "@uiOrderReportStatusPhotoDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceived": "Laporan diterima",
+  "@uiOrderReportStatusReceived": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceivedTime": "14 Des · 19.32 WIB",
+  "@uiOrderReportStatusReceivedTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusEvidenceReview": "Bukti sedang diperiksa",
+  "@uiOrderReportStatusEvidenceReview": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewTime": "14 Des · 19.40 WIB",
+  "@uiOrderReportStatusReviewTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewNote": "Dalam contoh ini, rincian diperiksa bersama toko.",
+  "@uiOrderReportStatusReviewNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecision": "Keputusan laporan",
+  "@uiOrderReportStatusDecision": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecisionNote": "Belum ada keputusan dalam contoh ini.",
+  "@uiOrderReportStatusDecisionNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusViewPhoto": "Lihat",
+  "@uiOrderReportStatusViewPhoto": {
+    "description": "Customer report status preview label."
   }
 }

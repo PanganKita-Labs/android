@@ -20,6 +20,7 @@ import 'package:pangankita/features/onboarding/recovery_page.dart';
 import 'package:pangankita/features/onboarding/splash_page.dart';
 import 'package:pangankita/features/onboarding/welcome_page.dart';
 import 'package:pangankita/features/orders/order_detail_page.dart';
+import 'package:pangankita/features/orders/order_report_status_page.dart';
 import 'package:pangankita/features/orders/orders_page.dart';
 import 'package:pangankita/features/orders/pickup_page.dart';
 import 'package:pangankita/features/orders/review_page.dart';
@@ -160,6 +161,8 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
       final tab = ModalRoute.of(context)?.settings.arguments;
       return OrdersPage(initialTab: tab is OrdersTab ? tab.index : 0);
     },
+    AppRoutes.orderReportStatusPreview: (context) =>
+        const OrderReportStatusPage(),
     AppRoutes.orderDetail: (context) {
       final food = ModalRoute.of(context)?.settings.arguments;
       return food is DemoFood

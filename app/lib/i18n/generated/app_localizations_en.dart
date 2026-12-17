@@ -1541,4 +1541,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Try another search term.';
+
+  @override
+  String get uiOrderReportStatusEntry => 'View sample report status';
+
+  @override
+  String get uiOrderReportStatusTitle => 'Report status';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · Order #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer =>
+      'Offline preview · not a real report';
+
+  @override
+  String get uiOrderReportStatusPhoto => 'Sample attachment';
+
+  @override
+  String get uiOrderReportStatusReviewed => 'Under review';
+
+  @override
+  String get uiOrderReportStatusReviewedHint =>
+      'Example of a report received and being processed.';
+
+  @override
+  String get uiOrderReportStatusRequest => 'Sample request';
+
+  @override
+  String get uiOrderReportStatusRefund => 'Refund request · Rp30,000';
+
+  @override
+  String get uiOrderReportStatusPending => 'Decision pending';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 sample attachment';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => 'Have more information?';
+
+  @override
+  String get uiOrderReportStatusNoUpload =>
+      'Details and photos cannot be sent in the offline preview.';
+
+  @override
+  String get uiOrderReportStatusAddInfo => 'Add information';
+
+  @override
+  String get uiOrderReportStatusNoSupport =>
+      'Live support is not connected in the offline preview.';
+
+  @override
+  String get uiOrderReportStatusContact => 'Contact support';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer =>
+      'Illustration only. No photo was uploaded.';
+
+  @override
+  String get uiOrderReportStatusReceived => 'Report received';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '14 Dec · 19:32 WIB';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => 'Evidence under review';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '14 Dec · 19:40 WIB';
+
+  @override
+  String get uiOrderReportStatusReviewNote =>
+      'In this example, the details are reviewed with the store.';
+
+  @override
+  String get uiOrderReportStatusDecision => 'Report decision';
+
+  @override
+  String get uiOrderReportStatusDecisionNote =>
+      'There is no decision in this example yet.';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => 'View';
 }

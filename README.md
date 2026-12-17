@@ -137,7 +137,7 @@ The branded UI uses **Geist** for prominent titles and actions, and **Satoshi** 
 │   └── assets/                   # Brand and prototype artwork
 ├── docs/
 │   ├── architecture/             # Engineering boundaries and guidance
-│   └── screenshots/             # 37 unique captures grouped by user-facing flow
+│   └── screenshots/             # 39 unique captures grouped by user-facing flow
 ├── backend/                     # Future-facing documentation; no active API
 ├── research/                    # Research guidance and material
 ├── PRD.md                        # Product requirements and hypotheses
