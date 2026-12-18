@@ -2017,5 +2017,131 @@
   "uiMerchantChatTooltip": "Chat about sample order",
   "@uiMerchantChatTooltip": {
     "description": "Merchant orders preview label."
+  },
+  "merchantSurplusNav": "Offers",
+  "@merchantSurplusNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusResultsNav": "Results",
+  "@merchantSurplusResultsNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusUnavailableNav": "This merchant page is unavailable.",
+  "@merchantSurplusUnavailableNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantOrdersPreparingTab": "Preparing",
+  "@merchantOrdersPreparingTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersReadyTab": "Ready",
+  "@merchantOrdersReadyTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedTab": "Completed",
+  "@merchantOrdersCompletedTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersTabCount": "{label}, {count} sample orders",
+  "@merchantOrdersTabCount": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Preparing"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersReadyEmpty": "No orders are ready for pickup in this preview.",
+  "@merchantOrdersReadyEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedEmpty": "No completed orders in this preview.",
+  "@merchantOrdersCompletedEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersQueueAlert": "{count} orders to prepare · example",
+  "@merchantOrdersQueueAlert": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersEarliest": "Earliest deadline: {time} WIB",
+  "@merchantOrdersEarliest": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersDeadline": "Pickup deadline: Before {time} WIB",
+  "@merchantOrdersDeadline": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersCroissant": "Cream-filled croissant",
+  "@merchantOrdersCroissant": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersChocolateBread": "Chocolate-filled bread",
+  "@merchantOrdersChocolateBread": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersBuyer": "{reference} · Sample buyer {buyer}",
+  "@merchantOrdersBuyer": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "DEMO-1042"
+      },
+      "buyer": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "merchantOrdersProduct": "{product} × {quantity}",
+  "@merchantOrdersProduct": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "product": {
+        "type": "String",
+        "example": "Croissant"
+      }
+    }
+  },
+  "merchantOrdersPayment": "{amount} · Pay at store (example)",
+  "@merchantOrdersPayment": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "Rp30.000"
+      }
+    }
+  },
+  "merchantOrdersColdNote": "Example note: hand over chilled",
+  "@merchantOrdersColdNote": {
+    "description": "Text for the local merchant order queue, not real transactions."
   }
 }

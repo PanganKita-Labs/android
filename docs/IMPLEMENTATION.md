@@ -117,6 +117,14 @@ unavailable. Beri Ulasan on either the completed card or pickup page opens
 display-name controls. Photo and submit actions give unavailable feedback;
 no review is uploaded or saved.
 
+The merchant Surplus alert and Preparing tab use the same two fictional
+orders and pickup deadlines. Ready and Completed start empty. Sample buyer
+references, pay-at-store wording and the supplied cold-handling note describe
+only the preview; no order, payment, status or food-safety data is verified
+or changed. Use the shared Surplus cube on both merchant routes. Integration
+with Editor Penawaran should separately verify that navigation does not
+discard a draft; the Orders preview does not own Editor state.
+
 ## Implementation stages
 
 1. Receive user-approved screenshot(s) or HTML with the specific task. References

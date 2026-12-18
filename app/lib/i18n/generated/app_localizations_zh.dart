@@ -1550,6 +1550,74 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiMerchantChatTooltip => '示例订单聊天';
+
+  @override
+  String get merchantSurplusNav => '优惠';
+
+  @override
+  String get merchantSurplusResultsNav => '成果';
+
+  @override
+  String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
+
+  @override
+  String get merchantOrdersPreparingTab => '准备中';
+
+  @override
+  String get merchantOrdersReadyTab => '待取餐';
+
+  @override
+  String get merchantOrdersCompletedTab => '已完成';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label，$count 笔示例订单';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+
+  @override
+  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '有 $count 笔订单需要准备（示例）';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return '最早截止时间：$time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return '取餐截止时间：$time WIB 前';
+  }
+
+  @override
+  String get merchantOrdersCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOrdersChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · 示例顾客 $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$product × $quantity';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · 到店支付（示例）';
+  }
+
+  @override
+  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -3097,4 +3165,72 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiMerchantChatTooltip => '示例订单聊天';
+
+  @override
+  String get merchantSurplusNav => '优惠';
+
+  @override
+  String get merchantSurplusResultsNav => '成果';
+
+  @override
+  String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
+
+  @override
+  String get merchantOrdersPreparingTab => '准备中';
+
+  @override
+  String get merchantOrdersReadyTab => '待取餐';
+
+  @override
+  String get merchantOrdersCompletedTab => '已完成';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label，$count 笔示例订单';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+
+  @override
+  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '有 $count 笔订单需要准备（示例）';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return '最早截止时间：$time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return '取餐截止时间：$time WIB 前';
+  }
+
+  @override
+  String get merchantOrdersCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOrdersChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · 示例顾客 $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$product × $quantity';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · 到店支付（示例）';
+  }
+
+  @override
+  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
 }

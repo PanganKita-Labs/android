@@ -2999,6 +2999,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chat about sample order'**
   String get uiMerchantChatTooltip;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get merchantSurplusNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get merchantSurplusResultsNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'This merchant page is unavailable.'**
+  String get merchantSurplusUnavailableNav;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get merchantOrdersPreparingTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get merchantOrdersReadyTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get merchantOrdersCompletedTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count} sample orders'**
+  String merchantOrdersTabCount(String label, int count);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders are ready for pickup in this preview.'**
+  String get merchantOrdersReadyEmpty;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed orders in this preview.'**
+  String get merchantOrdersCompletedEmpty;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} orders to prepare · example'**
+  String merchantOrdersQueueAlert(int count);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest deadline: {time} WIB'**
+  String merchantOrdersEarliest(String time);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup deadline: Before {time} WIB'**
+  String merchantOrdersDeadline(String time);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantOrdersCroissant;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bread'**
+  String get merchantOrdersChocolateBread;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · Sample buyer {buyer}'**
+  String merchantOrdersBuyer(String reference, String buyer);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} × {quantity}'**
+  String merchantOrdersProduct(int quantity, String product);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · Pay at store (example)'**
+  String merchantOrdersPayment(String amount);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Example note: hand over chilled'**
+  String get merchantOrdersColdNote;
 }
 
 class _AppLocalizationsDelegate

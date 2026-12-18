@@ -2017,5 +2017,131 @@
   "uiMerchantChatTooltip": "示例订单聊天",
   "@uiMerchantChatTooltip": {
     "description": "Merchant orders preview label."
+  },
+  "merchantSurplusNav": "优惠",
+  "@merchantSurplusNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusResultsNav": "成果",
+  "@merchantSurplusResultsNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusUnavailableNav": "此商家页面暂不可用。",
+  "@merchantSurplusUnavailableNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantOrdersPreparingTab": "准备中",
+  "@merchantOrdersPreparingTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersReadyTab": "待取餐",
+  "@merchantOrdersReadyTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedTab": "已完成",
+  "@merchantOrdersCompletedTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersTabCount": "{label}，{count} 笔示例订单",
+  "@merchantOrdersTabCount": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Preparing"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersReadyEmpty": "此预览中没有待取餐的订单。",
+  "@merchantOrdersReadyEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedEmpty": "此预览中没有已完成的订单。",
+  "@merchantOrdersCompletedEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersQueueAlert": "有 {count} 笔订单需要准备（示例）",
+  "@merchantOrdersQueueAlert": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersEarliest": "最早截止时间：{time} WIB",
+  "@merchantOrdersEarliest": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersDeadline": "取餐截止时间：{time} WIB 前",
+  "@merchantOrdersDeadline": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersCroissant": "奶油夹心可颂",
+  "@merchantOrdersCroissant": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersChocolateBread": "巧克力夹心面包",
+  "@merchantOrdersChocolateBread": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersBuyer": "{reference} · 示例顾客 {buyer}",
+  "@merchantOrdersBuyer": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "DEMO-1042"
+      },
+      "buyer": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "merchantOrdersProduct": "{product} × {quantity}",
+  "@merchantOrdersProduct": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Croissant"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersPayment": "{amount} · 到店支付（示例）",
+  "@merchantOrdersPayment": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "Rp30.000"
+      }
+    }
+  },
+  "merchantOrdersColdNote": "示例备注：交付时保持冷藏",
+  "@merchantOrdersColdNote": {
+    "description": "Text for the local merchant order queue, not real transactions."
   }
 }

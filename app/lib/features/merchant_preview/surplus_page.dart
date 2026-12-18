@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
-import 'package:pangankita/i18n/i18n_text.dart';
+import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
+import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
 const _ink = Color(0xFF102638);
@@ -199,24 +200,7 @@ class _OrderAlert extends StatelessWidget {
           children: [
             Icon(Icons.shopping_bag_outlined, color: Color(0xFF884316)),
             SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  I18nText(
-                    '3 pesanan perlu disiapkan · contoh',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF884316),
-                    ),
-                  ),
-                  I18nText(
-                    'Batas terdekat 19.00 WIB',
-                    style: TextStyle(color: Color(0xFF884316)),
-                  ),
-                ],
-              ),
-            ),
+            Expanded(child: _OrderAlertMessage()),
             I18nText(
               'Lihat',
               style: TextStyle(
@@ -230,6 +214,32 @@ class _OrderAlert extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _OrderAlertMessage extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = context.i18n ?? lookupAppLocalizations(const Locale('id'));
+    const queue = MerchantOrderExample.values;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          labels.merchantOrdersQueueAlert(queue.length),
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF884316),
+          ),
+        ),
+        Text(
+          labels.merchantOrdersEarliest(queue.first.deadlineLabel(context)),
+          style: const TextStyle(color: Color(0xFF884316)),
+        ),
+      ],
+    );
+  }
 }
 
 class _ExpiryNotice extends StatelessWidget {

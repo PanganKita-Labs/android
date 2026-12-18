@@ -1,6 +1,6 @@
 # PanganKita screenshot catalog
 
-**37 unique captures**, all 1080 x 2338 physical pixels, grouped by user-facing flow.
+**40 indexed Flutter captures**, grouped by user-facing flow. Review evidence may use a different viewport from the original device captures.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -20,7 +20,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Product details](#product-details) (1)
 - [Merchants and stores](#merchants-and-stores) (6)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (8)
+- [Order previews, pickup and review](#order-previews-pickup-and-review) (11)
 - [Messaging previews](#messaging-previews) (2)
 - [Notifications](#notifications) (1)
 - [Profile, settings and support](#profile-settings-and-support) (6)
@@ -75,6 +75,9 @@ Keep those design references outside the repository unless explicitly approved.
 - [order-help-preview.png](orders/order-help-preview.png)
 - [pickup-preview.png](orders/pickup-preview.png)
 - [review-preview.png](orders/review-preview.png)
+- [Pesanan Toko review, 390 × 844 Indonesian normal text](orders/pr76-orders-review-id-390x844.png)
+- [Pesanan Toko review, 390 × 844 English normal text](orders/pr76-orders-review-en-390x844.png)
+- [Pesanan Toko review, 320 px Indonesian at 1.6× text size](orders/pr76-orders-review-id-320-large.png)
 
 ### Messaging previews
 

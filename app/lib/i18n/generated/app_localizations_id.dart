@@ -1623,4 +1623,75 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiMerchantChatTooltip => 'Chat pesanan contoh';
+
+  @override
+  String get merchantSurplusNav => 'Surplus';
+
+  @override
+  String get merchantSurplusResultsNav => 'Hasil';
+
+  @override
+  String get merchantSurplusUnavailableNav =>
+      'Halaman toko ini belum tersedia.';
+
+  @override
+  String get merchantOrdersPreparingTab => 'Disiapkan';
+
+  @override
+  String get merchantOrdersReadyTab => 'Siap Diambil';
+
+  @override
+  String get merchantOrdersCompletedTab => 'Selesai';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label, $count pesanan contoh';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty =>
+      'Belum ada pesanan siap diambil dalam contoh ini.';
+
+  @override
+  String get merchantOrdersCompletedEmpty =>
+      'Belum ada pesanan selesai dalam contoh ini.';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '$count pesanan perlu disiapkan · contoh';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return 'Batas terdekat $time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return 'Batas pengambilan: Sebelum $time WIB';
+  }
+
+  @override
+  String get merchantOrdersCroissant => 'Croissant isi krim';
+
+  @override
+  String get merchantOrdersChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · Pembeli contoh $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$quantity × $product';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · Bayar di toko (contoh)';
+  }
+
+  @override
+  String get merchantOrdersColdNote => 'Contoh catatan: serahkan tetap dingin';
 }
