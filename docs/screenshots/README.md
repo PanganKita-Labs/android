@@ -1,6 +1,6 @@
 # PanganKita screenshot catalog
 
-**37 unique captures**, all 1080 x 2338 physical pixels, grouped by user-facing flow.
+**39 indexed Flutter captures**, grouped by user-facing flow. Review evidence may use a different viewport from the original device captures.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -18,7 +18,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (1)
-- [Merchants and stores](#merchants-and-stores) (6)
+- [Merchants and stores](#merchants-and-stores) (8)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (8)
 - [Messaging previews](#messaging-previews) (2)
@@ -55,6 +55,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [store-detail-preview.png](merchants/store-detail-preview.png)
 - [store-tab-tentang.png](merchants/store-tab-tentang.png)
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
+- [Kelola Surplus review, Indonesian 390 × 844](merchants/pr75-surplus-review-id-390x844.png)
+- [Kelola Surplus review, Indonesian 320 px and 1.6× text](merchants/pr75-surplus-review-id-320-large.png)
 
 ### Cart, checkout and payment previews
 

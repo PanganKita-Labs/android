@@ -1592,4 +1592,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiDemoOfferOptions => 'Sample offer options';
+
+  @override
+  String get merchantSurplusNav => 'Offers';
+
+  @override
+  String get merchantSurplusResultsNav => 'Results';
+
+  @override
+  String get merchantSurplusActiveTab => 'Active (2)';
+
+  @override
+  String get merchantSurplusDraftTab => 'Drafts (1)';
+
+  @override
+  String get merchantSurplusClosedTab => 'Closed';
+
+  @override
+  String get merchantSurplusDraftEmpty =>
+      '1 sample draft · editing unavailable';
+
+  @override
+  String get merchantSurplusClosedEmpty => 'No closed offers in this preview';
+
+  @override
+  String get merchantSurplusUnavailableNav =>
+      'This merchant page is unavailable.';
+
+  @override
+  String get merchantSurplusCroissant => 'Cream-filled croissant';
+
+  @override
+  String get merchantSurplusChocolateBread => 'Chocolate-filled bread';
+
+  @override
+  String merchantSurplusStock(int available, int reserved) {
+    return '$available available · $reserved reserved';
+  }
 }

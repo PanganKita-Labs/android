@@ -2957,6 +2957,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample offer options'**
   String get uiDemoOfferOptions;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get merchantSurplusNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get merchantSurplusResultsNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (2)'**
+  String get merchantSurplusActiveTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts (1)'**
+  String get merchantSurplusDraftTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get merchantSurplusClosedTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'1 sample draft · editing unavailable'**
+  String get merchantSurplusDraftEmpty;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed offers in this preview'**
+  String get merchantSurplusClosedEmpty;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'This merchant page is unavailable.'**
+  String get merchantSurplusUnavailableNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantSurplusCroissant;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bread'**
+  String get merchantSurplusChocolateBread;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'{available} available · {reserved} reserved'**
+  String merchantSurplusStock(int available, int reserved);
 }
 
 class _AppLocalizationsDelegate
