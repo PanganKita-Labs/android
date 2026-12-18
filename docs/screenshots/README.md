@@ -1,6 +1,6 @@
 # PanganKita screenshot catalog
 
-**37 unique captures**, all 1080 x 2338 physical pixels, grouped by user-facing flow.
+**39 unique captures**, grouped by user-facing flow. Captures are 1080 x 2338 physical pixels unless noted.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -17,7 +17,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Home page](#home-page) (1)
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
-- [Product details](#product-details) (1)
+- [Product details](#product-details) (3)
 - [Merchants and stores](#merchants-and-stores) (6)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (8)
@@ -46,6 +46,8 @@ Keep those design references outside the repository unless explicitly approved.
 ### Product details
 
 - [product-detail-widget-render.png](products/product-detail-widget-render.png)
+- [customer-food-information-preview.png](products/customer-food-information-preview.png) (780 x 1786 physical pixels)
+- [customer-food-information-large-text.png](products/customer-food-information-large-text.png) (640 x 1480 physical pixels, 1.6x text)
 
 ### Merchants and stores
 

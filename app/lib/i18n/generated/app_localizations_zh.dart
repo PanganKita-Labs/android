@@ -1478,6 +1478,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiFoodInformationTitle => '食品信息';
+
+  @override
+  String get uiFoodInformationOpen => '查看食品信息';
+
+  @override
+  String get uiFoodInformationSubtitle => '配料、储存与处理详情';
+
+  @override
+  String get uiFoodInformationPrepared => '制作时间';
+
+  @override
+  String get uiFoodInformationExamplePickup => '示例取餐时间';
+
+  @override
+  String get uiFoodInformationOffline => '离线预览 · 未连接店铺数据';
+
+  @override
+  String get uiFoodInformationAsk => '询问店铺（预览）';
+
+  @override
+  String get uiFoodInformationUseBy => '店铺提供的食用期限';
+
+  @override
+  String get uiFoodInformationNoLimit => '此预览未提供店铺标注的食用期限。';
+
+  @override
+  String get uiFoodInformationStorage => '储存与处理';
+
+  @override
+  String get uiFoodInformationAtStore => '在店内';
+
+  @override
+  String get uiFoodInformationAfterPickup => '取餐后';
+
+  @override
+  String get uiFoodInformationIngredients => '配料与过敏原';
+
+  @override
+  String get uiFoodInformationMainIngredients => '主要配料';
+
+  @override
+  String get uiFoodInformationAllergenUnknown => '过敏原和交叉接触情况未知';
+
+  @override
+  String get uiFoodInformationNoAssumption => '缺少信息并不意味着不含过敏原。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2953,4 +3001,52 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiFoodInformationTitle => '食品信息';
+
+  @override
+  String get uiFoodInformationOpen => '查看食品信息';
+
+  @override
+  String get uiFoodInformationSubtitle => '配料、储存与处理详情';
+
+  @override
+  String get uiFoodInformationPrepared => '制作时间';
+
+  @override
+  String get uiFoodInformationExamplePickup => '示例取餐时间';
+
+  @override
+  String get uiFoodInformationOffline => '离线预览 · 未连接店铺数据';
+
+  @override
+  String get uiFoodInformationAsk => '询问店铺（预览）';
+
+  @override
+  String get uiFoodInformationUseBy => '店铺提供的食用期限';
+
+  @override
+  String get uiFoodInformationNoLimit => '此预览未提供店铺标注的食用期限。';
+
+  @override
+  String get uiFoodInformationStorage => '储存与处理';
+
+  @override
+  String get uiFoodInformationAtStore => '在店内';
+
+  @override
+  String get uiFoodInformationAfterPickup => '取餐后';
+
+  @override
+  String get uiFoodInformationIngredients => '配料与过敏原';
+
+  @override
+  String get uiFoodInformationMainIngredients => '主要配料';
+
+  @override
+  String get uiFoodInformationAllergenUnknown => '过敏原和交叉接触情况未知';
+
+  @override
+  String get uiFoodInformationNoAssumption => '缺少信息并不意味着不含过敏原。';
 }

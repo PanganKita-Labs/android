@@ -1921,5 +1921,69 @@
   "uiTryAnotherSearchTerm": "试试其他搜索词。",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiFoodInformationTitle": "食品信息",
+  "@uiFoodInformationTitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOpen": "查看食品信息",
+  "@uiFoodInformationOpen": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationSubtitle": "配料、储存与处理详情",
+  "@uiFoodInformationSubtitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationPrepared": "制作时间",
+  "@uiFoodInformationPrepared": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationExamplePickup": "示例取餐时间",
+  "@uiFoodInformationExamplePickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOffline": "离线预览 · 未连接店铺数据",
+  "@uiFoodInformationOffline": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAsk": "询问店铺（预览）",
+  "@uiFoodInformationAsk": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationUseBy": "店铺提供的食用期限",
+  "@uiFoodInformationUseBy": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoLimit": "此预览未提供店铺标注的食用期限。",
+  "@uiFoodInformationNoLimit": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationStorage": "储存与处理",
+  "@uiFoodInformationStorage": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAtStore": "在店内",
+  "@uiFoodInformationAtStore": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAfterPickup": "取餐后",
+  "@uiFoodInformationAfterPickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationIngredients": "配料与过敏原",
+  "@uiFoodInformationIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationMainIngredients": "主要配料",
+  "@uiFoodInformationMainIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAllergenUnknown": "过敏原和交叉接触情况未知",
+  "@uiFoodInformationAllergenUnknown": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoAssumption": "缺少信息并不意味着不含过敏原。",
+  "@uiFoodInformationNoAssumption": {
+    "description": "Customer food information preview label."
   }
 }

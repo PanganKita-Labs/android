@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/discovery/food_information_page.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
@@ -226,6 +227,9 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
           ProductDetailPage(food: food, cart: _cart),
     AppRoutes.product(DemoFood.garlicBread.id): (context) =>
         ProductDetailPage(food: DemoFood.garlicBread, cart: _cart),
+    for (final food in [...DemoFood.examples, DemoFood.garlicBread])
+      AppRoutes.foodInformation(food.id): (context) =>
+          FoodInformationPage(food: food),
     for (final food in DemoFood.examples)
       AppRoutes.directions(food.id): (context) => DirectionsPage(food: food),
     for (final food in DemoFood.examples)

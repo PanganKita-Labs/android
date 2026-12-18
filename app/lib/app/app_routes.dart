@@ -35,6 +35,9 @@ abstract final class AppRoutes {
   /// The caller must use an ID registered by the root application.
   static String product(String id) => '/products/$id';
 
+  /// Read-only food information for a known product example [id].
+  static String foodInformation(String id) => '${product(id)}/food-information';
+
   /// Session-only shopping preview.
   static const cart = '/cart';
 

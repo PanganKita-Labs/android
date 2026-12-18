@@ -121,6 +121,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           _MerchantSummary(food: widget.food),
           const SizedBox(height: _sectionGap),
           _ProductSummary(food: widget.food),
+          _FoodInformationLink(food: widget.food),
           const Divider(height: 32, color: PanganKitaColors.borderNeutral),
           _ProductAddons(selected: _addons, onChanged: _selectAddons),
           const Divider(height: 32, color: PanganKitaColors.borderNeutral),
@@ -658,3 +659,22 @@ final ButtonStyle _quantityStyle = IconButton.styleFrom(
   foregroundColor: Colors.black54,
   disabledForegroundColor: Colors.grey,
 );
+
+class _FoodInformationLink extends StatelessWidget {
+  const new({required this.food});
+
+  final DemoFood food;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton.icon(
+      onPressed: () => Navigator.pushNamed<void>(
+        context,
+        AppRoutes.foodInformation(food.id),
+      ).ignore(),
+      icon: const Icon(Icons.info_outline),
+      label: const I18nText('Lihat informasi makanan'),
+    ),
+  );
+}

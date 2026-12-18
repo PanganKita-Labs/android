@@ -185,3 +185,13 @@ Recovery email opens /recover and the example OTP screen; no email is sent.
 ## Integrated payment preview examples (PRs #39, #40, #43)
 
 The payment-status screen links to illustrative success and unsuccessful-payment layouts. Both are previews only: no charge, confirmed order, or server transaction is created. The success example handles multiple merchants without attributing their pickup times to one merchant. The unsuccessful example also lists merchants accurately. The checkout and failure screens can open the local payment-method selection preview; no payment method is saved or charged. These screens reconcile contributions from @Serthonss in PRs #39, #40, and #43.
+
+## Customer food information preview
+
+On an example product, Lihat informasi makanan opens the matching product's
+food-information route. Product identity and pickup time are existing examples.
+Preparation time, consumption limit, storage, ingredients, allergens and cross-
+contact are unavailable, not inferred. Missing information does not mean
+allergen-free. The page uses a built-in icon, not a product photo. The ask-store
+action opens the existing local chat preview for that product; no message is
+sent or saved. The page has no live food data, loading or cached-copy claims.

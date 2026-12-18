@@ -1541,4 +1541,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Try another search term.';
+
+  @override
+  String get uiFoodInformationTitle => 'Food information';
+
+  @override
+  String get uiFoodInformationOpen => 'View food information';
+
+  @override
+  String get uiFoodInformationSubtitle =>
+      'Ingredients, storage and handling details';
+
+  @override
+  String get uiFoodInformationPrepared => 'Prepared';
+
+  @override
+  String get uiFoodInformationExamplePickup => 'Sample pickup time';
+
+  @override
+  String get uiFoodInformationOffline =>
+      'Offline preview · no store data connection';
+
+  @override
+  String get uiFoodInformationAsk => 'Ask the store (preview)';
+
+  @override
+  String get uiFoodInformationUseBy => 'Store-provided consumption limit';
+
+  @override
+  String get uiFoodInformationNoLimit =>
+      'No store-provided consumption limit in this preview.';
+
+  @override
+  String get uiFoodInformationStorage => 'Storage and handling';
+
+  @override
+  String get uiFoodInformationAtStore => 'At the store';
+
+  @override
+  String get uiFoodInformationAfterPickup => 'After pickup';
+
+  @override
+  String get uiFoodInformationIngredients => 'Ingredients and allergens';
+
+  @override
+  String get uiFoodInformationMainIngredients => 'Main ingredients';
+
+  @override
+  String get uiFoodInformationAllergenUnknown =>
+      'Allergens and cross-contact are unknown';
+
+  @override
+  String get uiFoodInformationNoAssumption =>
+      'Missing information does not mean allergen-free.';
 }

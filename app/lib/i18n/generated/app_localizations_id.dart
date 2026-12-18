@@ -1549,4 +1549,57 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
+
+  @override
+  String get uiFoodInformationTitle => 'Informasi makanan';
+
+  @override
+  String get uiFoodInformationOpen => 'Lihat informasi makanan';
+
+  @override
+  String get uiFoodInformationSubtitle =>
+      'Detail bahan, penyimpanan & penanganan';
+
+  @override
+  String get uiFoodInformationPrepared => 'Dibuat';
+
+  @override
+  String get uiFoodInformationExamplePickup => 'Jadwal pengambilan contoh';
+
+  @override
+  String get uiFoodInformationOffline =>
+      'Pratinjau offline · data toko tidak terhubung';
+
+  @override
+  String get uiFoodInformationAsk => 'Tanyakan ke toko (contoh)';
+
+  @override
+  String get uiFoodInformationUseBy => 'Batas konsumsi dari toko';
+
+  @override
+  String get uiFoodInformationNoLimit =>
+      'Pratinjau ini tidak memuat batas konsumsi dari toko.';
+
+  @override
+  String get uiFoodInformationStorage => 'Penyimpanan & penanganan';
+
+  @override
+  String get uiFoodInformationAtStore => 'Di toko';
+
+  @override
+  String get uiFoodInformationAfterPickup => 'Setelah diambil';
+
+  @override
+  String get uiFoodInformationIngredients => 'Bahan & Alergen';
+
+  @override
+  String get uiFoodInformationMainIngredients => 'Bahan utama';
+
+  @override
+  String get uiFoodInformationAllergenUnknown =>
+      'Alergen dan kontak silang belum diketahui';
+
+  @override
+  String get uiFoodInformationNoAssumption =>
+      'Tidak ada data bukan berarti bebas alergen.';
 }

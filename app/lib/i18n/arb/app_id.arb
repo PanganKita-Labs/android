@@ -1921,5 +1921,69 @@
   "uiTryAnotherSearchTerm": "Coba kata kunci lain.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiFoodInformationTitle": "Informasi makanan",
+  "@uiFoodInformationTitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOpen": "Lihat informasi makanan",
+  "@uiFoodInformationOpen": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationSubtitle": "Detail bahan, penyimpanan & penanganan",
+  "@uiFoodInformationSubtitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationPrepared": "Dibuat",
+  "@uiFoodInformationPrepared": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationExamplePickup": "Jadwal pengambilan contoh",
+  "@uiFoodInformationExamplePickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOffline": "Pratinjau offline · data toko tidak terhubung",
+  "@uiFoodInformationOffline": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAsk": "Tanyakan ke toko (contoh)",
+  "@uiFoodInformationAsk": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationUseBy": "Batas konsumsi dari toko",
+  "@uiFoodInformationUseBy": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoLimit": "Pratinjau ini tidak memuat batas konsumsi dari toko.",
+  "@uiFoodInformationNoLimit": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationStorage": "Penyimpanan & penanganan",
+  "@uiFoodInformationStorage": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAtStore": "Di toko",
+  "@uiFoodInformationAtStore": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAfterPickup": "Setelah diambil",
+  "@uiFoodInformationAfterPickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationIngredients": "Bahan & Alergen",
+  "@uiFoodInformationIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationMainIngredients": "Bahan utama",
+  "@uiFoodInformationMainIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAllergenUnknown": "Alergen dan kontak silang belum diketahui",
+  "@uiFoodInformationAllergenUnknown": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoAssumption": "Tidak ada data bukan berarti bebas alergen.",
+  "@uiFoodInformationNoAssumption": {
+    "description": "Customer food information preview label."
   }
 }

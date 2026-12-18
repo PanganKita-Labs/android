@@ -56,6 +56,27 @@ final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
 String translateI18nPresentation(AppLocalizations? strings, String value) {
   if (strings == null) return value;
   final literal = switch (value) {
+    "Informasi makanan" => strings.uiFoodInformationTitle,
+    "Lihat informasi makanan" => strings.uiFoodInformationOpen,
+    "Detail bahan, penyimpanan & penanganan" =>
+      strings.uiFoodInformationSubtitle,
+    "Dibuat" => strings.uiFoodInformationPrepared,
+    "Jadwal pengambilan contoh" => strings.uiFoodInformationExamplePickup,
+    "Pratinjau offline · data toko tidak terhubung" =>
+      strings.uiFoodInformationOffline,
+    "Tanyakan ke toko (contoh)" => strings.uiFoodInformationAsk,
+    "Batas konsumsi dari toko" => strings.uiFoodInformationUseBy,
+    "Pratinjau ini tidak memuat batas konsumsi dari toko." =>
+      strings.uiFoodInformationNoLimit,
+    "Penyimpanan & penanganan" => strings.uiFoodInformationStorage,
+    "Di toko" => strings.uiFoodInformationAtStore,
+    "Setelah diambil" => strings.uiFoodInformationAfterPickup,
+    "Bahan & Alergen" => strings.uiFoodInformationIngredients,
+    "Bahan utama" => strings.uiFoodInformationMainIngredients,
+    "Alergen dan kontak silang belum diketahui" =>
+      strings.uiFoodInformationAllergenUnknown,
+    "Tidak ada data bukan berarti bebas alergen." =>
+      strings.uiFoodInformationNoAssumption,
     "Contoh pesanan tidak tersedia." => strings.uiExampleOrderUnavailable,
     "Contoh chat toko tidak tersedia." =>
       strings.uiExampleMerchantChatUnavailable,

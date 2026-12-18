@@ -2855,6 +2855,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Food information'**
+  String get uiFoodInformationTitle;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View food information'**
+  String get uiFoodInformationOpen;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients, storage and handling details'**
+  String get uiFoodInformationSubtitle;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get uiFoodInformationPrepared;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pickup time'**
+  String get uiFoodInformationExamplePickup;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview · no store data connection'**
+  String get uiFoodInformationOffline;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the store (preview)'**
+  String get uiFoodInformationAsk;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store-provided consumption limit'**
+  String get uiFoodInformationUseBy;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No store-provided consumption limit in this preview.'**
+  String get uiFoodInformationNoLimit;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage and handling'**
+  String get uiFoodInformationStorage;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'At the store'**
+  String get uiFoodInformationAtStore;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'After pickup'**
+  String get uiFoodInformationAfterPickup;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and allergens'**
+  String get uiFoodInformationIngredients;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Main ingredients'**
+  String get uiFoodInformationMainIngredients;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens and cross-contact are unknown'**
+  String get uiFoodInformationAllergenUnknown;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing information does not mean allergen-free.'**
+  String get uiFoodInformationNoAssumption;
 }
 
 class _AppLocalizationsDelegate
