@@ -71,6 +71,31 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Prepare Android Emulator SDK for API 24
+        if: matrix.api-level == 24
+        shell: bash
+        timeout-minutes: 5
+        env:
+          SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/android-smoke
+        run: |
+          # Retry the observed SDK archive error before the one real launch test.
+          mkdir -p "$SMOKE_ARTIFACT_DIR"
+          for attempt in 1 2; do
+            log="$SMOKE_ARTIFACT_DIR/sdk-emulator-install-${attempt}.log"
+            status=0
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+              --install emulator --channel=0 </dev/null >"$log" 2>&1 || status=$?
+            cat "$log"
+            if (( status == 0 )); then
+              break
+            fi
+            if (( attempt == 2 )) || ! grep -Fq 'Error reading Zip content from a SeekableByteChannel' "$log"; then
+              exit "$status"
+            fi
+            echo "::warning::Retrying Android Emulator SDK installation after a ZIP read failure."
+            sleep 5
+          done
+
       - name: Launch Android emulator and verify welcome screen
         uses: reactivecircus/android-emulator-runner@v2
         env:
