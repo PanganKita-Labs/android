@@ -88,6 +88,80 @@ void main() {
     },
   );
 
+  for (final (size, scale) in <(Size, double)>[
+    (const Size(390, 844), 1),
+    (const Size(320, 740), 1.6),
+  ]) {
+    testWidgets(
+      'review timeline connectors follow the markers at ${size.width}',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        tester.view.padding = const FakeViewPadding(top: 24, bottom: 16);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetPadding);
+        await _pumpPreview(tester, scale: scale);
+
+        final received = find.byIcon(Icons.check_circle);
+        final review = find.byIcon(Icons.radio_button_checked);
+        final decision = find.byIcon(Icons.radio_button_unchecked);
+        final solid = find.descendant(
+          of: find.ancestor(of: received, matching: find.byType(Stack)).first,
+          matching: find.byType(ColoredBox),
+        );
+        final dashed = find.descendant(
+          of: find.ancestor(of: review, matching: find.byType(Stack)).first,
+          matching: find.byType(CustomPaint),
+        );
+        expect(
+          tester.widget<ColoredBox>(solid).color,
+          PanganKitaColors.brandPrimaryStrong,
+        );
+        expect(
+          dashed,
+          paints
+            ..rect(
+              rect: const Rect.fromLTWH(0, 0, 2, 4),
+              color: PanganKitaColors.navigationInactive,
+            )
+            ..rect(
+              rect: const Rect.fromLTWH(0, 8, 2, 4),
+              color: PanganKitaColors.navigationInactive,
+            ),
+        );
+        expect(tester.getCenter(dashed).dx, tester.getCenter(review).dx);
+        expect(tester.getCenter(dashed).dx, tester.getCenter(decision).dx);
+        expect(
+          tester.getTopLeft(dashed).dy,
+          greaterThan(tester.getBottomLeft(review).dy),
+        );
+        expect(
+          tester.getBottomLeft(dashed).dy,
+          lessThan(tester.getTopLeft(decision).dy),
+        );
+        if (scale > 1) {
+          final copy = find.text(
+            'Dalam contoh ini, rincian diperiksa bersama toko.',
+          );
+          expect(tester.getSize(copy).height, greaterThan(32));
+        } else {
+          final badge = find.ancestor(
+            of: find.text('Belum diputuskan'),
+            matching: find.byType(Chip),
+          );
+          expect(tester.getSize(badge).height, lessThanOrEqualTo(32));
+          expect(
+            find.text('Pratinjau offline · bukan laporan nyata').hitTestable(),
+            findsOneWidget,
+          );
+          expect(find.text('Lihat').hitTestable(), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'opens a built-in attachment illustration, then returns to the same status',
     (tester) async {

@@ -39,11 +39,15 @@ class _ReportStep extends StatelessWidget {
           top: _markerSize + PanganKitaSpacing.xs,
           bottom: PanganKitaSpacing.xs,
           width: _connectorWidth,
-          child: ColoredBox(
-            color: stage.icon == Icons.check_circle
-                ? _green
-                : PanganKitaColors.borderNeutral,
-          ),
+          child: switch (stage) {
+            _ReportStage.review => const CustomPaint(
+              painter: _PendingReportConnector(),
+            ),
+            _ when stage.icon == Icons.check_circle => const ColoredBox(
+              color: _green,
+            ),
+            _ => const ColoredBox(color: PanganKitaColors.borderNeutral),
+          },
         ),
       Padding(
         padding: EdgeInsets.only(bottom: isLast ? 0 : _gutter),
@@ -62,6 +66,24 @@ class _ReportStep extends StatelessWidget {
       ),
     ],
   );
+}
+
+class _PendingReportConnector extends CustomPainter {
+  const new();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = PanganKitaColors.navigationInactive;
+    const dashLength = PanganKitaSpacing.xs;
+    const dashStride = dashLength * 2;
+    for (var top = 0.0; top < size.height; top += dashStride) {
+      final height = math.min(dashLength, size.height - top);
+      canvas.drawRect(Rect.fromLTWH(0, top, size.width, height), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PendingReportConnector oldDelegate) => false;
 }
 
 class _ReportStepText extends StatelessWidget {

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
@@ -113,7 +114,10 @@ class _ReportHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: _gutter, horizontal: _space),
+    padding: EdgeInsets.symmetric(
+      vertical: view == _ReportView.review ? _space : _gutter,
+      horizontal: _space,
+    ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -245,8 +249,12 @@ class _RequestSummary extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _ink),
         ),
       ),
-      const SizedBox(height: _space),
+      const SizedBox(height: PanganKitaSpacing.xs),
       _ReportCard(
+        padding: const EdgeInsets.symmetric(
+          horizontal: _gutter,
+          vertical: _space,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -255,9 +263,12 @@ class _RequestSummary extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: _ink),
             ),
-            const SizedBox(height: _space),
-            const _PendingDecisionBadge(),
-            const Divider(color: PanganKitaColors.borderNeutral),
+            const SizedBox(height: PanganKitaSpacing.xs),
+            const _PendingDecisionBadge(compact: true),
+            const Divider(
+              color: PanganKitaColors.borderNeutral,
+              height: _space,
+            ),
             Row(
               children: [
                 const Icon(Icons.attach_file, color: _ink),
@@ -277,20 +288,27 @@ class _RequestSummary extends StatelessWidget {
 }
 
 class _PendingDecisionBadge extends StatelessWidget {
-  const new();
+  const new({this.compact = false});
+
+  final bool compact;
 
   @override
-  Widget build(BuildContext context) => const Chip(
-    label: I18nText(
+  Widget build(BuildContext context) => Chip(
+    materialTapTargetSize: compact ? MaterialTapTargetSize.shrinkWrap : null,
+    visualDensity: compact ? VisualDensity.compact : null,
+    label: const I18nText(
       'Belum diputuskan',
       style: TextStyle(
         color: PanganKitaColors.attentionText,
         fontWeight: FontWeight.w700,
       ),
     ),
-    avatar: Icon(Icons.hourglass_bottom, color: PanganKitaColors.attentionText),
+    avatar: const Icon(
+      Icons.hourglass_bottom,
+      color: PanganKitaColors.attentionText,
+    ),
     backgroundColor: PanganKitaColors.urgencySurface,
-    shape: StadiumBorder(),
+    shape: const StadiumBorder(),
     side: BorderSide.none,
   );
 }
@@ -343,13 +361,17 @@ class _AttachmentIllustration extends StatelessWidget {
 }
 
 class _ReportCard extends StatelessWidget {
-  const new({required this.child});
+  const new({
+    required this.child,
+    this.padding = const EdgeInsets.all(_gutter),
+  });
 
   final Widget child;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
-    child: Padding(padding: const EdgeInsets.all(_gutter), child: child),
+    child: Padding(padding: padding, child: child),
   );
 }
