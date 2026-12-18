@@ -1549,4 +1549,72 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
+
+  @override
+  String get orderReportLink => 'Laporkan masalah (contoh)';
+
+  @override
+  String get orderReportTitle => 'Laporkan masalah';
+
+  @override
+  String get orderReportSampleOrder => 'Pesanan contoh';
+
+  @override
+  String get orderReportOffline =>
+      'Pratinjau offline. Isian tidak dikirim atau disimpan.';
+
+  @override
+  String get orderReportIssue => 'Jenis masalah';
+
+  @override
+  String get orderReportQuality => 'Kualitas makanan';
+
+  @override
+  String get orderReportPickup => 'Masalah pengambilan';
+
+  @override
+  String get orderReportChooseIssue => 'Pilih jenis masalah.';
+
+  @override
+  String get orderReportDetails => 'Ceritakan masalahnya';
+
+  @override
+  String orderReportMinimum(int count) {
+    return 'Tulis detail masalah minimal $count karakter.';
+  }
+
+  @override
+  String get orderReportPhoto => 'Foto pendukung (opsional)';
+
+  @override
+  String get orderReportSamplePhoto => 'Ilustrasi contoh';
+
+  @override
+  String get orderReportAddPhoto => 'Tambah foto contoh';
+
+  @override
+  String get orderReportRemovePhoto => 'Hapus foto contoh';
+
+  @override
+  String get orderReportResolution => 'Solusi yang diharapkan';
+
+  @override
+  String get orderReportReplacement => 'Penggantian makanan';
+
+  @override
+  String get orderReportRefund => 'Pengembalian dana';
+
+  @override
+  String get orderReportChooseResolution => 'Pilih solusi yang diharapkan.';
+
+  @override
+  String get orderReportResolutionNote =>
+      'Tidak ada permintaan penggantian atau pengembalian dana yang diproses.';
+
+  @override
+  String get orderReportCheck => 'Periksa isian contoh';
+
+  @override
+  String get orderReportChecked =>
+      'Isian contoh sudah lengkap. Tidak ada laporan yang dikirim.';
 }

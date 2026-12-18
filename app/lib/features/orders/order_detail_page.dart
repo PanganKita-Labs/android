@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/order_help_sheet.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -59,6 +62,8 @@ class OrderDetailPage extends StatelessWidget {
             icon: const Icon(Icons.support_agent_outlined),
             label: const I18nText('Bantuan Pesanan'),
           ),
+          const SizedBox(height: PanganKitaSpacing.sm),
+          _OrderReportLink(food: food),
         ],
       ),
     ),
@@ -365,4 +370,25 @@ class _InfoRow extends StatelessWidget {
       ),
     ],
   );
+}
+
+class _OrderReportLink extends StatelessWidget {
+  const new({required this.food});
+
+  final DemoFood food;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = context.i18n ?? lookupAppLocalizations(const Locale('id'));
+
+    return OutlinedButton.icon(
+      onPressed: () => Navigator.pushNamed<void>(
+        context,
+        AppRoutes.orderReportPreview,
+        arguments: food,
+      ).ignore(),
+      icon: const Icon(Icons.flag_outlined),
+      label: Text(labels.orderReportLink),
+    );
+  }
 }

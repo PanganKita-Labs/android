@@ -1921,5 +1921,94 @@
   "uiTryAnotherSearchTerm": "Coba kata kunci lain.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "orderReportLink": "Laporkan masalah (contoh)",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "Laporkan masalah",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "Pesanan contoh",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportOffline": "Pratinjau offline. Isian tidak dikirim atau disimpan.",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "Jenis masalah",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "Kualitas makanan",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "Masalah pengambilan",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "Pilih jenis masalah.",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "Ceritakan masalahnya",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "Tulis detail masalah minimal {count} karakter.",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "Foto pendukung (opsional)",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "Ilustrasi contoh",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "Tambah foto contoh",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "Hapus foto contoh",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "Solusi yang diharapkan",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "Penggantian makanan",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "Pengembalian dana",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "Pilih solusi yang diharapkan.",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "Tidak ada permintaan penggantian atau pengembalian dana yang diproses.",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "Periksa isian contoh",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "Isian contoh sudah lengkap. Tidak ada laporan yang dikirim.",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
   }
 }

@@ -49,6 +49,10 @@ abstract final class AppRoutes {
   /// other arguments display an unavailable-example fallback.
   static const orderDetail = '/orders/detail';
 
+  /// Customer report form preview for a DemoFood argument.
+  /// No report or requested resolution is submitted.
+  static const orderReportPreview = '/orders/report-preview';
+
   /// Display-only chat list; no messages are exchanged.
   static const chat = '/chat';
 

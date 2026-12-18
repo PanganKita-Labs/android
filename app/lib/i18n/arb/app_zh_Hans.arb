@@ -1921,5 +1921,94 @@
   "uiTryAnotherSearchTerm": "试试其他搜索词。",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "orderReportLink": "报告问题（预览）",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "报告问题",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "示例订单",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportOffline": "离线预览。填写的内容不会发送或保存。",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "问题类型",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "食品质量",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "取餐问题",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "请选择问题类型。",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "描述问题",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "请至少填写 {count} 个字符来描述问题。",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "辅助照片（可选）",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "示例图片",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "添加示例照片",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "移除示例照片",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "期望的解决方式",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "更换餐品",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "退款",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "请选择期望的解决方式。",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "不会处理任何更换或退款请求。",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "检查示例表单",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "示例表单已填写完整。未发送任何报告。",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
   }
 }

@@ -185,3 +185,13 @@ Recovery email opens /recover and the example OTP screen; no email is sent.
 ## Integrated payment preview examples (PRs #39, #40, #43)
 
 The payment-status screen links to illustrative success and unsuccessful-payment layouts. Both are previews only: no charge, confirmed order, or server transaction is created. The success example handles multiple merchants without attributing their pickup times to one merchant. The unsuccessful example also lists merchants accurately. The checkout and failure screens can open the local payment-method selection preview; no payment method is saved or charged. These screens reconcile contributions from @Serthonss in PRs #39, #40, and #43.
+
+## Customer problem report preview
+
+From an example order, Detail Pesanan opens Laporkan masalah (contoh).
+The local form checks a problem category, a description of at least ten
+characters, and a preferred resolution. Its optional attachment is only a
+built-in illustration; it does not read a camera, gallery, or file.
+Inputs are temporary and do not create or update a report, open a
+support case, or request a replacement or refund. No order or report
+identifier is fabricated, and the form does not change report status.

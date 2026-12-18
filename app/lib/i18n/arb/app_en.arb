@@ -1921,5 +1921,94 @@
   "uiTryAnotherSearchTerm": "Try another search term.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "orderReportLink": "Report a problem (preview)",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "Report a problem",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "Sample order",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportOffline": "Offline preview. Entries are not sent or saved.",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "Problem type",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "Food quality",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "Pickup problem",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "Choose a problem type.",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "Describe the problem",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "Describe the problem in at least {count} characters.",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "Supporting photo (optional)",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "Sample illustration",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "Add a sample photo",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "Remove the sample photo",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "Preferred resolution",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "Meal replacement",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "Refund",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "Choose a preferred resolution.",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "No replacement or refund request is processed.",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "Check demo inputs",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "The demo form is complete. No report was sent.",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
   }
 }

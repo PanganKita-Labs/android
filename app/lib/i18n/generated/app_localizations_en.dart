@@ -1541,4 +1541,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Try another search term.';
+
+  @override
+  String get orderReportLink => 'Report a problem (preview)';
+
+  @override
+  String get orderReportTitle => 'Report a problem';
+
+  @override
+  String get orderReportSampleOrder => 'Sample order';
+
+  @override
+  String get orderReportOffline =>
+      'Offline preview. Entries are not sent or saved.';
+
+  @override
+  String get orderReportIssue => 'Problem type';
+
+  @override
+  String get orderReportQuality => 'Food quality';
+
+  @override
+  String get orderReportPickup => 'Pickup problem';
+
+  @override
+  String get orderReportChooseIssue => 'Choose a problem type.';
+
+  @override
+  String get orderReportDetails => 'Describe the problem';
+
+  @override
+  String orderReportMinimum(int count) {
+    return 'Describe the problem in at least $count characters.';
+  }
+
+  @override
+  String get orderReportPhoto => 'Supporting photo (optional)';
+
+  @override
+  String get orderReportSamplePhoto => 'Sample illustration';
+
+  @override
+  String get orderReportAddPhoto => 'Add a sample photo';
+
+  @override
+  String get orderReportRemovePhoto => 'Remove the sample photo';
+
+  @override
+  String get orderReportResolution => 'Preferred resolution';
+
+  @override
+  String get orderReportReplacement => 'Meal replacement';
+
+  @override
+  String get orderReportRefund => 'Refund';
+
+  @override
+  String get orderReportChooseResolution => 'Choose a preferred resolution.';
+
+  @override
+  String get orderReportResolutionNote =>
+      'No replacement or refund request is processed.';
+
+  @override
+  String get orderReportCheck => 'Check demo inputs';
+
+  @override
+  String get orderReportChecked =>
+      'The demo form is complete. No report was sent.';
 }

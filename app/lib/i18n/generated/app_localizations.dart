@@ -2855,6 +2855,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem (preview)'**
+  String get orderReportLink;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get orderReportTitle;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order'**
+  String get orderReportSampleOrder;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview. Entries are not sent or saved.'**
+  String get orderReportOffline;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem type'**
+  String get orderReportIssue;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Food quality'**
+  String get orderReportQuality;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup problem'**
+  String get orderReportPickup;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a problem type.'**
+  String get orderReportChooseIssue;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get orderReportDetails;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem in at least {count} characters.'**
+  String orderReportMinimum(int count);
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting photo (optional)'**
+  String get orderReportPhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample illustration'**
+  String get orderReportSamplePhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sample photo'**
+  String get orderReportAddPhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sample photo'**
+  String get orderReportRemovePhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred resolution'**
+  String get orderReportResolution;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal replacement'**
+  String get orderReportReplacement;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get orderReportRefund;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a preferred resolution.'**
+  String get orderReportChooseResolution;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement or refund request is processed.'**
+  String get orderReportResolutionNote;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Check demo inputs'**
+  String get orderReportCheck;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo form is complete. No report was sent.'**
+  String get orderReportChecked;
 }
 
 class _AppLocalizationsDelegate

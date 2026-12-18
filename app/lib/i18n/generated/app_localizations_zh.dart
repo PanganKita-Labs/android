@@ -1478,6 +1478,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get orderReportLink => '报告问题（预览）';
+
+  @override
+  String get orderReportTitle => '报告问题';
+
+  @override
+  String get orderReportSampleOrder => '示例订单';
+
+  @override
+  String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';
+
+  @override
+  String get orderReportIssue => '问题类型';
+
+  @override
+  String get orderReportQuality => '食品质量';
+
+  @override
+  String get orderReportPickup => '取餐问题';
+
+  @override
+  String get orderReportChooseIssue => '请选择问题类型。';
+
+  @override
+  String get orderReportDetails => '描述问题';
+
+  @override
+  String orderReportMinimum(int count) {
+    return '请至少填写 $count 个字符来描述问题。';
+  }
+
+  @override
+  String get orderReportPhoto => '辅助照片（可选）';
+
+  @override
+  String get orderReportSamplePhoto => '示例图片';
+
+  @override
+  String get orderReportAddPhoto => '添加示例照片';
+
+  @override
+  String get orderReportRemovePhoto => '移除示例照片';
+
+  @override
+  String get orderReportResolution => '期望的解决方式';
+
+  @override
+  String get orderReportReplacement => '更换餐品';
+
+  @override
+  String get orderReportRefund => '退款';
+
+  @override
+  String get orderReportChooseResolution => '请选择期望的解决方式。';
+
+  @override
+  String get orderReportResolutionNote => '不会处理任何更换或退款请求。';
+
+  @override
+  String get orderReportCheck => '检查示例表单';
+
+  @override
+  String get orderReportChecked => '示例表单已填写完整。未发送任何报告。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2953,4 +3018,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get orderReportLink => '报告问题（预览）';
+
+  @override
+  String get orderReportTitle => '报告问题';
+
+  @override
+  String get orderReportSampleOrder => '示例订单';
+
+  @override
+  String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';
+
+  @override
+  String get orderReportIssue => '问题类型';
+
+  @override
+  String get orderReportQuality => '食品质量';
+
+  @override
+  String get orderReportPickup => '取餐问题';
+
+  @override
+  String get orderReportChooseIssue => '请选择问题类型。';
+
+  @override
+  String get orderReportDetails => '描述问题';
+
+  @override
+  String orderReportMinimum(int count) {
+    return '请至少填写 $count 个字符来描述问题。';
+  }
+
+  @override
+  String get orderReportPhoto => '辅助照片（可选）';
+
+  @override
+  String get orderReportSamplePhoto => '示例图片';
+
+  @override
+  String get orderReportAddPhoto => '添加示例照片';
+
+  @override
+  String get orderReportRemovePhoto => '移除示例照片';
+
+  @override
+  String get orderReportResolution => '期望的解决方式';
+
+  @override
+  String get orderReportReplacement => '更换餐品';
+
+  @override
+  String get orderReportRefund => '退款';
+
+  @override
+  String get orderReportChooseResolution => '请选择期望的解决方式。';
+
+  @override
+  String get orderReportResolutionNote => '不会处理任何更换或退款请求。';
+
+  @override
+  String get orderReportCheck => '检查示例表单';
+
+  @override
+  String get orderReportChecked => '示例表单已填写完整。未发送任何报告。';
 }
