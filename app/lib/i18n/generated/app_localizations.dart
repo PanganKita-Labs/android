@@ -2874,6 +2874,24 @@ abstract class AppLocalizations {
   /// **'Sample order'**
   String get orderReportSampleOrder;
 
+  /// Clearly fictional reference of the active order fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order · {reference}'**
+  String orderReportSampleReference(String reference);
+
+  /// Product title and the quantity displayed on the active order fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {quantity} · {title}'**
+  String orderReportQuantityTitle(int quantity, String title);
+
+  /// Limit and local-only behavior on the normal report example attachment.
+  ///
+  /// In en, this message translates to:
+  /// **'One sample illustration at most. No file is uploaded.'**
+  String get orderReportAttachmentLimit;
+
   /// Customer problem-report preview text.
   ///
   /// In en, this message translates to:

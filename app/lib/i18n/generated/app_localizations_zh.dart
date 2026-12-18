@@ -1489,6 +1489,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get orderReportSampleOrder => '示例订单';
 
   @override
+  String orderReportSampleReference(String reference) {
+    return '示例订单 · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity 份 · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit => '最多添加一张示例图片，不会上传文件。';
+
+  @override
   String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';
 
   @override
@@ -3087,6 +3100,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get orderReportSampleOrder => '示例订单';
+
+  @override
+  String orderReportSampleReference(String reference) {
+    return '示例订单 · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity 份 · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit => '最多添加一张示例图片，不会上传文件。';
 
   @override
   String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';

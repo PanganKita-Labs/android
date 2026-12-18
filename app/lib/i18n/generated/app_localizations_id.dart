@@ -1560,6 +1560,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get orderReportSampleOrder => 'Pesanan contoh';
 
   @override
+  String orderReportSampleReference(String reference) {
+    return 'Pesanan contoh · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity × $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit =>
+      'Maksimal satu ilustrasi contoh. Tidak ada file yang diunggah.';
+
+  @override
   String get orderReportOffline =>
       'Pratinjau offline. Isian tidak dikirim atau disimpan.';
 

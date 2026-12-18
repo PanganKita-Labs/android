@@ -1934,6 +1934,12 @@
   "@orderReportSampleOrder": {
     "description": "Customer problem-report preview text."
   },
+  "orderReportSampleReference": "示例订单 · {reference}",
+  "@orderReportSampleReference": {"description": "Clearly fictional reference of the active order fixture.", "placeholders": {"reference": {"type": "String"}}},
+  "orderReportQuantityTitle": "{quantity} 份 · {title}",
+  "@orderReportQuantityTitle": {"description": "Product title and the quantity displayed on the active order fixture.", "placeholders": {"quantity": {"type": "int"}, "title": {"type": "String"}}},
+  "orderReportAttachmentLimit": "最多添加一张示例图片，不会上传文件。",
+  "@orderReportAttachmentLimit": {"description": "Limit and local-only behavior on the normal report example attachment."},
   "orderReportOffline": "离线预览。填写的内容不会发送或保存。",
   "@orderReportOffline": {
     "description": "Customer problem-report preview text."

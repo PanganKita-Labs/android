@@ -6,14 +6,15 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 part 'report_attachment_failure.dart';
+part 'report_compact_attachment.dart';
 part 'report_simulation_footer.dart';
 
 const double _gap = PanganKitaSpacing.sm;
 const double _gutter = PanganKitaSpacing.md;
-const double _sectionGap = PanganKitaSpacing.lg;
 const _minDetailsLength = 10;
-const _detailsMinLines = 3;
-const _demoDetailsMinLines = 2;
+const _detailsMinLines = 2;
+const _sampleOrderQuantity = 1;
+const _sampleProductSize = 48.0;
 const _reportSimulationDelay = Duration(seconds: 3);
 const _detailsMaxLines = 5;
 const _detailsHelperMaxLines = 3;
@@ -59,12 +60,14 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
   @override
   Widget build(BuildContext context) {
     final sending = _simulation == _ReportSimulation.sending;
+    final normal = _simulation == _ReportSimulation.none;
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             _ReportHeader(
               title: _labels(context).orderReportTitle,
+              contextLabel: normal ? _sampleReference(context) : null,
               menu: _ReportDemoMenu(
                 enabled: !sending,
                 onSelected: _choosePreview,
@@ -76,11 +79,15 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
                 key: _form,
                 child: SingleChildScrollView(
                   controller: _scroll,
-                  padding: const EdgeInsets.all(_gutter),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: _gutter,
+                    vertical: normal ? _gap : _gutter,
+                  ),
                   child: _ReportFields(
                     food: widget.food,
                     simulation: _simulation,
                     attachment: _SampleAttachment(
+                      compact: normal,
                       added: _hasIllustration,
                       failed: _simulation == _ReportSimulation.attachmentFailed,
                       onChange: _changeIllustration,
@@ -100,6 +107,10 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
       ),
     );
   }
+
+  String _sampleReference(BuildContext context) =>
+      _labels(context)
+          .orderReportSampleReference('DEMO-${widget.food.id.toUpperCase()}');
 
   void _choosePreview(_ReportDemoChoice choice) {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -198,7 +209,7 @@ class _ReportFields extends StatelessWidget {
     final labels = _labels(context);
     final isDemo = simulation != _ReportSimulation.none;
     final sending = simulation == _ReportSimulation.sending;
-    final spacing = isDemo ? _gutter : _sectionGap;
+    final spacing = isDemo ? _gutter : _gap;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -206,7 +217,7 @@ class _ReportFields extends StatelessWidget {
           const _ReportSendFailure()
         else
           const SizedBox.shrink(),
-        _SampleOrder(food: food),
+        _SampleOrder(food: food, compact: !isDemo),
         const SizedBox(height: _gap),
         Text(
           isDemo ? labels.orderReportDemoOffline : labels.orderReportOffline,
@@ -216,14 +227,10 @@ class _ReportFields extends StatelessWidget {
           excluding: sending,
           child: AbsorbPointer(
             absorbing: sending,
-            child: _ReportInputs(
-              compact: isDemo,
-              spacing: spacing,
-              attachment: attachment,
-            ),
+            child: _ReportInputs(spacing: spacing, attachment: attachment),
           ),
         ),
-        const SizedBox(height: _gutter),
+        SizedBox(height: spacing),
         actions,
       ],
     );
@@ -231,13 +238,8 @@ class _ReportFields extends StatelessWidget {
 }
 
 class _ReportInputs extends StatelessWidget {
-  const new({
-    required this.compact,
-    required this.spacing,
-    required this.attachment,
-  });
+  const new({required this.spacing, required this.attachment});
 
-  final bool compact;
   final double spacing;
   final Widget attachment;
 
@@ -248,7 +250,6 @@ class _ReportInputs extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _ReportChoices<_Issue>(
-          compact: compact,
           title: labels.orderReportIssue,
           options: {
             _Issue.quality: labels.orderReportQuality,
@@ -258,12 +259,11 @@ class _ReportInputs extends StatelessWidget {
           missing: labels.orderReportChooseIssue,
         ),
         SizedBox(height: spacing),
-        _ReportDetails(compact: compact),
+        const _ReportDetails(),
         SizedBox(height: spacing),
         attachment,
         SizedBox(height: spacing),
         _ReportChoices<_Resolution>(
-          compact: compact,
           title: labels.orderReportResolution,
           options: {
             _Resolution.replacement: labels.orderReportReplacement,
@@ -277,26 +277,41 @@ class _ReportInputs extends StatelessWidget {
 }
 
 class _ReportHeader extends StatelessWidget {
-  const new({required this.title, required this.menu});
+  const new({
+    required this.title,
+    required this.menu,
+    required this.contextLabel,
+  });
 
   final String title;
   final Widget menu;
+  final String? contextLabel;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: _gap, vertical: _gutter),
+    padding: EdgeInsets.symmetric(
+      horizontal: _gap,
+      vertical: contextLabel == null ? _gutter : PanganKitaSpacing.xs,
+    ),
     child: Row(
       children: [
         const BackButton(),
         const SizedBox(width: _gap),
         Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(color: PanganKitaColors.inkDeep),
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: PanganKitaColors.inkDeep),
+                ),
+              ),
+              if (contextLabel case final sample?)
+                Text(sample, style: Theme.of(context).textTheme.bodySmall),
+            ],
           ),
         ),
         menu,
@@ -306,29 +321,33 @@ class _ReportHeader extends StatelessWidget {
 }
 
 class _SampleOrder extends StatelessWidget {
-  const new({required this.food});
+  const new({required this.food, required this.compact});
 
   final DemoFood food;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(_gutter),
+      padding: EdgeInsets.all(compact ? _gap : _gutter),
       child: Row(
         children: [
-          const Icon(
-            Icons.shopping_bag_outlined,
-            color: PanganKitaColors.brandPrimaryStrong,
-          ),
-          const SizedBox(width: _gutter),
+          if (compact)
+            _SampleProductThumbnail(food: food)
+          else
+            const Icon(
+              Icons.shopping_bag_outlined,
+              color: PanganKitaColors.brandPrimaryStrong,
+            ),
+          SizedBox(width: compact ? _gap : _gutter),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(_labels(context).orderReportSampleOrder),
-                I18nText(
-                  food.title,
+                if (!compact) Text(_labels(context).orderReportSampleOrder),
+                Text(
+                  _sampleTitle(context),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 I18nText(food.merchant),
@@ -337,6 +356,38 @@ class _SampleOrder extends StatelessWidget {
           ),
         ],
       ),
+    ),
+  );
+
+  String _sampleTitle(BuildContext context) {
+    final title = translateDisplayText(context, food.title);
+    return compact
+        ? _labels(context).orderReportQuantityTitle(_sampleOrderQuantity, title)
+        : title;
+  }
+}
+
+class _SampleProductThumbnail extends StatelessWidget {
+  const new({required this.food});
+
+  final DemoFood food;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: _sampleProductSize,
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        color: PanganKitaColors.positiveSurface,
+        borderRadius: BorderRadius.all(
+          Radius.circular(PanganKitaRadii.control),
+        ),
+      ),
+      child: Icon(switch (food.id) {
+        'buns' || 'roti' || 'garlic-bread' => Icons.bakery_dining_outlined,
+        'soto' => Icons.soup_kitchen_outlined,
+        'rendang' => Icons.rice_bowl_outlined,
+        _ => Icons.dinner_dining_outlined,
+      }, color: PanganKitaColors.brandPrimaryStrong),
     ),
   );
 }
@@ -358,13 +409,11 @@ class _ReportChoices<T> extends StatelessWidget {
     required this.title,
     required this.options,
     required this.missing,
-    required this.compact,
   });
 
   final String title;
   final Map<T, String> options;
   final String missing;
-  final bool compact;
 
   @override
   Widget build(BuildContext context) => FormField<T>(
@@ -385,7 +434,7 @@ class _ReportChoices<T> extends StatelessWidget {
                   RadioListTile<T>(
                     value: option.key,
                     contentPadding: EdgeInsets.zero,
-                    visualDensity: compact ? VisualDensity.compact : null,
+                    visualDensity: VisualDensity.compact,
                     title: Text(
                       option.value,
                       style: TextStyle(
@@ -415,16 +464,14 @@ class _ReportChoices<T> extends StatelessWidget {
 }
 
 class _ReportDetails extends StatelessWidget {
-  const new({required this.compact});
-
-  final bool compact;
+  const new();
 
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
 
     return TextFormField(
-      minLines: compact ? _demoDetailsMinLines : _detailsMinLines,
+      minLines: _detailsMinLines,
       maxLines: _detailsMaxLines,
       enableIMEPersonalizedLearning: false,
       textCapitalization: TextCapitalization.sentences,
@@ -447,12 +494,14 @@ class _ReportDetails extends StatelessWidget {
 
 class _SampleAttachment extends StatelessWidget {
   const new({
+    required this.compact,
     required this.added,
     required this.failed,
     required this.onChange,
     required this.onRetry,
   });
 
+  final bool compact;
   final bool added;
   final bool failed;
   final ValueChanged<bool> onChange;
@@ -463,11 +512,14 @@ class _SampleAttachment extends StatelessWidget {
     final labels = _labels(context);
 
     return Column(
+      key: const ValueKey('order-report-attachment'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _ReportHeading(labels.orderReportPhoto),
         const SizedBox(height: _gap),
-        if (failed)
+        if (compact)
+          _ReportCompactAttachment(added: added, onChange: onChange)
+        else if (failed)
           _ReportAttachmentFailure(
             onRetry: onRetry,
             onRemove: () => onChange(false),

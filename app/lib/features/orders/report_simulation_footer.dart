@@ -21,7 +21,7 @@ class _ReportSimulationFooter extends StatelessWidget {
           Text(labels.orderReportResolutionNote)
         else
           Semantics(liveRegion: true, child: Text(_hint(labels))),
-        const SizedBox(height: _gutter),
+        SizedBox(height: simulation == _ReportSimulation.none ? _gap : _gutter),
         if (simulation == _ReportSimulation.sending)
           const _ReportSimulatedProgress()
         else

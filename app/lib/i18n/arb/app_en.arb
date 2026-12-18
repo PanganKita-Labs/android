@@ -1934,6 +1934,12 @@
   "@orderReportSampleOrder": {
     "description": "Customer problem-report preview text."
   },
+  "orderReportSampleReference": "Sample order · {reference}",
+  "@orderReportSampleReference": {"description": "Clearly fictional reference of the active order fixture.", "placeholders": {"reference": {"type": "String"}}},
+  "orderReportQuantityTitle": "Quantity {quantity} · {title}",
+  "@orderReportQuantityTitle": {"description": "Product title and the quantity displayed on the active order fixture.", "placeholders": {"quantity": {"type": "int"}, "title": {"type": "String"}}},
+  "orderReportAttachmentLimit": "One sample illustration at most. No file is uploaded.",
+  "@orderReportAttachmentLimit": {"description": "Limit and local-only behavior on the normal report example attachment."},
   "orderReportOffline": "Offline preview. Entries are not sent or saved.",
   "@orderReportOffline": {
     "description": "Customer problem-report preview text."

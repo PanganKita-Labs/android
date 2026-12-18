@@ -1552,6 +1552,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderReportSampleOrder => 'Sample order';
 
   @override
+  String orderReportSampleReference(String reference) {
+    return 'Sample order · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return 'Quantity $quantity · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit =>
+      'One sample illustration at most. No file is uploaded.';
+
+  @override
   String get orderReportOffline =>
       'Offline preview. Entries are not sent or saved.';
 

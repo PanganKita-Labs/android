@@ -42,12 +42,15 @@ void main() {
       ModalRoute.of(tester.element(form))?.settings.name,
       AppRoutes.orderReportPreview,
     );
-    expect(find.text(DemoFood.examples.first.title), findsOneWidget);
+    expect(find.text('1 × ${DemoFood.examples.first.title}'), findsOneWidget);
+    expect(find.text(DemoFood.examples.first.merchant), findsOneWidget);
+    expect(find.text('Pesanan contoh · DEMO-BUNS'), findsOneWidget);
     expect(find.textContaining('#PK-'), findsNothing);
     final input = find.byType(TextFormField);
     await _show(tester, input);
     await tester.enterText(input, 'Kemasan contoh perlu diperiksa.');
     await tester.testTextInput.receiveAction(TextInputAction.done);
+    await _tap(tester, find.text(_addAttachment));
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(OrderDetailPage), findsOneWidget);
@@ -55,6 +58,7 @@ void main() {
     await _tap(tester, find.text(_entry));
     expect(find.text('Kemasan contoh perlu diperiksa.'), findsNothing);
     expect(find.text(_addAttachment), findsOneWidget);
+    expect(find.byTooltip('Hapus foto contoh'), findsNothing);
   });
 
   testWidgets('missing and short answers never complete the preview', (
@@ -86,15 +90,73 @@ void main() {
   testWidgets('one optional sample illustration can be added and removed', (
     tester,
   ) async {
-    await _pumpForm(tester);
-    expect(find.byType(Image), findsNothing);
-    await _tap(tester, find.text(_addAttachment));
-    expect(find.text('Ilustrasi contoh'), findsOneWidget);
-    expect(find.text(_addAttachment), findsNothing);
-    await _tap(tester, find.byTooltip('Hapus foto contoh'));
-    expect(find.text('Ilustrasi contoh'), findsNothing);
-    expect(find.text(_addAttachment), findsOneWidget);
+    final semantics = tester.ensureSemantics();
+    try {
+      await _pumpForm(tester);
+      final preview = _attachmentContent(
+        find.bySemanticsLabel('Ilustrasi contoh'),
+      );
+      final add = _attachmentContent(
+        find.widgetWithText(OutlinedButton, _addAttachment),
+      );
+      final remove = _attachmentContent(find.byTooltip('Hapus foto contoh'));
+
+      expect(preview, findsNothing);
+      expect(_attachmentContent(find.byType(Image)), findsNothing);
+      expect(find.byIcon(Icons.bakery_dining_outlined), findsOneWidget);
+      expect(tester.getSize(add).height, greaterThanOrEqualTo(48));
+      await _tap(tester, add);
+      expect(preview, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(add).onPressed, isNull);
+      expect(tester.getSize(remove).height, greaterThanOrEqualTo(48));
+      await _tap(tester, remove);
+      expect(preview, findsNothing);
+      expect(tester.widget<OutlinedButton>(add).onPressed, isNotNull);
+    } finally {
+      semantics.dispose();
+    }
   });
+
+  testWidgets('the selected fixture supplies the normal order context', (
+    tester,
+  ) async {
+    final food = DemoFood.examples[1];
+    final nav = await _pumpApp(tester);
+    nav.pushNamed<void>(AppRoutes.orderReportPreview, arguments: food).ignore();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pesanan contoh · DEMO-SOTO'), findsOneWidget);
+    expect(find.text('1 × ${food.title}'), findsOneWidget);
+    expect(find.text(food.merchant), findsOneWidget);
+    expect(find.byIcon(Icons.soup_kitchen_outlined), findsOneWidget);
+    expect(find.textContaining(DemoFood.examples.first.title), findsNothing);
+  });
+
+  testWidgets(
+    'a filled 390×844 report keeps the primary check above the fold',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 20);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetPadding);
+      await _openFromOrder(tester);
+      await _completeDemoForm(tester);
+      await _tap(tester, find.text(_addAttachment));
+      tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await tester.pumpAndSettle();
+
+      final action = find.widgetWithText(FilledButton, _check);
+      expect(action.hitTestable(), findsOneWidget);
+      expect(tester.getBottomLeft(action).dy, lessThanOrEqualTo(824));
+      expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('unknown route argument shows no form or customer data', (
     tester,
@@ -199,7 +261,7 @@ void main() {
       await _selectDemo(tester, _photoOption);
       expect(find.text(_photoFailed), findsOneWidget);
       expect(find.byIcon(Icons.broken_image_outlined), findsOneWidget);
-      expect(find.byType(Image), findsNothing);
+      expect(_attachmentContent(find.byType(Image)), findsNothing);
       await _tap(tester, find.text('Coba lagi'));
       expect(find.text(_photoFailed), findsNothing);
       expect(find.text('Ilustrasi contoh'), findsOneWidget);
@@ -289,6 +351,11 @@ void main() {
     });
   }
 }
+
+Finder _attachmentContent(Finder child) => find.descendant(
+  of: find.byKey(const ValueKey('order-report-attachment')),
+  matching: child,
+);
 
 Future<void> _openFromOrder(WidgetTester tester) async {
   final nav = await _pumpApp(tester);
