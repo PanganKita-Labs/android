@@ -1615,10 +1615,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantOfferStep => 'Langkah 1 dari 3 · Detail penawaran';
 
   @override
-  String get merchantOfferChangePhoto => 'Ubah foto';
+  String get merchantOfferChangePhoto => 'Ubah ilustrasi';
 
   @override
-  String get merchantOfferPhotoHelp => 'Pilih foto contoh untuk pratinjau ini.';
+  String get merchantOfferPhotoHelp => 'Pilih ilustrasi untuk pratinjau ini.';
 
   @override
   String get merchantOfferCroissant => 'Croissant isi krim';
@@ -1676,6 +1676,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantOfferSaveDraft => 'Simpan draf';
+
+  @override
+  String get merchantOfferSaveUnavailable =>
+      'Draf tidak bisa disimpan dari halaman ini.';
 
   @override
   String merchantOfferSaved(String time) {

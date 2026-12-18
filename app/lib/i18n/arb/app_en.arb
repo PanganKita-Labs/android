@@ -2006,11 +2006,11 @@
   "@merchantOfferStep": {
     "description": "Merchant offer editor preview: Step."
   },
-  "merchantOfferChangePhoto": "Change photo",
+  "merchantOfferChangePhoto": "Change illustration",
   "@merchantOfferChangePhoto": {
     "description": "Merchant offer editor preview: ChangePhoto."
   },
-  "merchantOfferPhotoHelp": "Choose a sample photo for this preview.",
+  "merchantOfferPhotoHelp": "Choose an illustration for this preview.",
   "@merchantOfferPhotoHelp": {
     "description": "Merchant offer editor preview: PhotoHelp."
   },
@@ -2090,6 +2090,10 @@
   "merchantOfferSaveDraft": "Save draft",
   "@merchantOfferSaveDraft": {
     "description": "Merchant offer editor preview: SaveDraft."
+  },
+  "merchantOfferSaveUnavailable": "Saving is not available from this entry.",
+  "@merchantOfferSaveUnavailable": {
+    "description": "Draft saving is unavailable outside the normal merchant preview entry."
   },
   "merchantOfferSaved": "Draft saved for this session · {time}",
   "@merchantOfferSaved": {

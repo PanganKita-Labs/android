@@ -8,7 +8,7 @@ const Color _green = PanganKitaColors.brandPrimary;
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _muted = PanganKitaColors.textSecondaryCool;
 const double _space = PanganKitaSpacing.md;
-const _sectionGap = 10.0;
+const _sectionGap = 6.0;
 const double _smallGap = PanganKitaSpacing.sm;
 const double _tinyGap = PanganKitaSpacing.xs;
 const _footerGap = 6.0;
@@ -16,7 +16,8 @@ const _samplePackages = 3;
 const _stepCount = 3;
 const _invalidFieldAlignment = .25;
 const _largeTextScale = 1.25;
-const _photoWidth = 120.0;
+const _photoWidth = 84.0;
+const _photoIconSize = 42.0;
 const _controlSize = 48.0;
 const _quantityWidth = 88.0;
 const _inlinePricesWidth = 340.0;
@@ -31,8 +32,6 @@ const _editorInput = InputDecoration(
     borderSide: BorderSide(color: _fieldOutline),
   ),
 );
-const _croissant = 'assets/prototype/store-croissants.webp';
-const _chocolate = 'assets/prototype/roti.webp';
 final _rupiahPattern = RegExp(r'^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$');
 
 extension _EditorLocale on BuildContext {
@@ -42,10 +41,10 @@ extension _EditorLocale on BuildContext {
 
 /// The details step of the local merchant offer preview.
 class MerchantOfferEditorPage extends StatefulWidget {
-  /// Creates the editor with an optional draft owned by the surplus route.
+  /// Creates the editor with an optional app-session draft.
   const new({this.draft, super.key});
 
-  /// The saved snapshot while the surplus preview remains open.
+  /// The saved snapshot for the lifetime of its application session.
   ///
   /// The caller owns this notifier. No changes reach inventory or storage.
   final ValueNotifier<MerchantOfferDraft?>? draft;
@@ -114,8 +113,16 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
 
   void _saveDraft() {
     FocusScope.of(context).unfocus();
+    final draft = widget.draft;
+    if (draft == null) {
+      DemoNotice.show(
+        context,
+        context.editorStrings.merchantOfferSaveUnavailable,
+      );
+      return;
+    }
     final savedAt = DateTime.now();
-    widget.draft?.value = (
+    draft.value = (
       name: _name.text,
       category: _category,
       originalPrice: _original.text,
@@ -218,6 +225,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
           : _EditorFooter(
               onNext: () => _continue().ignore(),
               savedAt: _savedAt,
+              canSave: widget.draft != null,
             ),
     );
   }
@@ -396,14 +404,21 @@ class _EditorPhoto extends StatelessWidget {
       children: [
         SizedBox.square(
           dimension: _photoWidth,
-          child: ClipRRect(
-            borderRadius: _radius,
-            child: Image.asset(
-              alternate ? _chocolate : _croissant,
-              fit: BoxFit.cover,
-              semanticLabel: alternate
-                  ? strings.merchantOfferChocolateBread
-                  : strings.merchantOfferCroissant,
+          child: Semantics(
+            image: true,
+            label: alternate
+                ? strings.merchantOfferChocolateBread
+                : strings.merchantOfferCroissant,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: PanganKitaColors.surfaceContainerLow,
+                borderRadius: _radius,
+              ),
+              child: Icon(
+                alternate ? Icons.bakery_dining : Icons.bakery_dining_outlined,
+                size: _photoIconSize,
+                color: _green,
+              ),
             ),
           ),
         ),
@@ -417,7 +432,7 @@ class _EditorPhoto extends StatelessWidget {
                   minimumSize: const Size(0, _controlSize),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                icon: const Icon(Icons.photo_camera_outlined),
+                icon: const Icon(Icons.image_outlined),
                 label: Text(strings.merchantOfferChangePhoto),
               ),
               const SizedBox(height: 4),
@@ -532,7 +547,7 @@ class _EditorPrices extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: _smallGap,
+      spacing: _tinyGap,
       children: [
         _PriceLayout(original: originalPrice, surplus: surplusPrice),
         if (savings case final percent? when percent > 0)
@@ -683,10 +698,15 @@ class _LabeledField extends StatelessWidget {
 }
 
 class _EditorFooter extends StatelessWidget {
-  const new({required this.onNext, required this.savedAt});
+  const new({
+    required this.onNext,
+    required this.savedAt,
+    required this.canSave,
+  });
 
   final VoidCallback onNext;
   final DateTime? savedAt;
+  final bool canSave;
 
   @override
   Widget build(BuildContext context) {
@@ -705,7 +725,9 @@ class _EditorFooter extends StatelessWidget {
           const Divider(height: 1),
           if (saved == null)
             Text(
-              strings.merchantOfferLocalOnly,
+              canSave
+                  ? strings.merchantOfferLocalOnly
+                  : strings.merchantOfferSaveUnavailable,
               style: const TextStyle(color: _muted),
               textAlign: TextAlign.center,
             )

@@ -18,7 +18,10 @@ const _priceGap = 6.0;
 /// A storefront-side surplus screen using local examples only.
 class SurplusPage extends StatefulWidget {
   /// Creates the merchant preview without loading real listings or orders.
-  const new({super.key});
+  const new({required this.offerDraft, super.key});
+
+  /// In-memory editor draft owned by the app, not this route.
+  final ValueNotifier<MerchantOfferDraft?> offerDraft;
 
   @override
   State<SurplusPage> createState() => _SurplusPageState();
@@ -26,13 +29,6 @@ class SurplusPage extends StatefulWidget {
 
 class _SurplusPageState extends State<SurplusPage> {
   int _tab = 0;
-  final _offerDraft = ValueNotifier<MerchantOfferDraft?>(null);
-
-  @override
-  void dispose() {
-    _offerDraft.dispose();
-    super.dispose();
-  }
 
   void _storeUnavailable() => DemoNotice.show(
     context,
@@ -42,7 +38,7 @@ class _SurplusPageState extends State<SurplusPage> {
   void _openOfferEditor() => Navigator.pushNamed<void>(
     context,
     AppRoutes.merchantOfferEditorPreview,
-    arguments: _offerDraft,
+    arguments: widget.offerDraft,
   ).ignore();
 
   @override

@@ -6,31 +6,14 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
+import 'helpers/font_test_utils.dart';
+
 void main() {
   testWidgets('Home opens the merchant Editor and can reopen its local draft', (
     tester,
   ) async {
-    await tester.pumpWidget(const PanganKitaApp());
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
-    tester
-        .state<NavigatorState>(find.byType(Navigator))
-        .pushNamed<void>(AppRoutes.home)
-        .ignore();
-    await tester.pumpAndSettle();
-
-    final link = find.text('Lihat pratinjau untuk toko');
-    if (link.evaluate().isEmpty) {
-      await tester.scrollUntilVisible(
-        link,
-        180,
-        scrollable: find.byType(Scrollable).first,
-      );
-    }
-    await tester.ensureVisible(link);
-    await tester.tap(link);
-    await tester.pumpAndSettle();
-
+    await _pumpApp(tester);
+    await _openSurplusFromHome(tester);
     await _openFromSurplus(tester);
     await tester.enterText(find.byType(TextFormField).first, 'Roti draf UI');
     await tester.tap(find.text('Simpan draf'));
@@ -44,6 +27,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Kelola surplus'), findsOneWidget);
     expect(find.text('Roti draf UI'), findsNothing);
+    // Recreate Surplus instead of relying on its original State.
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    await _openSurplusFromHome(tester);
     await _openFromSurplus(tester);
     expect(find.text('Roti draf UI'), findsOneWidget);
     expect(
@@ -53,11 +40,88 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final arguments in <Object?>[null, 'not a draft owner']) {
+    testWidgets('invalid editor entry cannot save a draft ($arguments)', (
+      tester,
+    ) async {
+      await _pumpApp(tester);
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .pushNamed<void>(
+            AppRoutes.merchantOfferEditorPreview,
+            arguments: arguments,
+          )
+          .ignore();
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'Draf tidak sah',
+      );
+      await tester.tap(find.text('Simpan draf'));
+      await tester.pump();
+
+      expect(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text('Draf tidak bisa disimpan dari halaman ini.'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Draf tersimpan untuk sesi ini'),
+        findsNothing,
+      );
+
+      ScaffoldMessenger.of(tester.element(find.byType(MerchantOfferEditorPage)))
+          .removeCurrentSnackBar();
+      await tester.pumpAndSettle();
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      await _openSurplusFromHome(tester);
+      await _openFromSurplus(tester);
+      expect(find.text('Draf tidak sah'), findsNothing);
+    });
+  }
+
+  testWidgets('saved editor fits the contents and helper above the footer', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.padding = const FakeViewPadding(top: 24, bottom: 16);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPadding);
+    await tester.runAsync(loadBrandFonts);
+    await _pumpApp(tester);
+    await _openSurplusFromHome(tester);
+    await _openFromSurplus(tester);
+    await tester.tap(find.text('Simpan draf'));
+    await tester.pumpAndSettle();
+
+    final editor = find.byType(MerchantOfferEditorPage);
+    final helper = find.descendant(
+      of: editor,
+      matching: find.text('Misal: 1 croissant, 2 roti, dll.'),
+    );
+    final footer = find.descendant(of: editor, matching: find.byType(Divider));
+    expect(find.text('Isi per paket'), findsOneWidget);
+    expect(
+      tester.getBottomLeft(helper).dy,
+      lessThan(tester.getTopLeft(footer).dy),
+    );
+    expect(
+      find.textContaining('Draf tersimpan untuk sesi ini'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
-    'accepts a bundled photo only and labels publishing unavailable',
+    'accepts a built-in illustration only and labels publishing unavailable',
     (tester) async {
       await _pumpEditor(tester);
-      await tester.tap(find.text('Ubah foto'));
+      await tester.tap(find.text('Ubah ilustrasi'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Roti isi cokelat'));
       await tester.pumpAndSettle();
@@ -203,6 +267,31 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+}
+
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(const PanganKitaApp());
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pumpAndSettle();
+  tester
+      .state<NavigatorState>(find.byType(Navigator))
+      .pushNamed<void>(AppRoutes.home)
+      .ignore();
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openSurplusFromHome(WidgetTester tester) async {
+  final link = find.text('Lihat pratinjau untuk toko');
+  if (link.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      link,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(link);
+  await tester.tap(link);
+  await tester.pumpAndSettle();
 }
 
 Future<void> _openFromSurplus(WidgetTester tester) async {

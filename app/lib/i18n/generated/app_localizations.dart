@@ -2985,13 +2985,13 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: ChangePhoto.
   ///
   /// In en, this message translates to:
-  /// **'Change photo'**
+  /// **'Change illustration'**
   String get merchantOfferChangePhoto;
 
   /// Merchant offer editor preview: PhotoHelp.
   ///
   /// In en, this message translates to:
-  /// **'Choose a sample photo for this preview.'**
+  /// **'Choose an illustration for this preview.'**
   String get merchantOfferPhotoHelp;
 
   /// Merchant offer editor preview: Croissant.
@@ -3101,6 +3101,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save draft'**
   String get merchantOfferSaveDraft;
+
+  /// Draft saving is unavailable outside the normal merchant preview entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving is not available from this entry.'**
+  String get merchantOfferSaveUnavailable;
 
   /// Merchant offer editor preview: Saved.
   ///

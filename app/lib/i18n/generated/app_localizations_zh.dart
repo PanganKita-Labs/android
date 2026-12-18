@@ -1543,10 +1543,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
 
   @override
-  String get merchantOfferChangePhoto => '更换照片';
+  String get merchantOfferChangePhoto => '更换示意图';
 
   @override
-  String get merchantOfferPhotoHelp => '为此预览选择一张示例照片。';
+  String get merchantOfferPhotoHelp => '为此预览选择一张示意图。';
 
   @override
   String get merchantOfferCroissant => '奶油夹心可颂';
@@ -1603,6 +1603,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String get merchantOfferSaveUnavailable => '无法从此入口保存草稿。';
 
   @override
   String merchantOfferSaved(String time) {
@@ -3166,10 +3169,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
 
   @override
-  String get merchantOfferChangePhoto => '更换照片';
+  String get merchantOfferChangePhoto => '更换示意图';
 
   @override
-  String get merchantOfferPhotoHelp => '为此预览选择一张示例照片。';
+  String get merchantOfferPhotoHelp => '为此预览选择一张示意图。';
 
   @override
   String get merchantOfferCroissant => '奶油夹心可颂';
@@ -3226,6 +3229,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String get merchantOfferSaveUnavailable => '无法从此入口保存草稿。';
 
   @override
   String merchantOfferSaved(String time) {

@@ -1606,11 +1606,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOfferStep => 'Step 1 of 3 · Offer details';
 
   @override
-  String get merchantOfferChangePhoto => 'Change photo';
+  String get merchantOfferChangePhoto => 'Change illustration';
 
   @override
   String get merchantOfferPhotoHelp =>
-      'Choose a sample photo for this preview.';
+      'Choose an illustration for this preview.';
 
   @override
   String get merchantOfferCroissant => 'Cream-filled croissant';
@@ -1667,6 +1667,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantOfferSaveDraft => 'Save draft';
+
+  @override
+  String get merchantOfferSaveUnavailable =>
+      'Saving is not available from this entry.';
 
   @override
   String merchantOfferSaved(String time) {

@@ -44,7 +44,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Root widget for routes, localization, and local demonstration state.
 ///
-/// The cart and selected area last only for this widget's lifetime.
+/// The cart, selected area, and merchant draft are kept only for this
+/// widget's lifetime.
 /// UI language selection is the only device preference saved here.
 class PanganKitaApp extends StatefulWidget {
   /// Creates the local prototype without server authentication or payments.
@@ -61,7 +62,7 @@ class PanganKitaApp extends StatefulWidget {
   State<PanganKitaApp> createState() => _PanganKitaAppState();
 }
 
-/// Owns the session cart, example area, and active UI locale.
+/// Owns the session cart, example area, merchant draft, and active UI locale.
 ///
 /// Routes share one session cart. The app entry point restores a saved
 /// language into [PanganKitaApp.initialLocale]; this widget applies that
@@ -74,6 +75,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   /// Example location shared across screens, without device GPS access.
   /// This value is not persisted across application restarts.
   final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
+  final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
   Locale _locale = const Locale('id');
 
   @override
@@ -102,6 +104,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   void dispose() {
     _cart.dispose();
     _selectedArea.dispose();
+    _merchantOfferDraft.dispose();
     super.dispose();
   }
 
@@ -127,7 +130,8 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
         onLocationChanged: (selected) => _selectedArea.value = selected,
       ),
     ),
-    AppRoutes.merchantSurplusPreview: (context) => const SurplusPage(),
+    AppRoutes.merchantSurplusPreview: (context) =>
+        SurplusPage(offerDraft: _merchantOfferDraft),
     AppRoutes.profile: (context) => ProfilePage(
       readLocation: () => _selectedArea.value,
       onLocationChanged: (area) => _selectedArea.value = area,
@@ -156,7 +160,9 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.merchantOfferEditorPreview: (context) {
       final draft = ModalRoute.of(context)?.settings.arguments;
       return MerchantOfferEditorPage(
-        draft: draft is ValueNotifier<MerchantOfferDraft?> ? draft : null,
+        draft: identical(draft, _merchantOfferDraft)
+            ? _merchantOfferDraft
+            : null,
       );
     },
   };
