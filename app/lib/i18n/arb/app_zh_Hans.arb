@@ -2866,7 +2866,7 @@
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyClosedSample": "过往优惠 · 示例",
+  "merchantCopyClosedSample": "取餐时段已结束",
   "@merchantCopyClosedSample": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3287,6 +3287,49 @@
   "merchantReviewBack": "返回草稿",
   "merchantReviewUnavailable": "请从优惠编辑器打开此预览。",
   "merchantReviewOpen": "查看示例草稿",
+  "closedSold": "已售罄",
+  "closedZero": "剩余 0 份",
+  "closedQueue": "店铺有 {count} 笔订单正在备餐",
+  "@closedQueue": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedOrderLink": "查看订单 ({count})",
+  "@closedOrderLink": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedRepeatBread": "再次上架面包",
+  "closedEnd": "于 20:00 WIB 结束 · 3 份未售出",
+  "closedLimit": "店铺提供的食用期限（示例）· 21:00 WIB",
+  "closedTip": "取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。",
+  "publishedEntry": "预览已发布的优惠",
+  "publishedTitle": "优惠已发布",
+  "publishedNote": "仅供演示 · 顾客不可见",
+  "publishedReset": "重置演示",
+  "publishedStock": "调整剩余库存",
+  "publishedLess": "减少示例库存",
+  "publishedMore": "增加示例库存",
+  "publishedShare": "分享给顾客",
+  "publishedShareNote": "消息预览 · 未发送任何内容",
+  "publishedBuyer": "预览顾客页面",
+  "publishedAvailable": "演示剩余 {count} 份",
+  "@publishedAvailable": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "merchantReviewPublish": "发布优惠",
   "merchantReviewChecked": "我已核对价格、库存和食品信息。",
   "merchantManageTitle": "管理优惠",

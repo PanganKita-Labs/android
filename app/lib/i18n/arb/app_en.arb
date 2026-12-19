@@ -3079,7 +3079,7 @@
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyClosedSample": "Previous offer · sample",
+  "merchantCopyClosedSample": "Pickup window ended",
   "@merchantCopyClosedSample": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3542,6 +3542,49 @@
   "merchantReviewOpen": "Review sample draft",
   "@merchantReviewOpen": {
     "description": "Open a read-only preview of the current merchant Editor form."
+  },
+  "closedSold": "Sold out",
+  "closedZero": "0 left",
+  "closedQueue": "{count} store orders in preparation",
+  "@closedQueue": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedOrderLink": "View orders ({count})",
+  "@closedOrderLink": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedRepeatBread": "Offer bread again",
+  "closedEnd": "Ended at 20:00 WIB · 3 packs unsold",
+  "closedLimit": "Sample consumption deadline from the store · 21:00 WIB",
+  "closedTip": "The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.",
+  "publishedEntry": "Preview a published offer",
+  "publishedTitle": "Offer published",
+  "publishedNote": "Simulation only · hidden from buyers",
+  "publishedReset": "Reset preview",
+  "publishedStock": "Adjust remaining stock",
+  "publishedLess": "Decrease sample stock",
+  "publishedMore": "Increase sample stock",
+  "publishedShare": "Share with customers",
+  "publishedShareNote": "Message preview · nothing was sent",
+  "publishedBuyer": "Preview buyer view",
+  "publishedAvailable": "Available packs in preview · {count}",
+  "@publishedAvailable": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "merchantReviewPublish": "Publish offer",
   "merchantReviewChecked": "I checked the price, stock and food information.",

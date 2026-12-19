@@ -17,6 +17,7 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 part 'surplus_load_failure_preview.dart';
 part 'surplus_empty_preview.dart';
 part 'merchant_surplus_listing.dart';
+part 'surplus_closed_offers.dart';
 
 enum _Preview { failure, empty }
 
@@ -70,10 +71,12 @@ class _SurplusPageState extends State<SurplusPage> {
     arguments: widget.offerDraft,
   ).ignore();
 
-  void _openCopyDraft() => Navigator.pushNamed<void>(
+  void _openCopyDraft(MerchantCopyExample example) => Navigator.pushNamed<void>(
     context,
     AppRoutes.merchantOfferCopyDraftPreview,
-    arguments: widget.copyDraft,
+    arguments: example == MerchantCopyExample.bread
+        ? (owner: widget.copyDraft, example: example)
+        : widget.copyDraft,
   ).ignore();
 
   bool _openSavedDraft() {
@@ -215,7 +218,7 @@ class _SurplusNormalPanel extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
   final VoidCallback onCreate;
-  final VoidCallback onCopy;
+  final ValueChanged<MerchantCopyExample> onCopy;
   final MerchantPreviewSession session;
   final ValueNotifier<MerchantOfferDraft?> drafts;
 
@@ -232,7 +235,8 @@ class _SurplusNormalPanel extends StatelessWidget {
           onCopy: onCopy,
         ),
       ),
-      _AddOfferButton(onPressed: onCreate),
+      if (selected != _SurplusPageState._closedTab)
+        _AddOfferButton(onPressed: onCreate),
     ],
   );
 }
@@ -269,7 +273,7 @@ class _SurplusOverview extends StatefulWidget {
     required this.onCopy,
     required this.onResume,
   });
-  final VoidCallback onCopy;
+  final ValueChanged<MerchantCopyExample> onCopy;
   final MerchantPreviewSession session;
   final ValueNotifier<MerchantOfferDraft?> drafts;
   final VoidCallback onResume;
@@ -323,10 +327,12 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
             ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: PanganKitaSpacing.sm),
-      _OrderAlert(onTap: _openOrders),
-      const SizedBox(height: PanganKitaSpacing.sm),
-      const _ExpiryNotice(),
-      const SizedBox(height: PanganKitaSpacing.lg),
+      if (widget.selected != _SurplusPageState._closedTab) ...[
+        _OrderAlert(onTap: _openOrders),
+        const SizedBox(height: PanganKitaSpacing.sm),
+        const _ExpiryNotice(),
+        const SizedBox(height: PanganKitaSpacing.lg),
+      ],
       _SurplusTabs(
         selected: widget.selected,
         onSelected: widget.onSelected,
@@ -347,7 +353,7 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
               : _ResumeDraft(onResume: widget.onResume),
         )
       else
-        _ClosedCopyExample(onCopy: widget.onCopy),
+        _SurplusClosedOffers(onCopy: widget.onCopy, onOrders: _openOrders),
     ],
   );
 }
@@ -528,6 +534,9 @@ class _SurplusTabs extends StatelessWidget {
       for (var index = 0; index < tabs.length; index++)
         _SurplusTabButton(
           label: tabs[index],
+          count: index == _SurplusPageState._closedTab
+              ? MerchantCopyExample.values.length
+              : null,
           selected: selected == index,
           onTap: () => onSelected(index),
         ),
@@ -543,7 +552,14 @@ class _SurplusTabs extends StatelessWidget {
 }
 
 class _SurplusTabButton extends StatelessWidget {
-  const new({required this.label, required this.selected, required this.onTap});
+  const new({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.count,
+  });
+
+  final int? count;
 
   final String label;
   final bool selected;
@@ -570,14 +586,27 @@ class _SurplusTabButton extends StatelessWidget {
               horizontal: PanganKitaSpacing.sm,
             ),
           ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: PanganKitaTheme.emphasisFontFamily,
-              color: selected ? _green : _muted,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            ),
+          child: Wrap(
+            spacing: PanganKitaSpacing.xs,
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: PanganKitaTheme.emphasisFontFamily,
+                  color: selected ? _green : _muted,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+              if (count case final value?)
+                Badge(
+                  label: Text('$value'),
+                  textColor: selected ? _green : _muted,
+                  backgroundColor: PanganKitaColors.borderNeutral,
+                ),
+            ],
           ),
         ),
       ),
@@ -616,34 +645,6 @@ class _SurplusPreviewMenu extends StatelessWidget {
         PopupMenuItem(
           value: _Preview.empty,
           child: Text(copy.merchantEmptyEntry),
-        ),
-      ],
-    );
-  }
-}
-
-class _ClosedCopyExample extends StatelessWidget {
-  const new({required this.onCopy});
-
-  final VoidCallback onCopy;
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ListTile(
-          leading: const ExcludeSemantics(
-            child: PreviewThumbnail(PreviewPhoto.croissant, size: 48),
-          ),
-          title: Text(labels.merchantCopySampleName),
-          subtitle: Text(labels.merchantCopyClosedSample),
-        ),
-        const SizedBox(height: PanganKitaSpacing.sm),
-        OutlinedButton(
-          onPressed: onCopy,
-          child: Text(labels.merchantCopyEntry, textAlign: TextAlign.center),
         ),
       ],
     );
