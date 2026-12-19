@@ -235,6 +235,23 @@ void main() {
     expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
   });
 
+  testWidgets('fresh editor isolates previous timing until explicitly saved', (
+    tester,
+  ) async {
+    _viewport(tester, 390);
+    final saved = _example();
+    final draft = _draft(saved);
+    addTearDown(draft.dispose);
+    await _pumpTiming(tester, draft: draft, startFresh: true);
+    final customer = find.byType(TextFormField).last;
+    await _show(tester, customer);
+    expect(tester.widget<TextFormField>(customer).controller?.text, isEmpty);
+    expect(draft.value?.timing, same(saved));
+    await _tapText(tester, _save);
+    expect(draft.value?.timing?.pickupEnd, isNull);
+    expect(draft.value?.timing?.customerNote, isEmpty);
+  });
+
   testWidgets('Step 2 explicitly saves the edited Step 1 and note together', (
     tester,
   ) async {
@@ -314,7 +331,7 @@ void main() {
             .pushNamed<void>(
               AppRoutes.merchantOfferTimingPreview,
               arguments: hasWrongOwner
-                  ? (owner: rogue, details: _details)
+                  ? (owner: rogue, details: _details, startFresh: false)
                   : null,
             )
             .ignore();
@@ -476,6 +493,7 @@ void _viewport(WidgetTester tester, double width) {
 
 Future<void> _pumpTiming(
   WidgetTester tester, {
+  bool startFresh = false,
   ValueNotifier<MerchantOfferDraft?>? draft,
   Locale locale = const Locale('id'),
   double scale = 1,
@@ -491,7 +509,9 @@ Future<void> _pumpTiming(
       child: child ?? const SizedBox.shrink(),
     ),
     home: MerchantOfferTimingPage(
-      entry: draft == null ? null : (owner: draft, details: _details),
+      entry: draft == null
+          ? null
+          : (owner: draft, details: _details, startFresh: startFresh),
     ),
   ),
 );

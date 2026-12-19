@@ -80,29 +80,6 @@ class _SurplusLoadFailurePreviewState
       setState(() => _feedback = _SurplusFailureFeedback.noSupport);
 }
 
-enum _FailurePreviewOption { failure }
-
-class _SurplusFailureMenu extends StatelessWidget {
-  const new({required this.onOpen});
-
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = _labels(context);
-    return PopupMenuButton<_FailurePreviewOption>(
-      tooltip: copy.merchantFailureMenu,
-      onSelected: (_) => onOpen(),
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: _FailurePreviewOption.failure,
-          child: Text(copy.merchantFailureEntry),
-        ),
-      ],
-    );
-  }
-}
-
 enum _SurplusFailureFeedback {
   noDraft,
   noSupport;

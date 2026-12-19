@@ -11,16 +11,23 @@ typedef MerchantOfferDraft = ({
 /// Current details from the merchant offer form, before or after saving.
 typedef MerchantOfferDetails = ({
   String name,
-  int category,
+  int? category,
   String originalPrice,
   String surplusPrice,
   int packages,
   String contents,
-  bool alternatePhoto,
+  bool? alternatePhoto,
 });
 
 /// Carries current details without saving them until the timing step is saved.
 typedef MerchantOfferTimingEntry = ({
   ValueNotifier<MerchantOfferDraft?> owner,
   MerchantOfferDetails details,
+  bool startFresh,
+});
+
+/// Mode and exact app-session owner for a deliberate new Editor draft.
+typedef MerchantOfferEditorEntry = ({
+  ValueNotifier<MerchantOfferDraft?> owner,
+  bool startFresh,
 });

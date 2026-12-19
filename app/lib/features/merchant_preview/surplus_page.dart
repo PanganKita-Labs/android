@@ -11,6 +11,9 @@ import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'surplus_load_failure_preview.dart';
+part 'surplus_empty_preview.dart';
+
+enum _Preview { failure, empty }
 
 const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
@@ -42,7 +45,7 @@ class _SurplusPageState extends State<SurplusPage> {
   static const _closedTab = 2;
 
   int _tab = 0;
-  bool _showFailure = false;
+  _Preview? _preview;
 
   void _storeUnavailable() => DemoNotice.show(
     context,
@@ -61,52 +64,66 @@ class _SurplusPageState extends State<SurplusPage> {
     return true;
   }
 
-  void _openFailure() => setState(() => _showFailure = true);
+  void _openPreview(_Preview value) => setState(() => _preview = value);
 
-  void _closeFailure() => setState(() => _showFailure = false);
+  void _openFreshOffer() => Navigator.pushNamed<void>(
+    context,
+    AppRoutes.merchantOfferEditorPreview,
+    arguments: (owner: widget.offerDraft, startFresh: true),
+  ).ignore();
+
+  void _closePreview() => setState(() => _preview = null);
 
   void _restoreTab(int tab) => setState(() {
     _tab = tab;
-    _showFailure = false;
+    _preview = null;
   });
 
   void _handleBack() {
-    if (_showFailure) {
-      _closeFailure();
+    if (_preview != null) {
+      _closePreview();
     } else {
       Navigator.pop(context);
     }
   }
 
   void _handlePop(bool didPop, void _) {
-    if (!didPop && _showFailure) _closeFailure();
+    if (!didPop && _preview != null) _closePreview();
   }
 
   @override
   Widget build(BuildContext context) => PopScope<void>(
-    canPop: !_showFailure,
+    canPop: _preview == null,
     onPopInvokedWithResult: _handlePop,
     child: Scaffold(
       appBar: _SurplusHeader(
-        failure: _showFailure,
+        simulating: _preview != null,
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
         onBack: _handleBack,
         onStore: _storeUnavailable,
-        onFailure: _openFailure,
+        onPreview: _openPreview,
       ),
       body: SafeArea(
-        child: _showFailure
-            ? _SurplusLoadFailurePreview(
-                onRetryFinished: () => _restoreTab(0),
-                onClosed: () => _restoreTab(_closedTab),
-                onDraft: _openSavedDraft,
-                hasDraft: widget.offerDraft.value != null,
-              )
-            : _SurplusNormalPanel(
-                selected: _tab,
-                onSelected: (value) => setState(() => _tab = value),
-                onCreate: _openOfferEditor,
-              ),
+        child: switch (_preview) {
+          _Preview.empty => _SurplusEmptyPreview(
+            drafts: widget.offerDraft,
+            onAdd: _openFreshOffer,
+            onResume: _openOfferEditor,
+            onClosed: () => _restoreTab(_closedTab),
+          ),
+          _Preview.failure => _SurplusLoadFailurePreview(
+            onRetryFinished: () => _restoreTab(0),
+            onClosed: () => _restoreTab(_closedTab),
+            onDraft: _openSavedDraft,
+            hasDraft: widget.offerDraft.value != null,
+          ),
+          null => _SurplusNormalPanel(
+            drafts: widget.offerDraft,
+            selected: _tab,
+            onSelected: (value) => setState(() => _tab = value),
+            onCreate: _openOfferEditor,
+          ),
+        },
       ),
       bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
     ),
@@ -115,18 +132,18 @@ class _SurplusPageState extends State<SurplusPage> {
 
 class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
   const new({
-    required this.failure,
+    required this.simulating,
     required this.toolbarHeight,
     required this.onBack,
     required this.onStore,
-    required this.onFailure,
+    required this.onPreview,
   });
 
-  final bool failure;
+  final bool simulating;
   final double toolbarHeight;
   final VoidCallback onBack;
   final VoidCallback onStore;
-  final VoidCallback onFailure;
+  final ValueChanged<_Preview> onPreview;
 
   @override
   Size get preferredSize => Size.fromHeight(toolbarHeight);
@@ -134,20 +151,20 @@ class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) => AppBar(
     leading: IconButton(
-      tooltip: failure
+      tooltip: simulating
           ? _labels(context).merchantFailureBack
           : translateDisplayText(context, 'Kembali ke Home pembeli'),
       onPressed: onBack,
       icon: const Icon(Icons.arrow_back),
     ),
     actions: [
-      if (!failure) ...[
+      if (!simulating) ...[
         IconButton(
           tooltip: translateDisplayText(context, 'Toko contoh'),
           onPressed: onStore,
           icon: const Icon(Icons.storefront_outlined),
         ),
-        _SurplusFailureMenu(onOpen: onFailure),
+        _SurplusPreviewMenu(onOpen: onPreview),
       ],
     ],
     toolbarHeight: toolbarHeight,
@@ -167,17 +184,24 @@ class _SurplusNormalPanel extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     required this.onCreate,
+    required this.drafts,
   });
 
   final int selected;
   final ValueChanged<int> onSelected;
   final VoidCallback onCreate;
+  final ValueNotifier<MerchantOfferDraft?> drafts;
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
       Expanded(
-        child: _SurplusOverview(selected: selected, onSelected: onSelected),
+        child: _SurplusOverview(
+          selected: selected,
+          onSelected: onSelected,
+          drafts: drafts,
+          onResume: onCreate,
+        ),
       ),
       _AddOfferButton(onPressed: onCreate),
     ],
@@ -208,7 +232,14 @@ class _AddOfferButton extends StatelessWidget {
 }
 
 class _SurplusOverview extends StatelessWidget {
-  const new({required this.selected, required this.onSelected});
+  const new({
+    required this.selected,
+    required this.onSelected,
+    required this.drafts,
+    required this.onResume,
+  });
+  final ValueNotifier<MerchantOfferDraft?> drafts;
+  final VoidCallback onResume;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -247,19 +278,15 @@ class _SurplusOverview extends StatelessWidget {
       const SizedBox(height: PanganKitaSpacing.lg),
       if (selected == 0)
         const _ActiveListings()
+      else if (selected == 1)
+        ValueListenableBuilder(
+          valueListenable: drafts,
+          builder: (context, draft, _) => draft == null
+              ? _TabMessage(_labels(context).merchantSurplusDraftEmpty)
+              : _ResumeDraft(onResume: onResume),
+        )
       else
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 34),
-          child: Center(
-            child: Text(
-              selected == 1
-                  ? _labels(context).merchantSurplusDraftEmpty
-                  : _labels(context).merchantSurplusClosedEmpty,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _muted),
-            ),
-          ),
-        ),
+        _TabMessage(_labels(context).merchantSurplusClosedEmpty),
     ],
   );
 }
@@ -631,4 +658,41 @@ class _SurplusSavingsBadge extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _TabMessage extends StatelessWidget {
+  const new(this.label);
+  final String label;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 34),
+    child: Text(
+      label,
+      textAlign: TextAlign.center,
+      style: const TextStyle(color: _muted),
+    ),
+  );
+}
+
+class _SurplusPreviewMenu extends StatelessWidget {
+  const new({required this.onOpen});
+  final ValueChanged<_Preview> onOpen;
+  @override
+  Widget build(BuildContext context) {
+    final copy = _labels(context);
+    return PopupMenuButton<_Preview>(
+      tooltip: copy.merchantFailureMenu,
+      onSelected: onOpen,
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _Preview.failure,
+          child: Text(copy.merchantFailureEntry),
+        ),
+        PopupMenuItem(
+          value: _Preview.empty,
+          child: Text(copy.merchantEmptyEntry),
+        ),
+      ],
+    );
+  }
 }

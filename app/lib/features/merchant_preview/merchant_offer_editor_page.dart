@@ -15,17 +15,18 @@ const double _smallGap = PanganKitaSpacing.sm;
 const double _tinyGap = PanganKitaSpacing.xs;
 const _footerGap = 6.0;
 const _samplePackages = 3;
+const _minimumPackages = 1;
 const _stepCount = 3;
 const _invalidFieldAlignment = .25;
 const _largeTextScale = 1.25;
-const _photoWidth = 96.0;
+const _photoWidth = 84.0;
 const _controlSize = 48.0;
 const _quantityWidth = 88.0;
 const _inlinePricesWidth = 340.0;
 const _rupiahDigits = 12;
 const _percentScale = 100;
 const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
-const _fieldOutline = Color(0xFF89938D);
+const _fieldOutline = Color(0xFF82888B);
 const _editorInput = InputDecoration(
   contentPadding: EdgeInsets.symmetric(horizontal: _space, vertical: 10),
   enabledBorder: OutlineInputBorder(
@@ -43,12 +44,15 @@ extension _EditorLocale on BuildContext {
 /// The details step of the local merchant offer preview.
 class MerchantOfferEditorPage extends StatefulWidget {
   /// Creates the editor with an optional app-session draft.
-  const new({this.draft, super.key});
+  const new({this.draft, this.startFresh = false, super.key});
 
   /// The saved snapshot for the lifetime of its application session.
   ///
   /// The caller owns this notifier. No changes reach inventory or storage.
   final ValueNotifier<MerchantOfferDraft?>? draft;
+
+  /// Starts empty without touching the stored draft until explicit Save.
+  final bool startFresh;
 
   @override
   State<MerchantOfferEditorPage> createState() =>
@@ -61,10 +65,12 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
   final _original = TextEditingController();
   final _surplus = TextEditingController();
   final _contents = TextEditingController();
+  var _hasSaved = false;
+  bool get _startingFresh => widget.startFresh && !_hasSaved;
   var _initialized = false;
-  var _category = 0;
+  int? _category = 0;
   int _packages = _samplePackages;
-  var _alternatePhoto = false;
+  bool? _alternatePhoto = false;
   DateTime? _savedAt;
 
   @override
@@ -72,17 +78,29 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
-    final draft = widget.draft?.value;
-    final details = draft?.details;
-    final strings = context.editorStrings;
-    _name.text = details?.name ?? strings.merchantOfferCroissant;
-    _original.text = details?.originalPrice ?? '30.000';
-    _surplus.text = details?.surplusPrice ?? '15.000';
-    _contents.text = details?.contents ?? strings.merchantOfferSampleContents;
-    _category = details?.category ?? 0;
-    _packages = details?.packages ?? _samplePackages;
-    _alternatePhoto = details?.alternatePhoto ?? false;
-    _savedAt = draft?.savedAt;
+    if (widget.startFresh) {
+      _category = null;
+      _packages = _minimumPackages;
+      _alternatePhoto = null;
+      return;
+    }
+    final draft = widget.draft?.value?.details;
+    if (draft == null) {
+      final strings = context.editorStrings;
+      _name.text = strings.merchantOfferCroissant;
+      _original.text = '30.000';
+      _surplus.text = '15.000';
+      _contents.text = strings.merchantOfferSampleContents;
+      return;
+    }
+    _name.text = draft.name;
+    _original.text = draft.originalPrice;
+    _surplus.text = draft.surplusPrice;
+    _contents.text = draft.contents;
+    _category = draft.category;
+    _packages = draft.packages;
+    _alternatePhoto = draft.alternatePhoto;
+    _savedAt = widget.draft?.value?.savedAt;
   }
 
   @override
@@ -136,10 +154,13 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     final savedAt = DateTime.now();
     draft.value = (
       details: _details,
-      timing: draft.value?.timing,
+      timing: _startingFresh ? null : draft.value?.timing,
       savedAt: savedAt,
     );
-    setState(() => _savedAt = savedAt);
+    setState(() {
+      _savedAt = savedAt;
+      _hasSaved = true;
+    });
   }
 
   Future<void> _continue() async {
@@ -167,14 +188,17 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       return;
     }
     final previous = owner.value;
-    final args = (owner: owner, details: _details);
+    final args = (owner: owner, details: _details, startFresh: _startingFresh);
     await Navigator.pushNamed<void>(
       context,
       AppRoutes.merchantOfferTimingPreview,
       arguments: args,
     );
     if (!mounted || identical(owner.value, previous)) return;
-    setState(() => _savedAt = owner.value?.savedAt);
+    setState(() {
+      _savedAt = owner.value?.savedAt;
+      _hasSaved = true;
+    });
   }
 
   Future<void> _changePhoto() async {
@@ -212,6 +236,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       onChanged: _formChanged,
       sections: [
         const _EditorProgress(),
+        if (_startingFresh) const _FreshOfferNote(),
         _EditorPhoto(
           alternate: _alternatePhoto,
           onChange: () => _changePhoto().ignore(),
@@ -417,10 +442,23 @@ class _EditorProgress extends StatelessWidget {
   }
 }
 
+class _FreshOfferNote extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: _tinyGap),
+    child: Text(
+      context.editorStrings.merchantEmptyEditorFresh,
+      style: const TextStyle(color: _muted),
+    ),
+  );
+}
+
 class _EditorPhoto extends StatelessWidget {
   const new({required this.alternate, required this.onChange});
 
-  final bool alternate;
+  final bool? alternate;
   final VoidCallback onChange;
 
   @override
@@ -429,19 +467,7 @@ class _EditorPhoto extends StatelessWidget {
     return Row(
       spacing: _space,
       children: [
-        SizedBox.square(
-          dimension: _photoWidth,
-          child: Semantics(
-            image: true,
-            label: alternate
-                ? strings.merchantOfferChocolateBread
-                : strings.merchantOfferCroissant,
-            child: PreviewThumbnail(
-              alternate ? PreviewPhoto.chocolate : PreviewPhoto.croissant,
-              size: _photoWidth,
-            ),
-          ),
-        ),
+        _EditorIllustration(alternate: alternate),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -465,6 +491,36 @@ class _EditorPhoto extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _EditorIllustration extends StatelessWidget {
+  const new({required this.alternate});
+
+  final bool? alternate;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.editorStrings;
+    final selection = switch (alternate) {
+      true => (
+        photo: PreviewPhoto.chocolate,
+        label: strings.merchantOfferChocolateBread,
+      ),
+      false => (
+        photo: PreviewPhoto.croissant,
+        label: strings.merchantOfferCroissant,
+      ),
+      null => (photo: null, label: strings.merchantEmptyEditorMissingArtwork),
+    };
+    return SizedBox.square(
+      dimension: _photoWidth,
+      child: Semantics(
+        image: true,
+        label: selection.label,
+        child: PreviewThumbnail(selection.photo, size: _photoWidth),
+      ),
     );
   }
 }
@@ -494,7 +550,7 @@ class _SamplePhotoDialog extends StatelessWidget {
 class _OfferCategory extends StatelessWidget {
   const new({required this.value, required this.onChanged});
 
-  final int value;
+  final int? value;
   final ValueChanged<int?> onChanged;
 
   @override
@@ -512,6 +568,8 @@ class _OfferCategory extends StatelessWidget {
         decoration: _editorInput,
         isExpanded: true,
         onChanged: onChanged,
+        validator: (value) =>
+            value == null ? strings.merchantOfferRequired : null,
         items: [
           for (final (index, label) in labels.indexed)
             DropdownMenuItem(

@@ -4511,6 +4511,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open saved draft (1)'**
   String get merchantFailureSavedDraft;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview options'**
+  String get merchantEmptyMenu;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate empty surplus'**
+  String get merchantEmptyEntry;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sample offers'**
+  String get merchantEmptyBack;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'No active offers'**
+  String get merchantEmptyTitle;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'An empty Active tab example. The regular offer list is unchanged.'**
+  String get merchantEmptyNotice;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Three things to prepare for the example'**
+  String get merchantEmptyChecklist;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample photo and description'**
+  String get merchantEmptyPhoto;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup time and consumption limit'**
+  String get merchantEmptyTiming;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample surplus price and quantity'**
+  String get merchantEmptyPriceQuantity;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get merchantEmptyAdd;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume saved draft (1 draft)'**
+  String get merchantEmptyResume;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'No drafts are saved in this preview session.'**
+  String get merchantEmptyNoDraft;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a new draft replaces the sample draft in this session.'**
+  String get merchantEmptyReplacementNote;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get merchantEmptyTabActive;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get merchantEmptyTabDraft;
+
+  /// Merchant preview copy for the intentional empty Active state.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get merchantEmptyTabClosed;
+
+  /// Draft tab when there is one saved app-session draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts (1)'**
+  String get merchantEmptyTabSaved;
+
+  /// Warns that explicit save replaces a saved app-session draft.
+  ///
+  /// In en, this message translates to:
+  /// **'New draft. Saving replaces your previous session draft.'**
+  String get merchantEmptyEditorFresh;
+
+  /// Accessible placeholder for an unselected sample illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'No sample illustration selected'**
+  String get merchantEmptyEditorMissingArtwork;
 }
 
 class _AppLocalizationsDelegate

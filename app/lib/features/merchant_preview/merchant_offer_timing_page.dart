@@ -32,7 +32,9 @@ class MerchantOfferTimingPage extends StatefulWidget {
 }
 
 class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
-  late final MerchantOfferDraft? _previous = widget.entry?.owner.value;
+  late final MerchantOfferDraft? _previous = widget.entry?.startFresh == true
+      ? null
+      : widget.entry?.owner.value;
   late final MerchantOfferTimingDraft? _priorTiming = _previous?.timing;
   late DateTime? _preparedDay = _priorTiming?.preparedDay;
   late TimeOfDay? _preparedTime = _priorTiming?.preparedTime;

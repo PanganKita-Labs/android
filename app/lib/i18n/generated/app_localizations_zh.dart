@@ -2335,6 +2335,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+
+  @override
+  String get merchantEmptyMenu => '商家预览选项';
+
+  @override
+  String get merchantEmptyEntry => '模拟余量空状态';
+
+  @override
+  String get merchantEmptyBack => '返回示例优惠列表';
+
+  @override
+  String get merchantEmptyTitle => '暂无进行中的优惠';
+
+  @override
+  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+
+  @override
+  String get merchantEmptyChecklist => '为示例准备三项信息';
+
+  @override
+  String get merchantEmptyPhoto => '示例照片和描述';
+
+  @override
+  String get merchantEmptyTiming => '取餐时间和食用期限';
+
+  @override
+  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+
+  @override
+  String get merchantEmptyAdd => '添加食物';
+
+  @override
+  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+
+  @override
+  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+
+  @override
+  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+
+  @override
+  String get merchantEmptyTabActive => '进行中';
+
+  @override
+  String get merchantEmptyTabDraft => '草稿';
+
+  @override
+  String get merchantEmptyTabClosed => '已关闭';
+
+  @override
+  String get merchantEmptyTabSaved => '草稿（1）';
+
+  @override
+  String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4667,4 +4724,61 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+
+  @override
+  String get merchantEmptyMenu => '商家预览选项';
+
+  @override
+  String get merchantEmptyEntry => '模拟余量空状态';
+
+  @override
+  String get merchantEmptyBack => '返回示例优惠列表';
+
+  @override
+  String get merchantEmptyTitle => '暂无进行中的优惠';
+
+  @override
+  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+
+  @override
+  String get merchantEmptyChecklist => '为示例准备三项信息';
+
+  @override
+  String get merchantEmptyPhoto => '示例照片和描述';
+
+  @override
+  String get merchantEmptyTiming => '取餐时间和食用期限';
+
+  @override
+  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+
+  @override
+  String get merchantEmptyAdd => '添加食物';
+
+  @override
+  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+
+  @override
+  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+
+  @override
+  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+
+  @override
+  String get merchantEmptyTabActive => '进行中';
+
+  @override
+  String get merchantEmptyTabDraft => '草稿';
+
+  @override
+  String get merchantEmptyTabClosed => '已关闭';
+
+  @override
+  String get merchantEmptyTabSaved => '草稿（1）';
+
+  @override
+  String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
 }
