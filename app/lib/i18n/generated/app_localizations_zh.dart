@@ -2663,6 +2663,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
 
   @override
+  String get merchantOrdersHandledTitle => '已全部处理';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '今天已领取 $count 份示例餐品。';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => '查看已完成的订单';
+
+  @override
+  String get pickupSimulateDenied => '模拟拒绝相机权限';
+
+  @override
+  String get pickupPermissionTitle => '未授权使用相机';
+
+  @override
+  String get pickupPermissionPrompt => '允许访问相机以扫描取餐码。';
+
+  @override
+  String get pickupPermissionSettings => '打开设置';
+
+  @override
+  String get pickupPermissionDemoTitle => '相机设置预览';
+
+  @override
+  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+
+  @override
+  String get pickupPermissionOrCode => '或输入取餐码';
+
+  @override
+  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
+
+  @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
 
   @override
@@ -5818,6 +5853,41 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
+
+  @override
+  String get merchantOrdersHandledTitle => '已全部处理';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '今天已领取 $count 份示例餐品。';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => '查看已完成的订单';
+
+  @override
+  String get pickupSimulateDenied => '模拟拒绝相机权限';
+
+  @override
+  String get pickupPermissionTitle => '未授权使用相机';
+
+  @override
+  String get pickupPermissionPrompt => '允许访问相机以扫描取餐码。';
+
+  @override
+  String get pickupPermissionSettings => '打开设置';
+
+  @override
+  String get pickupPermissionDemoTitle => '相机设置预览';
+
+  @override
+  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+
+  @override
+  String get pickupPermissionOrCode => '或输入取餐码';
+
+  @override
+  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
 
   @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';

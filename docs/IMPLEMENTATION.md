@@ -221,6 +221,8 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 - **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
 
 
+- The empty **Siap Diambil** tab shows the sample completion count and links to **Selesai** and **Surplus**. From the camera fallback, the permission-denied simulation keeps manual entry available. The settings action displays local information. No permission, camera or operating system settings are accessed.
+
 - From Surplus or Pesanan, open **Toko** to edit example pickup hours and instructions.
   A valid same-day interval can be kept only while the merchant preview stays
   open. The store name and location are fixed examples; nothing is persisted

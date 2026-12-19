@@ -2826,6 +2826,43 @@ class AppLocalizationsId extends AppLocalizations {
       'Periksa kembali keenam digit kode contoh.';
 
   @override
+  String get merchantOrdersHandledTitle => 'Semua sudah ditangani';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '$count paket diambil hari ini.';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => 'Lihat pesanan selesai';
+
+  @override
+  String get pickupSimulateDenied => 'Simulasikan izin ditolak';
+
+  @override
+  String get pickupPermissionTitle => 'Kamera belum diizinkan';
+
+  @override
+  String get pickupPermissionPrompt =>
+      'Izinkan akses kamera untuk memindai kode pengambilan.';
+
+  @override
+  String get pickupPermissionSettings => 'Buka pengaturan';
+
+  @override
+  String get pickupPermissionDemoTitle => 'Simulasi pengaturan kamera';
+
+  @override
+  String get pickupPermissionDemoBody =>
+      'Demo ini tidak membuka pengaturan perangkat atau meminta izin kamera. Masukkan kode contoh untuk melanjutkan.';
+
+  @override
+  String get pickupPermissionOrCode => 'Atau masukkan kode';
+
+  @override
+  String get pickupPermissionHint => 'Kode contoh bisa digunakan tanpa kamera.';
+
+  @override
   String get uiMerchantVerificationManualFallback =>
       'Masukkan kode tanpa kamera';
 

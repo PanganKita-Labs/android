@@ -39,6 +39,14 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 ## Merchant and customer previews
 
+### Seller pickup queue and camera access
+
+In **Pesanan**, choose **Siap Diambil** to see the [empty pickup queue](screenshots/merchants/merchant-pickup-queue-empty.png). Use the shortcuts to open completed examples or manage offers.
+
+Choose **Cek kode** → **Pratinjau pindai QR** → **Simulasikan izin ditolak** to see [manual entry after a denied permission](screenshots/merchants/merchant-pickup-permission-denied.png). **Buka pengaturan** explains the simulation. No camera access or system setting changes occur.
+
+### Merchant and customer walkthrough
+
 | Preview | How to open it | What to try |
 | --- | --- | --- |
 | [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
