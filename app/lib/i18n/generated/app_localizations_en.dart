@@ -3185,4 +3185,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String merchantResultsWeekRange(String start, String end) {
     return '$start through $end';
   }
+
+  @override
+  String get merchantIngredientsTitle => 'Ingredients & Allergens';
+
+  @override
+  String get merchantIngredientsStep => 'Step 3 of 3 · Ingredients & allergens';
+
+  @override
+  String get merchantIngredientsNotice =>
+      'Merchant preview · Unverified sample entries';
+
+  @override
+  String get merchantIngredientsMain => 'Main ingredients';
+
+  @override
+  String get merchantIngredientsMainHint => 'Enter sample main ingredients';
+
+  @override
+  String get merchantIngredientsSpecial => 'Special ingredients & handling';
+
+  @override
+  String get merchantIngredientsSpecialHint => 'Sample notes (optional)';
+
+  @override
+  String get merchantIngredientsAllergens => 'Contains allergens';
+
+  @override
+  String get merchantIngredientsAllergenHint =>
+      'Select all allergens in this example (required).';
+
+  @override
+  String get merchantIngredientsWheat => 'Wheat';
+
+  @override
+  String get merchantIngredientsMilk => 'Milk';
+
+  @override
+  String get merchantIngredientsEgg => 'Egg';
+
+  @override
+  String get merchantIngredientsPeanut => 'Peanuts';
+
+  @override
+  String get merchantIngredientsSoy => 'Soy';
+
+  @override
+  String get merchantIngredientsSeafood => 'Seafood';
+
+  @override
+  String get merchantIngredientsNone => 'List none in the example';
+
+  @override
+  String get merchantIngredientsCross => 'Cross-contact';
+
+  @override
+  String get merchantIngredientsCrossSelect => 'Example status';
+
+  @override
+  String get merchantIngredientsCrossUnknown => 'Unknown';
+
+  @override
+  String get merchantIngredientsCrossPossible => 'Possible (example)';
+
+  @override
+  String get merchantIngredientsAllergenCaution =>
+      'A blank selection does not mean allergen-free.';
+
+  @override
+  String get merchantIngredientsConfirmed =>
+      'I have reviewed these sample entries.';
+
+  @override
+  String get merchantIngredientsNext => 'Review offer';
+
+  @override
+  String get merchantIngredientsSaved =>
+      'Ingredient draft saved for this preview session.';
+
+  @override
+  String get merchantIngredientsRequired =>
+      'Enter the sample main ingredients first.';
+
+  @override
+  String get merchantIngredientsAllergenRequired =>
+      'Select sample allergens or explicitly choose to list none.';
+
+  @override
+  String get merchantIngredientsReviewRequired =>
+      'Confirm that you have reviewed the sample entries.';
+
+  @override
+  String get merchantIngredientsNextUnavailable =>
+      'Offer review is unavailable from this page.';
+
+  @override
+  String get merchantIngredientsClear => 'Clear selection';
+
+  @override
+  String get merchantIngredientsCrossHint =>
+      'Possible unintended allergen exposure';
 }

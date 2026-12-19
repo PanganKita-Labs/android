@@ -4,6 +4,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
@@ -24,6 +25,12 @@ const MerchantOfferReviewData _example = (
   packages: 3,
   alternatePhoto: false,
   timing: null,
+  ingredients: MerchantOfferIngredientsDraft(
+    ingredients: 'Example ingredients for a long, wrapping description',
+    specialNotes: 'Example notes from this store',
+    allergens: {MerchantOfferAllergen.egg, MerchantOfferAllergen.wheat},
+    crossContact: MerchantOfferCrossContact.possible,
+  ),
 );
 const MerchantOfferReviewData _invalidExample = (
   name: 'Wrong price',
@@ -34,6 +41,7 @@ const MerchantOfferReviewData _invalidExample = (
   packages: 1,
   alternatePhoto: false,
   timing: null,
+  ingredients: null,
 );
 
 void main() {
@@ -69,6 +77,7 @@ void main() {
               packages: 3,
               alternatePhoto: false,
               timing: timing,
+              ingredients: null,
             ),
           ),
         ),
@@ -78,12 +87,58 @@ void main() {
       final labels = lookupAppLocalizations(const Locale('id'));
       expect(find.text(labels.merchantTimingChilled), findsOneWidget);
       expect(find.text(labels.merchantReviewMissing), findsOneWidget);
+      expect(find.text(labels.merchantIngredientsNone), findsNothing);
+      expect(find.text(labels.merchantIngredientsCross), findsNothing);
       expect(
         tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
         isNull,
       );
     },
   );
+  testWidgets('explicitly listing none differs from unanswered allergens', (
+    tester,
+  ) async {
+    _viewport(tester, 390, 1);
+    const locale = Locale('id');
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: PanganKitaTheme.light,
+        home: const MerchantOfferReviewPage(
+          offer: (
+            name: 'Contoh draf',
+            category: 'Roti & kue',
+            contents: '1 roti',
+            originalPrice: 30000,
+            surplusPrice: 15000,
+            packages: 1,
+            alternatePhoto: false,
+            timing: null,
+            ingredients: MerchantOfferIngredientsDraft(
+              ingredients: 'Bahan contoh',
+              specialNotes: '   ',
+              allergens: {},
+              crossContact: MerchantOfferCrossContact.unknown,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final labels = lookupAppLocalizations(locale);
+    await _show(tester, find.text(labels.merchantIngredientsNone));
+    expect(find.text(labels.merchantIngredientsNone), findsOneWidget);
+    expect(find.text(labels.merchantIngredientsSpecial), findsNothing);
+    expect(find.text(labels.merchantIngredientsCrossUnknown), findsOneWidget);
+    expect(find.text(labels.merchantIngredientsCrossPossible), findsNothing);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
+    );
+  });
+
   test('revalidates the shape and amounts without substituting a sample', () {
     expect(merchantOfferReviewData(_example), _example);
     expect(merchantOfferReviewData(_invalidExample), isNull);
@@ -221,6 +276,24 @@ void main() {
           find.text(labels.merchantReviewTitle).hitTestable(),
           findsOneWidget,
         );
+        final separator = locale.languageCode == 'zh' ? '、' : ', ';
+        final selection = [
+          labels.merchantIngredientsWheat,
+          labels.merchantIngredientsEgg,
+        ].join(separator);
+        final ingredients = find.text(
+          'Example ingredients for a long, wrapping description',
+        );
+        await _show(tester, ingredients);
+        expect(ingredients.hitTestable(), findsOneWidget);
+        expect(find.text('Example notes from this store'), findsOneWidget);
+        await _show(tester, find.text(selection));
+        expect(find.text(selection).hitTestable(), findsOneWidget);
+        expect(
+          find.text(labels.merchantIngredientsCrossPossible),
+          findsOneWidget,
+        );
+        expect(find.text(labels.merchantIngredientsNone), findsNothing);
         final note = find.text(labels.merchantReviewPreviewNote);
         await _show(tester, note);
         expect(note.hitTestable(), findsOneWidget);

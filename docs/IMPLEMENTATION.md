@@ -214,7 +214,7 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   payments, handoff, status checks, and support are not connected to services.
 
 
-- **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing and storage details. Returning keeps unsaved changes in the open Editor. It does not set the saved indicator, add timing or ingredients data, or publish.
+- **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing, storage and ingredient details. Step 3 opens the same review with its current inputs. Returning keeps unsaved edits in the open form. Review never saves or publishes an offer.
 
 
 - **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
@@ -237,7 +237,14 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   save. Pickup must end strictly before the seller-entered example limit. The
   optional suggestion requires an explicit tap and only checks schedule
   arithmetic. The note chips are sample text, not food-safety instructions.
-  Bahan & alergen is not connected, and no listing is published.
+  A valid schedule opens **Bahan & alergen** without changing the saved
+  draft. Step 3 saves details, timing and ingredients together only after
+  **Simpan draf**. No listing is published.
+- The ingredients form distinguishes unanswered allergen selections from an
+  explicit sample declaration. Neither asserts absence or safety. The optional
+  cross-contact answer can be cleared. Changing the food name, category or package contents
+  clears the prior ingredient answers and confirmation for that food. Backing
+  out before an explicit save leaves the saved draft intact.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

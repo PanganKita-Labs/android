@@ -1,6 +1,7 @@
+import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 
-/// Visible, validated first-step values from the current Editor form.
+/// Current offer details and any matching, unverified preview inputs.
 typedef MerchantOfferReviewData = ({
   String name,
   String category,
@@ -10,6 +11,7 @@ typedef MerchantOfferReviewData = ({
   int packages,
   bool alternatePhoto,
   MerchantOfferTimingDraft? timing,
+  MerchantOfferIngredientsDraft? ingredients,
 });
 
 /// Rejects incomplete or invalid route arguments without default values.

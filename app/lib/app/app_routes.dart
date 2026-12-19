@@ -105,6 +105,10 @@ abstract final class AppRoutes {
   static const merchantOfferCopyDraftPreview =
       '/merchant/offer-copy-draft-preview';
 
+  /// Ingredients preview in the existing in-memory merchant offer flow.
+  static const merchantOfferIngredientsPreview =
+      '/merchant/offer-ingredients-preview';
+
   /// Illustrative management detail for the Surplus croissant example.
   static const merchantOfferManagementPreview =
       '/merchant/offer-management-preview';

@@ -3486,5 +3486,119 @@
         "example": "Dec 13, 2026"
       }
     }
-  }
+  },
+  "merchantIngredientsTitle": "Bahan & Alergen",
+  "@merchantIngredientsTitle": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsStep": "Langkah 3 dari 3 · Bahan & alergen",
+  "@merchantIngredientsStep": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsNotice": "Pratinjau toko · Data contoh belum diverifikasi",
+  "@merchantIngredientsNotice": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsMain": "Bahan utama",
+  "@merchantIngredientsMain": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsMainHint": "Tulis bahan utama contoh",
+  "@merchantIngredientsMainHint": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsSpecial": "Bahan & penanganan khusus",
+  "@merchantIngredientsSpecial": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsSpecialHint": "Catatan contoh (opsional)",
+  "@merchantIngredientsSpecialHint": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsAllergens": "Mengandung alergen",
+  "@merchantIngredientsAllergens": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsAllergenHint": "Pilih semua alergen pada contoh ini (wajib).",
+  "@merchantIngredientsAllergenHint": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsWheat": "Gandum",
+  "@merchantIngredientsWheat": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsMilk": "Susu",
+  "@merchantIngredientsMilk": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsEgg": "Telur",
+  "@merchantIngredientsEgg": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsPeanut": "Kacang tanah",
+  "@merchantIngredientsPeanut": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsSoy": "Kedelai",
+  "@merchantIngredientsSoy": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsSeafood": "Makanan laut",
+  "@merchantIngredientsSeafood": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsNone": "Tidak ada yang dicantumkan pada contoh",
+  "@merchantIngredientsNone": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsCross": "Kontak silang",
+  "@merchantIngredientsCross": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsCrossSelect": "Status contoh",
+  "@merchantIngredientsCrossSelect": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsCrossUnknown": "Belum diketahui",
+  "@merchantIngredientsCrossUnknown": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsCrossPossible": "Mungkin terjadi (contoh)",
+  "@merchantIngredientsCrossPossible": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsAllergenCaution": "Isian kosong bukan jaminan bebas alergen.",
+  "@merchantIngredientsAllergenCaution": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsConfirmed": "Saya sudah memeriksa isian contoh ini.",
+  "@merchantIngredientsConfirmed": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsNext": "Tinjau penawaran",
+  "@merchantIngredientsNext": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsSaved": "Draf bahan tersimpan untuk sesi pratinjau ini.",
+  "@merchantIngredientsSaved": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsRequired": "Isi bahan utama contoh terlebih dahulu.",
+  "@merchantIngredientsRequired": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsAllergenRequired": "Pilih alergen contoh atau nyatakan tidak ada yang dicantumkan.",
+  "@merchantIngredientsAllergenRequired": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsReviewRequired": "Centang bahwa kamu sudah memeriksa isian contoh.",
+  "@merchantIngredientsReviewRequired": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsNextUnavailable": "Tinjau penawaran tidak tersedia dari halaman ini.",
+  "@merchantIngredientsNextUnavailable": {
+    "description": "Merchant ingredients and allergens demo form text."
+  },
+  "merchantIngredientsClear": "Kosongkan pilihan",
+  "merchantIngredientsCrossHint": "Potensi paparan alergen tanpa sengaja"
 }

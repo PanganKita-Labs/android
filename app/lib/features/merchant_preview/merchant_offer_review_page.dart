@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -23,10 +24,10 @@ extension _ReviewLocale on BuildContext {
 
 /// A read-only review of the current form, without saving or publishing.
 class MerchantOfferReviewPage extends StatelessWidget {
-  /// Shows [offer] from Editor, or an unavailable state for an invalid route.
+  /// Shows [offer] from the editor or Step 3, or a fallback for invalid routes.
   const new({required this.offer, super.key});
 
-  /// A transient snapshot of the current Editor values, not inventory.
+  /// A transient snapshot of the current form for read-only review.
   final MerchantOfferReviewData? offer;
 
   @override
@@ -309,11 +310,6 @@ class _OfferDetails extends StatelessWidget {
         icon: Icons.ac_unit_outlined,
         label: strings.merchantReviewStorage,
       ),
-      (
-        value: null,
-        icon: Icons.restaurant_outlined,
-        label: strings.merchantReviewAllergens,
-      ),
     ];
   }
 
@@ -349,6 +345,65 @@ class _OfferDetails extends StatelessWidget {
             label: label,
             value: value ?? strings.merchantReviewMissing,
             editable: true,
+          ),
+        _IngredientDetails(draft: offer.ingredients),
+      ],
+    );
+  }
+}
+
+class _IngredientDetails extends StatelessWidget {
+  const new({required this.draft});
+
+  final MerchantOfferIngredientsDraft? draft;
+
+  String _allergens(AppLocalizations strings) {
+    final selection = draft?.allergens;
+    if (selection == null) return strings.merchantReviewMissing;
+    if (selection.isEmpty) return strings.merchantIngredientsNone;
+    return MerchantOfferAllergen.values
+        .where(selection.contains)
+        .map((item) => merchantAllergenLabel(strings, item))
+        .join(strings.localeName.startsWith('zh') ? '、' : ', ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.reviewStrings;
+    final ingredients = draft?.ingredients.trim() ?? '';
+    final notes = draft?.specialNotes.trim() ?? '';
+    final crossContact = switch (draft?.crossContact) {
+      MerchantOfferCrossContact.unknown =>
+        strings.merchantIngredientsCrossUnknown,
+      MerchantOfferCrossContact.possible =>
+        strings.merchantIngredientsCrossPossible,
+      null => null,
+    };
+    return Column(
+      children: [
+        if (ingredients.isNotEmpty)
+          _ReviewDetail(
+            icon: Icons.grain,
+            label: strings.merchantIngredientsMain,
+            value: ingredients,
+          ),
+        if (notes.isNotEmpty)
+          _ReviewDetail(
+            icon: Icons.notes_outlined,
+            label: strings.merchantIngredientsSpecial,
+            value: notes,
+          ),
+        _ReviewDetail(
+          icon: Icons.restaurant_outlined,
+          label: strings.merchantReviewAllergens,
+          value: _allergens(strings),
+          editable: true,
+        ),
+        if (crossContact != null)
+          _ReviewDetail(
+            icon: Icons.info_outline,
+            label: strings.merchantIngredientsCross,
+            value: crossContact,
           ),
       ],
     );
