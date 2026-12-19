@@ -6,6 +6,8 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
+import 'package:pangankita/features/merchant_preview/merchant_destination_icon.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
@@ -87,6 +89,71 @@ void main() {
       expect(_cubeIs(tester, selected: true), isTrue);
     },
   );
+
+  for (final orders in [false, true]) {
+    final screen = orders ? 'orders' : 'surplus';
+    testWidgets('merchant icons follow the $screen artwork', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: PanganKitaTheme.light,
+          home: Scaffold(
+            bottomNavigationBar: MerchantBottomNavigation(
+              selectedIndex: orders ? 1 : 0,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final cube = find.byType(MerchantSurplusIcon);
+      expect(
+        cube,
+        paints..path(
+          color: orders ? const Color(0xFF388D65) : const Color(0xFF108D47),
+          style: PaintingStyle.fill,
+          includes: const [Offset(13, 5), Offset(5, 15), Offset(21, 15)],
+          excludes: const [Offset(13, 19), Offset(13, 12)],
+        ),
+      );
+      final icons = find.byType(MerchantDestinationIcon);
+      expect(icons, findsNWidgets(3));
+      final style = orders ? PaintingStyle.fill : PaintingStyle.stroke;
+      expect(
+        icons.at(0),
+        paints
+          ..path(style: PaintingStyle.stroke)
+          ..rrect(
+            style: style,
+            color: orders ? const Color(0xFF0C5933) : const Color(0xFF4F5C6C),
+          ),
+      );
+      expect(
+        icons.at(1),
+        paints
+          ..rrect(style: style)
+          ..rrect(style: style)
+          ..rrect(style: style),
+      );
+      expect(
+        icons.at(2),
+        paints
+          ..path(style: PaintingStyle.stroke)
+          ..path(style: style, includes: const [Offset(13, 6)]),
+      );
+      final items = find.byType(NavigationDestination);
+      expect(items, findsNWidgets(4));
+      for (final item in items.evaluate()) {
+        expect(item.size!.height, greaterThanOrEqualTo(48));
+      }
+      await tester.tap(items.at(2));
+      await tester.pumpAndSettle();
+      expect(find.text('Halaman toko ini belum tersedia.'), findsOneWidget);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        orders ? 1 : 0,
+      );
+    });
+  }
 
   testWidgets('ready action does not change example order state', (
     tester,
