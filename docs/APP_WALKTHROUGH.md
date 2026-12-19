@@ -41,14 +41,26 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 | Preview | How to open it | What to try |
 | --- | --- | --- |
 | [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
-| [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. Only the first step is available. No offer is published. |
+| [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. The next button opens [Waktu & penyimpanan](screenshots/merchants/merchant-offer-timing.png) after valid details. No offer is published. |
+| [Time and storage](screenshots/merchants/merchant-offer-timing-validation.png) | On the merchant Editor, tap **Lanjut ke waktu & penyimpanan**. | Pickup must end strictly before the store’s example limit. Choose the suggestion explicitly, then scroll to the [sample instruction chips](screenshots/merchants/merchant-offer-timing-instructions.png) to preview optional note text. **Simpan draf** keeps both steps in this preview session. Bahan & alergen is not connected. |
 | [Food information](screenshots/products/food-unknown.png) | On a product, tap **Lihat informasi makanan**. | The menu shows a [separate example](screenshots/products/food-example.png), loading and offline states. The selected product has no verified allergen information. |
 | [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
 | [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
 
+
+
+
 ### Review a sample merchant draft
 
-**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The review has no timing, storage, ingredients, allergen confirmation, or publication action.
+**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The preview shows saved timing and storage only for matching offer details. Missing values remain unavailable. Editing, confirmation and publication controls on the review are disabled.
+
+### Simulate an empty Surplus list
+
+**How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi surplus kosong** from the preview options. **Tambah makanan** opens a blank Editor. A previously saved session draft stays available when you go back; only **Simpan draf** replaces it. Standard sample offers, stock, and orders do not change.
+
+### Simulate Surplus load failure
+
+**How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi gagal memuat** from the preview options menu. **Coba lagi** returns to **Aktif** after a local retry. Back cancels the retry and restores the previous tab. **Buka draf tersimpan** only opens a draft previously saved in this app session; simulated support does not contact anyone.
 
 ## Onboarding & recovery
 

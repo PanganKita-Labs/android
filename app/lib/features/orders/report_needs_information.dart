@@ -45,10 +45,10 @@ class _ExamplePhotoRequest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = _reportStrings(context);
-    const attention = PanganKitaColors.attentionText;
+    const attention = Color(0xFF83450E);
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: PanganKitaColors.urgencySurface,
+        color: Color(0xFFFFF0C9),
         borderRadius: BorderRadius.all(Radius.circular(PanganKitaRadii.card)),
       ),
       child: Padding(

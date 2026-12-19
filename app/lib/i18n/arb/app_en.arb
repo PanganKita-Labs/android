@@ -2740,6 +2740,328 @@
   "@foodPreviewAsk": {
     "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
   },
+  "foodDemoBakery": "Toko Roti Sore bakery",
+  "@foodDemoBakery": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoCity": "In Medan",
+  "@foodDemoCity": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergyHeading": "Contains allergens",
+  "@foodDemoAllergyHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoWheat": "Wheat",
+  "@foodDemoWheat": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoMilk": "Milk",
+  "@foodDemoMilk": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoEggs": "Eggs",
+  "@foodDemoEggs": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoIngredientsHeading": "Ingredients",
+  "@foodDemoIngredientsHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergensHeading": "Allergens",
+  "@foodDemoAllergensHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoLoadingHint": "Details will appear when loading finishes.",
+  "@foodDemoLoadingHint": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoHandling": "Special handling",
+  "@foodDemoHandling": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "merchantTimingTitle": "Timing & storage",
+  "@merchantTimingTitle": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStep": "Step 2 of 3 · Timing & storage",
+  "@merchantTimingStep": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNotice": "Store preview, not food-safety guidance. Save draft keeps the offer details and timing together for this session.",
+  "@merchantTimingNotice": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPrepared": "Preparation date and time",
+  "@merchantTimingPrepared": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedDate": "Preparation date",
+  "@merchantTimingPreparedDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedTime": "Preparation time",
+  "@merchantTimingPreparedTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimit": "Store use-by limit (example)",
+  "@merchantTimingLimit": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitDate": "Example limit date",
+  "@merchantTimingLimitDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitTime": "Example limit time",
+  "@merchantTimingLimitTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCondition": "The example limit refers to the selected storage condition.",
+  "@merchantTimingCondition": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickup": "Example pickup window · WIB",
+  "@merchantTimingPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSameDay": "Example pickup is on the preparation date.",
+  "@merchantTimingSameDay": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupStart": "Start",
+  "@merchantTimingPickupStart": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupEnd": "End",
+  "@merchantTimingPickupEnd": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorage": "Storage since preparation",
+  "@merchantTimingStorage": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorageSelect": "Choose an example condition",
+  "@merchantTimingStorageSelect": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingChilled": "Chilled (example)",
+  "@merchantTimingChilled": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingFrozen": "Frozen (example)",
+  "@merchantTimingFrozen": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingRoom": "Room temperature (example)",
+  "@merchantTimingRoom": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingUnknown": "Not known yet",
+  "@merchantTimingUnknown": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStoreNote": "Store notes (optional)",
+  "@merchantTimingStoreNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingAfterPickup": "Add your own instructions (optional)",
+  "@merchantTimingAfterPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCustomerNote": "Example notes for customers (optional)",
+  "@merchantTimingCustomerNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSaved": "Offer details and timing saved for this preview session.",
+  "@merchantTimingSaved": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNext": "Continue to ingredients & allergens",
+  "@merchantTimingNext": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNextUnavailable": "Ingredients and allergens are not available yet. The offer was not published.",
+  "@merchantTimingNextUnavailable": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingIncomplete": "Complete the example dates, times, and storage choice.",
+  "@merchantTimingIncomplete": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitError": "The example limit must be after preparation.",
+  "@merchantTimingLimitError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupError": "Pickup must end after it starts.",
+  "@merchantTimingPickupError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingBoundsError": "Example pickup cannot start before preparation and must end before the store’s example limit.",
+  "@merchantTimingBoundsError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingEndAfterLimit": "Pickup must end before the store’s example limit.",
+  "merchantTimingUseSuggestedEnd": "Use {time} WIB (suggested)",
+  "@merchantTimingEndAfterLimit": {
+    "description": "Inline error when pickup ends at or after the entered example limit."
+  },
+  "@merchantTimingUseSuggestedEnd": {
+    "description": "Applies an earlier example pickup end on explicit tap, not food guidance.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "20.00"
+      }
+    }
+  },
+  "merchantTimingExampleInstructions": "Sample text only · not food-safety guidance",
+  "merchantTimingExampleRefrigerate": "Refrigerate promptly",
+  "merchantTimingExampleConsume": "Consume promptly",
+  "@merchantTimingExampleInstructions": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
+  "@merchantTimingExampleRefrigerate": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
+  "@merchantTimingExampleConsume": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
+  "merchantFailureMenu": "Merchant preview options",
+  "@merchantFailureMenu": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureEntry": "Simulate loading failure",
+  "@merchantFailureEntry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureBack": "Back to sample offers",
+  "@merchantFailureBack": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTitle": "Couldn’t load offers",
+  "@merchantFailureTitle": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureDescription": "This is a simulated loading failure. Retry returns to the sample list without contacting a server.",
+  "@merchantFailureDescription": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetry": "Retry",
+  "@merchantFailureRetry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureOpenDraft": "Open saved drafts",
+  "@merchantFailureOpenDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoDraft": "No drafts are saved in this preview session.",
+  "@merchantFailureNoDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureSupport": "Contact us (demo)",
+  "@merchantFailureSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoSupport": "Merchant support is not connected in this simulation.",
+  "@merchantFailureNoSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabActive": "Active",
+  "@merchantFailureTabActive": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabDraft": "Drafts",
+  "@merchantFailureTabDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabClosed": "Closed",
+  "@merchantFailureTabClosed": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetrying": "Retrying the sample list. No server is contacted.",
+  "merchantFailureSavedDraft": "Open saved draft (1)",
+  "@merchantFailureRetrying": {
+    "description": "Local wait announcement while the retry simulation restores the example list."
+  },
+  "@merchantFailureSavedDraft": {
+    "description": "Opens the one offer draft explicitly saved in this app session."
+  },
+  "merchantEmptyMenu": "Merchant preview options",
+  "@merchantEmptyMenu": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyEntry": "Simulate empty surplus",
+  "@merchantEmptyEntry": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyBack": "Back to sample offers",
+  "@merchantEmptyBack": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTitle": "No active offers",
+  "@merchantEmptyTitle": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyNotice": "An empty Active tab example. The regular offer list is unchanged.",
+  "@merchantEmptyNotice": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyChecklist": "Three things to prepare for the example",
+  "@merchantEmptyChecklist": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyPhoto": "Sample photo and description",
+  "@merchantEmptyPhoto": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTiming": "Pickup time and consumption limit",
+  "@merchantEmptyTiming": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyPriceQuantity": "Sample surplus price and quantity",
+  "@merchantEmptyPriceQuantity": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyAdd": "Add food",
+  "@merchantEmptyAdd": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyResume": "Resume saved draft (1 draft)",
+  "@merchantEmptyResume": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyNoDraft": "No drafts are saved in this preview session.",
+  "@merchantEmptyNoDraft": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyReplacementNote": "Saving a new draft replaces the sample draft in this session.",
+  "@merchantEmptyReplacementNote": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabActive": "Active",
+  "@merchantEmptyTabActive": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabDraft": "Drafts",
+  "@merchantEmptyTabDraft": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabClosed": "Closed",
+  "@merchantEmptyTabClosed": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabSaved": "Drafts (1)",
+  "merchantEmptyEditorFresh": "New draft. Saving replaces your previous session draft.",
+  "merchantEmptyEditorMissingArtwork": "No sample illustration selected",
+  "@merchantEmptyTabSaved": {
+    "description": "Draft tab when there is one saved app-session draft."
+  },
+  "@merchantEmptyEditorFresh": {
+    "description": "Warns that explicit save replaces a saved app-session draft."
+  },
+  "@merchantEmptyEditorMissingArtwork": {
+    "description": "Accessible placeholder for an unselected sample illustration."
+  },
   "merchantReviewTitle": "Review offer",
   "@merchantReviewTitle": {
     "description": "Merchant offer review preview: Title."
@@ -2785,11 +3107,11 @@
   "@merchantReviewAllergens": {
     "description": "Merchant offer review preview: Allergens."
   },
-  "merchantReviewMissing": "Not connected in this preview.",
+  "merchantReviewMissing": "Unavailable",
   "@merchantReviewMissing": {
     "description": "Merchant offer review preview: Missing."
   },
-  "merchantReviewPreviewNote": "Timing, storage, ingredients, and allergens are not connected to this preview. This page does not save or publish the draft.",
+  "merchantReviewPreviewNote": "Preview only. Edit the draft in the editor. Publishing is unavailable.",
   "@merchantReviewPreviewNote": {
     "description": "Merchant offer review preview: PreviewNote."
   },
@@ -2804,5 +3126,7 @@
   "merchantReviewOpen": "Review sample draft",
   "@merchantReviewOpen": {
     "description": "Open a read-only preview of the current merchant Editor form."
-  }
+  },
+  "merchantReviewPublish": "Publish offer",
+  "merchantReviewChecked": "I checked the price, stock and food information."
 }

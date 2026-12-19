@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -10,7 +11,7 @@ const Color _muted = PanganKitaColors.textSecondaryCool;
 const Color _green = PanganKitaColors.brandPrimary;
 const double _gutter = PanganKitaSpacing.md;
 const double _compact = PanganKitaSpacing.sm;
-const _photoSize = 88.0;
+const _photoSize = 80.0;
 const _percentScale = 100;
 const _lineGap = 4.0;
 const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
@@ -119,6 +120,12 @@ class _ReviewBody extends StatelessWidget {
       _OfferDetails(offer: offer),
       const SizedBox(height: _compact),
       const _PreviewNote(),
+      Row(
+        children: [
+          const Checkbox(value: false, onChanged: null),
+          Expanded(child: Text(context.reviewStrings.merchantReviewChecked)),
+        ],
+      ),
     ],
   );
 }
@@ -167,7 +174,7 @@ class _OfferSummary extends StatelessWidget {
         : PreviewPhoto.croissant;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: _gutter,
+      spacing: _compact,
       children: [
         Semantics(
           image: true,
@@ -218,8 +225,8 @@ class _PriceSummary extends StatelessWidget {
         _percentScale ~/
         offer.originalPrice;
     return Wrap(
-      spacing: _compact,
-      runSpacing: _lineGap,
+      spacing: _lineGap,
+      runSpacing: _compact,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
@@ -228,7 +235,7 @@ class _PriceSummary extends StatelessWidget {
             strings.merchantOfferSurplusPrice,
             surplus,
           ].join(', '),
-          style: Theme.of(context).textTheme.titleLarge
+          style: Theme.of(context).textTheme.titleMedium
               ?.copyWith(color: _green),
         ),
         Text(
@@ -239,6 +246,7 @@ class _PriceSummary extends StatelessWidget {
           ].join(', '),
           style: const TextStyle(
             color: _muted,
+            fontSize: 12,
             decoration: TextDecoration.lineThrough,
           ),
         ),
@@ -260,13 +268,10 @@ class _ReviewSavingsBadge extends StatelessWidget {
       color: PanganKitaColors.savingsSurface,
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: _compact,
-        vertical: _lineGap,
-      ),
+      padding: const EdgeInsets.all(_lineGap),
       child: Text(
         context.reviewStrings.merchantOfferSavings(savings),
-        style: const TextStyle(color: _green),
+        style: const TextStyle(color: _green, fontSize: 12),
       ),
     ),
   );
@@ -277,19 +282,45 @@ class _OfferDetails extends StatelessWidget {
 
   final MerchantOfferReviewData offer;
 
-  @override
-  Widget build(BuildContext context) {
+  List<({String? value, IconData icon, String label})> _rows(
+    BuildContext context,
+  ) {
     final strings = context.reviewStrings;
-    final details = [
-      (icon: Icons.shopping_bag_outlined, label: strings.merchantReviewPickup),
+    final timing = offer.timing;
+    final format = MaterialLocalizations.of(context);
+    return [
       (
+        value: _pickup(format, timing),
+        icon: Icons.shopping_bag_outlined,
+        label: strings.merchantReviewPickup,
+      ),
+      (
+        value: _moment(format, timing?.preparedDay, timing?.preparedTime),
         icon: Icons.soup_kitchen_outlined,
         label: strings.merchantReviewPreparation,
       ),
-      (icon: Icons.schedule_outlined, label: strings.merchantReviewConsumeBy),
-      (icon: Icons.ac_unit_outlined, label: strings.merchantReviewStorage),
-      (icon: Icons.restaurant_outlined, label: strings.merchantReviewAllergens),
+      (
+        value: _moment(format, timing?.limitDay, timing?.limitTime),
+        icon: Icons.schedule_outlined,
+        label: strings.merchantReviewConsumeBy,
+      ),
+      (
+        value: _storage(strings, timing?.storage),
+        icon: Icons.ac_unit_outlined,
+        label: strings.merchantReviewStorage,
+      ),
+      (
+        value: null,
+        icon: Icons.restaurant_outlined,
+        label: strings.merchantReviewAllergens,
+      ),
     ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.reviewStrings;
+    final details = _rows(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -312,11 +343,12 @@ class _OfferDetails extends StatelessWidget {
           label: strings.merchantOfferContents,
           value: offer.contents,
         ),
-        for (final (:icon, :label) in details)
+        for (final (:icon, :label, :value) in details)
           _ReviewDetail(
             icon: icon,
             label: label,
-            value: strings.merchantReviewMissing,
+            value: value ?? strings.merchantReviewMissing,
+            editable: true,
           ),
       ],
     );
@@ -324,7 +356,13 @@ class _OfferDetails extends StatelessWidget {
 }
 
 class _ReviewDetail extends StatelessWidget {
-  const new({required this.icon, required this.label, required this.value});
+  const new({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.editable = false,
+  });
+  final bool editable;
 
   final IconData icon;
   final String label;
@@ -332,7 +370,7 @@ class _ReviewDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: _lineGap),
+    padding: const EdgeInsets.symmetric(vertical: 2),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _compact,
@@ -347,6 +385,11 @@ class _ReviewDetail extends StatelessWidget {
             ],
           ),
         ),
+        if (editable)
+          TextButton(
+            onPressed: null,
+            child: Text(context.reviewStrings.uiChange),
+          ),
       ],
     ),
   );
@@ -386,15 +429,57 @@ class _ReviewActions extends StatelessWidget {
       horizontal: _gutter,
       vertical: _compact,
     ),
-    child: SizedBox(
-      width: double.infinity,
-      child: FilledButton(
-        onPressed: () => Navigator.pop(context),
-        child: Text(
-          context.reviewStrings.merchantReviewBack,
-          textAlign: TextAlign.center,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton(
+          onPressed: null,
+          child: Text(
+            context.reviewStrings.merchantReviewPublish,
+            textAlign: TextAlign.center,
+          ),
         ),
-      ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(
+            context.reviewStrings.merchantReviewBack,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
     ),
   );
 }
+
+String _clock(MaterialLocalizations format, TimeOfDay time) =>
+    format.formatTimeOfDay(time, alwaysUse24HourFormat: true);
+String? _moment(
+  MaterialLocalizations format,
+  DateTime? date,
+  TimeOfDay? time,
+) => date == null || time == null
+    ? null
+    : '${format.formatShortDate(date)} · ${_clock(format, time)} WIB';
+String? _pickup(
+  MaterialLocalizations format,
+  MerchantOfferTimingDraft? timing,
+) {
+  final start = _moment(
+    format,
+    timing?.preparedDay,
+    timing?.pickupStart,
+  )?.replaceFirst(' WIB', '');
+  final end = timing?.pickupEnd;
+  if (start == null || end == null) return null;
+  return '$start – ${_clock(format, end)} WIB';
+}
+
+String? _storage(AppLocalizations labels, MerchantOfferStorageExample? value) =>
+    switch (value) {
+      MerchantOfferStorageExample.chilled => labels.merchantTimingChilled,
+      MerchantOfferStorageExample.frozen => labels.merchantTimingFrozen,
+      MerchantOfferStorageExample.room => labels.merchantTimingRoom,
+      MerchantOfferStorageExample.unknown => labels.merchantTimingUnknown,
+      null => null,
+    };

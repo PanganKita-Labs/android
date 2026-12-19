@@ -18,25 +18,28 @@ class _ReportSimulationFooter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (simulation != _ReportSimulation.attachmentFailed) ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _hint(labels),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: PanganKitaSpacing.xs),
+          _SimulationNotice(simulation),
+          const SizedBox(height: _gap),
         ],
         if (simulation == _ReportSimulation.sending)
           const _ReportSimulatedProgress()
         else
           FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(kMinInteractiveDimension),
+              padding: const EdgeInsets.symmetric(
+                horizontal: _gap,
+                vertical: 12,
+              ),
+              textStyle: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
             onPressed: onPrimary,
             child: Text(_action(labels), textAlign: TextAlign.center),
           ),
         if (simulation == _ReportSimulation.sendFailed ||
             simulation == _ReportSimulation.attachmentFailed) ...[
-          const SizedBox(height: PanganKitaSpacing.xs),
+          const SizedBox(height: _gap),
           OutlinedButton(
             onPressed: onDraft,
             child: Text(
@@ -49,18 +52,50 @@ class _ReportSimulationFooter extends StatelessWidget {
     );
   }
 
-  String _hint(AppLocalizations labels) => switch (simulation) {
-    _ReportSimulation.sending => labels.orderReportDemoProgressHint,
-    _ReportSimulation.sendFailed => labels.orderReportDemoRetryHint,
-    _ => labels.orderReportResolutionNote,
-  };
-
   String _action(AppLocalizations labels) => switch (simulation) {
     _ReportSimulation.none => labels.orderReportCheck,
     _ReportSimulation.sendFailed => labels.orderReportDemoRetrySend,
     _ReportSimulation.attachmentFailed =>
       labels.orderReportDemoSendWithoutPhoto,
     _ => labels.orderReportDemoStart,
+  };
+}
+
+class _SimulationNotice extends StatelessWidget {
+  const new(this.simulation);
+
+  final _ReportSimulation simulation;
+
+  static const _hintIconSize = 16.0;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Row(
+      children: [
+        Icon(
+          simulation == _ReportSimulation.sendFailed
+              ? Icons.wifi_off_outlined
+              : Icons.info_outline,
+          color: _muted,
+          size: _hintIconSize,
+        ),
+        const SizedBox(width: _gap),
+        Expanded(
+          child: Text(
+            _hint(_labels(context)),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: _muted),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  String _hint(AppLocalizations labels) => switch (simulation) {
+    _ReportSimulation.sending => labels.orderReportDemoProgressHint,
+    _ReportSimulation.sendFailed => labels.orderReportDemoRetryHint,
+    _ => labels.orderReportResolutionNote,
   };
 }
 

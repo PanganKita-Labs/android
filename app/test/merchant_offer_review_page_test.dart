@@ -6,6 +6,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
@@ -22,6 +23,7 @@ const MerchantOfferReviewData _example = (
   surplusPrice: 15000,
   packages: 3,
   alternatePhoto: false,
+  timing: null,
 );
 const MerchantOfferReviewData _invalidExample = (
   name: 'Wrong price',
@@ -31,12 +33,57 @@ const MerchantOfferReviewData _invalidExample = (
   surplusPrice: 15000,
   packages: 1,
   alternatePhoto: false,
+  timing: null,
 );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
+  testWidgets(
+    'read-only summary uses the entered schedule and never publishes',
+    (tester) async {
+      _viewport(tester, 390, 1);
+      final timing = MerchantOfferTimingDraft(
+        preparedDay: DateTime(2026, 12, 14),
+        preparedTime: const TimeOfDay(hour: 14, minute: 0),
+        limitDay: DateTime(2026, 12, 14),
+        limitTime: const TimeOfDay(hour: 21, minute: 0),
+        pickupStart: const TimeOfDay(hour: 18, minute: 0),
+        pickupEnd: const TimeOfDay(hour: 20, minute: 0),
+        storage: MerchantOfferStorageExample.chilled,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('id'),
+          theme: PanganKitaTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MerchantOfferReviewPage(
+            offer: (
+              name: 'Croissant isi krim',
+              category: 'Roti & kue',
+              contents: '1 croissant',
+              originalPrice: 30000,
+              surplusPrice: 15000,
+              packages: 3,
+              alternatePhoto: false,
+              timing: timing,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('WIB'), findsNWidgets(3));
+      final labels = lookupAppLocalizations(const Locale('id'));
+      expect(find.text(labels.merchantTimingChilled), findsOneWidget);
+      expect(find.text(labels.merchantReviewMissing), findsOneWidget);
+      expect(
+        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull,
+      );
+    },
+  );
   test('revalidates the shape and amounts without substituting a sample', () {
     expect(merchantOfferReviewData(_example), _example);
     expect(merchantOfferReviewData(_invalidExample), isNull);
@@ -83,8 +130,11 @@ void main() {
       expect(find.text(labels.merchantOfferSnacks), findsOneWidget);
       await _show(tester, find.text(labels.merchantReviewAllergens));
       expect(find.text(labels.merchantReviewMissing), findsWidgets);
-      expect(find.byType(CheckboxListTile), findsNothing);
-      expect(find.text('Terbitkan penawaran'), findsNothing);
+      await _show(tester, find.byType(Checkbox));
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).onChanged, isNull);
+      final publish = find.widgetWithText(FilledButton, 'Terbitkan penawaran');
+      expect(tester.widget<FilledButton>(publish).onPressed, isNull);
+      expect(find.text('Ubah'), findsNWidgets(5));
 
       await _tap(tester, find.text(_back));
       expect(find.byType(MerchantOfferEditorPage), findsOneWidget);
@@ -174,10 +224,7 @@ void main() {
         final note = find.text(labels.merchantReviewPreviewNote);
         await _show(tester, note);
         expect(note.hitTestable(), findsOneWidget);
-        final back = find.widgetWithText(
-          FilledButton,
-          labels.merchantReviewBack,
-        );
+        final back = find.widgetWithText(TextButton, labels.merchantReviewBack);
         expect(back.hitTestable(), findsOneWidget);
         expect(tester.getSize(back).height, greaterThanOrEqualTo(48));
         expect(tester.takeException(), isNull);
