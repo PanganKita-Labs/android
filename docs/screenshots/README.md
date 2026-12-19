@@ -1,12 +1,12 @@
 # PanganKita screenshot catalog
 
-**62 unique captures** grouped by user-facing flow.
+**64 unique captures** grouped by user-facing flow.
 
-The original 37 emulator images are 1080 × 2338 pixels. The 25 additional
+The original 37 emulator images are 1080 × 2338 pixels. The 27 additional
 merchant, food information and report captures use Flutter widget tests with
 the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
-text scaling. It then expands the height to show the entire page in one image.
+text scaling. Some captures use an expanded height to show the entire page. Others show a scrolled viewport.
 On a phone, scroll to reach the lower controls.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
@@ -25,7 +25,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (14)
+- [Merchants and stores](#merchants-and-stores) (16)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)
@@ -65,6 +65,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [nearby-map-preview.png](merchants/nearby-map-preview.png)
 - [directions-preview.png](merchants/directions-preview.png)
 - [store-detail-preview.png](merchants/store-detail-preview.png)
+- [surplus-load-failure-large-text.png](merchants/surplus-load-failure-large-text.png)
+- [surplus-load-failure-widget-render.png](merchants/surplus-load-failure-widget-render.png)
 - [store-tab-tentang.png](merchants/store-tab-tentang.png)
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
 - [surplus-id.png](merchants/surplus-id.png)

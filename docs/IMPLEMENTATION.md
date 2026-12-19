@@ -192,6 +192,9 @@ This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
+
+- The Surplus overflow offers an explicit **Simulasi gagal memuat** preview. Retry briefly runs a cancellable local simulation; back or leaving this area cancels it. It never checks connectivity, loads orders or stock, or contacts support. A saved-draft action reopens the app-owned Editor draft only if one was saved during the session; otherwise it says no draft is saved.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot
