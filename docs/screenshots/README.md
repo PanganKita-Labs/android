@@ -1,8 +1,8 @@
 # PanganKita screenshot catalog
 
-**58 unique captures** grouped by user-facing flow.
+**62 unique captures** grouped by user-facing flow.
 
-The original 37 emulator images are 1080 × 2338 pixels. The 21 additional
+The original 37 emulator images are 1080 × 2338 pixels. The 25 additional
 merchant, food information and report captures use Flutter widget tests with
 the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
@@ -25,7 +25,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (10)
+- [Merchants and stores](#merchants-and-stores) (14)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)
@@ -73,6 +73,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 - [merchant-offer-timing.png](merchants/merchant-offer-timing.png)
 - [merchant-offer-timing-validation.png](merchants/merchant-offer-timing-validation.png)
+- [merchant-offer-timing-instructions.png](merchants/merchant-offer-timing-instructions.png) (390 × 844, scrolled to the sample instruction chips)
 - [merchant-offer-timing-large-text.png](merchants/merchant-offer-timing-large-text.png)
 
 ### Cart, checkout and payment previews
