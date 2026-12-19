@@ -10,7 +10,10 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
+part 'surplus_load_failure_preview.dart';
 part 'surplus_empty_preview.dart';
+
+enum _Preview { failure, empty }
 
 const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
@@ -42,7 +45,7 @@ class _SurplusPageState extends State<SurplusPage> {
   static const _closedTab = 2;
 
   int _tab = 0;
-  bool _showEmpty = false;
+  _Preview? _preview;
 
   void _storeUnavailable() => DemoNotice.show(
     context,
@@ -55,58 +58,72 @@ class _SurplusPageState extends State<SurplusPage> {
     arguments: widget.offerDraft,
   ).ignore();
 
+  bool _openSavedDraft() {
+    if (widget.offerDraft.value == null) return false;
+    _openOfferEditor();
+    return true;
+  }
+
+  void _openPreview(_Preview value) => setState(() => _preview = value);
+
   void _openFreshOffer() => Navigator.pushNamed<void>(
     context,
     AppRoutes.merchantOfferEditorPreview,
     arguments: (owner: widget.offerDraft, startFresh: true),
   ).ignore();
 
-  void _openEmpty() => setState(() => _showEmpty = true);
+  void _closePreview() => setState(() => _preview = null);
 
-  void _closeEmpty() => setState(() => _showEmpty = false);
-
-  void _openClosedTab() => setState(() {
-    _tab = _closedTab;
-    _showEmpty = false;
+  void _restoreTab(int tab) => setState(() {
+    _tab = tab;
+    _preview = null;
   });
 
   void _handleBack() {
-    if (_showEmpty) {
-      _closeEmpty();
+    if (_preview != null) {
+      _closePreview();
     } else {
       Navigator.pop(context);
     }
   }
 
   void _handlePop(bool didPop, void _) {
-    if (!didPop && _showEmpty) _closeEmpty();
+    if (!didPop && _preview != null) _closePreview();
   }
 
   @override
   Widget build(BuildContext context) => PopScope<void>(
-    canPop: !_showEmpty,
+    canPop: _preview == null,
     onPopInvokedWithResult: _handlePop,
     child: Scaffold(
       appBar: _SurplusHeader(
-        empty: _showEmpty,
+        simulating: _preview != null,
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
         onBack: _handleBack,
         onStore: _storeUnavailable,
-        onEmpty: _openEmpty,
+        onPreview: _openPreview,
       ),
       body: SafeArea(
-        child: _showEmpty
-            ? _SurplusEmptyPreview(
-                drafts: widget.offerDraft,
-                onAdd: _openFreshOffer,
-                onResume: _openOfferEditor,
-                onClosed: _openClosedTab,
-              )
-            : _SurplusNormalPanel(
-                selected: _tab,
-                onSelected: (value) => setState(() => _tab = value),
-                onCreate: _openOfferEditor,
-              ),
+        child: switch (_preview) {
+          _Preview.empty => _SurplusEmptyPreview(
+            drafts: widget.offerDraft,
+            onAdd: _openFreshOffer,
+            onResume: _openOfferEditor,
+            onClosed: () => _restoreTab(_closedTab),
+          ),
+          _Preview.failure => _SurplusLoadFailurePreview(
+            onRetryFinished: () => _restoreTab(0),
+            onClosed: () => _restoreTab(_closedTab),
+            onDraft: _openSavedDraft,
+            hasDraft: widget.offerDraft.value != null,
+          ),
+          null => _SurplusNormalPanel(
+            drafts: widget.offerDraft,
+            selected: _tab,
+            onSelected: (value) => setState(() => _tab = value),
+            onCreate: _openOfferEditor,
+          ),
+        },
       ),
       bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
     ),
@@ -115,18 +132,18 @@ class _SurplusPageState extends State<SurplusPage> {
 
 class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
   const new({
-    required this.empty,
+    required this.simulating,
     required this.toolbarHeight,
     required this.onBack,
     required this.onStore,
-    required this.onEmpty,
+    required this.onPreview,
   });
 
-  final bool empty;
+  final bool simulating;
   final double toolbarHeight;
   final VoidCallback onBack;
   final VoidCallback onStore;
-  final VoidCallback onEmpty;
+  final ValueChanged<_Preview> onPreview;
 
   @override
   Size get preferredSize => Size.fromHeight(toolbarHeight);
@@ -134,20 +151,20 @@ class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) => AppBar(
     leading: IconButton(
-      tooltip: empty
-          ? _labels(context).merchantEmptyBack
+      tooltip: simulating
+          ? _labels(context).merchantFailureBack
           : translateDisplayText(context, 'Kembali ke Home pembeli'),
       onPressed: onBack,
       icon: const Icon(Icons.arrow_back),
     ),
     actions: [
-      if (!empty) ...[
+      if (!simulating) ...[
         IconButton(
           tooltip: translateDisplayText(context, 'Toko contoh'),
           onPressed: onStore,
           icon: const Icon(Icons.storefront_outlined),
         ),
-        _SurplusEmptyMenu(onOpen: onEmpty),
+        _SurplusPreviewMenu(onOpen: onPreview),
       ],
     ],
     toolbarHeight: toolbarHeight,
@@ -167,32 +184,62 @@ class _SurplusNormalPanel extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     required this.onCreate,
+    required this.drafts,
   });
 
   final int selected;
   final ValueChanged<int> onSelected;
   final VoidCallback onCreate;
+  final ValueNotifier<MerchantOfferDraft?> drafts;
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
       Expanded(
-        child: _SurplusOverview(selected: selected, onSelected: onSelected),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
-        child: FilledButton.icon(
-          onPressed: onCreate,
-          icon: const Icon(Icons.add),
-          label: const I18nText('Tambah makanan'),
+        child: _SurplusOverview(
+          selected: selected,
+          onSelected: onSelected,
+          drafts: drafts,
+          onResume: onCreate,
         ),
       ),
+      _AddOfferButton(onPressed: onCreate),
     ],
   );
 }
 
+class _AddOfferButton extends StatelessWidget {
+  const new({required this.onPressed});
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+    child: FilledButton.icon(
+      style: FilledButton.styleFrom(
+        textStyle: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(fontWeight: FontWeight.w700),
+        padding: const EdgeInsets.symmetric(
+          horizontal: PanganKitaSpacing.sm,
+          vertical: 12,
+        ),
+      ),
+      onPressed: onPressed,
+      icon: const Icon(Icons.add),
+      label: const I18nText('Tambah makanan', textAlign: TextAlign.center),
+    ),
+  );
+}
+
 class _SurplusOverview extends StatelessWidget {
-  const new({required this.selected, required this.onSelected});
+  const new({
+    required this.selected,
+    required this.onSelected,
+    required this.drafts,
+    required this.onResume,
+  });
+  final ValueNotifier<MerchantOfferDraft?> drafts;
+  final VoidCallback onResume;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -231,19 +278,15 @@ class _SurplusOverview extends StatelessWidget {
       const SizedBox(height: PanganKitaSpacing.lg),
       if (selected == 0)
         const _ActiveListings()
+      else if (selected == 1)
+        ValueListenableBuilder(
+          valueListenable: drafts,
+          builder: (context, draft, _) => draft == null
+              ? _TabMessage(_labels(context).merchantSurplusDraftEmpty)
+              : _ResumeDraft(onResume: onResume),
+        )
       else
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 34),
-          child: Center(
-            child: Text(
-              selected == 1
-                  ? _labels(context).merchantSurplusDraftEmpty
-                  : _labels(context).merchantSurplusClosedEmpty,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _muted),
-            ),
-          ),
-        ),
+        _TabMessage(_labels(context).merchantSurplusClosedEmpty),
     ],
   );
 }
@@ -286,7 +329,7 @@ class _ActiveListings extends StatelessWidget {
         const Divider(height: 28, color: PanganKitaColors.borderNeutral),
         const Row(
           children: [
-            Icon(Icons.inventory_2_outlined, color: _muted),
+            Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
             SizedBox(width: 10),
             Expanded(
               child: I18nText(
@@ -314,11 +357,11 @@ class _OrderAlert extends StatelessWidget {
       onTap: onTap,
       borderRadius: _cardRadius,
       child: const Padding(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         child: Row(
           children: [
             Icon(Icons.shopping_bag_outlined, color: Color(0xFF884316)),
-            SizedBox(width: 12),
+            SizedBox(width: 8),
             Expanded(child: _OrderAlertMessage()),
             I18nText(
               'Lihat',
@@ -327,6 +370,7 @@ class _OrderAlert extends StatelessWidget {
                 color: Color(0xFF884316),
               ),
             ),
+            SizedBox(width: 4),
             Icon(Icons.arrow_forward, size: 18, color: Color(0xFF884316)),
           ],
         ),
@@ -348,6 +392,7 @@ class _OrderAlertMessage extends StatelessWidget {
         Text(
           labels.merchantOrdersQueueAlert(queue.length),
           style: const TextStyle(
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: Color(0xFF884316),
           ),
@@ -376,7 +421,7 @@ class _ExpiryNotice extends StatelessWidget {
     ),
     child: const Row(
       children: [
-        Icon(Icons.inventory_2_outlined, color: _muted),
+        Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
         SizedBox(width: 10),
         Expanded(
           child: I18nText(
@@ -534,35 +579,59 @@ class _SurplusItemDetails extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 3),
-      Wrap(
-        spacing: _priceGap,
-        runSpacing: PanganKitaSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      _SurplusPrices(price: price, oldPrice: oldPrice),
+      const SizedBox(height: PanganKitaSpacing.xs),
+      Text(count, style: const TextStyle(color: _ink, fontSize: 13)),
+      const SizedBox(height: PanganKitaSpacing.xs),
+      const Row(
         children: [
-          Text(
-            price,
-            style: const TextStyle(
-              fontFamily: PanganKitaTheme.emphasisFontFamily,
-              fontWeight: FontWeight.w700,
-              color: _green,
+          Icon(Icons.schedule, size: 15, color: _muted),
+          SizedBox(width: PanganKitaSpacing.xs),
+          Flexible(
+            child: I18nText(
+              'Ambil 18.00–20.00 WIB',
+              style: TextStyle(
+                color: _muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
-          Text(
-            oldPrice,
-            style: const TextStyle(
-              decoration: TextDecoration.lineThrough,
-              color: _muted,
-              fontSize: 11,
-            ),
-          ),
-          const _SurplusSavingsBadge(),
         ],
       ),
-      Text(count, style: const TextStyle(color: _ink, fontSize: 12)),
-      const I18nText(
-        'Ambil 18.00–20.00 WIB',
-        style: TextStyle(color: _muted, fontSize: 12),
+    ],
+  );
+}
+
+class _SurplusPrices extends StatelessWidget {
+  const new({required this.price, required this.oldPrice});
+
+  final String price;
+  final String oldPrice;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: _priceGap,
+    runSpacing: PanganKitaSpacing.xs,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(
+        price,
+        style: const TextStyle(
+          fontFamily: PanganKitaTheme.emphasisFontFamily,
+          fontWeight: FontWeight.w700,
+          color: _green,
+        ),
       ),
+      Text(
+        oldPrice,
+        style: const TextStyle(
+          decoration: TextDecoration.lineThrough,
+          color: _muted,
+          fontSize: 11,
+        ),
+      ),
+      const _SurplusSavingsBadge(),
     ],
   );
 }
@@ -589,4 +658,41 @@ class _SurplusSavingsBadge extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _TabMessage extends StatelessWidget {
+  const new(this.label);
+  final String label;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 34),
+    child: Text(
+      label,
+      textAlign: TextAlign.center,
+      style: const TextStyle(color: _muted),
+    ),
+  );
+}
+
+class _SurplusPreviewMenu extends StatelessWidget {
+  const new({required this.onOpen});
+  final ValueChanged<_Preview> onOpen;
+  @override
+  Widget build(BuildContext context) {
+    final copy = _labels(context);
+    return PopupMenuButton<_Preview>(
+      tooltip: copy.merchantFailureMenu,
+      onSelected: onOpen,
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _Preview.failure,
+          child: Text(copy.merchantFailureEntry),
+        ),
+        PopupMenuItem(
+          value: _Preview.empty,
+          child: Text(copy.merchantEmptyEntry),
+        ),
+      ],
+    );
+  }
 }

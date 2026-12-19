@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -64,6 +65,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
   final _original = TextEditingController();
   final _surplus = TextEditingController();
   final _contents = TextEditingController();
+  var _hasSaved = false;
+  bool get _startingFresh => widget.startFresh && !_hasSaved;
   var _initialized = false;
   int? _category = 0;
   int _packages = _samplePackages;
@@ -81,7 +84,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       _alternatePhoto = null;
       return;
     }
-    final draft = widget.draft?.value;
+    final draft = widget.draft?.value?.details;
     if (draft == null) {
       final strings = context.editorStrings;
       _name.text = strings.merchantOfferCroissant;
@@ -97,7 +100,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     _category = draft.category;
     _packages = draft.packages;
     _alternatePhoto = draft.alternatePhoto;
-    _savedAt = draft.savedAt;
+    _savedAt = widget.draft?.value?.savedAt;
   }
 
   @override
@@ -128,6 +131,16 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     return null;
   }
 
+  MerchantOfferDetails get _details => (
+    name: _name.text,
+    category: _category,
+    originalPrice: _original.text,
+    surplusPrice: _surplus.text,
+    packages: _packages,
+    contents: _contents.text,
+    alternatePhoto: _alternatePhoto,
+  );
+
   void _saveDraft() {
     FocusScope.of(context).unfocus();
     final draft = widget.draft;
@@ -140,26 +153,21 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     }
     final savedAt = DateTime.now();
     draft.value = (
-      name: _name.text,
-      category: _category,
-      originalPrice: _original.text,
-      surplusPrice: _surplus.text,
-      packages: _packages,
-      contents: _contents.text,
-      alternatePhoto: _alternatePhoto,
+      details: _details,
+      timing: _startingFresh ? null : draft.value?.timing,
       savedAt: savedAt,
     );
-    setState(() => _savedAt = savedAt);
+    setState(() {
+      _savedAt = savedAt;
+      _hasSaved = true;
+    });
   }
 
   Future<void> _continue() async {
     FocusScope.of(context).unfocus();
     final invalid = _form.currentState?.validateGranularly() ?? {};
     if (invalid.isEmpty) {
-      DemoNotice.show(
-        context,
-        context.editorStrings.merchantOfferNextUnavailable,
-      );
+      await _openTiming();
       return;
     }
     await WidgetsBinding.instance.endOfFrame;
@@ -168,6 +176,29 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       invalid.first.context,
       alignment: _invalidFieldAlignment,
     );
+  }
+
+  Future<void> _openTiming() async {
+    final owner = widget.draft;
+    if (owner == null) {
+      DemoNotice.show(
+        context,
+        context.editorStrings.merchantOfferNextUnavailable,
+      );
+      return;
+    }
+    final previous = owner.value;
+    final args = (owner: owner, details: _details, startFresh: _startingFresh);
+    await Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferTimingPreview,
+      arguments: args,
+    );
+    if (!mounted || identical(owner.value, previous)) return;
+    setState(() {
+      _savedAt = owner.value?.savedAt;
+      _hasSaved = true;
+    });
   }
 
   Future<void> _changePhoto() async {
@@ -205,7 +236,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       onChanged: _formChanged,
       sections: [
         const _EditorProgress(),
-        if (widget.startFresh) const _FreshOfferNote(),
+        if (_startingFresh) const _FreshOfferNote(),
         _EditorPhoto(
           alternate: _alternatePhoto,
           onChange: () => _changePhoto().ignore(),
@@ -351,11 +382,14 @@ class _EditorHeader extends StatelessWidget {
             ),
           ),
           Flexible(
-            child: TextButton(
-              onPressed: onSave,
-              child: Text(
-                strings.merchantOfferSaveDraft,
-                textAlign: TextAlign.center,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: onSave,
+                child: Text(
+                  strings.merchantOfferSaveDraft,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
@@ -444,13 +478,14 @@ class _EditorPhoto extends StatelessWidget {
                   minimumSize: const Size(0, _controlSize),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                icon: const Icon(Icons.image_outlined),
+                icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(strings.merchantOfferChangePhoto),
               ),
               const SizedBox(height: 4),
               Text(
                 strings.merchantOfferPhotoHelp,
-                style: const TextStyle(color: _muted),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: _muted),
               ),
             ],
           ),
@@ -766,7 +801,7 @@ class _EditorFooter extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: _footerGap,
         children: [
-          const Divider(height: 1),
+          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           if (saved == null)
             Text(
               canSave
@@ -776,24 +811,11 @@ class _EditorFooter extends StatelessWidget {
               textAlign: TextAlign.center,
             )
           else
-            Semantics(
-              liveRegion: true,
-              child: Row(
-                spacing: _smallGap,
-                children: [
-                  const Icon(Icons.check, color: _green),
-                  Expanded(
-                    child: Text(
-                      strings.merchantOfferSaved(
-                        TimeOfDay.fromDateTime(saved).format(context),
-                      ),
-                      style: const TextStyle(color: _green),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _SavedNotice(saved),
           FilledButton(
+            style: FilledButton.styleFrom(
+              textStyle: Theme.of(context).textTheme.titleMedium,
+            ),
             onPressed: onNext,
             child: Text(strings.merchantOfferNext, textAlign: TextAlign.center),
           ),
@@ -801,4 +823,29 @@ class _EditorFooter extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SavedNotice extends StatelessWidget {
+  const new(this.saved);
+
+  final DateTime saved;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Row(
+      spacing: _smallGap,
+      children: [
+        const Icon(Icons.check, color: _green),
+        Expanded(
+          child: Text(
+            context.editorStrings.merchantOfferSaved(
+              TimeOfDay.fromDateTime(saved).format(context),
+            ),
+            style: const TextStyle(color: _green),
+          ),
+        ),
+      ],
+    ),
+  );
 }

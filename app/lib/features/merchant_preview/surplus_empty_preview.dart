@@ -105,9 +105,6 @@ class _EmptyPreviewTabs extends StatelessWidget {
 class _EmptyPreviewHeading extends StatelessWidget {
   const new();
 
-  static const _trayRadius = 43.0;
-  static const _traySize = 47.0;
-
   @override
   Widget build(BuildContext context) {
     final copy = _labels(context);
@@ -115,13 +112,7 @@ class _EmptyPreviewHeading extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Center(
-          child: CircleAvatar(
-            radius: _trayRadius,
-            backgroundColor: PanganKitaColors.informationSurface,
-            child: Icon(Icons.inbox_outlined, color: _green, size: _traySize),
-          ),
-        ),
+        const Center(child: _EmptyTray()),
         const SizedBox(height: _emptyGutter),
         Semantics(
           header: true,
@@ -206,10 +197,7 @@ class _EmptyPreviewActions extends StatelessWidget {
           label: Text(copy.merchantEmptyAdd, textAlign: TextAlign.center),
         ),
         if (resume != null) ...[
-          OutlinedButton(
-            onPressed: resume,
-            child: Text(copy.merchantEmptyResume, textAlign: TextAlign.center),
-          ),
+          _ResumeDraft(onResume: resume),
           Text(
             copy.merchantEmptyReplacementNote,
             textAlign: TextAlign.center,
@@ -226,25 +214,96 @@ class _EmptyPreviewActions extends StatelessWidget {
   }
 }
 
-enum _EmptyPreviewOption { empty }
+class _ResumeDraft extends StatelessWidget {
+  const new({required this.onResume});
+  final VoidCallback onResume;
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onResume,
+    child: Row(
+      spacing: _emptyGap,
+      children: [
+        const Icon(Icons.description_outlined),
+        Expanded(
+          child: Text(
+            _labels(context).merchantEmptyResume,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const Icon(Icons.arrow_forward),
+      ],
+    ),
+  );
+}
 
-class _SurplusEmptyMenu extends StatelessWidget {
-  const new({required this.onOpen});
+class _EmptyTray extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) => const CustomPaint(
+    key: ValueKey('empty-offer-tray'),
+    size: Size(148, 88),
+    painter: _TrayPainter(),
+  );
+}
 
-  final VoidCallback onOpen;
+class _TrayPainter extends CustomPainter {
+  const new();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final edge = Paint()
+      ..color = const Color(0xFF756E60)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint();
+    canvas.drawOval(
+      const Rect.fromLTWH(5, 53, 138, 28),
+      fill..color = const Color(0xFFE6F0E6),
+    );
+    final tray = Path()
+      ..addPolygon(const [
+        Offset(29, 25),
+        Offset(119, 25),
+        Offset(142, 54),
+        Offset(137, 64),
+        Offset(11, 64),
+        Offset(6, 54),
+      ], true);
+    canvas
+      ..drawPath(tray, fill..color = const Color(0xFFDFD5C6))
+      ..drawPath(tray, edge);
+    final inside = Path()
+      ..addPolygon(const [
+        Offset(32, 30),
+        Offset(116, 30),
+        Offset(135, 54),
+        Offset(13, 54),
+      ], true);
+    canvas
+      ..drawPath(inside, fill..color = const Color(0xFFF8F1E7))
+      ..drawPath(inside, edge..strokeWidth = 1);
+    for (final dot in const [
+      Offset(47, 38),
+      Offset(76, 45),
+      Offset(102, 41),
+      Offset(54, 43),
+    ]) {
+      canvas.drawCircle(dot, 2, fill..color = const Color(0xFFBC935B));
+    }
+    _drawAccents(canvas, edge);
+  }
+
+  void _drawAccents(Canvas canvas, Paint edge) {
+    edge
+      ..color = _green
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = PanganKitaSpacing.xs;
+    canvas
+      ..drawLine(const Offset(109, 13), const Offset(108, 5), edge)
+      ..drawLine(const Offset(116, 14), const Offset(120, 7), edge)
+      ..drawLine(const Offset(122, 18), const Offset(129, 15), edge);
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final copy = _labels(context);
-    return PopupMenuButton<_EmptyPreviewOption>(
-      tooltip: copy.merchantEmptyMenu,
-      onSelected: (_) => onOpen(),
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: _EmptyPreviewOption.empty,
-          child: Text(copy.merchantEmptyEntry),
-        ),
-      ],
-    );
-  }
+  bool shouldRepaint(_TrayPainter oldDelegate) => false;
 }

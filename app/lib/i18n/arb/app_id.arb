@@ -2581,6 +2581,207 @@
   "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
   "foodPreviewContact": "Kontak silang belum diinformasikan.",
   "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "foodDemoBakery": "Toko Roti Sore",
+  "foodDemoCity": "Medan",
+  "foodDemoAllergyHeading": "Mengandung alergen",
+  "foodDemoWheat": "Gandum",
+  "foodDemoMilk": "Susu",
+  "foodDemoEggs": "Telur",
+  "foodDemoIngredientsHeading": "Bahan",
+  "foodDemoAllergensHeading": "Alergen",
+  "foodDemoLoadingHint": "Informasi akan tampil setelah data diterima.",
+  "foodDemoHandling": "Penanganan khusus",
+  "merchantTimingTitle": "Waktu & penyimpanan",
+  "@merchantTimingTitle": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStep": "Langkah 2 dari 3 · Waktu & penyimpanan",
+  "@merchantTimingStep": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNotice": "Pratinjau toko, bukan panduan keamanan pangan. Simpan draf menyimpan detail penawaran dan waktu untuk sesi ini.",
+  "@merchantTimingNotice": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPrepared": "Dibuat / dimasak pada",
+  "@merchantTimingPrepared": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedDate": "Tanggal dibuat",
+  "@merchantTimingPreparedDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedTime": "Jam dibuat",
+  "@merchantTimingPreparedTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimit": "Batas konsumsi dari toko (contoh)",
+  "@merchantTimingLimit": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitDate": "Tanggal batas contoh",
+  "@merchantTimingLimitDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitTime": "Jam batas contoh",
+  "@merchantTimingLimitTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCondition": "Batas contoh mengikuti kondisi penyimpanan yang diisi.",
+  "@merchantTimingCondition": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickup": "Jadwal pengambilan contoh · WIB",
+  "@merchantTimingPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSameDay": "Pengambilan contoh pada tanggal dibuat.",
+  "@merchantTimingSameDay": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupStart": "Mulai",
+  "@merchantTimingPickupStart": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupEnd": "Selesai",
+  "@merchantTimingPickupEnd": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorage": "Penyimpanan sejak dibuat",
+  "@merchantTimingStorage": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorageSelect": "Pilih kondisi contoh",
+  "@merchantTimingStorageSelect": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingChilled": "Dingin (contoh)",
+  "@merchantTimingChilled": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingFrozen": "Beku (contoh)",
+  "@merchantTimingFrozen": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingRoom": "Suhu ruang (contoh)",
+  "@merchantTimingRoom": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingUnknown": "Belum diketahui",
+  "@merchantTimingUnknown": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStoreNote": "Petunjuk toko (opsional)",
+  "@merchantTimingStoreNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingAfterPickup": "Tambah petunjuk sendiri (opsional)",
+  "@merchantTimingAfterPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCustomerNote": "Catatan contoh untuk pelanggan (opsional)",
+  "@merchantTimingCustomerNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSaved": "Detail dan waktu draf tersimpan untuk sesi pratinjau ini.",
+  "@merchantTimingSaved": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNext": "Lanjut ke bahan & alergen",
+  "@merchantTimingNext": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNextUnavailable": "Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.",
+  "@merchantTimingNextUnavailable": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingIncomplete": "Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.",
+  "@merchantTimingIncomplete": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitError": "Batas contoh harus setelah waktu dibuat.",
+  "@merchantTimingLimitError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupError": "Jam selesai harus setelah jam mulai pengambilan.",
+  "@merchantTimingPickupError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingBoundsError": "Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.",
+  "@merchantTimingBoundsError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingEndAfterLimit": "Pengambilan harus selesai sebelum batas contoh dari toko.",
+  "merchantTimingUseSuggestedEnd": "Gunakan {time} WIB (saran)",
+  "@merchantTimingEndAfterLimit": {
+    "description": "Inline error when pickup end exceeds the seller-entered example limit."
+  },
+  "@merchantTimingUseSuggestedEnd": {
+    "description": "Applies an earlier example pickup end on explicit tap, not food guidance.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "20.00"
+      }
+    }
+  },
+  "merchantTimingExampleInstructions": "Contoh teks petunjuk, bukan panduan keamanan pangan",
+  "merchantTimingExampleRefrigerate": "Segera simpan di kulkas",
+  "merchantTimingExampleConsume": "Konsumsi segera",
+  "merchantFailureMenu": "Opsi pratinjau toko",
+  "@merchantFailureMenu": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureEntry": "Simulasi gagal memuat",
+  "@merchantFailureEntry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureBack": "Kembali ke daftar contoh",
+  "@merchantFailureBack": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTitle": "Gagal memuat penawaran",
+  "@merchantFailureTitle": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureDescription": "Ini simulasi gagal memuat. Coba lagi untuk kembali ke daftar contoh tanpa menghubungi server.",
+  "@merchantFailureDescription": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetry": "Coba lagi",
+  "@merchantFailureRetry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureOpenDraft": "Buka draf tersimpan",
+  "@merchantFailureOpenDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoDraft": "Tidak ada draf yang tersimpan dalam sesi pratinjau ini.",
+  "@merchantFailureNoDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureSupport": "Hubungi kami (demo)",
+  "@merchantFailureSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoSupport": "Kontak bantuan toko tidak tersambung dalam simulasi ini.",
+  "@merchantFailureNoSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabActive": "Aktif",
+  "@merchantFailureTabActive": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabDraft": "Draf",
+  "@merchantFailureTabDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabClosed": "Ditutup",
+  "@merchantFailureTabClosed": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetrying": "Mencoba lagi daftar contoh. Tidak menghubungi server.",
+  "merchantFailureSavedDraft": "Buka draf tersimpan (1)",
   "merchantEmptyMenu": "Opsi pratinjau toko",
   "@merchantEmptyMenu": {
     "description": "Merchant preview copy for the intentional empty Active state."
@@ -2609,7 +2810,7 @@
   "@merchantEmptyPhoto": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyTiming": "Jadwal pengambilan belum terhubung di pratinjau ini.",
+  "merchantEmptyTiming": "Waktu pengambilan dan batas konsumsi",
   "@merchantEmptyTiming": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -2646,6 +2847,6 @@
     "description": "Merchant preview copy for the intentional empty Active state."
   },
   "merchantEmptyTabSaved": "Draf (1)",
-  "merchantEmptyEditorFresh": "Draf baru kosong. Draf sesi yang lama hanya diganti jika Anda menekan Simpan draf.",
+  "merchantEmptyEditorFresh": "Draf baru. Simpan draf untuk mengganti draf sesi sebelumnya.",
   "merchantEmptyEditorMissingArtwork": "Belum memilih ilustrasi contoh"
 }

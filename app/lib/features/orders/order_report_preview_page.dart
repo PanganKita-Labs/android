@@ -16,6 +16,9 @@ const _minDetailsLength = 10;
 const _detailsMinLines = 2;
 const _sampleOrderQuantity = 1;
 const _sampleProductSize = 48.0;
+const _choiceLabelSize = 14.0;
+const Color _ink = PanganKitaColors.inkDeep;
+const Color _muted = PanganKitaColors.textSecondaryCool;
 const _reportSimulationDelay = Duration(seconds: 3);
 const _detailsMaxLines = 5;
 const _detailsHelperMaxLines = 3;
@@ -218,13 +221,14 @@ class _ReportFields extends StatelessWidget {
         else
           const SizedBox.shrink(),
         _SampleOrder(food: food),
-        const SizedBox(height: PanganKitaSpacing.xs),
+        const SizedBox(height: _gap),
         if (editing) ...[
           Text(
             simulation == _ReportSimulation.none
                 ? labels.orderReportOffline
                 : labels.orderReportDemoOffline,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: _muted),
           ),
           const SizedBox(height: PanganKitaSpacing.xs),
         ],
@@ -310,10 +314,14 @@ class _ReportHeader extends StatelessWidget {
                 child: Text(
                   title,
                   style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(color: PanganKitaColors.inkDeep),
+                      ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
                 ),
               ),
-              Text(contextLabel, style: Theme.of(context).textTheme.bodySmall),
+              Text(
+                contextLabel,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: _muted),
+              ),
             ],
           ),
         ),
@@ -346,9 +354,10 @@ class _SampleOrder extends StatelessWidget {
               children: [
                 Text(
                   _sampleTitle(context),
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(color: _ink),
                 ),
-                I18nText(food.merchant),
+                I18nText(food.merchant, style: const TextStyle(color: _muted)),
               ],
             ),
           ),
@@ -372,7 +381,11 @@ class _ReportHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     header: true,
-    child: Text(label, style: Theme.of(context).textTheme.titleMedium),
+    child: Text(
+      label,
+      style: Theme.of(context).textTheme.titleMedium
+          ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
+    ),
   );
 }
 
@@ -406,11 +419,13 @@ class _ReportChoices<T> extends StatelessWidget {
                   RadioListTile<T>(
                     value: option.key,
                     contentPadding: EdgeInsets.zero,
+                    horizontalTitleGap: _gap,
                     visualDensity: VisualDensity.compact,
                     title: Text(
                       option.value,
                       style: TextStyle(
                         color: PanganKitaColors.inkDeep,
+                        fontSize: _choiceLabelSize,
                         fontWeight: field.value == option.key
                             ? FontWeight.w700
                             : FontWeight.normal,
@@ -442,24 +457,42 @@ class _ReportDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final labels = _labels(context);
 
-    return TextFormField(
-      minLines: _detailsMinLines,
-      maxLines: _detailsMaxLines,
-      enableIMEPersonalizedLearning: false,
-      textCapitalization: TextCapitalization.sentences,
-      textInputAction: TextInputAction.newline,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      decoration: InputDecoration(
-        alignLabelWithHint: true,
-        labelText: labels.orderReportDetails,
-        helperText: labels.orderReportMinimum(_minDetailsLength),
-        helperMaxLines: _detailsHelperMaxLines,
-        errorMaxLines: _detailsErrorMaxLines,
-      ),
-      validator: (value) =>
-          (value?.trim().characters.length ?? 0) < _minDetailsLength
-          ? labels.orderReportMinimum(_minDetailsLength)
-          : null,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: PanganKitaSpacing.xs,
+      children: [
+        ExcludeSemantics(child: _ReportHeading(labels.orderReportDetails)),
+        Semantics(
+          label: labels.orderReportDetails,
+          child: TextFormField(
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: _ink),
+            minLines: _detailsMinLines,
+            maxLines: _detailsMaxLines,
+            enableIMEPersonalizedLearning: false,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.newline,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            decoration: InputDecoration(
+              isDense: true,
+              contentPadding: const EdgeInsets.all(_gap),
+              enabledBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: Color(0xFF858F96)),
+                borderRadius: BorderRadius.all(
+                  Radius.circular(PanganKitaRadii.control),
+                ),
+              ),
+              helperText: labels.orderReportMinimum(_minDetailsLength),
+              helperMaxLines: _detailsHelperMaxLines,
+              errorMaxLines: _detailsErrorMaxLines,
+            ),
+            validator: (value) =>
+                (value?.trim().characters.length ?? 0) < _minDetailsLength
+                ? labels.orderReportMinimum(_minDetailsLength)
+                : null,
+          ),
+        ),
+      ],
     );
   }
 }

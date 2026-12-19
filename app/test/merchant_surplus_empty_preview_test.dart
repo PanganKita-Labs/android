@@ -36,7 +36,7 @@ void main() {
     await _openEmpty(tester);
     expect(find.text(_title), findsOneWidget);
     expect(find.text(_sample), findsNothing);
-    expect(find.byIcon(Icons.inbox_outlined), findsOneWidget);
+    expect(find.byKey(const ValueKey('empty-offer-tray')), findsOneWidget);
     expect(find.byType(Image), findsNothing);
     final page = find.byType(SurplusPage);
     expect(
@@ -119,7 +119,14 @@ void main() {
       find.textContaining('Draf tersimpan untuk sesi ini'),
       findsOneWidget,
     );
+    expect(find.text(labels.merchantEmptyEditorFresh), findsNothing);
+    await _setName(tester, 'Perubahan belum disimpan');
+    expect(find.text(labels.merchantEmptyEditorFresh), findsNothing);
     await _editorBack(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text(labels.merchantSurplusDraftTab));
+    expect(find.byIcon(Icons.description_outlined), findsOneWidget);
     await _tap(tester, saved);
     await _reveal(tester, find.text('Draf baru disimpan dengan sengaja'));
     expect(find.text('Draf baru disimpan dengan sengaja'), findsOneWidget);
