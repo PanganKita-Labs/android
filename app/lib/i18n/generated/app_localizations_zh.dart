@@ -2900,6 +2900,110 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantSetupEditHelp => '资料和地点仅为示例。您可以修改取餐时间和顾客取餐说明。';
+
+  @override
+  String get merchantResultsTitle => '店铺成果';
+
+  @override
+  String get merchantResultsStore => '晚间面包店 · 棉兰';
+
+  @override
+  String get merchantResultsStoreButton => '示例商店';
+
+  @override
+  String get merchantResultsStoreUnavailable => '此预览中尚无店铺资料。';
+
+  @override
+  String get merchantResultsDay => '日';
+
+  @override
+  String get merchantResultsWeek => '周';
+
+  @override
+  String get merchantResultsMonth => '月';
+
+  @override
+  String get merchantResultsCustom => '自定义';
+
+  @override
+  String get merchantResultsPeriodExample => '示例时段 · 选择范围';
+
+  @override
+  String get merchantResultsRevenue => '总收入';
+
+  @override
+  String get merchantResultsPackages => '售出份数';
+
+  @override
+  String get merchantResultsSaved => '挽救数量';
+
+  @override
+  String get merchantResultsUnavailable => '暂无数据';
+
+  @override
+  String get merchantResultsEmptyTitle => '此时段尚无取货记录';
+
+  @override
+  String get merchantResultsEmptyDescription => '取货数据可用后，成果将显示在这里。';
+
+  @override
+  String get merchantResultsViewOrders => '查看进行中的订单';
+
+  @override
+  String get merchantResultsChangePeriod => '更改时段';
+
+  @override
+  String get merchantResultsDemoNotice => '店铺预览：暂无已核实的交易或影响数据。';
+
+  @override
+  String get merchantResultsWeekDemo => '以下是模拟数据，并非门店的真实经营结果。';
+
+  @override
+  String get merchantResultsWeekAchievements => '本期示例成果';
+
+  @override
+  String get merchantResultsWeekPicked => '份剩余食品已取走';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '示例供应 $offered 份，已取走 $collected 份';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '有 $count 份示例套餐尚未记录为已取走';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => '查看优惠';
+
+  @override
+  String get merchantResultsWeekDaily => '每日取餐量（示例）';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day：$count 次示例取餐';
+  }
+
+  @override
+  String get merchantResultsWeekValue => '示例取餐金额';
+
+  @override
+  String get merchantResultsWeekRate => '取餐率';
+
+  @override
+  String get merchantResultsWeekCarbon => '碳影响';
+
+  @override
+  String get merchantResultsWeekNotCalculated => '尚未计算';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation => '没有经验证的重量数据或计算方法。';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start至$end';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -5797,4 +5901,108 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantSetupEditHelp => '资料和地点仅为示例。您可以修改取餐时间和顾客取餐说明。';
+
+  @override
+  String get merchantResultsTitle => '店铺成果';
+
+  @override
+  String get merchantResultsStore => '晚间面包店 · 棉兰';
+
+  @override
+  String get merchantResultsStoreButton => '示例商店';
+
+  @override
+  String get merchantResultsStoreUnavailable => '此预览中尚无店铺资料。';
+
+  @override
+  String get merchantResultsDay => '日';
+
+  @override
+  String get merchantResultsWeek => '周';
+
+  @override
+  String get merchantResultsMonth => '月';
+
+  @override
+  String get merchantResultsCustom => '自定义';
+
+  @override
+  String get merchantResultsPeriodExample => '示例时段 · 选择范围';
+
+  @override
+  String get merchantResultsRevenue => '总收入';
+
+  @override
+  String get merchantResultsPackages => '售出份数';
+
+  @override
+  String get merchantResultsSaved => '挽救数量';
+
+  @override
+  String get merchantResultsUnavailable => '暂无数据';
+
+  @override
+  String get merchantResultsEmptyTitle => '此时段尚无取货记录';
+
+  @override
+  String get merchantResultsEmptyDescription => '取货数据可用后，成果将显示在这里。';
+
+  @override
+  String get merchantResultsViewOrders => '查看进行中的订单';
+
+  @override
+  String get merchantResultsChangePeriod => '更改时段';
+
+  @override
+  String get merchantResultsDemoNotice => '店铺预览：暂无已核实的交易或影响数据。';
+
+  @override
+  String get merchantResultsWeekDemo => '以下是模拟数据，并非门店的真实经营结果。';
+
+  @override
+  String get merchantResultsWeekAchievements => '本期示例成果';
+
+  @override
+  String get merchantResultsWeekPicked => '份剩余食品已取走';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '示例供应 $offered 份，已取走 $collected 份';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '有 $count 份示例套餐尚未记录为已取走';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => '查看优惠';
+
+  @override
+  String get merchantResultsWeekDaily => '每日取餐量（示例）';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day：$count 次示例取餐';
+  }
+
+  @override
+  String get merchantResultsWeekValue => '示例取餐金额';
+
+  @override
+  String get merchantResultsWeekRate => '取餐率';
+
+  @override
+  String get merchantResultsWeekCarbon => '碳影响';
+
+  @override
+  String get merchantResultsWeekNotCalculated => '尚未计算';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation => '没有经验证的重量数据或计算方法。';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start至$end';
+  }
 }

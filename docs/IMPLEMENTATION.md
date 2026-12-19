@@ -225,6 +225,12 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   open. The store name and location are fixed examples; nothing is persisted
   or written to an account, inventory, or server. The offer draft is separate.
 
+
+- **Hasil** shows unavailable metrics by default and for local custom date ranges. **Minggu** opens a
+  labeled example of counts, daily bars and illustrative pickup value.
+  Nothing is derived from actual pickups, orders, inventory or payments,
+  and no carbon value is calculated.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot

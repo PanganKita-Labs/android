@@ -5621,6 +5621,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile and location are examples. You can edit pickup hours and customer instructions.'**
   String get merchantSetupEditHelp;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store results'**
+  String get merchantResultsTitle;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get merchantResultsStore;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store'**
+  String get merchantResultsStoreButton;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store profile is unavailable in this preview.'**
+  String get merchantResultsStoreUnavailable;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get merchantResultsDay;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get merchantResultsWeek;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get merchantResultsMonth;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get merchantResultsCustom;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample period · choose range'**
+  String get merchantResultsPeriodExample;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total revenue'**
+  String get merchantResultsRevenue;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages sold'**
+  String get merchantResultsPackages;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get merchantResultsSaved;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get merchantResultsUnavailable;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickups in this period yet'**
+  String get merchantResultsEmptyTitle;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Results will appear when pickup data is available.'**
+  String get merchantResultsEmptyDescription;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View active orders'**
+  String get merchantResultsViewOrders;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Change period'**
+  String get merchantResultsChangePeriod;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store preview: no measured transaction or impact data is available.'**
+  String get merchantResultsDemoNotice;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation data. These are not real store results.'**
+  String get merchantResultsWeekDemo;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example results this period'**
+  String get merchantResultsWeekAchievements;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'surplus packages picked up'**
+  String get merchantResultsWeekPicked;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{collected} of {offered} example packages offered'**
+  String merchantResultsWeekOffered(String collected, String offered);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} example packages not marked picked up'**
+  String merchantResultsWeekNotPicked(String count);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Review offers'**
+  String get merchantResultsWeekReviewOffers;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example pickups by day'**
+  String get merchantResultsWeekDaily;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {count} example pickups'**
+  String merchantResultsWeekDayValue(String day, String count);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example pickup value'**
+  String get merchantResultsWeekValue;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup rate'**
+  String get merchantResultsWeekRate;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon impact'**
+  String get merchantResultsWeekCarbon;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Not calculated'**
+  String get merchantResultsWeekNotCalculated;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified weight data or calculation method.'**
+  String get merchantResultsWeekCarbonExplanation;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} through {end}'**
+  String merchantResultsWeekRange(String start, String end);
 }
 
 class _AppLocalizationsDelegate

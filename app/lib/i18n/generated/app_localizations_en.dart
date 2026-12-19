@@ -3076,4 +3076,113 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get merchantSetupEditHelp =>
       'Profile and location are examples. You can edit pickup hours and customer instructions.';
+
+  @override
+  String get merchantResultsTitle => 'Store results';
+
+  @override
+  String get merchantResultsStore => 'Toko Roti Sore in Medan';
+
+  @override
+  String get merchantResultsStoreButton => 'Sample store';
+
+  @override
+  String get merchantResultsStoreUnavailable =>
+      'Store profile is unavailable in this preview.';
+
+  @override
+  String get merchantResultsDay => 'Day';
+
+  @override
+  String get merchantResultsWeek => 'Week';
+
+  @override
+  String get merchantResultsMonth => 'Month';
+
+  @override
+  String get merchantResultsCustom => 'Custom';
+
+  @override
+  String get merchantResultsPeriodExample => 'Sample period · choose range';
+
+  @override
+  String get merchantResultsRevenue => 'Total revenue';
+
+  @override
+  String get merchantResultsPackages => 'Packages sold';
+
+  @override
+  String get merchantResultsSaved => 'Saved';
+
+  @override
+  String get merchantResultsUnavailable => 'No data yet';
+
+  @override
+  String get merchantResultsEmptyTitle => 'No pickups in this period yet';
+
+  @override
+  String get merchantResultsEmptyDescription =>
+      'Results will appear when pickup data is available.';
+
+  @override
+  String get merchantResultsViewOrders => 'View active orders';
+
+  @override
+  String get merchantResultsChangePeriod => 'Change period';
+
+  @override
+  String get merchantResultsDemoNotice =>
+      'Store preview: no measured transaction or impact data is available.';
+
+  @override
+  String get merchantResultsWeekDemo =>
+      'Simulation data. These are not real store results.';
+
+  @override
+  String get merchantResultsWeekAchievements => 'Example results this period';
+
+  @override
+  String get merchantResultsWeekPicked => 'surplus packages picked up';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '$collected of $offered example packages offered';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '$count example packages not marked picked up';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => 'Review offers';
+
+  @override
+  String get merchantResultsWeekDaily => 'Example pickups by day';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day: $count example pickups';
+  }
+
+  @override
+  String get merchantResultsWeekValue => 'Example pickup value';
+
+  @override
+  String get merchantResultsWeekRate => 'Pickup rate';
+
+  @override
+  String get merchantResultsWeekCarbon => 'Carbon impact';
+
+  @override
+  String get merchantResultsWeekNotCalculated => 'Not calculated';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation =>
+      'No verified weight data or calculation method.';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start through $end';
+  }
 }

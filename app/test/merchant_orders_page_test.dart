@@ -11,6 +11,7 @@ import 'package:pangankita/features/merchant_preview/merchant_destination_icon.d
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
+import 'package:pangankita/features/merchant_preview/merchant_results_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -97,6 +98,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: PanganKitaTheme.light,
+          routes: {
+            AppRoutes.merchantResultsPreview: (context) =>
+                const MerchantResultsPage(),
+          },
           home: Scaffold(
             bottomNavigationBar: MerchantBottomNavigation(
               session: MerchantPreviewSession(),
@@ -147,13 +152,20 @@ void main() {
       for (final item in items.evaluate()) {
         expect(item.size!.height, greaterThanOrEqualTo(48));
       }
-      await tester.tap(items.at(2));
+      await tester.tap(items.at(orders ? 1 : 0));
       await tester.pumpAndSettle();
-      expect(find.text('Halaman toko ini belum tersedia.'), findsOneWidget);
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         orders ? 1 : 0,
       );
+      await tester.tap(items.at(2));
+      await tester.pumpAndSettle();
+      expect(find.byType(MerchantResultsPage), findsOneWidget);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        2,
+      );
+      expect(find.text('Halaman toko ini belum tersedia.'), findsNothing);
     });
   }
 

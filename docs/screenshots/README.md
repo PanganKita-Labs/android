@@ -1,8 +1,8 @@
 # PanganKita screenshot catalog
 
-**84 unique captures** grouped by user-facing flow.
+**88 unique captures** grouped by user-facing flow.
 
-The original 37 emulator images are 1080 × 2338 pixels. The 47 additional
+The original 37 emulator images are 1080 × 2338 pixels. The 51 additional
 merchant, food information and report captures use Flutter widget tests with
 the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
@@ -25,7 +25,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (36)
+- [Merchants and stores](#merchants-and-stores) (40)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)
@@ -87,6 +87,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [merchant-offer-management-paused.png](merchants/merchant-offer-management-paused.png)
 - [merchant-store-setup-large-text.png](merchants/merchant-store-setup-large-text.png)
 - [merchant-store-setup-preview.png](merchants/merchant-store-setup-preview.png)
+- [merchant-results-custom.png](merchants/merchant-results-custom.png)
+- [merchant-results-empty.png](merchants/merchant-results-empty.png)
+- [merchant-results-week-large-text.png](merchants/merchant-results-week-large-text.png)
+- [merchant-results-week.png](merchants/merchant-results-week.png)
 - [store-tab-tentang.png](merchants/store-tab-tentang.png)
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
 - [surplus-id.png](merchants/surplus-id.png)
