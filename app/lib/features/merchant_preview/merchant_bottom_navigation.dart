@@ -11,11 +11,15 @@ import 'package:pangankita/shared/demo_notice.dart';
 /// Navigation for the available merchant-side preview pages.
 class MerchantBottomNavigation extends StatelessWidget {
   /// Marks [selectedIndex] as selected in the merchant preview.
-  const new({required this.selectedIndex, super.key});
+  const new({required this.selectedIndex, this.onStore, super.key});
 
   /// Zero selects Surplus; one selects Pesanan.
   final int selectedIndex;
 
+  /// Opens the local setup when supplied by the Surplus route.
+  final VoidCallback? onStore;
+
+  static const _storeDestination = 3;
   static const _labelSize = 14.0;
   static const _ink = Color(0xFF4F5C6C);
   static const _ordersGreen = Color(0xFF0C5933);
@@ -43,6 +47,11 @@ class MerchantBottomNavigation extends StatelessWidget {
 
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
+    final openStore = onStore;
+    if (index == _storeDestination && openStore != null) {
+      openStore();
+      return;
+    }
     if (index == 0 || index == 1) {
       Navigator.pushReplacementNamed(
         context,

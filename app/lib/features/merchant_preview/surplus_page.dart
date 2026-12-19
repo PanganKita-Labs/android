@@ -6,6 +6,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/merchant_store_setup_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -38,11 +39,19 @@ class SurplusPage extends StatefulWidget {
 
 class _SurplusPageState extends State<SurplusPage> {
   int _tab = 0;
+  final _storeDraft = ValueNotifier<MerchantStoreSetupDraft?>(null);
 
-  void _storeUnavailable() => DemoNotice.show(
+  @override
+  void dispose() {
+    _storeDraft.dispose();
+    super.dispose();
+  }
+
+  void _openStoreSetup() => Navigator.pushNamed<void>(
     context,
-    'Profil toko belum tersedia dalam pratinjau ini.',
-  );
+    AppRoutes.merchantStoreSetupPreview,
+    arguments: _storeDraft,
+  ).ignore();
 
   void _openOfferEditor() => Navigator.pushNamed<void>(
     context,
@@ -61,7 +70,7 @@ class _SurplusPageState extends State<SurplusPage> {
       actions: [
         IconButton(
           tooltip: translateDisplayText(context, 'Toko contoh'),
-          onPressed: _storeUnavailable,
+          onPressed: _openStoreSetup,
           icon: const Icon(Icons.storefront_outlined),
         ),
       ],
@@ -95,7 +104,10 @@ class _SurplusPageState extends State<SurplusPage> {
         ],
       ),
     ),
-    bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
+    bottomNavigationBar: MerchantBottomNavigation(
+      selectedIndex: 0,
+      onStore: _openStoreSetup,
+    ),
   );
 }
 

@@ -70,6 +70,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [surplus-id-large-text.png](merchants/surplus-id-large-text.png)
 - [offer-editor.png](merchants/offer-editor.png)
 - [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
+- [merchant-store-setup-preview.png](merchants/merchant-store-setup-preview.png)
+- [merchant-store-setup-large-text.png](merchants/merchant-store-setup-large-text.png)
 
 ### Cart, checkout and payment previews
 

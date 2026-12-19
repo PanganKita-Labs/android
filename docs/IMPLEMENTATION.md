@@ -197,6 +197,10 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   tabs are empty. The application owns one in-memory offer draft. Saving the
   first editor step changes neither the example listing counts nor the sample
   draft tab. Reopening the editor restores the saved fields within that session.
+- From Surplus, open **Toko** to edit example pickup hours and instructions.
+  A valid same-day interval can be kept only while this Surplus preview stays
+  open. The store name and location are fixed examples; nothing is persisted
+  or written to an account, inventory, or server. The offer draft is separate.
 - Product information keeps the selected product and its example chat together.
   Missing allergen, storage and consumption data stay unknown. The menu opens
   an independent fictional croissant example. Its dates and handling text
