@@ -205,6 +205,14 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   separately in the current app session. It does not change the Editor
   draft, listing totals or stock; its check button cannot publish.
 
+
+- **Cek kode** opens the merchant pickup verification preview. It checks the
+  original input for exactly six ASCII digits before matching either sample
+  code. Unknown six-digit codes show a correction hint. Both example checks
+  are required for simulated handoff, and the sample cannot be reused during
+  that visit. The example order is separate from the queue. Camera access,
+  payments, handoff, status checks, and support are not connected to services.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot

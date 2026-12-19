@@ -105,6 +105,10 @@ abstract final class AppRoutes {
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 
+  /// Synthetic pickup verification without access to device or server state.
+  static const merchantPickupVerificationPreview =
+      '/merchant/pickup-verification-preview';
+
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';
 

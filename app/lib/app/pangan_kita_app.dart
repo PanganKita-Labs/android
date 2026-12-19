@@ -12,6 +12,7 @@ import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
 import 'package:pangankita/features/merchants/nearby_map_page.dart';
@@ -176,6 +177,8 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
             : null,
       );
     },
+    AppRoutes.merchantPickupVerificationPreview: (context) =>
+        const MerchantPickupVerificationPage(),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
     ..._merchantEditorRoutes,
   };
