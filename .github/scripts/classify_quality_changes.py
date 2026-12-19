@@ -55,6 +55,8 @@ def _invalid_path(path: str) -> bool:
         (
             not path,
             "\\" in path,
+            "\r" in path,
+            "\n" in path,
             path.startswith("/"),
             ".." in PurePosixPath(path).parts,
         )
@@ -115,7 +117,7 @@ def decide(event: str, base: str, head: str) -> dict[str, bool]:
         decisions = classify_paths(paths)
         print(f"Git diff contains {len(paths)} changed paths")
         for path in paths[:30]:
-            print(f"  {path}")
+            print(f"  {path!r}")
         return decisions
     except (OSError, ValueError, UnicodeError, subprocess.CalledProcessError) as exc:
         print(f"::warning::Cannot classify Git changes ({exc}); run all checks")

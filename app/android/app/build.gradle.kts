@@ -75,3 +75,11 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Compressed Flutter assets include the licensed Satoshi files. Keep them
+// out of the Gradle build cache shared with pull request runners.
+tasks.configureEach {
+    if (name == "compressDebugAssets") {
+        outputs.doNotCacheIf("Contains licensed fonts") { true }
+    }
+}
