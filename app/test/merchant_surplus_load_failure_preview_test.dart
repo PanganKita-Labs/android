@@ -34,7 +34,9 @@ void main() {
 
     expect(find.text(_title), findsOneWidget);
     expect(find.text('Croissant isi krim'), findsNothing);
-    expect(find.byIcon(Icons.cloud_off_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.cloud_queue_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.refresh_rounded), findsOneWidget);
+    expect(find.text('Butuh bantuan?'), findsOneWidget);
     expect(find.byType(Image), findsNothing);
     expect(find.textContaining('tanpa menghubungi server'), findsOneWidget);
     final page = find.byType(SurplusPage);
@@ -143,6 +145,28 @@ void main() {
     expect(find.text('Lihat pratinjau untuk toko'), findsOneWidget);
   });
 
+  testWidgets('back returns to closed but retry returns to active', (
+    tester,
+  ) async {
+    _setViewport(tester, 390);
+    await _openMerchantFromHome(tester);
+    await _tap(tester, find.text('Ditutup'));
+    await _openFailure(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        lookupAppLocalizations(const Locale('id')).merchantSurplusClosedEmpty,
+      ),
+      findsOneWidget,
+    );
+    await _openFailure(tester);
+    await _tap(tester, find.text(_retry));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.text('Croissant isi krim'), findsOneWidget);
+  });
+
   testWidgets('the fallback reopens only the actual saved session draft', (
     tester,
   ) async {
@@ -160,6 +184,7 @@ void main() {
     await _tap(tester, find.byType(BackButton));
     await _openFailure(tester);
 
+    expect(find.text('Draf (1)'), findsOneWidget);
     await _tap(
       tester,
       find.widgetWithText(OutlinedButton, 'Buka draf tersimpan (1)'),

@@ -47,6 +47,7 @@ class _SurplusLoadFailurePreviewState
         Text(copy.uiDemoDate, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: _failureGutter),
         _SurplusFailureTabs(
+          hasDraft: widget.hasDraft,
           onDraft: retrying ? null : _openDraft,
           onClosed: retrying ? null : widget.onClosed,
         ),
@@ -113,7 +114,12 @@ enum _SurplusFailureFeedback {
 }
 
 class _SurplusFailureTabs extends StatelessWidget {
-  const new({required this.onDraft, required this.onClosed});
+  const new({
+    required this.onDraft,
+    required this.onClosed,
+    required this.hasDraft,
+  });
+  final bool hasDraft;
 
   final VoidCallback? onDraft;
   final VoidCallback? onClosed;
@@ -149,7 +155,9 @@ class _SurplusFailureTabs extends StatelessWidget {
           child: TextButton(
             onPressed: onDraft,
             child: Text(
-              copy.merchantFailureTabDraft,
+              hasDraft
+                  ? '${copy.merchantFailureTabDraft} (1)'
+                  : copy.merchantFailureTabDraft,
               textAlign: TextAlign.center,
             ),
           ),
@@ -177,9 +185,6 @@ class _SurplusFailurePanel extends StatelessWidget {
     required this.message,
   });
 
-  static const _illustrationRadius = 43.0;
-  static const _illustrationSize = 46.0;
-
   final VoidCallback? onRetry;
   final VoidCallback? onDraft;
   final VoidCallback? onSupport;
@@ -194,17 +199,8 @@ class _SurplusFailurePanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Center(
-          child: CircleAvatar(
-            radius: _illustrationRadius,
-            backgroundColor: PanganKitaColors.informationSurface,
-            child: Icon(
-              Icons.cloud_off_outlined,
-              size: _illustrationSize,
-              color: _ink,
-            ),
-          ),
-        ),
+        const SizedBox(height: PanganKitaSpacing.lg),
+        const _RetryArtwork(),
         const SizedBox(height: _failureGutter),
         Semantics(
           header: true,
@@ -273,11 +269,43 @@ class _SurplusFailureActions extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        TextButton(
-          onPressed: onSupport,
-          child: Text(copy.merchantFailureSupport, textAlign: TextAlign.center),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(copy.uiNeedHelp, style: const TextStyle(color: _muted)),
+            TextButton(
+              onPressed: onSupport,
+              child: Text(
+                copy.merchantFailureSupport,
+                textAlign: TextAlign.center,
+                style: const TextStyle(decoration: TextDecoration.underline),
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
+}
+
+class _RetryArtwork extends StatelessWidget {
+  const new();
+  static const _retrySize = 34.0;
+  static const _illustrationSize = 76.0;
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    child: Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        Icon(Icons.cloud_queue_rounded, size: _illustrationSize, color: _muted),
+        Material(
+          type: MaterialType.circle,
+          color: Color(0xFFFAF7F0),
+          child: Icon(Icons.refresh_rounded, size: _retrySize, color: _ink),
+        ),
+      ],
+    ),
+  );
 }

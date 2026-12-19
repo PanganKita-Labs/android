@@ -2740,6 +2740,192 @@
   "@foodPreviewAsk": {
     "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
   },
+  "foodDemoBakery": "Toko Roti Sore bakery",
+  "@foodDemoBakery": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoCity": "In Medan",
+  "@foodDemoCity": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergyHeading": "Contains allergens",
+  "@foodDemoAllergyHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoWheat": "Wheat",
+  "@foodDemoWheat": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoMilk": "Milk",
+  "@foodDemoMilk": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoEggs": "Eggs",
+  "@foodDemoEggs": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoIngredientsHeading": "Ingredients",
+  "@foodDemoIngredientsHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergensHeading": "Allergens",
+  "@foodDemoAllergensHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoLoadingHint": "Details will appear when loading finishes.",
+  "@foodDemoLoadingHint": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoHandling": "Special handling",
+  "@foodDemoHandling": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "merchantTimingTitle": "Timing & storage",
+  "@merchantTimingTitle": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStep": "Step 2 of 3 · Timing & storage",
+  "@merchantTimingStep": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNotice": "Store preview, not food-safety guidance. Save draft keeps the offer details and timing together for this session.",
+  "@merchantTimingNotice": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPrepared": "Preparation date and time",
+  "@merchantTimingPrepared": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedDate": "Preparation date",
+  "@merchantTimingPreparedDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedTime": "Preparation time",
+  "@merchantTimingPreparedTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimit": "Store use-by limit (example)",
+  "@merchantTimingLimit": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitDate": "Example limit date",
+  "@merchantTimingLimitDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitTime": "Example limit time",
+  "@merchantTimingLimitTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCondition": "The example limit refers to the selected storage condition.",
+  "@merchantTimingCondition": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickup": "Example pickup window · WIB",
+  "@merchantTimingPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSameDay": "Example pickup is on the preparation date.",
+  "@merchantTimingSameDay": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupStart": "Start",
+  "@merchantTimingPickupStart": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupEnd": "End",
+  "@merchantTimingPickupEnd": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorage": "Storage since preparation",
+  "@merchantTimingStorage": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorageSelect": "Choose an example condition",
+  "@merchantTimingStorageSelect": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingChilled": "Chilled (example)",
+  "@merchantTimingChilled": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingFrozen": "Frozen (example)",
+  "@merchantTimingFrozen": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingRoom": "Room temperature (example)",
+  "@merchantTimingRoom": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingUnknown": "Not known yet",
+  "@merchantTimingUnknown": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStoreNote": "Store notes (optional)",
+  "@merchantTimingStoreNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingAfterPickup": "Add your own instructions (optional)",
+  "@merchantTimingAfterPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCustomerNote": "Example notes for customers (optional)",
+  "@merchantTimingCustomerNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSaved": "Offer details and timing saved for this preview session.",
+  "@merchantTimingSaved": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNext": "Continue to ingredients & allergens",
+  "@merchantTimingNext": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNextUnavailable": "Ingredients and allergens are not available yet. The offer was not published.",
+  "@merchantTimingNextUnavailable": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingIncomplete": "Complete the example dates, times, and storage choice.",
+  "@merchantTimingIncomplete": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitError": "The example limit must be after preparation.",
+  "@merchantTimingLimitError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupError": "Pickup must end after it starts.",
+  "@merchantTimingPickupError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingBoundsError": "Example pickup cannot start before preparation and must end before the store’s example limit.",
+  "@merchantTimingBoundsError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingEndAfterLimit": "Pickup must end before the store’s example limit.",
+  "merchantTimingUseSuggestedEnd": "Use {time} WIB (suggested)",
+  "@merchantTimingEndAfterLimit": {
+    "description": "Inline error when pickup ends at or after the entered example limit."
+  },
+  "@merchantTimingUseSuggestedEnd": {
+    "description": "Applies an earlier example pickup end on explicit tap, not food guidance.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "20.00"
+      }
+    }
+  },
+  "merchantTimingExampleInstructions": "Sample text only · not food-safety guidance",
+  "merchantTimingExampleRefrigerate": "Refrigerate promptly",
+  "merchantTimingExampleConsume": "Consume promptly",
+  "@merchantTimingExampleInstructions": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
+  "@merchantTimingExampleRefrigerate": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
+  "@merchantTimingExampleConsume": {
+    "description": "Demo-only post-pickup note text, never checked or sent."
+  },
   "merchantFailureMenu": "Merchant preview options",
   "@merchantFailureMenu": {
     "description": "Text for the explicitly simulated Surplus loading failure."

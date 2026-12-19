@@ -65,8 +65,8 @@ class _SurplusPageState extends State<SurplusPage> {
 
   void _closeFailure() => setState(() => _showFailure = false);
 
-  void _openClosedTab() => setState(() {
-    _tab = _closedTab;
+  void _restoreTab(int tab) => setState(() {
+    _tab = tab;
     _showFailure = false;
   });
 
@@ -97,8 +97,8 @@ class _SurplusPageState extends State<SurplusPage> {
       body: SafeArea(
         child: _showFailure
             ? _SurplusLoadFailurePreview(
-                onRetryFinished: _closeFailure,
-                onClosed: _openClosedTab,
+                onRetryFinished: () => _restoreTab(0),
+                onClosed: () => _restoreTab(_closedTab),
                 onDraft: _openSavedDraft,
                 hasDraft: widget.offerDraft.value != null,
               )
@@ -179,15 +179,31 @@ class _SurplusNormalPanel extends StatelessWidget {
       Expanded(
         child: _SurplusOverview(selected: selected, onSelected: onSelected),
       ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
-        child: FilledButton.icon(
-          onPressed: onCreate,
-          icon: const Icon(Icons.add),
-          label: const I18nText('Tambah makanan'),
+      _AddOfferButton(onPressed: onCreate),
+    ],
+  );
+}
+
+class _AddOfferButton extends StatelessWidget {
+  const new({required this.onPressed});
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+    child: FilledButton.icon(
+      style: FilledButton.styleFrom(
+        textStyle: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(fontWeight: FontWeight.w700),
+        padding: const EdgeInsets.symmetric(
+          horizontal: PanganKitaSpacing.sm,
+          vertical: 12,
         ),
       ),
-    ],
+      onPressed: onPressed,
+      icon: const Icon(Icons.add),
+      label: const I18nText('Tambah makanan', textAlign: TextAlign.center),
+    ),
   );
 }
 
@@ -286,7 +302,7 @@ class _ActiveListings extends StatelessWidget {
         const Divider(height: 28, color: PanganKitaColors.borderNeutral),
         const Row(
           children: [
-            Icon(Icons.inventory_2_outlined, color: _muted),
+            Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
             SizedBox(width: 10),
             Expanded(
               child: I18nText(
@@ -314,11 +330,11 @@ class _OrderAlert extends StatelessWidget {
       onTap: onTap,
       borderRadius: _cardRadius,
       child: const Padding(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         child: Row(
           children: [
             Icon(Icons.shopping_bag_outlined, color: Color(0xFF884316)),
-            SizedBox(width: 12),
+            SizedBox(width: 8),
             Expanded(child: _OrderAlertMessage()),
             I18nText(
               'Lihat',
@@ -327,6 +343,7 @@ class _OrderAlert extends StatelessWidget {
                 color: Color(0xFF884316),
               ),
             ),
+            SizedBox(width: 4),
             Icon(Icons.arrow_forward, size: 18, color: Color(0xFF884316)),
           ],
         ),
@@ -348,6 +365,7 @@ class _OrderAlertMessage extends StatelessWidget {
         Text(
           labels.merchantOrdersQueueAlert(queue.length),
           style: const TextStyle(
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: Color(0xFF884316),
           ),
@@ -376,7 +394,7 @@ class _ExpiryNotice extends StatelessWidget {
     ),
     child: const Row(
       children: [
-        Icon(Icons.inventory_2_outlined, color: _muted),
+        Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
         SizedBox(width: 10),
         Expanded(
           child: I18nText(
@@ -534,35 +552,59 @@ class _SurplusItemDetails extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 3),
-      Wrap(
-        spacing: _priceGap,
-        runSpacing: PanganKitaSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      _SurplusPrices(price: price, oldPrice: oldPrice),
+      const SizedBox(height: PanganKitaSpacing.xs),
+      Text(count, style: const TextStyle(color: _ink, fontSize: 13)),
+      const SizedBox(height: PanganKitaSpacing.xs),
+      const Row(
         children: [
-          Text(
-            price,
-            style: const TextStyle(
-              fontFamily: PanganKitaTheme.emphasisFontFamily,
-              fontWeight: FontWeight.w700,
-              color: _green,
+          Icon(Icons.schedule, size: 15, color: _muted),
+          SizedBox(width: PanganKitaSpacing.xs),
+          Flexible(
+            child: I18nText(
+              'Ambil 18.00–20.00 WIB',
+              style: TextStyle(
+                color: _muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
-          Text(
-            oldPrice,
-            style: const TextStyle(
-              decoration: TextDecoration.lineThrough,
-              color: _muted,
-              fontSize: 11,
-            ),
-          ),
-          const _SurplusSavingsBadge(),
         ],
       ),
-      Text(count, style: const TextStyle(color: _ink, fontSize: 12)),
-      const I18nText(
-        'Ambil 18.00–20.00 WIB',
-        style: TextStyle(color: _muted, fontSize: 12),
+    ],
+  );
+}
+
+class _SurplusPrices extends StatelessWidget {
+  const new({required this.price, required this.oldPrice});
+
+  final String price;
+  final String oldPrice;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: _priceGap,
+    runSpacing: PanganKitaSpacing.xs,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(
+        price,
+        style: const TextStyle(
+          fontFamily: PanganKitaTheme.emphasisFontFamily,
+          fontWeight: FontWeight.w700,
+          color: _green,
+        ),
       ),
+      Text(
+        oldPrice,
+        style: const TextStyle(
+          decoration: TextDecoration.lineThrough,
+          color: _muted,
+          fontSize: 11,
+        ),
+      ),
+      const _SurplusSavingsBadge(),
     ],
   );
 }

@@ -8,6 +8,7 @@ import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
@@ -167,6 +168,16 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
       return MerchantOfferEditorPage(
         draft: identical(draft, _merchantOfferDraft)
             ? _merchantOfferDraft
+            : null,
+      );
+    },
+    AppRoutes.merchantOfferTimingPreview: (context) {
+      final entry = ModalRoute.of(context)?.settings.arguments;
+      return MerchantOfferTimingPage(
+        entry:
+            entry is MerchantOfferTimingEntry &&
+                identical(entry.owner, _merchantOfferDraft)
+            ? entry
             : null,
       );
     },

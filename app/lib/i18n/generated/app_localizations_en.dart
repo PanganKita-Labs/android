@@ -2258,6 +2258,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodPreviewAsk => 'Separate example. This store is offline.';
 
   @override
+  String get foodDemoBakery => 'Toko Roti Sore bakery';
+
+  @override
+  String get foodDemoCity => 'In Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Contains allergens';
+
+  @override
+  String get foodDemoWheat => 'Wheat';
+
+  @override
+  String get foodDemoMilk => 'Milk';
+
+  @override
+  String get foodDemoEggs => 'Eggs';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Ingredients';
+
+  @override
+  String get foodDemoAllergensHeading => 'Allergens';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Details will appear when loading finishes.';
+
+  @override
+  String get foodDemoHandling => 'Special handling';
+
+  @override
+  String get merchantTimingTitle => 'Timing & storage';
+
+  @override
+  String get merchantTimingStep => 'Step 2 of 3 · Timing & storage';
+
+  @override
+  String get merchantTimingNotice =>
+      'Store preview, not food-safety guidance. Save draft keeps the offer details and timing together for this session.';
+
+  @override
+  String get merchantTimingPrepared => 'Preparation date and time';
+
+  @override
+  String get merchantTimingPreparedDate => 'Preparation date';
+
+  @override
+  String get merchantTimingPreparedTime => 'Preparation time';
+
+  @override
+  String get merchantTimingLimit => 'Store use-by limit (example)';
+
+  @override
+  String get merchantTimingLimitDate => 'Example limit date';
+
+  @override
+  String get merchantTimingLimitTime => 'Example limit time';
+
+  @override
+  String get merchantTimingCondition =>
+      'The example limit refers to the selected storage condition.';
+
+  @override
+  String get merchantTimingPickup => 'Example pickup window · WIB';
+
+  @override
+  String get merchantTimingSameDay =>
+      'Example pickup is on the preparation date.';
+
+  @override
+  String get merchantTimingPickupStart => 'Start';
+
+  @override
+  String get merchantTimingPickupEnd => 'End';
+
+  @override
+  String get merchantTimingStorage => 'Storage since preparation';
+
+  @override
+  String get merchantTimingStorageSelect => 'Choose an example condition';
+
+  @override
+  String get merchantTimingChilled => 'Chilled (example)';
+
+  @override
+  String get merchantTimingFrozen => 'Frozen (example)';
+
+  @override
+  String get merchantTimingRoom => 'Room temperature (example)';
+
+  @override
+  String get merchantTimingUnknown => 'Not known yet';
+
+  @override
+  String get merchantTimingStoreNote => 'Store notes (optional)';
+
+  @override
+  String get merchantTimingAfterPickup =>
+      'Add your own instructions (optional)';
+
+  @override
+  String get merchantTimingCustomerNote =>
+      'Example notes for customers (optional)';
+
+  @override
+  String get merchantTimingSaved =>
+      'Offer details and timing saved for this preview session.';
+
+  @override
+  String get merchantTimingNext => 'Continue to ingredients & allergens';
+
+  @override
+  String get merchantTimingNextUnavailable =>
+      'Ingredients and allergens are not available yet. The offer was not published.';
+
+  @override
+  String get merchantTimingIncomplete =>
+      'Complete the example dates, times, and storage choice.';
+
+  @override
+  String get merchantTimingLimitError =>
+      'The example limit must be after preparation.';
+
+  @override
+  String get merchantTimingPickupError => 'Pickup must end after it starts.';
+
+  @override
+  String get merchantTimingBoundsError =>
+      'Example pickup cannot start before preparation and must end before the store’s example limit.';
+
+  @override
+  String get merchantTimingEndAfterLimit =>
+      'Pickup must end before the store’s example limit.';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return 'Use $time WIB (suggested)';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions =>
+      'Sample text only · not food-safety guidance';
+
+  @override
+  String get merchantTimingExampleRefrigerate => 'Refrigerate promptly';
+
+  @override
+  String get merchantTimingExampleConsume => 'Consume promptly';
+
+  @override
   String get merchantFailureMenu => 'Merchant preview options';
 
   @override
