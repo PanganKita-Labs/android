@@ -2739,5 +2739,109 @@
   "foodPreviewAsk": "Separate example. This store is offline.",
   "@foodPreviewAsk": {
     "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "merchantManageTitle": "Manage offer",
+  "@merchantManageTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageMerchant": "Toko Roti Sore · Medan (sample)",
+  "@merchantManageMerchant": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDemo": "Merchant simulation. No real stock, orders, or offers change.",
+  "@merchantManageDemo": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActive": "Active (sample)",
+  "@merchantManageActive": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePaused": "Paused (sample)",
+  "@merchantManagePaused": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActiveTitle": "Sample offer active",
+  "@merchantManageActiveTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePausedTitle": "Sample offer paused",
+  "@merchantManagePausedTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActiveDescription": "This is only a preview state, not a published offer.",
+  "@merchantManageActiveDescription": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePausedDescription": "The pause is only shown on this page.",
+  "@merchantManagePausedDescription": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDismiss": "Dismiss notice",
+  "@merchantManageDismiss": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageAvailable": "Available",
+  "@merchantManageAvailable": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageReserved": "Reserved",
+  "@merchantManageReserved": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageSampleStats": "Sample counts · stock cannot be changed here",
+  "@merchantManageSampleStats": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDetails": "Sample offer details",
+  "@merchantManageDetails": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePickup": "Sample pickup window · 18:00–20:00 WIB",
+  "@merchantManagePickup": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageConsume": "No consumption deadline is set in this simulation.",
+  "@merchantManageConsume": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageStorage": "No food storage or handling guidance is provided.",
+  "@merchantManageStorage": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePause": "Pause sample offer",
+  "@merchantManagePause": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageResume": "Resume sample offer",
+  "@merchantManageResume": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseQuestion": "Pause the sample offer?",
+  "@merchantManagePauseQuestion": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseExplanation": "This preview pauses only the sample offer. No real orders or stock change.",
+  "@merchantManagePauseExplanation": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageCancel": "Cancel (keep active)",
+  "@merchantManageCancel": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageBack": "Back to surplus",
+  "@merchantManageBack": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageUnavailable": "Offer example unavailable.",
+  "@merchantManageUnavailable": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseOrders": "Existing orders do not change in this simulation.",
+  "@merchantManagePauseOrders": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  },
+  "merchantManagePauseSchedule": "The sample pickup schedule stays the same.",
+  "@merchantManagePauseSchedule": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
   }
 }

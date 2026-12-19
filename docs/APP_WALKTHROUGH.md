@@ -203,6 +203,12 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 **Important limitation:** These details do not establish operational store hours or pickup availability.
 
 
+### Manage sample merchant offer
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko**, open the croissant example menu in **Aktif** and choose **Kelola penawaran**.
+
+**What happens when you interact:** **Jeda penawaran contoh** opens a confirmation sheet. **Batal (tetap aktif)** or system back keeps it active; confirm to show the paused preview, then use **Aktifkan kembali contoh** to resume. Reopening starts active. No stock, orders or listing changes are made.
+
 ### Location selection
 
 <img src="screenshots/location/location-selection-preview.png" alt="PanganKita Flutter demo: Location selection" width="270" />

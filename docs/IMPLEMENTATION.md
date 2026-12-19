@@ -188,6 +188,8 @@ The payment-status screen links to illustrative success and unsuccessful-payment
 
 ## Merchant, food and report previews
 
+- **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the two labeled sample counts are the same fixture shown in Surplus, not the merchant order queue. The amber confirmation sheet toggles only the detail layout; cancel/back are neutral and reopening resets to active. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
+
 This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.

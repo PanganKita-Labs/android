@@ -2153,6 +2153,84 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get merchantManageTitle => '管理优惠';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantManageDemo => '店铺模拟。不会更改实际库存、订单或优惠。';
+
+  @override
+  String get merchantManageActive => '已启用（示例）';
+
+  @override
+  String get merchantManagePaused => '已暂停（示例）';
+
+  @override
+  String get merchantManageActiveTitle => '示例优惠已启用';
+
+  @override
+  String get merchantManagePausedTitle => '示例优惠已暂停';
+
+  @override
+  String get merchantManageActiveDescription => '这只是预览状态，并非已发布的优惠。';
+
+  @override
+  String get merchantManagePausedDescription => '暂停状态仅显示于此页面。';
+
+  @override
+  String get merchantManageDismiss => '关闭提示';
+
+  @override
+  String get merchantManageAvailable => '可用';
+
+  @override
+  String get merchantManageReserved => '已预订';
+
+  @override
+  String get merchantManageSampleStats => '示例数量 · 无法在此修改库存';
+
+  @override
+  String get merchantManageDetails => '示例优惠详情';
+
+  @override
+  String get merchantManagePickup => '示例取货时段 · 印尼西部时间 18:00–20:00';
+
+  @override
+  String get merchantManageConsume => '此模拟未设置食用期限。';
+
+  @override
+  String get merchantManageStorage => '未提供食物储存或处理建议。';
+
+  @override
+  String get merchantManagePause => '暂停示例优惠';
+
+  @override
+  String get merchantManageResume => '重新启用示例优惠';
+
+  @override
+  String get merchantManagePauseQuestion => '要暂停示例优惠吗？';
+
+  @override
+  String get merchantManagePauseExplanation => '此预览只会暂停示例优惠，不会更改真实订单或库存。';
+
+  @override
+  String get merchantManageCancel => '取消（保持启用）';
+
+  @override
+  String get merchantManageBack => '返回剩余食品';
+
+  @override
+  String get merchantManageUnavailable => '优惠示例不可用。';
+
+  @override
+  String get merchantManagePauseOrders => '此模拟不会更改已有订单。';
+
+  @override
+  String get merchantManagePauseSchedule => '示例取餐时间保持不变。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4303,4 +4381,82 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get merchantManageTitle => '管理优惠';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantManageDemo => '店铺模拟。不会更改实际库存、订单或优惠。';
+
+  @override
+  String get merchantManageActive => '已启用（示例）';
+
+  @override
+  String get merchantManagePaused => '已暂停（示例）';
+
+  @override
+  String get merchantManageActiveTitle => '示例优惠已启用';
+
+  @override
+  String get merchantManagePausedTitle => '示例优惠已暂停';
+
+  @override
+  String get merchantManageActiveDescription => '这只是预览状态，并非已发布的优惠。';
+
+  @override
+  String get merchantManagePausedDescription => '暂停状态仅显示于此页面。';
+
+  @override
+  String get merchantManageDismiss => '关闭提示';
+
+  @override
+  String get merchantManageAvailable => '可用';
+
+  @override
+  String get merchantManageReserved => '已预订';
+
+  @override
+  String get merchantManageSampleStats => '示例数量 · 无法在此修改库存';
+
+  @override
+  String get merchantManageDetails => '示例优惠详情';
+
+  @override
+  String get merchantManagePickup => '示例取货时段 · 印尼西部时间 18:00–20:00';
+
+  @override
+  String get merchantManageConsume => '此模拟未设置食用期限。';
+
+  @override
+  String get merchantManageStorage => '未提供食物储存或处理建议。';
+
+  @override
+  String get merchantManagePause => '暂停示例优惠';
+
+  @override
+  String get merchantManageResume => '重新启用示例优惠';
+
+  @override
+  String get merchantManagePauseQuestion => '要暂停示例优惠吗？';
+
+  @override
+  String get merchantManagePauseExplanation => '此预览只会暂停示例优惠，不会更改真实订单或库存。';
+
+  @override
+  String get merchantManageCancel => '取消（保持启用）';
+
+  @override
+  String get merchantManageBack => '返回剩余食品';
+
+  @override
+  String get merchantManageUnavailable => '优惠示例不可用。';
+
+  @override
+  String get merchantManagePauseOrders => '此模拟不会更改已有订单。';
+
+  @override
+  String get merchantManagePauseSchedule => '示例取餐时间保持不变。';
 }

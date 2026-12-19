@@ -2267,4 +2267,92 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get merchantManageTitle => 'Kelola penawaran';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantManageDemo =>
+      'Simulasi toko. Tidak ada perubahan pada stok, pesanan, atau penawaran nyata.';
+
+  @override
+  String get merchantManageActive => 'Aktif (contoh)';
+
+  @override
+  String get merchantManagePaused => 'Dijeda (contoh)';
+
+  @override
+  String get merchantManageActiveTitle => 'Penawaran contoh aktif';
+
+  @override
+  String get merchantManagePausedTitle => 'Penawaran contoh dijeda';
+
+  @override
+  String get merchantManageActiveDescription =>
+      'Hanya status pada pratinjau ini, bukan penawaran yang diterbitkan.';
+
+  @override
+  String get merchantManagePausedDescription =>
+      'Jeda hanya ditampilkan di halaman ini.';
+
+  @override
+  String get merchantManageDismiss => 'Tutup pemberitahuan';
+
+  @override
+  String get merchantManageAvailable => 'Tersedia';
+
+  @override
+  String get merchantManageReserved => 'Dipesan';
+
+  @override
+  String get merchantManageSampleStats =>
+      'Jumlah contoh · stok tidak dapat diubah di sini';
+
+  @override
+  String get merchantManageDetails => 'Rincian penawaran contoh';
+
+  @override
+  String get merchantManagePickup =>
+      'Jadwal pengambilan contoh · 18.00–20.00 WIB';
+
+  @override
+  String get merchantManageConsume =>
+      'Batas konsumsi tidak ditetapkan dalam simulasi.';
+
+  @override
+  String get merchantManageStorage =>
+      'Tidak ada panduan penyimpanan atau penanganan makanan.';
+
+  @override
+  String get merchantManagePause => 'Jeda penawaran contoh';
+
+  @override
+  String get merchantManageResume => 'Aktifkan kembali contoh';
+
+  @override
+  String get merchantManagePauseQuestion => 'Jeda penawaran contoh?';
+
+  @override
+  String get merchantManagePauseExplanation =>
+      'Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.';
+
+  @override
+  String get merchantManageCancel => 'Batal (tetap aktif)';
+
+  @override
+  String get merchantManageBack => 'Kembali ke surplus';
+
+  @override
+  String get merchantManageUnavailable => 'Contoh penawaran tidak tersedia.';
+
+  @override
+  String get merchantManagePauseOrders =>
+      'Pesanan yang sudah ada tidak berubah dalam simulasi.';
+
+  @override
+  String get merchantManagePauseSchedule =>
+      'Jadwal pengambilan contoh tetap sama.';
 }

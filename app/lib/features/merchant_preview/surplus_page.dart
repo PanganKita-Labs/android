@@ -5,9 +5,11 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_example.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 const _ink = Color(0xFF102638);
@@ -159,10 +161,7 @@ class _SurplusOverview extends StatelessWidget {
 class _ActiveListings extends StatelessWidget {
   const new();
 
-  static const ({int available, int reserved}) _croissant = (
-    available: 3,
-    reserved: 4,
-  );
+  static const MerchantOfferExample _croissant = MerchantOfferExample.croissant;
   static const ({int available, int reserved}) _bread = (
     available: 5,
     reserved: 2,
@@ -176,8 +175,8 @@ class _ActiveListings extends StatelessWidget {
         _SurplusItem(
           name: labels.merchantSurplusCroissant,
           symbol: PreviewPhoto.croissant,
-          price: 'Rp15.000',
-          oldPrice: 'Rp30.000',
+          price: formatRupiah(_croissant.priceRupiah),
+          oldPrice: formatRupiah(_croissant.originalPriceRupiah),
           count: labels.merchantSurplusStock(
             _croissant.available,
             _croissant.reserved,
@@ -401,16 +400,44 @@ class _SurplusItem extends StatelessWidget {
           count: count,
         ),
       ),
-      PopupMenuButton<String>(
-        tooltip: translateDisplayText(context, 'Opsi penawaran contoh'),
-        onSelected: (_) => DemoNotice.show(
-          context,
-          'Mengelola penawaran belum tersedia dalam pratinjau ini.',
-        ),
-        itemBuilder: (context) => [
-          const PopupMenuItem(value: 'edit', child: I18nText('Edit penawaran')),
-        ],
-      ),
+      _SurplusItemMenu(manageCroissant: symbol == PreviewPhoto.croissant),
+    ],
+  );
+}
+
+class _SurplusItemMenu extends StatelessWidget {
+  const new({required this.manageCroissant});
+
+  final bool manageCroissant;
+
+  void _openAction(BuildContext context) {
+    if (manageCroissant) {
+      Navigator.of(context)
+          .pushNamed<void>(
+            AppRoutes.merchantOfferManagementPreview,
+            arguments: MerchantOfferExample.croissant,
+          )
+          .ignore();
+      return;
+    }
+    DemoNotice.show(
+      context,
+      'Mengelola penawaran belum tersedia dalam pratinjau ini.',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => PopupMenuButton<String>(
+    tooltip: translateDisplayText(context, 'Opsi penawaran contoh'),
+    onSelected: (_) => _openAction(context),
+    itemBuilder: (context) => [
+      if (manageCroissant)
+        PopupMenuItem(
+          value: 'manage',
+          child: Text(_labels(context).merchantManageTitle),
+        )
+      else
+        const PopupMenuItem(value: 'edit', child: I18nText('Edit penawaran')),
     ],
   );
 }

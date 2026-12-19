@@ -2580,5 +2580,37 @@
   "foodPreviewIngredients": "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.",
   "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
   "foodPreviewContact": "Kontak silang belum diinformasikan.",
-  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung."
+  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "merchantManageTitle": "Kelola penawaran",
+  "merchantManageMerchant": "Toko Roti Sore · Medan",
+  "merchantManageDemo": "Simulasi toko. Tidak ada perubahan pada stok, pesanan, atau penawaran nyata.",
+  "merchantManageActive": "Aktif (contoh)",
+  "merchantManagePaused": "Dijeda (contoh)",
+  "merchantManageActiveTitle": "Penawaran contoh aktif",
+  "merchantManagePausedTitle": "Penawaran contoh dijeda",
+  "merchantManageActiveDescription": "Hanya status pada pratinjau ini, bukan penawaran yang diterbitkan.",
+  "merchantManagePausedDescription": "Jeda hanya ditampilkan di halaman ini.",
+  "merchantManageDismiss": "Tutup pemberitahuan",
+  "merchantManageAvailable": "Tersedia",
+  "merchantManageReserved": "Dipesan",
+  "merchantManageSampleStats": "Jumlah contoh · stok tidak dapat diubah di sini",
+  "merchantManageDetails": "Rincian penawaran contoh",
+  "merchantManagePickup": "Jadwal pengambilan contoh · 18.00–20.00 WIB",
+  "merchantManageConsume": "Batas konsumsi tidak ditetapkan dalam simulasi.",
+  "merchantManageStorage": "Tidak ada panduan penyimpanan atau penanganan makanan.",
+  "merchantManagePause": "Jeda penawaran contoh",
+  "merchantManageResume": "Aktifkan kembali contoh",
+  "merchantManagePauseQuestion": "Jeda penawaran contoh?",
+  "merchantManagePauseExplanation": "Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.",
+  "merchantManageCancel": "Batal (tetap aktif)",
+  "merchantManageBack": "Kembali ke surplus",
+  "merchantManageUnavailable": "Contoh penawaran tidak tersedia.",
+  "merchantManagePauseOrders": "Pesanan yang sudah ada tidak berubah dalam simulasi.",
+  "@merchantManagePauseOrders": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  },
+  "merchantManagePauseSchedule": "Jadwal pengambilan contoh tetap sama.",
+  "@merchantManagePauseSchedule": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  }
 }
