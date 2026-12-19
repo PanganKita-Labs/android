@@ -1921,5 +1921,823 @@
   "uiTryAnotherSearchTerm": "Try another search term.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiMerchantPreviewLink": "View merchant preview",
+  "@uiMerchantPreviewLink": {
+    "description": "Merchant preview label."
+  },
+  "uiManageSurplus": "Manage surplus",
+  "@uiManageSurplus": {
+    "description": "Merchant preview label."
+  },
+  "uiAddFood": "Add food",
+  "@uiAddFood": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStoreMedan": "Toko Roti Sore in Medan",
+  "@uiDemoStoreMedan": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantDemoStock": "Merchant preview · sample data and stock",
+  "@uiMerchantDemoStock": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoDate": "Monday, 14 December 2026",
+  "@uiDemoDate": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesToday": "8 packages available today",
+  "@uiEightPackagesToday": {
+    "description": "Merchant preview label."
+  },
+  "uiThreeOrdersToPrepare": "3 orders to prepare · sample",
+  "@uiThreeOrdersToPrepare": {
+    "description": "Merchant preview label."
+  },
+  "uiNearestDeadline": "Nearest deadline 19:00 WIB",
+  "@uiNearestDeadline": {
+    "description": "Merchant preview label."
+  },
+  "uiView": "View",
+  "@uiView": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesExpire": "8 surplus packages expire at 20:00 WIB",
+  "@uiEightPackagesExpire": {
+    "description": "Merchant preview label."
+  },
+  "uiEditOffer": "Edit offer",
+  "@uiEditOffer": {
+    "description": "Merchant preview label."
+  },
+  "uiSaveFiftyPercent": "Save 50%",
+  "@uiSaveFiftyPercent": {
+    "description": "Merchant preview label."
+  },
+  "uiPickupTimeDemo": "Pick up 18:00–20:00 WIB",
+  "@uiPickupTimeDemo": {
+    "description": "Merchant preview label."
+  },
+  "uiBackToCustomerHome": "Back to customer home",
+  "@uiBackToCustomerHome": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStore": "Sample store",
+  "@uiDemoStore": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoOfferOptions": "Sample offer options",
+  "@uiDemoOfferOptions": {
+    "description": "Merchant preview label."
+  },
+  "merchantSurplusNav": "Offers",
+  "@merchantSurplusNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusResultsNav": "Results",
+  "@merchantSurplusResultsNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusActiveTab": "Active (2)",
+  "@merchantSurplusActiveTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftTab": "Drafts (1)",
+  "@merchantSurplusDraftTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedTab": "Closed",
+  "@merchantSurplusClosedTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftEmpty": "1 sample draft · editing unavailable",
+  "@merchantSurplusDraftEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedEmpty": "No closed offers in this preview",
+  "@merchantSurplusClosedEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusUnavailableNav": "This merchant page is unavailable.",
+  "@merchantSurplusUnavailableNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusCroissant": "Cream-filled croissant",
+  "@merchantSurplusCroissant": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusChocolateBread": "Chocolate-filled bread",
+  "@merchantSurplusChocolateBread": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusStock": "{available} available · {reserved} reserved",
+  "@merchantSurplusStock": {
+    "description": "Localized text for the merchant Surplus fixture, not live data.",
+    "placeholders": {
+      "available": {
+        "type": "int",
+        "example": "3"
+      },
+      "reserved": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "uiMerchantOrdersTitle": "Store orders",
+  "@uiMerchantOrdersTitle": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantScanQr": "Scan QR code",
+  "@uiMerchantScanQr": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersDemo": "Store preview · all orders are samples",
+  "@uiMerchantOrdersDemo": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersSort": "Sort: Earliest pickup deadline",
+  "@uiMerchantOrdersSort": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantReadyAction": "Mark ready for pickup",
+  "@uiMerchantReadyAction": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantSampleBuyer": "Sample order · sample buyer",
+  "@uiMerchantSampleBuyer": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantChatTooltip": "Chat about sample order",
+  "@uiMerchantChatTooltip": {
+    "description": "Merchant orders preview label."
+  },
+  "merchantOrdersPreparingTab": "Preparing",
+  "@merchantOrdersPreparingTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersReadyTab": "Ready",
+  "@merchantOrdersReadyTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedTab": "Completed",
+  "@merchantOrdersCompletedTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersTabCount": "{label}, {count} sample orders",
+  "@merchantOrdersTabCount": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Preparing"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersReadyEmpty": "No orders are ready for pickup in this preview.",
+  "@merchantOrdersReadyEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedEmpty": "No completed orders in this preview.",
+  "@merchantOrdersCompletedEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersQueueAlert": "{count} orders to prepare · example",
+  "@merchantOrdersQueueAlert": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersEarliest": "Earliest deadline: {time} WIB",
+  "@merchantOrdersEarliest": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersDeadline": "Pickup deadline: Before {time} WIB",
+  "@merchantOrdersDeadline": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersCroissant": "Cream-filled croissant",
+  "@merchantOrdersCroissant": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersChocolateBread": "Chocolate-filled bread",
+  "@merchantOrdersChocolateBread": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersBuyer": "{reference} · Sample buyer {buyer}",
+  "@merchantOrdersBuyer": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "DEMO-1042"
+      },
+      "buyer": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "merchantOrdersProduct": "{product} × {quantity}",
+  "@merchantOrdersProduct": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "product": {
+        "type": "String",
+        "example": "Croissant"
+      }
+    }
+  },
+  "merchantOrdersPayment": "{amount} · Pay at store (example)",
+  "@merchantOrdersPayment": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "Rp30.000"
+      }
+    }
+  },
+  "merchantOrdersColdNote": "Example note: hand over chilled",
+  "@merchantOrdersColdNote": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOfferTitle": "Add food",
+  "@merchantOfferTitle": {
+    "description": "Merchant offer editor preview: Title."
+  },
+  "merchantOfferPreview": "Merchant preview · sample data",
+  "@merchantOfferPreview": {
+    "description": "Merchant offer editor preview: Preview."
+  },
+  "merchantOfferMerchant": "Toko Roti Sore in Medan",
+  "@merchantOfferMerchant": {
+    "description": "Merchant offer editor preview: Merchant."
+  },
+  "merchantOfferStep": "Step 1 of 3 · Offer details",
+  "@merchantOfferStep": {
+    "description": "Merchant offer editor preview: Step."
+  },
+  "merchantOfferChangePhoto": "Change photo",
+  "@merchantOfferChangePhoto": {
+    "description": "Merchant offer editor preview: ChangePhoto."
+  },
+  "merchantOfferPhotoHelp": "Select a sample photo for this preview.",
+  "@merchantOfferPhotoHelp": {
+    "description": "Merchant offer editor preview: PhotoHelp."
+  },
+  "merchantOfferCroissant": "Cream-filled croissant",
+  "@merchantOfferCroissant": {
+    "description": "Merchant offer editor preview: Croissant."
+  },
+  "merchantOfferChocolateBread": "Chocolate-filled bun",
+  "@merchantOfferChocolateBread": {
+    "description": "Merchant offer editor preview: ChocolateBread."
+  },
+  "merchantOfferSampleContents": "1 cream-filled croissant",
+  "@merchantOfferSampleContents": {
+    "description": "Merchant offer editor preview: SampleContents."
+  },
+  "merchantOfferFoodName": "Food name",
+  "@merchantOfferFoodName": {
+    "description": "Merchant offer editor preview: FoodName."
+  },
+  "merchantOfferCategory": "Category",
+  "@merchantOfferCategory": {
+    "description": "Merchant offer editor preview: Category."
+  },
+  "merchantOfferBakery": "Bread & pastries",
+  "@merchantOfferBakery": {
+    "description": "Merchant offer editor preview: Bakery."
+  },
+  "merchantOfferRice": "Rice dishes",
+  "@merchantOfferRice": {
+    "description": "Merchant offer editor preview: Rice."
+  },
+  "merchantOfferSnacks": "Snacks",
+  "@merchantOfferSnacks": {
+    "description": "Merchant offer editor preview: Snacks."
+  },
+  "merchantOfferOriginalPrice": "Original price",
+  "@merchantOfferOriginalPrice": {
+    "description": "Merchant offer editor preview: OriginalPrice."
+  },
+  "merchantOfferSurplusPrice": "Surplus price",
+  "@merchantOfferSurplusPrice": {
+    "description": "Merchant offer editor preview: SurplusPrice."
+  },
+  "merchantOfferSavings": "Save {percent}%",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfferPackages": "Available packs",
+  "@merchantOfferPackages": {
+    "description": "Merchant offer editor preview: Packages."
+  },
+  "merchantOfferPackagesHelp": "Unreserved packs only (example).",
+  "@merchantOfferPackagesHelp": {
+    "description": "Merchant offer editor preview: PackagesHelp."
+  },
+  "merchantOfferAddPack": "Add one pack",
+  "@merchantOfferAddPack": {
+    "description": "Merchant offer editor preview: AddPack."
+  },
+  "merchantOfferRemovePack": "Remove one pack",
+  "@merchantOfferRemovePack": {
+    "description": "Merchant offer editor preview: RemovePack."
+  },
+  "merchantOfferContents": "Contents per pack",
+  "@merchantOfferContents": {
+    "description": "Merchant offer editor preview: Contents."
+  },
+  "merchantOfferContentsHint": "Example: 1 croissant, 2 buns, etc.",
+  "@merchantOfferContentsHint": {
+    "description": "Merchant offer editor preview: ContentsHint."
+  },
+  "merchantOfferSaveDraft": "Save draft",
+  "@merchantOfferSaveDraft": {
+    "description": "Merchant offer editor preview: SaveDraft."
+  },
+  "merchantOfferSaveUnavailable": "Saving is not available from this entry.",
+  "@merchantOfferSaveUnavailable": {
+    "description": "Draft saving is unavailable outside the normal merchant preview entry."
+  },
+  "merchantOfferSaved": "Draft saved for this session · {time}",
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantOfferLocalOnly": "Drafts are kept only in the preview session.",
+  "@merchantOfferLocalOnly": {
+    "description": "Merchant offer editor preview: LocalOnly."
+  },
+  "merchantOfferNext": "Continue to timing & storage",
+  "@merchantOfferNext": {
+    "description": "Merchant offer editor preview: Next."
+  },
+  "merchantOfferNextUnavailable": "Timing and storage are not available yet. No offer was published.",
+  "@merchantOfferNextUnavailable": {
+    "description": "Merchant offer editor preview: NextUnavailable."
+  },
+  "merchantOfferRequired": "Required.",
+  "@merchantOfferRequired": {
+    "description": "Merchant offer editor preview: Required."
+  },
+  "merchantOfferPriceError": "Enter a positive whole-rupiah price.",
+  "@merchantOfferPriceError": {
+    "description": "Merchant offer editor preview: PriceError."
+  },
+  "merchantOfferDiscountError": "Surplus price must be below the original price.",
+  "@merchantOfferDiscountError": {
+    "description": "Merchant offer editor preview: DiscountError."
+  },
+  "uiOrderReportStatusEntry": "View sample report status",
+  "@uiOrderReportStatusEntry": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusTitle": "Report status",
+  "@uiOrderReportStatusTitle": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusIdentifiers": "#LP-DEMO-0241 · Order #PK-DEMO-1042",
+  "@uiOrderReportStatusIdentifiers": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDisclaimer": "Offline preview · not a real report",
+  "@uiOrderReportStatusDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhoto": "Sample attachment",
+  "@uiOrderReportStatusPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewed": "Under review",
+  "@uiOrderReportStatusReviewed": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewedHint": "Example of a report received and being processed.",
+  "@uiOrderReportStatusReviewedHint": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRequest": "Sample request",
+  "@uiOrderReportStatusRequest": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRefund": "Refund request · Rp30,000",
+  "@uiOrderReportStatusRefund": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPending": "Decision pending",
+  "@uiOrderReportStatusPending": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusSampleAttachment": "1 sample attachment",
+  "@uiOrderReportStatusSampleAttachment": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusMoreInfo": "Have more information?",
+  "@uiOrderReportStatusMoreInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoUpload": "Details and photos cannot be sent in the offline preview.",
+  "@uiOrderReportStatusNoUpload": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusAddInfo": "Add information",
+  "@uiOrderReportStatusAddInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoSupport": "Live support is not connected in the offline preview.",
+  "@uiOrderReportStatusNoSupport": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusContact": "Contact support",
+  "@uiOrderReportStatusContact": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhotoDisclaimer": "Illustration only. No photo was uploaded.",
+  "@uiOrderReportStatusPhotoDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceived": "Report received",
+  "@uiOrderReportStatusReceived": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceivedTime": "14 Dec · 19:32 WIB",
+  "@uiOrderReportStatusReceivedTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusEvidenceReview": "Evidence under review",
+  "@uiOrderReportStatusEvidenceReview": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewTime": "14 Dec · 19:40 WIB",
+  "@uiOrderReportStatusReviewTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewNote": "In this example, the details are reviewed with the store.",
+  "@uiOrderReportStatusReviewNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecision": "Report decision",
+  "@uiOrderReportStatusDecision": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecisionNote": "There is no decision in this example yet.",
+  "@uiOrderReportStatusDecisionNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusViewPhoto": "View",
+  "@uiOrderReportStatusViewPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "reportStatusPreviewOptions": "Report status preview options",
+  "reportStatusNeedsInfo": "More information needed",
+  "reportStatusClosed": "Report closed",
+  "reportStatusClosedSample": "Report closed · example",
+  "reportStatusPhotoNeeded": "Packaging photo requested",
+  "reportStatusPhotoRequest": "In this example, the store asks for a photo of the product label or packaging.",
+  "reportStatusReplyHint": "No photo? You can also preview replying without a photo.",
+  "reportStatusSampleRequest": "Example request",
+  "reportStatusReplyWithoutPhoto": "Reply without a photo",
+  "reportStatusSampleReceivedAt": "Example time · 19:32 WIB",
+  "reportStatusInfoRequested": "Information requested",
+  "reportStatusSampleRequestedAt": "Example time · 20:05 WIB",
+  "reportStatusRefundOutcome": "Refund received",
+  "reportStatusSampleConfirmation": "Customer confirmation · example",
+  "reportStatusAmount": "Amount",
+  "reportStatusSampleAmount": "Rp30,000 · example",
+  "reportStatusMethod": "Method",
+  "reportStatusSampleMethod": "Returned directly by the store · example",
+  "reportStatusConfirmed": "Confirmed",
+  "reportStatusSampleDoneAt": "Example time · 20:20 WIB",
+  "reportStatusStoreApproved": "Approved by the store",
+  "reportStatusSampleApprovalAt": "Example time · 18:00 WIB",
+  "reportStatusReceiptConfirmed": "Receipt confirmed",
+  "reportStatusNoRefund": "This is only an example. No money was refunded.",
+  "reportStatusBackToOrder": "Back to order",
+  "reportStatusStillAnIssue": "Still having an issue?",
+  "uiFoodInformationTitle": "Food information",
+  "@uiFoodInformationTitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOpen": "View food information",
+  "@uiFoodInformationOpen": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationSubtitle": "Ingredients, storage and handling details",
+  "@uiFoodInformationSubtitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationPrepared": "Prepared",
+  "@uiFoodInformationPrepared": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationExamplePickup": "Sample pickup time",
+  "@uiFoodInformationExamplePickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOffline": "Offline preview · no store data connection",
+  "@uiFoodInformationOffline": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAsk": "Ask the store (preview)",
+  "@uiFoodInformationAsk": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationUseBy": "Store-provided consumption limit",
+  "@uiFoodInformationUseBy": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoLimit": "No store-provided consumption limit in this preview.",
+  "@uiFoodInformationNoLimit": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationStorage": "Storage and handling",
+  "@uiFoodInformationStorage": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAtStore": "At the store",
+  "@uiFoodInformationAtStore": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAfterPickup": "After pickup",
+  "@uiFoodInformationAfterPickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationIngredients": "Ingredients and allergens",
+  "@uiFoodInformationIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationMainIngredients": "Main ingredients",
+  "@uiFoodInformationMainIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAllergenUnknown": "Allergens and cross-contact are unknown",
+  "@uiFoodInformationAllergenUnknown": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoAssumption": "Missing information does not mean allergen-free.",
+  "@uiFoodInformationNoAssumption": {
+    "description": "Customer food information preview label."
+  },
+  "orderReportLink": "Report a problem (preview)",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "Report a problem",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "Sample order",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleReference": "Sample order · {reference}",
+  "@orderReportSampleReference": {
+    "description": "Clearly fictional reference of the active order fixture.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportQuantityTitle": "Quantity {quantity} · {title}",
+  "@orderReportQuantityTitle": {
+    "description": "Product title and the quantity displayed on the active order fixture.",
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportAttachmentLimit": "One sample illustration at most. No file is uploaded.",
+  "@orderReportAttachmentLimit": {
+    "description": "Limit and local-only behavior on the normal report example attachment."
+  },
+  "orderReportOffline": "Offline preview. Entries are not sent or saved.",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "Problem type",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "Food quality",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "Pickup problem",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "Choose a problem type.",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "Describe the problem",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "Describe the problem in at least {count} characters.",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "Supporting photo (optional)",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "Sample illustration",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "Add a sample photo",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "Remove the sample photo",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "Preferred resolution",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "Meal replacement",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "Refund",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "Choose a preferred resolution.",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "No replacement or refund request is processed.",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "Check demo inputs",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "The demo form is complete. No report was sent.",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDemoOptions": "Report simulation options",
+  "orderReportDemoNormal": "Standard form",
+  "orderReportDemoSendOption": "Simulate report submission",
+  "orderReportDemoPhotoOption": "Simulate a photo upload failure",
+  "orderReportDemoStart": "Simulate sending",
+  "orderReportDemoSending": "Simulating submission…",
+  "orderReportDemoProgressHint": "One moment. This simulation does not create a report number.",
+  "orderReportDemoSendFailed": "Report not sent · simulation",
+  "orderReportDemoFailureRetains": "Your entries remain while this page is open.",
+  "orderReportDemoRetryHint": "Retry the simulation without sending data.",
+  "orderReportDemoRetrySend": "Simulate sending again",
+  "orderReportDemoKeepDraft": "Keep draft in this session",
+  "orderReportDemoDraftKept": "Your entries stay in this form until the page closes.",
+  "orderReportDemoPhotoFailed": "Photo upload failed · simulation",
+  "orderReportDemoRetryPhoto": "Try again",
+  "orderReportDemoNoPhotoHint": "No files were accessed. You can continue the simulation without a photo.",
+  "orderReportDemoSendWithoutPhoto": "Simulate sending without a photo",
+  "orderReportDemoPhotoReady": "The illustration is ready for the simulation. No photo was uploaded.",
+  "orderReportDemoRemovePhoto": "Remove",
+  "orderReportDemoOffline": "Offline simulation. Entries stay only while this page is open.",
+  "foodPreviewMenu": "Food information examples",
+  "@foodPreviewMenu": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewMissing": "This product · details unavailable",
+  "@foodPreviewMissing": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewLoaded": "Populated example",
+  "@foodPreviewLoaded": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewLoading": "Loading example",
+  "@foodPreviewLoading": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewOffline": "Offline example",
+  "@foodPreviewOffline": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewDemo": "Demo · separate sample product",
+  "@foodPreviewDemo": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewFetching": "Loading food information…",
+  "@foodPreviewFetching": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewCached": "Offline · sample copy at 17:40 WIB",
+  "@foodPreviewCached": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewSaved": "Saved information",
+  "@foodPreviewSaved": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewRetry": "Try reconnecting",
+  "@foodPreviewRetry": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewStale": "Updates cannot be checked.",
+  "@foodPreviewStale": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewUpdated": "Sample store update · 14 Dec, 17:40 WIB",
+  "@foodPreviewUpdated": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewLimit": "14 Dec · 21:00 WIB",
+  "@foodPreviewLimit": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewCondition": "If kept chilled as directed by the sample store.",
+  "@foodPreviewCondition": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewMade": "14 Dec · 14:00 WIB",
+  "@foodPreviewMade": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewWindow": "14 Dec · 18:00–20:00 WIB",
+  "@foodPreviewWindow": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewChilled": "Chilled (0–4°C)",
+  "@foodPreviewChilled": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewCarry": "Use a cooler bag and refrigerate promptly.",
+  "@foodPreviewCarry": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewCream": "Keep the milk cream filling chilled.",
+  "@foodPreviewCream": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewIngredients": "Wheat flour, milk, eggs, butter, sugar, yeast, milk cream.",
+  "@foodPreviewIngredients": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewAllergens": "Contains wheat, milk and eggs.",
+  "@foodPreviewAllergens": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewContact": "Cross-contact information unavailable.",
+  "@foodPreviewContact": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodPreviewAsk": "Separate example. This store is offline.",
+  "@foodPreviewAsk": {
+    "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
   }
 }

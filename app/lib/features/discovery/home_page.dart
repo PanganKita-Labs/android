@@ -8,6 +8,7 @@ import 'package:pangankita/features/discovery/food_card.dart';
 import 'package:pangankita/features/discovery/hero_banner.dart';
 import 'package:pangankita/features/discovery/home_header.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/i18n/i18n_text.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/reference_icon.dart';
@@ -170,6 +171,7 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 8),
             const _MerchantBanner(),
+            const _SellerPreviewLink(),
             const SizedBox(height: 12),
             const _HomeDemoDisclaimer(),
           ],
@@ -355,6 +357,17 @@ class _MerchantBanner extends StatelessWidget {
         ReferenceIcon('chevron', size: 17),
       ],
     ),
+  );
+}
+
+class _SellerPreviewLink extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: () =>
+        Navigator.pushNamed(context, AppRoutes.merchantSurplusPreview).ignore(),
+    child: const I18nText('Lihat pratinjau untuk toko'),
   );
 }
 

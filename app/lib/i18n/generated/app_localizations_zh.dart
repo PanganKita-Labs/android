@@ -1478,6 +1478,681 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiMerchantPreviewLink => '查看商家预览';
+
+  @override
+  String get uiManageSurplus => '管理剩余食品';
+
+  @override
+  String get uiAddFood => '添加食品';
+
+  @override
+  String get uiDemoStoreMedan => '晚间面包店 · 棉兰';
+
+  @override
+  String get uiMerchantDemoStock => '商家预览 · 示例数据与库存';
+
+  @override
+  String get uiDemoDate => '2026年12月14日，星期一';
+
+  @override
+  String get uiEightPackagesToday => '今日共有8份可用';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3笔待准备订单 · 示例';
+
+  @override
+  String get uiNearestDeadline => '最近截止时间 19:00 WIB';
+
+  @override
+  String get uiView => '查看';
+
+  @override
+  String get uiEightPackagesExpire => '8份剩余食品于20:00 WIB到期';
+
+  @override
+  String get uiEditOffer => '编辑商品';
+
+  @override
+  String get uiSaveFiftyPercent => '节省50%';
+
+  @override
+  String get uiPickupTimeDemo => '18:00–20:00 WIB取货';
+
+  @override
+  String get uiBackToCustomerHome => '返回顾客首页';
+
+  @override
+  String get uiDemoStore => '示例商家';
+
+  @override
+  String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get merchantSurplusNav => '优惠';
+
+  @override
+  String get merchantSurplusResultsNav => '成果';
+
+  @override
+  String get merchantSurplusActiveTab => '进行中（2）';
+
+  @override
+  String get merchantSurplusDraftTab => '草稿（1）';
+
+  @override
+  String get merchantSurplusClosedTab => '已关闭';
+
+  @override
+  String get merchantSurplusDraftEmpty => '1 份示例草稿 · 暂不可编辑';
+
+  @override
+  String get merchantSurplusClosedEmpty => '此预览中没有已关闭的优惠';
+
+  @override
+  String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
+
+  @override
+  String get merchantSurplusCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantSurplusChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantSurplusStock(int available, int reserved) {
+    return '$available 份可领取 · $reserved 份已预订';
+  }
+
+  @override
+  String get uiMerchantOrdersTitle => '店铺订单';
+
+  @override
+  String get uiMerchantScanQr => '扫描二维码';
+
+  @override
+  String get uiMerchantOrdersDemo => '店铺预览 · 所有订单均为示例';
+
+  @override
+  String get uiMerchantOrdersSort => '排序：最近取货截止时间';
+
+  @override
+  String get uiMerchantReadyAction => '标记为可取货';
+
+  @override
+  String get uiMerchantSampleBuyer => '示例订单 · 示例买家';
+
+  @override
+  String get uiMerchantChatTooltip => '示例订单聊天';
+
+  @override
+  String get merchantOrdersPreparingTab => '准备中';
+
+  @override
+  String get merchantOrdersReadyTab => '待取餐';
+
+  @override
+  String get merchantOrdersCompletedTab => '已完成';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label，$count 笔示例订单';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+
+  @override
+  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '有 $count 笔订单需要准备（示例）';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return '最早截止时间：$time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return '取餐截止时间：$time WIB 前';
+  }
+
+  @override
+  String get merchantOrdersCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOrdersChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · 示例顾客 $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$product × $quantity';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · 到店支付（示例）';
+  }
+
+  @override
+  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
+
+  @override
+  String get merchantOfferTitle => '添加食品';
+
+  @override
+  String get merchantOfferPreview => '商家预览 · 示例数据';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+
+  @override
+  String get merchantOfferChangePhoto => '更换照片';
+
+  @override
+  String get merchantOfferPhotoHelp => '为预览选择示例照片。';
+
+  @override
+  String get merchantOfferCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOfferChocolateBread => '巧克力夹心面包';
+
+  @override
+  String get merchantOfferSampleContents => '1 个可颂';
+
+  @override
+  String get merchantOfferFoodName => '食品名称';
+
+  @override
+  String get merchantOfferCategory => '类别';
+
+  @override
+  String get merchantOfferBakery => '面包和糕点';
+
+  @override
+  String get merchantOfferRice => '米饭类';
+
+  @override
+  String get merchantOfferSnacks => '小吃';
+
+  @override
+  String get merchantOfferOriginalPrice => '原价';
+
+  @override
+  String get merchantOfferSurplusPrice => '余量食品价';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return '节省 $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => '可售份数';
+
+  @override
+  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+
+  @override
+  String get merchantOfferAddPack => '增加一份';
+
+  @override
+  String get merchantOfferRemovePack => '减少一份';
+
+  @override
+  String get merchantOfferContents => '每份内容';
+
+  @override
+  String get merchantOfferContentsHint => '例如：1 个可颂、2 个面包等。';
+
+  @override
+  String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String get merchantOfferSaveUnavailable => '无法从此入口保存草稿。';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return '草稿已在本次会话中保存 · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly => '草稿仅在本次预览会话中保留。';
+
+  @override
+  String get merchantOfferNext => '继续设置时间和储存条件';
+
+  @override
+  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+
+  @override
+  String get merchantOfferRequired => '必填。';
+
+  @override
+  String get merchantOfferPriceError => '请输入大于零的整数印尼盾金额。';
+
+  @override
+  String get merchantOfferDiscountError => '余量食品价必须低于原价。';
+
+  @override
+  String get uiOrderReportStatusEntry => '查看示例报告状态';
+
+  @override
+  String get uiOrderReportStatusTitle => '报告状态';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · 订单 #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer => '离线预览 · 并非真实报告';
+
+  @override
+  String get uiOrderReportStatusPhoto => '示例附件';
+
+  @override
+  String get uiOrderReportStatusReviewed => '审核中';
+
+  @override
+  String get uiOrderReportStatusReviewedHint => '此示例展示报告已收到并正在处理的状态。';
+
+  @override
+  String get uiOrderReportStatusRequest => '示例请求';
+
+  @override
+  String get uiOrderReportStatusRefund => '退款申请 · 30,000 印尼盾';
+
+  @override
+  String get uiOrderReportStatusPending => '尚未作出决定';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 个示例附件';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => '还有补充信息吗？';
+
+  @override
+  String get uiOrderReportStatusNoUpload => '离线预览无法发送信息或照片。';
+
+  @override
+  String get uiOrderReportStatusAddInfo => '补充信息';
+
+  @override
+  String get uiOrderReportStatusNoSupport => '离线预览未连接实时客服。';
+
+  @override
+  String get uiOrderReportStatusContact => '联系支持';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer => '仅为示意图，未上传任何照片。';
+
+  @override
+  String get uiOrderReportStatusReceived => '已收到报告';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '12 月 14 日 · 19:32（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => '正在核查证据';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '12 月 14 日 · 19:40（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusReviewNote => '在此示例中，与店铺一起核查详情。';
+
+  @override
+  String get uiOrderReportStatusDecision => '报告处理结果';
+
+  @override
+  String get uiOrderReportStatusDecisionNote => '此示例尚未作出决定。';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => '查看';
+
+  @override
+  String get reportStatusPreviewOptions => '报告状态预览选项';
+
+  @override
+  String get reportStatusNeedsInfo => '需要补充信息';
+
+  @override
+  String get reportStatusClosed => '报告已结束';
+
+  @override
+  String get reportStatusClosedSample => '报告已结束 · 示例';
+
+  @override
+  String get reportStatusPhotoNeeded => '需要包装照片';
+
+  @override
+  String get reportStatusPhotoRequest => '在此示例中，店铺请求提供商品标签或包装照片。';
+
+  @override
+  String get reportStatusReplyHint => '没有照片？也可以预览不附照片的回复。';
+
+  @override
+  String get reportStatusSampleRequest => '示例请求';
+
+  @override
+  String get reportStatusReplyWithoutPhoto => '回复但不附照片';
+
+  @override
+  String get reportStatusSampleReceivedAt => '示例时间 · 19:32（印尼西部时间）';
+
+  @override
+  String get reportStatusInfoRequested => '已请求补充信息';
+
+  @override
+  String get reportStatusSampleRequestedAt => '示例时间 · 20:05（印尼西部时间）';
+
+  @override
+  String get reportStatusRefundOutcome => '已收到退款';
+
+  @override
+  String get reportStatusSampleConfirmation => '顾客确认 · 示例';
+
+  @override
+  String get reportStatusAmount => '金额';
+
+  @override
+  String get reportStatusSampleAmount => '30,000 印尼盾 · 示例';
+
+  @override
+  String get reportStatusMethod => '方式';
+
+  @override
+  String get reportStatusSampleMethod => '由店铺直接退还 · 示例';
+
+  @override
+  String get reportStatusConfirmed => '已确认';
+
+  @override
+  String get reportStatusSampleDoneAt => '示例时间 · 20:20（印尼西部时间）';
+
+  @override
+  String get reportStatusStoreApproved => '店铺已同意';
+
+  @override
+  String get reportStatusSampleApprovalAt => '示例时间 · 18:00（印尼西部时间）';
+
+  @override
+  String get reportStatusReceiptConfirmed => '已确认收款';
+
+  @override
+  String get reportStatusNoRefund => '这只是示例，没有发生任何退款。';
+
+  @override
+  String get reportStatusBackToOrder => '返回订单';
+
+  @override
+  String get reportStatusStillAnIssue => '还有问题？';
+
+  @override
+  String get uiFoodInformationTitle => '食品信息';
+
+  @override
+  String get uiFoodInformationOpen => '查看食品信息';
+
+  @override
+  String get uiFoodInformationSubtitle => '配料、储存与处理详情';
+
+  @override
+  String get uiFoodInformationPrepared => '制作时间';
+
+  @override
+  String get uiFoodInformationExamplePickup => '示例取餐时间';
+
+  @override
+  String get uiFoodInformationOffline => '离线预览 · 未连接店铺数据';
+
+  @override
+  String get uiFoodInformationAsk => '询问店铺（预览）';
+
+  @override
+  String get uiFoodInformationUseBy => '店铺提供的食用期限';
+
+  @override
+  String get uiFoodInformationNoLimit => '此预览未提供店铺标注的食用期限。';
+
+  @override
+  String get uiFoodInformationStorage => '储存与处理';
+
+  @override
+  String get uiFoodInformationAtStore => '在店内';
+
+  @override
+  String get uiFoodInformationAfterPickup => '取餐后';
+
+  @override
+  String get uiFoodInformationIngredients => '配料与过敏原';
+
+  @override
+  String get uiFoodInformationMainIngredients => '主要配料';
+
+  @override
+  String get uiFoodInformationAllergenUnknown => '过敏原和交叉接触情况未知';
+
+  @override
+  String get uiFoodInformationNoAssumption => '缺少信息并不意味着不含过敏原。';
+
+  @override
+  String get orderReportLink => '报告问题（预览）';
+
+  @override
+  String get orderReportTitle => '报告问题';
+
+  @override
+  String get orderReportSampleOrder => '示例订单';
+
+  @override
+  String orderReportSampleReference(String reference) {
+    return '示例订单 · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity 份 · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit => '最多添加一张示例图片，不会上传文件。';
+
+  @override
+  String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';
+
+  @override
+  String get orderReportIssue => '问题类型';
+
+  @override
+  String get orderReportQuality => '食品质量';
+
+  @override
+  String get orderReportPickup => '取餐问题';
+
+  @override
+  String get orderReportChooseIssue => '请选择问题类型。';
+
+  @override
+  String get orderReportDetails => '描述问题';
+
+  @override
+  String orderReportMinimum(int count) {
+    return '请至少填写 $count 个字符来描述问题。';
+  }
+
+  @override
+  String get orderReportPhoto => '辅助照片（可选）';
+
+  @override
+  String get orderReportSamplePhoto => '示例图片';
+
+  @override
+  String get orderReportAddPhoto => '添加示例照片';
+
+  @override
+  String get orderReportRemovePhoto => '移除示例照片';
+
+  @override
+  String get orderReportResolution => '期望的解决方式';
+
+  @override
+  String get orderReportReplacement => '更换餐品';
+
+  @override
+  String get orderReportRefund => '退款';
+
+  @override
+  String get orderReportChooseResolution => '请选择期望的解决方式。';
+
+  @override
+  String get orderReportResolutionNote => '不会处理任何更换或退款请求。';
+
+  @override
+  String get orderReportCheck => '检查示例表单';
+
+  @override
+  String get orderReportChecked => '示例表单已填写完整。未发送任何报告。';
+
+  @override
+  String get orderReportDemoOptions => '报告模拟选项';
+
+  @override
+  String get orderReportDemoNormal => '常规表单';
+
+  @override
+  String get orderReportDemoSendOption => '模拟提交报告';
+
+  @override
+  String get orderReportDemoPhotoOption => '模拟照片上传失败';
+
+  @override
+  String get orderReportDemoStart => '模拟发送';
+
+  @override
+  String get orderReportDemoSending => '正在模拟提交…';
+
+  @override
+  String get orderReportDemoProgressHint => '请稍候。此模拟不会生成报告编号。';
+
+  @override
+  String get orderReportDemoSendFailed => '报告未发送 · 模拟';
+
+  @override
+  String get orderReportDemoFailureRetains => '此页面保持打开时会保留已填内容。';
+
+  @override
+  String get orderReportDemoRetryHint => '可再次模拟，不会发送数据。';
+
+  @override
+  String get orderReportDemoRetrySend => '模拟重新发送';
+
+  @override
+  String get orderReportDemoKeepDraft => '在本次会话中保留草稿';
+
+  @override
+  String get orderReportDemoDraftKept => '已填内容仅保留在此表单中，关闭页面后清除。';
+
+  @override
+  String get orderReportDemoPhotoFailed => '照片上传失败 · 模拟';
+
+  @override
+  String get orderReportDemoRetryPhoto => '重试';
+
+  @override
+  String get orderReportDemoNoPhotoHint => '未访问任何文件。无需照片即可继续模拟。';
+
+  @override
+  String get orderReportDemoSendWithoutPhoto => '模拟不附照片发送';
+
+  @override
+  String get orderReportDemoPhotoReady => '示例图片已就绪。未上传任何照片。';
+
+  @override
+  String get orderReportDemoRemovePhoto => '移除';
+
+  @override
+  String get orderReportDemoOffline => '离线模拟。已填内容只在此页面打开时保留。';
+
+  @override
+  String get foodPreviewMenu => '食品信息示例';
+
+  @override
+  String get foodPreviewMissing => '当前商品 · 暂无信息';
+
+  @override
+  String get foodPreviewLoaded => '完整示例';
+
+  @override
+  String get foodPreviewLoading => '加载示例';
+
+  @override
+  String get foodPreviewOffline => '离线示例';
+
+  @override
+  String get foodPreviewDemo => '模拟 · 非当前商品信息';
+
+  @override
+  String get foodPreviewFetching => '正在加载食品信息…';
+
+  @override
+  String get foodPreviewCached => '已离线 · 示例副本 17:40 WIB';
+
+  @override
+  String get foodPreviewSaved => '已保存信息';
+
+  @override
+  String get foodPreviewRetry => '尝试重新连接';
+
+  @override
+  String get foodPreviewStale => '暂时无法检查更新。';
+
+  @override
+  String get foodPreviewUpdated => '商家示例 · 更新于12月14日 17:40 WIB';
+
+  @override
+  String get foodPreviewLimit => '12月14日 · 21:00 WIB';
+
+  @override
+  String get foodPreviewCondition => '以遵照示例商家的要求冷藏为前提。';
+
+  @override
+  String get foodPreviewMade => '12月14日 · 14:00 WIB';
+
+  @override
+  String get foodPreviewWindow => '12月14日 · 18:00–20:00 WIB';
+
+  @override
+  String get foodPreviewChilled => '冷藏（0–4°C）';
+
+  @override
+  String get foodPreviewCarry => '用保冷袋携带，尽快放入冰箱冷藏。';
+
+  @override
+  String get foodPreviewCream => '乳脂馅需保持冷藏。';
+
+  @override
+  String get foodPreviewIngredients => '小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。';
+
+  @override
+  String get foodPreviewAllergens => '过敏原含小麦、牛奶和鸡蛋。';
+
+  @override
+  String get foodPreviewContact => '暂无交叉接触信息。';
+
+  @override
+  String get foodPreviewAsk => '此为独立示例，商家未连接。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2953,4 +3628,679 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get uiMerchantPreviewLink => '查看商家预览';
+
+  @override
+  String get uiManageSurplus => '管理剩余食品';
+
+  @override
+  String get uiAddFood => '添加食品';
+
+  @override
+  String get uiDemoStoreMedan => '晚间面包店 · 棉兰';
+
+  @override
+  String get uiMerchantDemoStock => '商家预览 · 示例数据与库存';
+
+  @override
+  String get uiDemoDate => '2026年12月14日，星期一';
+
+  @override
+  String get uiEightPackagesToday => '今日共有8份可用';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3笔待准备订单 · 示例';
+
+  @override
+  String get uiNearestDeadline => '最近截止时间 19:00 WIB';
+
+  @override
+  String get uiView => '查看';
+
+  @override
+  String get uiEightPackagesExpire => '8份剩余食品于20:00 WIB到期';
+
+  @override
+  String get uiEditOffer => '编辑商品';
+
+  @override
+  String get uiSaveFiftyPercent => '节省50%';
+
+  @override
+  String get uiPickupTimeDemo => '18:00–20:00 WIB取货';
+
+  @override
+  String get uiBackToCustomerHome => '返回顾客首页';
+
+  @override
+  String get uiDemoStore => '示例商家';
+
+  @override
+  String get uiDemoOfferOptions => '示例商品选项';
+
+  @override
+  String get merchantSurplusNav => '优惠';
+
+  @override
+  String get merchantSurplusResultsNav => '成果';
+
+  @override
+  String get merchantSurplusActiveTab => '进行中（2）';
+
+  @override
+  String get merchantSurplusDraftTab => '草稿（1）';
+
+  @override
+  String get merchantSurplusClosedTab => '已关闭';
+
+  @override
+  String get merchantSurplusDraftEmpty => '1 份示例草稿 · 暂不可编辑';
+
+  @override
+  String get merchantSurplusClosedEmpty => '此预览中没有已关闭的优惠';
+
+  @override
+  String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
+
+  @override
+  String get merchantSurplusCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantSurplusChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantSurplusStock(int available, int reserved) {
+    return '$available 份可领取 · $reserved 份已预订';
+  }
+
+  @override
+  String get uiMerchantOrdersTitle => '店铺订单';
+
+  @override
+  String get uiMerchantScanQr => '扫描二维码';
+
+  @override
+  String get uiMerchantOrdersDemo => '店铺预览 · 所有订单均为示例';
+
+  @override
+  String get uiMerchantOrdersSort => '排序：最近取货截止时间';
+
+  @override
+  String get uiMerchantReadyAction => '标记为可取货';
+
+  @override
+  String get uiMerchantSampleBuyer => '示例订单 · 示例买家';
+
+  @override
+  String get uiMerchantChatTooltip => '示例订单聊天';
+
+  @override
+  String get merchantOrdersPreparingTab => '准备中';
+
+  @override
+  String get merchantOrdersReadyTab => '待取餐';
+
+  @override
+  String get merchantOrdersCompletedTab => '已完成';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label，$count 笔示例订单';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+
+  @override
+  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '有 $count 笔订单需要准备（示例）';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return '最早截止时间：$time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return '取餐截止时间：$time WIB 前';
+  }
+
+  @override
+  String get merchantOrdersCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOrdersChocolateBread => '巧克力夹心面包';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · 示例顾客 $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$product × $quantity';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · 到店支付（示例）';
+  }
+
+  @override
+  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
+
+  @override
+  String get merchantOfferTitle => '添加食品';
+
+  @override
+  String get merchantOfferPreview => '商家预览 · 示例数据';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
+
+  @override
+  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+
+  @override
+  String get merchantOfferChangePhoto => '更换照片';
+
+  @override
+  String get merchantOfferPhotoHelp => '为预览选择示例照片。';
+
+  @override
+  String get merchantOfferCroissant => '奶油夹心可颂';
+
+  @override
+  String get merchantOfferChocolateBread => '巧克力夹心面包';
+
+  @override
+  String get merchantOfferSampleContents => '1 个可颂';
+
+  @override
+  String get merchantOfferFoodName => '食品名称';
+
+  @override
+  String get merchantOfferCategory => '类别';
+
+  @override
+  String get merchantOfferBakery => '面包和糕点';
+
+  @override
+  String get merchantOfferRice => '米饭类';
+
+  @override
+  String get merchantOfferSnacks => '小吃';
+
+  @override
+  String get merchantOfferOriginalPrice => '原价';
+
+  @override
+  String get merchantOfferSurplusPrice => '余量食品价';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return '节省 $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => '可售份数';
+
+  @override
+  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+
+  @override
+  String get merchantOfferAddPack => '增加一份';
+
+  @override
+  String get merchantOfferRemovePack => '减少一份';
+
+  @override
+  String get merchantOfferContents => '每份内容';
+
+  @override
+  String get merchantOfferContentsHint => '例如：1 个可颂、2 个面包等。';
+
+  @override
+  String get merchantOfferSaveDraft => '保存草稿';
+
+  @override
+  String get merchantOfferSaveUnavailable => '无法从此入口保存草稿。';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return '草稿已在本次会话中保存 · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly => '草稿仅在本次预览会话中保留。';
+
+  @override
+  String get merchantOfferNext => '继续设置时间和储存条件';
+
+  @override
+  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+
+  @override
+  String get merchantOfferRequired => '必填。';
+
+  @override
+  String get merchantOfferPriceError => '请输入大于零的整数印尼盾金额。';
+
+  @override
+  String get merchantOfferDiscountError => '余量食品价必须低于原价。';
+
+  @override
+  String get uiOrderReportStatusEntry => '查看示例报告状态';
+
+  @override
+  String get uiOrderReportStatusTitle => '报告状态';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · 订单 #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer => '离线预览 · 并非真实报告';
+
+  @override
+  String get uiOrderReportStatusPhoto => '示例附件';
+
+  @override
+  String get uiOrderReportStatusReviewed => '审核中';
+
+  @override
+  String get uiOrderReportStatusReviewedHint => '此示例展示报告已收到并正在处理的状态。';
+
+  @override
+  String get uiOrderReportStatusRequest => '示例请求';
+
+  @override
+  String get uiOrderReportStatusRefund => '退款申请 · 30,000 印尼盾';
+
+  @override
+  String get uiOrderReportStatusPending => '尚未作出决定';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 个示例附件';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => '还有补充信息吗？';
+
+  @override
+  String get uiOrderReportStatusNoUpload => '离线预览无法发送信息或照片。';
+
+  @override
+  String get uiOrderReportStatusAddInfo => '补充信息';
+
+  @override
+  String get uiOrderReportStatusNoSupport => '离线预览未连接实时客服。';
+
+  @override
+  String get uiOrderReportStatusContact => '联系支持';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer => '仅为示意图，未上传任何照片。';
+
+  @override
+  String get uiOrderReportStatusReceived => '已收到报告';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '12 月 14 日 · 19:32（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => '正在核查证据';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '12 月 14 日 · 19:40（印尼西部时间）';
+
+  @override
+  String get uiOrderReportStatusReviewNote => '在此示例中，与店铺一起核查详情。';
+
+  @override
+  String get uiOrderReportStatusDecision => '报告处理结果';
+
+  @override
+  String get uiOrderReportStatusDecisionNote => '此示例尚未作出决定。';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => '查看';
+
+  @override
+  String get reportStatusPreviewOptions => '报告状态预览选项';
+
+  @override
+  String get reportStatusNeedsInfo => '需要补充信息';
+
+  @override
+  String get reportStatusClosed => '报告已结束';
+
+  @override
+  String get reportStatusClosedSample => '报告已结束 · 示例';
+
+  @override
+  String get reportStatusPhotoNeeded => '需要包装照片';
+
+  @override
+  String get reportStatusPhotoRequest => '在此示例中，店铺请求提供商品标签或包装照片。';
+
+  @override
+  String get reportStatusReplyHint => '没有照片？也可以预览不附照片的回复。';
+
+  @override
+  String get reportStatusSampleRequest => '示例请求';
+
+  @override
+  String get reportStatusReplyWithoutPhoto => '回复但不附照片';
+
+  @override
+  String get reportStatusSampleReceivedAt => '示例时间 · 19:32（印尼西部时间）';
+
+  @override
+  String get reportStatusInfoRequested => '已请求补充信息';
+
+  @override
+  String get reportStatusSampleRequestedAt => '示例时间 · 20:05（印尼西部时间）';
+
+  @override
+  String get reportStatusRefundOutcome => '已收到退款';
+
+  @override
+  String get reportStatusSampleConfirmation => '顾客确认 · 示例';
+
+  @override
+  String get reportStatusAmount => '金额';
+
+  @override
+  String get reportStatusSampleAmount => '30,000 印尼盾 · 示例';
+
+  @override
+  String get reportStatusMethod => '方式';
+
+  @override
+  String get reportStatusSampleMethod => '由店铺直接退还 · 示例';
+
+  @override
+  String get reportStatusConfirmed => '已确认';
+
+  @override
+  String get reportStatusSampleDoneAt => '示例时间 · 20:20（印尼西部时间）';
+
+  @override
+  String get reportStatusStoreApproved => '店铺已同意';
+
+  @override
+  String get reportStatusSampleApprovalAt => '示例时间 · 18:00（印尼西部时间）';
+
+  @override
+  String get reportStatusReceiptConfirmed => '已确认收款';
+
+  @override
+  String get reportStatusNoRefund => '这只是示例，没有发生任何退款。';
+
+  @override
+  String get reportStatusBackToOrder => '返回订单';
+
+  @override
+  String get reportStatusStillAnIssue => '还有问题？';
+
+  @override
+  String get uiFoodInformationTitle => '食品信息';
+
+  @override
+  String get uiFoodInformationOpen => '查看食品信息';
+
+  @override
+  String get uiFoodInformationSubtitle => '配料、储存与处理详情';
+
+  @override
+  String get uiFoodInformationPrepared => '制作时间';
+
+  @override
+  String get uiFoodInformationExamplePickup => '示例取餐时间';
+
+  @override
+  String get uiFoodInformationOffline => '离线预览 · 未连接店铺数据';
+
+  @override
+  String get uiFoodInformationAsk => '询问店铺（预览）';
+
+  @override
+  String get uiFoodInformationUseBy => '店铺提供的食用期限';
+
+  @override
+  String get uiFoodInformationNoLimit => '此预览未提供店铺标注的食用期限。';
+
+  @override
+  String get uiFoodInformationStorage => '储存与处理';
+
+  @override
+  String get uiFoodInformationAtStore => '在店内';
+
+  @override
+  String get uiFoodInformationAfterPickup => '取餐后';
+
+  @override
+  String get uiFoodInformationIngredients => '配料与过敏原';
+
+  @override
+  String get uiFoodInformationMainIngredients => '主要配料';
+
+  @override
+  String get uiFoodInformationAllergenUnknown => '过敏原和交叉接触情况未知';
+
+  @override
+  String get uiFoodInformationNoAssumption => '缺少信息并不意味着不含过敏原。';
+
+  @override
+  String get orderReportLink => '报告问题（预览）';
+
+  @override
+  String get orderReportTitle => '报告问题';
+
+  @override
+  String get orderReportSampleOrder => '示例订单';
+
+  @override
+  String orderReportSampleReference(String reference) {
+    return '示例订单 · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity 份 · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit => '最多添加一张示例图片，不会上传文件。';
+
+  @override
+  String get orderReportOffline => '离线预览。填写的内容不会发送或保存。';
+
+  @override
+  String get orderReportIssue => '问题类型';
+
+  @override
+  String get orderReportQuality => '食品质量';
+
+  @override
+  String get orderReportPickup => '取餐问题';
+
+  @override
+  String get orderReportChooseIssue => '请选择问题类型。';
+
+  @override
+  String get orderReportDetails => '描述问题';
+
+  @override
+  String orderReportMinimum(int count) {
+    return '请至少填写 $count 个字符来描述问题。';
+  }
+
+  @override
+  String get orderReportPhoto => '辅助照片（可选）';
+
+  @override
+  String get orderReportSamplePhoto => '示例图片';
+
+  @override
+  String get orderReportAddPhoto => '添加示例照片';
+
+  @override
+  String get orderReportRemovePhoto => '移除示例照片';
+
+  @override
+  String get orderReportResolution => '期望的解决方式';
+
+  @override
+  String get orderReportReplacement => '更换餐品';
+
+  @override
+  String get orderReportRefund => '退款';
+
+  @override
+  String get orderReportChooseResolution => '请选择期望的解决方式。';
+
+  @override
+  String get orderReportResolutionNote => '不会处理任何更换或退款请求。';
+
+  @override
+  String get orderReportCheck => '检查示例表单';
+
+  @override
+  String get orderReportChecked => '示例表单已填写完整。未发送任何报告。';
+
+  @override
+  String get orderReportDemoOptions => '报告模拟选项';
+
+  @override
+  String get orderReportDemoNormal => '常规表单';
+
+  @override
+  String get orderReportDemoSendOption => '模拟提交报告';
+
+  @override
+  String get orderReportDemoPhotoOption => '模拟照片上传失败';
+
+  @override
+  String get orderReportDemoStart => '模拟发送';
+
+  @override
+  String get orderReportDemoSending => '正在模拟提交…';
+
+  @override
+  String get orderReportDemoProgressHint => '请稍候。此模拟不会生成报告编号。';
+
+  @override
+  String get orderReportDemoSendFailed => '报告未发送 · 模拟';
+
+  @override
+  String get orderReportDemoFailureRetains => '此页面保持打开时会保留已填内容。';
+
+  @override
+  String get orderReportDemoRetryHint => '可再次模拟，不会发送数据。';
+
+  @override
+  String get orderReportDemoRetrySend => '模拟重新发送';
+
+  @override
+  String get orderReportDemoKeepDraft => '在本次会话中保留草稿';
+
+  @override
+  String get orderReportDemoDraftKept => '已填内容仅保留在此表单中，关闭页面后清除。';
+
+  @override
+  String get orderReportDemoPhotoFailed => '照片上传失败 · 模拟';
+
+  @override
+  String get orderReportDemoRetryPhoto => '重试';
+
+  @override
+  String get orderReportDemoNoPhotoHint => '未访问任何文件。无需照片即可继续模拟。';
+
+  @override
+  String get orderReportDemoSendWithoutPhoto => '模拟不附照片发送';
+
+  @override
+  String get orderReportDemoPhotoReady => '示例图片已就绪。未上传任何照片。';
+
+  @override
+  String get orderReportDemoRemovePhoto => '移除';
+
+  @override
+  String get orderReportDemoOffline => '离线模拟。已填内容只在此页面打开时保留。';
+
+  @override
+  String get foodPreviewMenu => '食品信息示例';
+
+  @override
+  String get foodPreviewMissing => '当前商品 · 暂无信息';
+
+  @override
+  String get foodPreviewLoaded => '完整示例';
+
+  @override
+  String get foodPreviewLoading => '加载示例';
+
+  @override
+  String get foodPreviewOffline => '离线示例';
+
+  @override
+  String get foodPreviewDemo => '模拟 · 非当前商品信息';
+
+  @override
+  String get foodPreviewFetching => '正在加载食品信息…';
+
+  @override
+  String get foodPreviewCached => '已离线 · 示例副本 17:40 WIB';
+
+  @override
+  String get foodPreviewSaved => '已保存信息';
+
+  @override
+  String get foodPreviewRetry => '尝试重新连接';
+
+  @override
+  String get foodPreviewStale => '暂时无法检查更新。';
+
+  @override
+  String get foodPreviewUpdated => '商家示例 · 更新于12月14日 17:40 WIB';
+
+  @override
+  String get foodPreviewLimit => '12月14日 · 21:00 WIB';
+
+  @override
+  String get foodPreviewCondition => '以遵照示例商家的要求冷藏为前提。';
+
+  @override
+  String get foodPreviewMade => '12月14日 · 14:00 WIB';
+
+  @override
+  String get foodPreviewWindow => '12月14日 · 18:00–20:00 WIB';
+
+  @override
+  String get foodPreviewChilled => '冷藏（0–4°C）';
+
+  @override
+  String get foodPreviewCarry => '用保冷袋携带，尽快放入冰箱冷藏。';
+
+  @override
+  String get foodPreviewCream => '乳脂馅需保持冷藏。';
+
+  @override
+  String get foodPreviewIngredients => '小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。';
+
+  @override
+  String get foodPreviewAllergens => '过敏原含小麦、牛奶和鸡蛋。';
+
+  @override
+  String get foodPreviewContact => '暂无交叉接触信息。';
+
+  @override
+  String get foodPreviewAsk => '此为独立示例，商家未连接。';
 }

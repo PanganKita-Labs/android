@@ -1,6 +1,12 @@
 # PanganKita screenshot catalog
 
-**37 unique captures**, all 1080 x 2338 physical pixels, grouped by user-facing flow.
+**58 unique captures** grouped by user-facing flow.
+
+The original 37 emulator images are 1080 × 2338 pixels. The 21 additional
+merchant, food information and report captures use Flutter widget tests with
+the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
+Files ending in `-large-text.png` show 320 × 740 pixels at 1.6× text scale
+and can show a scrolled view.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -17,10 +23,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [Home page](#home-page) (1)
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
-- [Product details](#product-details) (1)
-- [Merchants and stores](#merchants-and-stores) (6)
+- [Product details](#product-details) (6)
+- [Merchants and stores](#merchants-and-stores) (10)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (8)
+- [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)
 - [Notifications](#notifications) (1)
 - [Profile, settings and support](#profile-settings-and-support) (6)
@@ -46,6 +52,11 @@ Keep those design references outside the repository unless explicitly approved.
 ### Product details
 
 - [product-detail-widget-render.png](products/product-detail-widget-render.png)
+- [food-example.png](products/food-example.png)
+- [food-unknown.png](products/food-unknown.png)
+- [food-loading.png](products/food-loading.png)
+- [food-offline.png](products/food-offline.png)
+- [food-offline-large-text.png](products/food-offline-large-text.png)
 
 ### Merchants and stores
 
@@ -55,6 +66,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [store-detail-preview.png](merchants/store-detail-preview.png)
 - [store-tab-tentang.png](merchants/store-tab-tentang.png)
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
+- [surplus-id.png](merchants/surplus-id.png)
+- [surplus-id-large-text.png](merchants/surplus-id-large-text.png)
+- [offer-editor.png](merchants/offer-editor.png)
+- [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 
 ### Cart, checkout and payment previews
 
@@ -75,6 +90,18 @@ Keep those design references outside the repository unless explicitly approved.
 - [order-help-preview.png](orders/order-help-preview.png)
 - [pickup-preview.png](orders/pickup-preview.png)
 - [review-preview.png](orders/review-preview.png)
+- [merchant-orders-id.png](orders/merchant-orders-id.png)
+- [merchant-orders-en.png](orders/merchant-orders-en.png)
+- [merchant-orders-id-large-text.png](orders/merchant-orders-id-large-text.png)
+- [report-status.png](orders/report-status.png)
+- [report-needs-information.png](orders/report-needs-information.png)
+- [report-closed.png](orders/report-closed.png)
+- [report-status-large-text.png](orders/report-status-large-text.png)
+- [report-form.png](orders/report-form.png)
+- [report-form-large-text.png](orders/report-form-large-text.png)
+- [report-sending.png](orders/report-sending.png)
+- [report-failed.png](orders/report-failed.png)
+- [report-photo-failed.png](orders/report-photo-failed.png)
 
 ### Messaging previews
 
