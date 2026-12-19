@@ -39,17 +39,16 @@ class MerchantFinalReview {
 
   /// Rejects incomplete inputs even when the route is opened directly.
   MerchantOfferReviewData? get validated {
+    final timing = offer.timing;
+    if (timing == null) return null;
+    if (timing.issue != null) return null;
+
     final answers = offer.ingredients;
-    if (offer.timing == null ||
-        offer.timing?.issue != null ||
-        answers == null) {
-      return null;
-    }
-    if (!answers.reviewed ||
-        answers.ingredients.trim().isEmpty ||
-        answers.allergens == null) {
-      return null;
-    }
+    if (answers == null) return null;
+    if (!answers.reviewed) return null;
+    if (answers.ingredients.trim().isEmpty) return null;
+    if (answers.allergens == null) return null;
+
     return merchantOfferReviewData(offer);
   }
 }

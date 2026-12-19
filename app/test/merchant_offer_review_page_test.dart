@@ -184,6 +184,7 @@ void main() {
     ),
     ('zero packages', _finalReview(timing, packages: 0)),
     ('negative packages', _finalReview(timing, packages: -1)),
+    ('price equal to original', _finalReview(timing, surplusPrice: 65000)),
   ]) {
     testWidgets('direct Step 4 rejects $reason without offering actions', (
       tester,
@@ -478,12 +479,13 @@ MerchantFinalReview _finalReview(
   MerchantOfferTimingDraft? timing, {
   MerchantOfferIngredientsDraft? ingredients = _longAnswers,
   int packages = 3,
+  int surplusPrice = 26000,
 }) => MerchantFinalReview((
   name: 'Paket croissant mentega dan roti isi krim pilihan toko',
   category: 'Roti & kue',
   contents: 'Dua croissant mentega dan dua roti isi krim dalam satu kotak',
   originalPrice: 65000,
-  surplusPrice: 26000,
+  surplusPrice: surplusPrice,
   packages: packages,
   alternatePhoto: false,
   timing: timing,
