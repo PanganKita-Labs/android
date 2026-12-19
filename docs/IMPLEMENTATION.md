@@ -199,6 +199,21 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 - The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
 
 
+- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
+  labeled closed-offer example. Only the sample name and prices are shown
+  again. New example quantity and schedule start empty and can be saved
+  separately in the current app session. It does not change the Editor
+  draft, listing totals or stock; its check button cannot publish.
+
+
+- **Cek kode** opens the merchant pickup verification preview. It checks the
+  original input for exactly six ASCII digits before matching either sample
+  code. Unknown six-digit codes show a correction hint. Both example checks
+  are required for simulated handoff, and the sample cannot be reused during
+  that visit. The example order is separate from the queue. Camera access,
+  payments, handoff, status checks, and support are not connected to services.
+
+
 - **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing and storage details. Returning keeps unsaved changes in the open Editor. It does not set the saved indicator, add timing or ingredients data, or publish.
 
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it

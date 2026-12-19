@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -32,11 +33,13 @@ AppLocalizations _labels(BuildContext context) =>
 /// A storefront-side surplus screen using local examples only.
 class SurplusPage extends StatefulWidget {
   /// Creates the merchant preview without loading real listings or orders.
-  const new({required this.offerDraft, super.key});
+  const new({required this.offerDraft, required this.copyDraft, super.key});
 
   /// Session draft owned by the application.
   final ValueNotifier<MerchantOfferDraft?> offerDraft;
 
+  /// Separate copy draft owned by the same app session.
+  final ValueNotifier<MerchantOfferCopyDraft?> copyDraft;
   @override
   State<SurplusPage> createState() => _SurplusPageState();
 }
@@ -56,6 +59,12 @@ class _SurplusPageState extends State<SurplusPage> {
     context,
     AppRoutes.merchantOfferEditorPreview,
     arguments: widget.offerDraft,
+  ).ignore();
+
+  void _openCopyDraft() => Navigator.pushNamed<void>(
+    context,
+    AppRoutes.merchantOfferCopyDraftPreview,
+    arguments: widget.copyDraft,
   ).ignore();
 
   bool _openSavedDraft() {
@@ -122,6 +131,7 @@ class _SurplusPageState extends State<SurplusPage> {
             selected: _tab,
             onSelected: (value) => setState(() => _tab = value),
             onCreate: _openOfferEditor,
+            onCopy: _openCopyDraft,
           ),
         },
       ),
@@ -185,11 +195,13 @@ class _SurplusNormalPanel extends StatelessWidget {
     required this.onSelected,
     required this.onCreate,
     required this.drafts,
+    required this.onCopy,
   });
 
   final int selected;
   final ValueChanged<int> onSelected;
   final VoidCallback onCreate;
+  final VoidCallback onCopy;
   final ValueNotifier<MerchantOfferDraft?> drafts;
 
   @override
@@ -201,6 +213,7 @@ class _SurplusNormalPanel extends StatelessWidget {
           onSelected: onSelected,
           drafts: drafts,
           onResume: onCreate,
+          onCopy: onCopy,
         ),
       ),
       _AddOfferButton(onPressed: onCreate),
@@ -236,8 +249,10 @@ class _SurplusOverview extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     required this.drafts,
+    required this.onCopy,
     required this.onResume,
   });
+  final VoidCallback onCopy;
   final ValueNotifier<MerchantOfferDraft?> drafts;
   final VoidCallback onResume;
 
@@ -286,7 +301,7 @@ class _SurplusOverview extends StatelessWidget {
               : _ResumeDraft(onResume: onResume),
         )
       else
-        _TabMessage(_labels(context).merchantSurplusClosedEmpty),
+        _ClosedCopyExample(onCopy: onCopy),
     ],
   );
 }
@@ -691,6 +706,34 @@ class _SurplusPreviewMenu extends StatelessWidget {
         PopupMenuItem(
           value: _Preview.empty,
           child: Text(copy.merchantEmptyEntry),
+        ),
+      ],
+    );
+  }
+}
+
+class _ClosedCopyExample extends StatelessWidget {
+  const new({required this.onCopy});
+
+  final VoidCallback onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          leading: const ExcludeSemantics(
+            child: PreviewThumbnail(PreviewPhoto.croissant, size: 48),
+          ),
+          title: Text(labels.merchantCopySampleName),
+          subtitle: Text(labels.merchantCopyClosedSample),
+        ),
+        const SizedBox(height: PanganKitaSpacing.sm),
+        OutlinedButton(
+          onPressed: onCopy,
+          child: Text(labels.merchantCopyEntry, textAlign: TextAlign.center),
         ),
       ],
     );

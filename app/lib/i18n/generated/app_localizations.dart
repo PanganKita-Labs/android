@@ -4626,6 +4626,558 @@ abstract class AppLocalizations {
   /// **'No sample illustration selected'**
   String get merchantEmptyEditorMissingArtwork;
 
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied Draft'**
+  String get merchantCopyTitle;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublished'**
+  String get merchantCopyUnpublished;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview. This is a sample copy, not real stock or an actual offer.'**
+  String get merchantCopyNotice;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to the sample draft'**
+  String get merchantCopyBanner;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous offer · sample'**
+  String get merchantCopyClosedSample;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer again'**
+  String get merchantCopyEntry;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get merchantCopyProductName;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantCopySampleName;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample regular price'**
+  String get merchantCopyNormalPrice;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample surplus price'**
+  String get merchantCopyDiscountPrice;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'50% off'**
+  String get merchantCopyDiscount;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the new batch details'**
+  String get merchantCopyBatch;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pack quantity'**
+  String get merchantCopyQuantity;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared / cooked on'**
+  String get merchantCopyPrepared;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Store\'s consumption limit (sample)'**
+  String get merchantCopyLimit;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pickup window · WIB'**
+  String get merchantCopyPickup;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation date'**
+  String get merchantCopyPreparedDate;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation time'**
+  String get merchantCopyPreparedTime;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample limit date'**
+  String get merchantCopyLimitDate;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample limit time'**
+  String get merchantCopyLimitTime;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup start time'**
+  String get merchantCopyPickupStart;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup end time'**
+  String get merchantCopyPickupEnd;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get merchantCopyStart;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get merchantCopyEnd;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get merchantCopyChooseDate;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get merchantCopyChooseTime;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the sample name and prices are copied. Pickup is on the preparation date.'**
+  String get merchantCopyFresh;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Draft First'**
+  String get merchantCopySave;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample draft saved for this preview session.'**
+  String get merchantCopySaved;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive pack quantity and the sample batch dates and times.'**
+  String get merchantCopyIncomplete;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample limit must be after preparation.'**
+  String get merchantCopyLimitOrder;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample pickup end must be after its start.'**
+  String get merchantCopyPickupOrder;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup must start at or after preparation and end before the sample limit.'**
+  String get merchantCopyPickupBounds;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'No offer was published. This button is for preview only.'**
+  String get merchantCopyUnavailable;
+
+  /// Merchant copied draft preview form text.
+  ///
+  /// In en, this message translates to:
+  /// **'Check sample draft'**
+  String get merchantCopyCheck;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check code'**
+  String get uiMerchantVerificationAction;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check pickup code'**
+  String get uiMerchantVerificationEnterTitle;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Verification'**
+  String get uiMerchantVerificationTitle;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup status'**
+  String get uiMerchantVerificationStatus;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview · sample orders and codes only'**
+  String get uiMerchantVerificationDisclaimer;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample checks before handing over food'**
+  String get uiMerchantVerificationHandoffIntro;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'This code was not found in the store demo.'**
+  String get uiMerchantVerificationMismatch;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a six-digit sample code.'**
+  String get uiMerchantVerificationLength;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable in the demo'**
+  String get uiMerchantVerificationCameraTitle;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not accessed. Enter a sample code manually.'**
+  String get uiMerchantVerificationCameraHelp;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a sample pickup code.'**
+  String get uiMerchantVerificationEnterInstruction;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 000000 for a match or 000001 for an uncertain status. Do not use customer codes.'**
+  String get uiMerchantVerificationSampleCodes;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview QR scan'**
+  String get uiMerchantVerificationQrPreview;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'6 digits'**
+  String get uiMerchantVerificationSixDigits;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check code'**
+  String get uiMerchantVerificationCheck;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get uiMerchantVerificationRetry;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Code matches · Order #DEMO-VER-1042'**
+  String get uiMerchantVerificationMatch;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold handling example'**
+  String get uiMerchantVerificationKeepCold;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store note, not food safety guidance.'**
+  String get uiMerchantVerificationStoreNote;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation only. Orders are not changed.'**
+  String get uiMerchantVerificationSimulateOnly;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate handoff'**
+  String get uiMerchantVerificationConfirm;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check another code'**
+  String get uiMerchantVerificationOtherCode;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample items and quantity match.'**
+  String get uiMerchantVerificationFoodCheck;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample payment has been received.'**
+  String get uiMerchantVerificationPaymentCheck;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get uiMerchantVerificationVerificationCode;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup window'**
+  String get uiMerchantVerificationWindowLabel;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'18:00–19:00 WIB'**
+  String get uiMerchantVerificationWindow;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'In-store payment'**
+  String get uiMerchantVerificationAtStore;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Rp30,000 · unpaid'**
+  String get uiMerchantVerificationUnpaid;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadia (sample)'**
+  String get uiMerchantVerificationBuyer;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'2 packs · Cream-filled croissants'**
+  String get uiMerchantVerificationItem;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup (sample)'**
+  String get uiMerchantVerificationReady;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup simulation completed'**
+  String get uiMerchantVerificationSuccess;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadia received 2 packs in the simulation.'**
+  String get uiMerchantVerificationSuccessBody;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'This only illustrates a surplus food handoff. No transaction was recorded.'**
+  String get uiMerchantVerificationNoTransaction;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to queue'**
+  String get uiMerchantVerificationReturn;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get uiMerchantVerificationViewDetails;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissants'**
+  String get uiMerchantVerificationProduct;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'2 packs'**
+  String get uiMerchantVerificationPacks;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample confirmation time'**
+  String get uiMerchantVerificationConfirmationTime;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 18:42 WIB'**
+  String get uiMerchantVerificationConfirmationDate;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order already picked up'**
+  String get uiMerchantVerificationUsed;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample code has already been used in this simulation.'**
+  String get uiMerchantVerificationUsedHelp;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'View order details'**
+  String get uiMerchantVerificationViewOrderDetails;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup status uncertain'**
+  String get uiMerchantVerificationUncertain;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of a lost connection. Check the status before retrying.'**
+  String get uiMerchantVerificationUncertainHelp;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a sample status check'**
+  String get uiMerchantVerificationPending;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not hand over the same order twice.'**
+  String get uiMerchantVerificationDuplicateGuard;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Status checks are unavailable in the offline demo.'**
+  String get uiMerchantVerificationStatusUnavailable;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check status'**
+  String get uiMerchantVerificationCheckStatus;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store support is not connected in the offline demo.'**
+  String get uiMerchantVerificationSupportUnavailable;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store support'**
+  String get uiMerchantVerificationStoreSupport;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all six digits of the sample code again.'**
+  String get uiMerchantVerificationCorrection;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code without a camera'**
+  String get uiMerchantVerificationManualFallback;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample code cannot be used again.'**
+  String get uiMerchantVerificationAlreadyUsed;
+
+  /// Offline merchant pickup verification sample label.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid (sample)'**
+  String get uiMerchantVerificationUnpaidStatus;
+
+  /// No description provided for @merchantDemoCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by the sample cashier'**
+  String get merchantDemoCashier;
+
   /// Merchant offer review preview: Title.
   ///
   /// In en, this message translates to:
