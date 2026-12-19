@@ -5160,6 +5160,72 @@ abstract class AppLocalizations {
   /// **'Check all six digits of the sample code again.'**
   String get uiMerchantVerificationCorrection;
 
+  /// Sample pickup queue with no real order data.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get merchantOrdersHandledTitle;
+
+  /// Sample pickup queue with no real order data.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample packages picked up today: {count}.'**
+  String merchantOrdersPickupTotal(int count);
+
+  /// Sample pickup queue with no real order data.
+  ///
+  /// In en, this message translates to:
+  /// **'View completed orders'**
+  String get merchantOrdersViewCompleted;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate denied permission'**
+  String get pickupSimulateDenied;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access denied'**
+  String get pickupPermissionTitle;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access to scan a pickup code.'**
+  String get pickupPermissionPrompt;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get pickupPermissionSettings;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera settings preview'**
+  String get pickupPermissionDemoTitle;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'This demo does not open your device settings or request camera access. Enter a sample code to continue.'**
+  String get pickupPermissionDemoBody;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter a code'**
+  String get pickupPermissionOrCode;
+
+  /// Local merchant pickup preview. No device settings or camera access.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still enter a sample code without the camera.'**
+  String get pickupPermissionHint;
+
   /// Offline merchant pickup verification sample label.
   ///
   /// In en, this message translates to:

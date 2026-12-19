@@ -7,6 +7,7 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
+part 'pickup_camera_permission.dart';
 part 'pickup_header.dart';
 part 'pickup_matched.dart';
 part 'pickup_complete.dart';
