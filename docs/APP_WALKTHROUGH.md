@@ -52,11 +52,16 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 
 
+
 ### Manage sample merchant offer
 
 **How to reach it:** From **Home → Lihat pratinjau untuk toko**, open the croissant example menu in **Aktif** and choose **Kelola penawaran**.
 
 **What happens when you interact:** **Jeda penawaran contoh** opens a confirmation sheet. **Batal (tetap aktif)** or system back keeps it active; confirm to show the paused preview, then use **Aktifkan kembali contoh** to resume. Reopening keeps the paused status across merchant tabs until you leave the merchant preview. No stock, orders or listing changes are made.
+
+### Review a sample merchant draft
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The preview shows saved timing and storage only for matching offer details. Missing values remain unavailable. Editing, confirmation and publication controls on the review are disabled.
 
 ### Simulate an empty Surplus list
 

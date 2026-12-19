@@ -2672,6 +2672,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantDemoCashier => '由示例收银员记录';
 
   @override
+  String get merchantReviewTitle => '查看优惠';
+
+  @override
+  String get merchantReviewSubtitle => '请再次检查优惠草稿的详细信息。';
+
+  @override
+  String get merchantReviewDraft => '草稿 · 买家不可见';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '草稿中有 $count 份';
+  }
+
+  @override
+  String get merchantReviewDetails => '优惠详情';
+
+  @override
+  String get merchantReviewPickup => '取餐';
+
+  @override
+  String get merchantReviewPreparation => '制作时间';
+
+  @override
+  String get merchantReviewConsumeBy => '商家标注的食用期限';
+
+  @override
+  String get merchantReviewStorage => '储存';
+
+  @override
+  String get merchantReviewAllergens => '配料和过敏原';
+
+  @override
+  String get merchantReviewMissing => '暂无';
+
+  @override
+  String get merchantReviewPreviewNote => '仅供预览。请在编辑器中修改草稿。暂不支持发布。';
+
+  @override
+  String get merchantReviewBack => '返回草稿';
+
+  @override
+  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+
+  @override
+  String get merchantReviewOpen => '查看示例草稿';
+
+  @override
+  String get merchantReviewPublish => '发布优惠';
+
+  @override
+  String get merchantReviewChecked => '我已核对价格、库存和食品信息。';
+
+  @override
   String get merchantManageTitle => '管理优惠';
 
   @override
@@ -5443,6 +5496,59 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantDemoCashier => '由示例收银员记录';
+
+  @override
+  String get merchantReviewTitle => '查看优惠';
+
+  @override
+  String get merchantReviewSubtitle => '请再次检查优惠草稿的详细信息。';
+
+  @override
+  String get merchantReviewDraft => '草稿 · 买家不可见';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '草稿中有 $count 份';
+  }
+
+  @override
+  String get merchantReviewDetails => '优惠详情';
+
+  @override
+  String get merchantReviewPickup => '取餐';
+
+  @override
+  String get merchantReviewPreparation => '制作时间';
+
+  @override
+  String get merchantReviewConsumeBy => '商家标注的食用期限';
+
+  @override
+  String get merchantReviewStorage => '储存';
+
+  @override
+  String get merchantReviewAllergens => '配料和过敏原';
+
+  @override
+  String get merchantReviewMissing => '暂无';
+
+  @override
+  String get merchantReviewPreviewNote => '仅供预览。请在编辑器中修改草稿。暂不支持发布。';
+
+  @override
+  String get merchantReviewBack => '返回草稿';
+
+  @override
+  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+
+  @override
+  String get merchantReviewOpen => '查看示例草稿';
+
+  @override
+  String get merchantReviewPublish => '发布优惠';
+
+  @override
+  String get merchantReviewChecked => '我已核对价格、库存和食品信息。';
 
   @override
   String get merchantManageTitle => '管理优惠';

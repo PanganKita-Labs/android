@@ -2828,6 +2828,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantDemoCashier => 'Recorded by the sample cashier';
 
   @override
+  String get merchantReviewTitle => 'Review offer';
+
+  @override
+  String get merchantReviewSubtitle =>
+      'Double-check the offer details in this draft.';
+
+  @override
+  String get merchantReviewDraft => 'Draft · Not visible to customers';
+
+  @override
+  String merchantReviewPackages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packs in this draft',
+      one: '1 pack in this draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get merchantReviewDetails => 'Offer details';
+
+  @override
+  String get merchantReviewPickup => 'Pickup';
+
+  @override
+  String get merchantReviewPreparation => 'Preparation time';
+
+  @override
+  String get merchantReviewConsumeBy => 'Store-provided consume-by time';
+
+  @override
+  String get merchantReviewStorage => 'Storage';
+
+  @override
+  String get merchantReviewAllergens => 'Ingredients & allergens';
+
+  @override
+  String get merchantReviewMissing => 'Unavailable';
+
+  @override
+  String get merchantReviewPreviewNote =>
+      'Preview only. Edit the draft in the editor. Publishing is unavailable.';
+
+  @override
+  String get merchantReviewBack => 'Back to draft';
+
+  @override
+  String get merchantReviewUnavailable =>
+      'Open this preview from the offer editor.';
+
+  @override
+  String get merchantReviewOpen => 'Review sample draft';
+
+  @override
+  String get merchantReviewPublish => 'Publish offer';
+
+  @override
+  String get merchantReviewChecked =>
+      'I checked the price, stock and food information.';
+
+  @override
   String get merchantManageTitle => 'Manage offer';
 
   @override

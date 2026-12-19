@@ -11,6 +11,8 @@ import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft_p
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_management_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
@@ -194,6 +196,11 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   };
 
   Map<String, WidgetBuilder> get _merchantEditorRoutes => {
+    AppRoutes.merchantOfferReviewPreview: (context) => MerchantOfferReviewPage(
+      offer: merchantOfferReviewData(
+        ModalRoute.of(context)?.settings.arguments,
+      ),
+    ),
     AppRoutes.merchantOfferEditorPreview: (context) {
       final entry = ModalRoute.of(context)?.settings.arguments;
       if (entry is MerchantOfferEditorEntry &&

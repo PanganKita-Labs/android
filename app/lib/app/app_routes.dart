@@ -92,6 +92,9 @@ abstract final class AppRoutes {
   /// Illustrative merchant surplus dashboard; no inventory is connected.
   static const merchantSurplusPreview = '/merchant/surplus-preview';
 
+  /// Read-only in-session review of the current merchant Editor form.
+  static const merchantOfferReviewPreview = '/merchant/offer-review-preview';
+
   /// Merchant offer details preview. No listing is published or persisted.
   static const merchantOfferEditorPreview = '/merchant/offer-editor-preview';
 
