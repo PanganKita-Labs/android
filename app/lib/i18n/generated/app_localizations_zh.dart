@@ -1658,7 +1658,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
 
   @override
-  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+  String get merchantOfferStep => '第 1 步，共 4 步 · 优惠详情';
 
   @override
   String get merchantOfferChangePhoto => '更换照片';
@@ -2191,7 +2191,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantTimingTitle => '时间与储存';
 
   @override
-  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+  String get merchantTimingStep => '第 2 步（共 4 步）· 时间与储存';
 
   @override
   String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
@@ -2409,7 +2409,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyBanner => '已复制到示例草稿';
 
   @override
-  String get merchantCopyClosedSample => '过往优惠 · 示例';
+  String get merchantCopyClosedSample => '取餐时段已结束';
 
   @override
   String get merchantCopyEntry => '再次提供';
@@ -2757,6 +2757,69 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantReviewOpen => '查看示例草稿';
 
   @override
+  String get closedSold => '已售罄';
+
+  @override
+  String get closedZero => '剩余 0 份';
+
+  @override
+  String closedQueue(int count) {
+    return '店铺有 $count 笔订单正在备餐';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return '查看订单 ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => '再次上架面包';
+
+  @override
+  String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
+
+  @override
+  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+
+  @override
+  String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
+
+  @override
+  String get publishedEntry => '预览已发布的优惠';
+
+  @override
+  String get publishedTitle => '优惠已发布';
+
+  @override
+  String get publishedNote => '仅供演示 · 顾客不可见';
+
+  @override
+  String get publishedReset => '重置演示';
+
+  @override
+  String get publishedStock => '调整剩余库存';
+
+  @override
+  String get publishedLess => '减少示例库存';
+
+  @override
+  String get publishedMore => '增加示例库存';
+
+  @override
+  String get publishedShare => '分享给顾客';
+
+  @override
+  String get publishedShareNote => '消息预览 · 未发送任何内容';
+
+  @override
+  String get publishedBuyer => '预览顾客页面';
+
+  @override
+  String publishedAvailable(int count) {
+    return '演示剩余 $count 份';
+  }
+
+  @override
   String get merchantReviewPublish => '发布优惠';
 
   @override
@@ -3047,7 +3110,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantIngredientsTitle => '配料与过敏原';
 
   @override
-  String get merchantIngredientsStep => '第 3 步（共 3 步）· 配料与过敏原';
+  String get merchantIngredientsStep => '第 3 步（共 4 步）· 配料与过敏原';
 
   @override
   String get merchantIngredientsNotice => '商家预览 · 示例信息未经核实';
@@ -3132,6 +3195,73 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantIngredientsCrossHint => '可能意外接触过敏原';
+
+  @override
+  String get merchantUsedTitle => '取餐码已使用';
+
+  @override
+  String get merchantUsedBody => 'Nadia 已于西印尼时间 18:42 领取此示例订单。';
+
+  @override
+  String get merchantUsedStatus => '已领取 · 西印尼时间 18:42';
+
+  @override
+  String get merchantUsedClear => '清除';
+
+  @override
+  String get merchantUsedScan => '扫描二维码';
+
+  @override
+  String get merchantCheckTitle => '检查取餐码';
+
+  @override
+  String get merchantModeLabel => '商家模式';
+
+  @override
+  String get merchantFinalStep => '第 4 步（共 4 步）· 查看优惠';
+
+  @override
+  String get merchantFinalPreview => '顾客卡片预览';
+
+  @override
+  String get merchantFinalDetails => '详情与库存';
+
+  @override
+  String get merchantFinalTiming => '取餐时间与储存';
+
+  @override
+  String get merchantFinalSave => '保存草稿';
+
+  @override
+  String get merchantFinalPublish => '发布优惠';
+
+  @override
+  String get merchantFinalUnavailable => '商家预览 · 暂不支持发布。';
+
+  @override
+  String get merchantFinalEdit => '编辑';
+
+  @override
+  String get merchantFinalPickup => '自提';
+
+  @override
+  String get merchantFinalPrice => '优惠价';
+
+  @override
+  String get merchantFinalNormal => '原价';
+
+  @override
+  String get merchantFinalStock => '库存';
+
+  @override
+  String merchantFinalPackages(int count) {
+    return '$count 份';
+  }
+
+  @override
+  String merchantFinalRemaining(int count) {
+    return '剩余 $count 份';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4787,7 +4917,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfferMerchant => 'Toko Roti Sore · 棉兰';
 
   @override
-  String get merchantOfferStep => '第 1 步，共 3 步 · 优惠详情';
+  String get merchantOfferStep => '第 1 步，共 4 步 · 优惠详情';
 
   @override
   String get merchantOfferChangePhoto => '更换照片';
@@ -5320,7 +5450,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantTimingTitle => '时间与储存';
 
   @override
-  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+  String get merchantTimingStep => '第 2 步（共 4 步）· 时间与储存';
 
   @override
   String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
@@ -5538,7 +5668,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyBanner => '已复制到示例草稿';
 
   @override
-  String get merchantCopyClosedSample => '过往优惠 · 示例';
+  String get merchantCopyClosedSample => '取餐时段已结束';
 
   @override
   String get merchantCopyEntry => '再次提供';
@@ -5886,6 +6016,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantReviewOpen => '查看示例草稿';
 
   @override
+  String get closedSold => '已售罄';
+
+  @override
+  String get closedZero => '剩余 0 份';
+
+  @override
+  String closedQueue(int count) {
+    return '店铺有 $count 笔订单正在备餐';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return '查看订单 ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => '再次上架面包';
+
+  @override
+  String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
+
+  @override
+  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+
+  @override
+  String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
+
+  @override
+  String get publishedEntry => '预览已发布的优惠';
+
+  @override
+  String get publishedTitle => '优惠已发布';
+
+  @override
+  String get publishedNote => '仅供演示 · 顾客不可见';
+
+  @override
+  String get publishedReset => '重置演示';
+
+  @override
+  String get publishedStock => '调整剩余库存';
+
+  @override
+  String get publishedLess => '减少示例库存';
+
+  @override
+  String get publishedMore => '增加示例库存';
+
+  @override
+  String get publishedShare => '分享给顾客';
+
+  @override
+  String get publishedShareNote => '消息预览 · 未发送任何内容';
+
+  @override
+  String get publishedBuyer => '预览顾客页面';
+
+  @override
+  String publishedAvailable(int count) {
+    return '演示剩余 $count 份';
+  }
+
+  @override
   String get merchantReviewPublish => '发布优惠';
 
   @override
@@ -6176,7 +6369,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantIngredientsTitle => '配料与过敏原';
 
   @override
-  String get merchantIngredientsStep => '第 3 步（共 3 步）· 配料与过敏原';
+  String get merchantIngredientsStep => '第 3 步（共 4 步）· 配料与过敏原';
 
   @override
   String get merchantIngredientsNotice => '商家预览 · 示例信息未经核实';
@@ -6261,4 +6454,71 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantIngredientsCrossHint => '可能意外接触过敏原';
+
+  @override
+  String get merchantUsedTitle => '取餐码已使用';
+
+  @override
+  String get merchantUsedBody => 'Nadia 已于西印尼时间 18:42 领取此示例订单。';
+
+  @override
+  String get merchantUsedStatus => '已领取 · 西印尼时间 18:42';
+
+  @override
+  String get merchantUsedClear => '清除';
+
+  @override
+  String get merchantUsedScan => '扫描二维码';
+
+  @override
+  String get merchantCheckTitle => '检查取餐码';
+
+  @override
+  String get merchantModeLabel => '商家模式';
+
+  @override
+  String get merchantFinalStep => '第 4 步（共 4 步）· 查看优惠';
+
+  @override
+  String get merchantFinalPreview => '顾客卡片预览';
+
+  @override
+  String get merchantFinalDetails => '详情与库存';
+
+  @override
+  String get merchantFinalTiming => '取餐时间与储存';
+
+  @override
+  String get merchantFinalSave => '保存草稿';
+
+  @override
+  String get merchantFinalPublish => '发布优惠';
+
+  @override
+  String get merchantFinalUnavailable => '商家预览 · 暂不支持发布。';
+
+  @override
+  String get merchantFinalEdit => '编辑';
+
+  @override
+  String get merchantFinalPickup => '自提';
+
+  @override
+  String get merchantFinalPrice => '优惠价';
+
+  @override
+  String get merchantFinalNormal => '原价';
+
+  @override
+  String get merchantFinalStock => '库存';
+
+  @override
+  String merchantFinalPackages(int count) {
+    return '$count 份';
+  }
+
+  @override
+  String merchantFinalRemaining(int count) {
+    return '剩余 $count 份';
+  }
 }

@@ -48,6 +48,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
+  test('English review uses singular and plural pack counts', () {
+    final copy = lookupAppLocalizations(const Locale('en'));
+    expect(copy.merchantFinalPackages(1), '1 pack');
+    expect(copy.merchantFinalPackages(2), '2 packs');
+  });
+
   testWidgets(
     'read-only summary uses the entered schedule and never publishes',
     (tester) async {
@@ -144,6 +150,141 @@ void main() {
     expect(merchantOfferReviewData(_invalidExample), isNull);
     expect(merchantOfferReviewData(null), isNull);
   });
+
+  final timing = _finalTiming();
+  for (final (reason, argument) in [
+    ('missing timing', _finalReview(null)),
+    ('incomplete timing', _finalReview(const MerchantOfferTimingDraft())),
+    ('pickup at the limit', _finalReview(_finalTiming(endHour: 21))),
+    ('missing declaration', _finalReview(timing, ingredients: null)),
+    (
+      'unanswered allergens',
+      _finalReview(
+        timing,
+        ingredients: const MerchantOfferIngredientsDraft(
+          ingredients: 'Contoh bahan',
+          reviewed: true,
+        ),
+      ),
+    ),
+    (
+      'unreviewed answers',
+      _finalReview(timing, ingredients: _example.ingredients),
+    ),
+    (
+      'blank main ingredients',
+      _finalReview(
+        timing,
+        ingredients: const MerchantOfferIngredientsDraft(
+          ingredients: '   ',
+          allergens: {},
+          reviewed: true,
+        ),
+      ),
+    ),
+    ('zero packages', _finalReview(timing, packages: 0)),
+    ('negative packages', _finalReview(timing, packages: -1)),
+    ('price equal to original', _finalReview(timing, surplusPrice: 65000)),
+  ]) {
+    testWidgets('direct Step 4 rejects $reason without offering actions', (
+      tester,
+    ) async {
+      expect(argument.validated, isNull);
+      await _openFinalReview(tester, argument);
+      final labels = lookupAppLocalizations(const Locale('id'));
+      expect(find.text(labels.merchantReviewUnavailable), findsOneWidget);
+      expect(find.text(labels.merchantFinalStep), findsNothing);
+      expect(find.text(labels.merchantFinalEdit), findsNothing);
+      expect(find.text(labels.merchantFinalSave), findsNothing);
+      expect(find.text(labels.merchantFinalPublish), findsNothing);
+      expect(find.byType(PreviewThumbnail), findsNothing);
+    });
+  }
+
+  testWidgets('direct Step 4 preserves an explicit empty allergen answer', (
+    tester,
+  ) async {
+    final argument = _finalReview(
+      timing,
+      ingredients: const MerchantOfferIngredientsDraft(
+        ingredients: 'Contoh bahan',
+        allergens: {},
+        reviewed: true,
+      ),
+    );
+    expect(argument.validated, argument.offer);
+    await _openFinalReview(tester, argument);
+    final labels = lookupAppLocalizations(const Locale('id'));
+    expect(find.text(labels.merchantFinalStep), findsOneWidget);
+    final none = find.text(labels.merchantIngredientsNone);
+    await _show(tester, none);
+    expect(none.hitTestable(), findsOneWidget);
+    expect(find.text(labels.merchantReviewMissing), findsNothing);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
+    );
+  });
+
+  for (final locale in const [
+    Locale('id'),
+    Locale('en'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+  ]) {
+    for (final width in [320.0, 360.0, 390.0, 412.0]) {
+      for (final scale in [1.0, 1.6]) {
+        testWidgets(
+          'Step 4 wraps long answers at $width / $scale× in $locale',
+          (tester) async {
+            _viewport(tester, width, scale);
+            final argument = _finalReview(timing);
+            expect(argument.validated, isNotNull);
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: PanganKitaTheme.light,
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: MerchantOfferReviewPage(
+                  offer: argument.validated,
+                  finalStep: true,
+                ),
+              ),
+            );
+            await tester.pumpAndSettle();
+            final labels = lookupAppLocalizations(locale);
+            expect(
+              find.text(labels.merchantFinalStep).hitTestable(),
+              findsOneWidget,
+            );
+            for (final target in [
+              find.text(argument.offer.name),
+              find.textContaining(argument.offer.contents),
+              find.textContaining(timing.customerNote),
+              find.text(_longAnswers.ingredients),
+              find.text(_longAnswers.specialNotes),
+              find.textContaining(labels.merchantIngredientsCrossPossible),
+            ]) {
+              await _show(tester, target);
+              expect(target.hitTestable(), findsOneWidget);
+            }
+            final save = find.widgetWithText(
+              OutlinedButton,
+              labels.merchantFinalSave,
+            );
+            final publish = find.widgetWithText(
+              FilledButton,
+              labels.merchantFinalPublish,
+            );
+            expect(save.hitTestable(), findsOneWidget);
+            expect(tester.widget<OutlinedButton>(save).onPressed, isNotNull);
+            expect(tester.widget<FilledButton>(publish).onPressed, isNull);
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
+  }
 
   testWidgets(
     'current fields survive review, without changing the saved draft',
@@ -304,6 +445,67 @@ void main() {
       },
     );
   }
+}
+
+const _longAnswers = MerchantOfferIngredientsDraft(
+  ingredients: 'Tepung terigu, susu, telur, mentega, gula, ragi dan krim susu.',
+  specialNotes:
+      'Catatan contoh yang panjang untuk paket roti isi pilihan toko.',
+  allergens: {
+    MerchantOfferAllergen.wheat,
+    MerchantOfferAllergen.milk,
+    MerchantOfferAllergen.egg,
+  },
+  crossContact: MerchantOfferCrossContact.possible,
+  reviewed: true,
+);
+
+MerchantOfferTimingDraft _finalTiming({int endHour = 20}) {
+  final day = DateTime(2026, 12, 14);
+  return MerchantOfferTimingDraft(
+    preparedDay: day,
+    preparedTime: const TimeOfDay(hour: 14, minute: 0),
+    limitDay: day,
+    limitTime: const TimeOfDay(hour: 21, minute: 0),
+    pickupStart: const TimeOfDay(hour: 18, minute: 0),
+    pickupEnd: TimeOfDay(hour: endHour, minute: 0),
+    storage: MerchantOfferStorageExample.chilled,
+    storeNote: 'Petunjuk contoh dari toko untuk paket yang dipilih.',
+    customerNote: 'Catatan tambahan untuk pelanggan setelah mengambil paket.',
+  );
+}
+
+MerchantFinalReview _finalReview(
+  MerchantOfferTimingDraft? timing, {
+  MerchantOfferIngredientsDraft? ingredients = _longAnswers,
+  int packages = 3,
+  int surplusPrice = 26000,
+}) => MerchantFinalReview((
+  name: 'Paket croissant mentega dan roti isi krim pilihan toko',
+  category: 'Roti & kue',
+  contents: 'Dua croissant mentega dan dua roti isi krim dalam satu kotak',
+  originalPrice: 65000,
+  surplusPrice: surplusPrice,
+  packages: packages,
+  alternatePhoto: false,
+  timing: timing,
+  ingredients: ingredients,
+));
+
+Future<void> _openFinalReview(
+  WidgetTester tester,
+  MerchantFinalReview argument,
+) async {
+  _viewport(tester, 390, 1);
+  await _openHome(tester);
+  tester
+      .state<NavigatorState>(find.byType(Navigator))
+      .pushNamed<Object?>(
+        AppRoutes.merchantOfferReviewPreview,
+        arguments: argument,
+      )
+      .ignore();
+  await tester.pumpAndSettle();
 }
 
 void _viewport(WidgetTester tester, double width, double scale) {

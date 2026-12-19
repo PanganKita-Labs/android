@@ -202,22 +202,26 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 - The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
 
 
-- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
-  labeled closed-offer example. Only the sample name and prices are shown
-  again. New example quantity and schedule start empty and can be saved
-  separately in the current app session. It does not change the Editor
-  draft, listing totals or stock; its check button cannot publish.
+- **Ditutup** separates a sold-out bread example from a croissant whose pickup window has ended. The order shortcut opens the store queue. Each re-offer starts a separate session draft with the matching name and prices. A new quantity and schedule are required. Re-offering does not change the Editor draft, listing totals or stock.
+
+- The croissant management screen opens a separate publication simulation. Its sample quantity changes only on that route. The customer and sharing previews neither publish a listing nor contact a customer.
 
 
-- **Cek kode** opens the merchant pickup verification preview. It checks the
-  original input for exactly six ASCII digits before matching either sample
-  code. Unknown six-digit codes show a correction hint. Both example checks
-  are required for simulated handoff, and the sample cannot be reused during
-  that visit. The example order is separate from the queue. Camera access,
-  payments, handoff, status checks, and support are not connected to services.
+- **Cek kode** requires exactly six ASCII digits in the original input.
+  Unknown codes show a correction hint and `000001` shows an uncertain status.
+  The matching sample `000000` requires both checks for a simulated handoff.
+  Repeating it during the same visit shows **Kode sudah digunakan** with the
+  sample customer's name, pickup time and a product card that opens the
+  sample order details. Clearing the field or trying the QR preview keeps
+  that code used until the verification screen closes. The example order
+  stays separate from the queue. No camera, payment, pickup or support
+  service is connected.
 
 
-- **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing, storage and ingredient details. Step 3 opens the same review with its current inputs. Returning keeps unsaved edits in the open form. Review never saves or publishes an offer.
+- **Tinjau draf contoh** opens a read-only preview from Step 1. It shows
+  current offer details, prices, package count and the selected illustration.
+  Matching timing, storage and ingredient entries appear when available.
+  Returning keeps the form open without saving.
 
 
 - **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
@@ -250,6 +254,14 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   cross-contact answer can be cleared. Changing the food name, category or package contents
   clears the prior ingredient answers and confirmation for that food. Backing
   out before an explicit save leaves the saved draft intact.
+- **Tinjau penawaran** opens Step 4 after the merchant enters ingredients,
+  answers the allergen question and confirms the sample entries. The customer
+  card and three summaries use the current form values. Back returns to
+  Step 3 without saving. Each **Edit** opens its corresponding step. Price
+  and timing edits preserve ingredient answers for the same food.
+  **Simpan Draf** returns to Step 3 and saves all three sections together
+  in the app's in-memory draft. **Terbitkan Penawaran** stays disabled.
+  Neither review changes listings, inventory or orders.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

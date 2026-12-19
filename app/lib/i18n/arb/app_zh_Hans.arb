@@ -2190,7 +2190,7 @@
   "merchantOfferTitle": "添加食品",
   "merchantOfferPreview": "商家预览 · 示例数据",
   "merchantOfferMerchant": "Toko Roti Sore · 棉兰",
-  "merchantOfferStep": "第 1 步，共 3 步 · 优惠详情",
+  "merchantOfferStep": "第 1 步，共 4 步 · 优惠详情",
   "merchantOfferChangePhoto": "更换照片",
   "merchantOfferPhotoHelp": "为预览选择示例照片。",
   "merchantOfferCroissant": "奶油夹心可颂",
@@ -2596,7 +2596,7 @@
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStep": "第 2 步（共 3 步）· 时间与储存",
+  "merchantTimingStep": "第 2 步（共 4 步）· 时间与储存",
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2866,7 +2866,7 @@
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyClosedSample": "过往优惠 · 示例",
+  "merchantCopyClosedSample": "取餐时段已结束",
   "@merchantCopyClosedSample": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3287,6 +3287,49 @@
   "merchantReviewBack": "返回草稿",
   "merchantReviewUnavailable": "请从优惠编辑器打开此预览。",
   "merchantReviewOpen": "查看示例草稿",
+  "closedSold": "已售罄",
+  "closedZero": "剩余 0 份",
+  "closedQueue": "店铺有 {count} 笔订单正在备餐",
+  "@closedQueue": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedOrderLink": "查看订单 ({count})",
+  "@closedOrderLink": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedRepeatBread": "再次上架面包",
+  "closedEnd": "于 20:00 WIB 结束 · 3 份未售出",
+  "closedLimit": "店铺提供的食用期限（示例）· 21:00 WIB",
+  "closedTip": "取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。",
+  "publishedEntry": "预览已发布的优惠",
+  "publishedTitle": "优惠已发布",
+  "publishedNote": "仅供演示 · 顾客不可见",
+  "publishedReset": "重置演示",
+  "publishedStock": "调整剩余库存",
+  "publishedLess": "减少示例库存",
+  "publishedMore": "增加示例库存",
+  "publishedShare": "分享给顾客",
+  "publishedShareNote": "消息预览 · 未发送任何内容",
+  "publishedBuyer": "预览顾客页面",
+  "publishedAvailable": "演示剩余 {count} 份",
+  "@publishedAvailable": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "merchantReviewPublish": "发布优惠",
   "merchantReviewChecked": "我已核对价格、库存和食品信息。",
   "merchantManageTitle": "管理优惠",
@@ -3542,7 +3585,7 @@
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsStep": "第 3 步（共 3 步）· 配料与过敏原",
+  "merchantIngredientsStep": "第 3 步（共 4 步）· 配料与过敏原",
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3651,5 +3694,42 @@
     "description": "Merchant ingredients and allergens demo form text."
   },
   "merchantIngredientsClear": "清除选择",
-  "merchantIngredientsCrossHint": "可能意外接触过敏原"
+  "merchantIngredientsCrossHint": "可能意外接触过敏原",
+  "merchantUsedTitle": "取餐码已使用",
+  "merchantUsedBody": "Nadia 已于西印尼时间 18:42 领取此示例订单。",
+  "merchantUsedStatus": "已领取 · 西印尼时间 18:42",
+  "merchantUsedClear": "清除",
+  "merchantUsedScan": "扫描二维码",
+  "merchantCheckTitle": "检查取餐码",
+  "merchantModeLabel": "商家模式",
+  "merchantFinalStep": "第 4 步（共 4 步）· 查看优惠",
+  "merchantFinalPreview": "顾客卡片预览",
+  "merchantFinalDetails": "详情与库存",
+  "merchantFinalTiming": "取餐时间与储存",
+  "merchantFinalSave": "保存草稿",
+  "merchantFinalPublish": "发布优惠",
+  "merchantFinalUnavailable": "商家预览 · 暂不支持发布。",
+  "merchantFinalEdit": "编辑",
+  "merchantFinalPickup": "自提",
+  "merchantFinalPrice": "优惠价",
+  "merchantFinalNormal": "原价",
+  "merchantFinalStock": "库存",
+  "merchantFinalPackages": "{count} 份",
+  "@merchantFinalPackages": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantFinalRemaining": "剩余 {count} 份",
+  "@merchantFinalRemaining": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

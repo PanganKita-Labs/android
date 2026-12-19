@@ -10,6 +10,7 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'merchant_offer_management_sections.dart';
 part 'merchant_offer_management_details.dart';
+part 'merchant_published_offer.dart';
 
 /// Displays an illustrative merchant offer without modifying any listings.
 class MerchantOfferManagementPage extends StatefulWidget {
@@ -76,7 +77,23 @@ class _MerchantOfferManagementPageState
         : _confirmPause;
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
-      appBar: AppBar(title: Text(labels.merchantManageTitle)),
+      appBar: AppBar(
+        title: Text(labels.merchantManageTitle, maxLines: 2),
+        toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
+        actions: [
+          if (example != null && !_paused)
+            IconButton(
+              tooltip: labels.publishedEntry,
+              icon: const Icon(Icons.preview_outlined),
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => _MerchantPublishedOffer(example: example),
+                ),
+              ).ignore(),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: example == null
             ? Center(
