@@ -1,6 +1,7 @@
 """Run whole Flutter test files in parallel jobs, then verify their union."""
 
 import argparse
+from collections.abc import Iterator
 import json
 import os
 from pathlib import Path
@@ -13,19 +14,23 @@ def _raise_walk_error(error: OSError) -> None:
     raise error
 
 
-def discover_tests() -> list[str]:
+def _test_paths() -> Iterator[str]:
     """Match Flutter's recursive test/ discovery without following directory links."""
-    files = []
     for root, _, names in os.walk("test", onerror=_raise_walk_error):
         for name in names:
             path = Path(root, name)
             if name.endswith("_test.dart") and path.is_file():
-                # Flutter treats a '?' in an explicit path as a test selector.
-                if "?" in path.as_posix():
-                    raise ValueError(f"Ambiguous Flutter test path: {path!r}")
-                files.append(path.as_posix())
+                yield path.as_posix()
+
+
+def discover_tests() -> list[str]:
+    """Reject empty suites and paths Flutter would treat as test selectors."""
+    files = list(_test_paths())
     if not files:
         raise ValueError("No Flutter tests found")
+    for name in files:
+        if "?" in name:
+            raise ValueError(f"Ambiguous Flutter test path: {name!r}")
     return files
 
 
