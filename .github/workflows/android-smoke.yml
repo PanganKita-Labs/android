@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Java
+        id: java
         uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -53,7 +54,18 @@ jobs:
             app/android/**/*.gradle*
             app/android/gradle.properties
             app/android/gradle/wrapper/gradle-wrapper.properties
+            app/pubspec.yaml
             app/pubspec.lock
+
+      # A new key otherwise sends five fresh runners to Maven Central at once.
+      # Match setup-java's absolute cache path and key prefix on Ubuntu x64.
+      - name: Reuse downloaded dependencies on a Gradle cache miss
+        if: steps.java.outputs.cache-hit != 'true' && steps.java.outputs.cache-primary-key != ''
+        uses: actions/cache/restore@v5
+        with:
+          path: /home/runner/.gradle/caches
+          key: ${{ steps.java.outputs.cache-primary-key }}
+          restore-keys: setup-java-Linux-x64-gradle-
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
