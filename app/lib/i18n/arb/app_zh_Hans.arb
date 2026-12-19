@@ -3213,5 +3213,29 @@
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
   },
-  "merchantDemoCashier": "由示例收银员记录"
+  "merchantDemoCashier": "由示例收银员记录",
+  "merchantReviewTitle": "查看优惠",
+  "merchantReviewSubtitle": "请再次检查优惠草稿的详细信息。",
+  "merchantReviewDraft": "草稿 · 买家不可见",
+  "merchantReviewPackages": "草稿中有 {count} 份",
+  "@merchantReviewPackages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "优惠详情",
+  "merchantReviewPickup": "取餐",
+  "merchantReviewPreparation": "制作时间",
+  "merchantReviewConsumeBy": "商家标注的食用期限",
+  "merchantReviewStorage": "储存",
+  "merchantReviewAllergens": "配料和过敏原",
+  "merchantReviewMissing": "暂无",
+  "merchantReviewPreviewNote": "仅供预览。请在编辑器中修改草稿。暂不支持发布。",
+  "merchantReviewBack": "返回草稿",
+  "merchantReviewUnavailable": "请从优惠编辑器打开此预览。",
+  "merchantReviewOpen": "查看示例草稿",
+  "merchantReviewPublish": "发布优惠",
+  "merchantReviewChecked": "我已核对价格、库存和食品信息。"
 }

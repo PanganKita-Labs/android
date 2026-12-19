@@ -3426,5 +3426,72 @@
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
   },
-  "merchantDemoCashier": "Recorded by the sample cashier"
+  "merchantDemoCashier": "Recorded by the sample cashier",
+  "merchantReviewTitle": "Review offer",
+  "@merchantReviewTitle": {
+    "description": "Merchant offer review preview: Title."
+  },
+  "merchantReviewSubtitle": "Double-check the offer details in this draft.",
+  "@merchantReviewSubtitle": {
+    "description": "Merchant offer review preview: Subtitle."
+  },
+  "merchantReviewDraft": "Draft · Not visible to customers",
+  "@merchantReviewDraft": {
+    "description": "Merchant offer review preview: Draft."
+  },
+  "merchantReviewPackages": "{count, plural, one{1 pack in this draft} other{{count} packs in this draft}}",
+  "@merchantReviewPackages": {
+    "description": "Merchant offer review preview: Packages.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "Offer details",
+  "@merchantReviewDetails": {
+    "description": "Merchant offer review preview: Details."
+  },
+  "merchantReviewPickup": "Pickup",
+  "@merchantReviewPickup": {
+    "description": "Merchant offer review preview: Pickup."
+  },
+  "merchantReviewPreparation": "Preparation time",
+  "@merchantReviewPreparation": {
+    "description": "Merchant offer review preview: Preparation."
+  },
+  "merchantReviewConsumeBy": "Store-provided consume-by time",
+  "@merchantReviewConsumeBy": {
+    "description": "Merchant offer review preview: ConsumeBy."
+  },
+  "merchantReviewStorage": "Storage",
+  "@merchantReviewStorage": {
+    "description": "Merchant offer review preview: Storage."
+  },
+  "merchantReviewAllergens": "Ingredients & allergens",
+  "@merchantReviewAllergens": {
+    "description": "Merchant offer review preview: Allergens."
+  },
+  "merchantReviewMissing": "Unavailable",
+  "@merchantReviewMissing": {
+    "description": "Merchant offer review preview: Missing."
+  },
+  "merchantReviewPreviewNote": "Preview only. Edit the draft in the editor. Publishing is unavailable.",
+  "@merchantReviewPreviewNote": {
+    "description": "Merchant offer review preview: PreviewNote."
+  },
+  "merchantReviewBack": "Back to draft",
+  "@merchantReviewBack": {
+    "description": "Merchant offer review preview: Back."
+  },
+  "merchantReviewUnavailable": "Open this preview from the offer editor.",
+  "@merchantReviewUnavailable": {
+    "description": "Merchant offer review preview: Unavailable."
+  },
+  "merchantReviewOpen": "Review sample draft",
+  "@merchantReviewOpen": {
+    "description": "Open a read-only preview of the current merchant Editor form."
+  },
+  "merchantReviewPublish": "Publish offer",
+  "merchantReviewChecked": "I checked the price, stock and food information."
 }

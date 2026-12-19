@@ -213,6 +213,9 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   that visit. The example order is separate from the queue. Camera access,
   payments, handoff, status checks, and support are not connected to services.
 
+
+- **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing and storage details. Returning keeps unsaved changes in the open Editor. It does not set the saved indicator, add timing or ingredients data, or publish.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot

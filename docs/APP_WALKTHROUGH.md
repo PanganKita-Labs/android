@@ -51,6 +51,11 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 
 
+
+### Review a sample merchant draft
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The preview shows saved timing and storage only for matching offer details. Missing values remain unavailable. Editing, confirmation and publication controls on the review are disabled.
+
 ### Simulate an empty Surplus list
 
 **How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi surplus kosong** from the preview options. **Tambah makanan** opens a blank Editor. A previously saved session draft stays available when you go back; only **Simpan draf** replaces it. Standard sample offers, stock, and orders do not change.

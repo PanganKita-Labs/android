@@ -3213,5 +3213,29 @@
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
   },
-  "merchantDemoCashier": "Dicatat oleh kasir contoh"
+  "merchantDemoCashier": "Dicatat oleh kasir contoh",
+  "merchantReviewTitle": "Tinjau Penawaran",
+  "merchantReviewSubtitle": "Periksa kembali detail draf penawaran.",
+  "merchantReviewDraft": "Draf · Belum terlihat oleh pembeli",
+  "merchantReviewPackages": "{count} paket dalam draf",
+  "@merchantReviewPackages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "Detail penawaran",
+  "merchantReviewPickup": "Pengambilan",
+  "merchantReviewPreparation": "Waktu pembuatan",
+  "merchantReviewConsumeBy": "Batas konsumsi dari toko",
+  "merchantReviewStorage": "Penyimpanan",
+  "merchantReviewAllergens": "Bahan & alergen",
+  "merchantReviewMissing": "Belum tersedia",
+  "merchantReviewPreviewNote": "Hanya pratinjau. Ubah draf di editor. Penerbitan belum tersedia.",
+  "merchantReviewBack": "Kembali ke draf",
+  "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
+  "merchantReviewOpen": "Tinjau draf contoh",
+  "merchantReviewPublish": "Terbitkan penawaran",
+  "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan."
 }
