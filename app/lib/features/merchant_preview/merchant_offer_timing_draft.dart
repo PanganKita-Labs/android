@@ -57,18 +57,20 @@ class MerchantOfferTimingDraft {
   /// preview window. This is schedule arithmetic, not food guidance.
   TimeOfDay? get pickupEndSuggestion {
     if (!pickupEndAfterLimit) return null;
-    final prepared = _onDay(preparedDay, preparedTime);
-    final start = _onDay(preparedDay, pickupStart);
-    final limit = _onDay(limitDay, limitTime);
-    if (prepared == null || start == null || limit == null) return null;
-    if (start.isBefore(prepared)) return null;
-
-    final lastMinute = limit.subtract(const Duration(minutes: 1));
-    if (!lastMinute.isAfter(start)) return null;
-    final wholeHour = lastMinute.subtract(Duration(minutes: lastMinute.minute));
-    return TimeOfDay.fromDateTime(
-      wholeHour.isAfter(start) ? wholeHour : lastMinute,
+    final moments = (
+      prepared: _onDay(preparedDay, preparedTime),
+      start: _onDay(preparedDay, pickupStart),
+      limit: _onDay(limitDay, limitTime),
     );
+    if (moments case (
+      :final DateTime prepared,
+      :final DateTime start,
+      :final DateTime limit,
+    )) {
+      if (start.isBefore(prepared)) return null;
+      return _latestPickupEnd(start: start, limit: limit);
+    }
+    return null;
   }
 
   /// Returns the first form inconsistency, or null for a complete example.
@@ -130,6 +132,18 @@ enum MerchantOfferTimingIssue {
 
   /// The example pickup is outside preparation and consumption limit.
   pickupBounds,
+}
+
+TimeOfDay? _latestPickupEnd({
+  required DateTime start,
+  required DateTime limit,
+}) {
+  final lastMinute = limit.subtract(const Duration(minutes: 1));
+  if (!lastMinute.isAfter(start)) return null;
+  final wholeHour = lastMinute.subtract(Duration(minutes: lastMinute.minute));
+  return TimeOfDay.fromDateTime(
+    wholeHour.isAfter(start) ? wholeHour : lastMinute,
+  );
 }
 
 DateTime? _onDay(DateTime? day, TimeOfDay? clock) {

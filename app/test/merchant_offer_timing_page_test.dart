@@ -83,6 +83,32 @@ void main() {
     },
   );
 
+  test(
+    'an over-limit pickup needs preparation and a start before suggesting',
+    () {
+      final day = DateTime(2026, 12, 14);
+      final noPreparationTime = MerchantOfferTimingDraft(
+        preparedDay: day,
+        limitDay: day,
+        limitTime: const TimeOfDay(hour: 21, minute: 0),
+        pickupStart: const TimeOfDay(hour: 18, minute: 0),
+        pickupEnd: const TimeOfDay(hour: 22, minute: 0),
+      );
+      final noPickupStart = MerchantOfferTimingDraft(
+        preparedDay: day,
+        preparedTime: const TimeOfDay(hour: 14, minute: 0),
+        limitDay: day,
+        limitTime: const TimeOfDay(hour: 21, minute: 0),
+        pickupEnd: const TimeOfDay(hour: 22, minute: 0),
+      );
+
+      for (final timing in [noPreparationTime, noPickupStart]) {
+        expect(timing.pickupEndAfterLimit, isTrue);
+        expect(timing.pickupEndSuggestion, isNull);
+      }
+    },
+  );
+
   for (final locale in [
     const Locale('id'),
     const Locale('en'),
