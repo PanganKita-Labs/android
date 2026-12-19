@@ -1923,6 +1923,34 @@
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "merchantLoadingEntry": "Simulate loading offers",
+  "merchantOfflineEntry": "Simulate offline mode",
+  "merchantOfflineStatus": "Offline",
+  "merchantOfflineUpdated": "Sample data from 18:20 WIB",
+  "merchantOfflineStock": "{count} available as of 18:20 WIB",
+  "@merchantOfflineStock": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDeadline": "Pick up by 20:00 WIB",
+  "merchantOfflineLock": "Offline · Stock locked",
+  "merchantOfflineCount": "Last stock count · {count} packs",
+  "@merchantOfflineCount": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDraftTitle": "Create a draft offline",
+  "merchantOfflineDraftHint": "Drafts stay in this session and will not be uploaded.",
+  "merchantOfflineDraft": "Create offline draft",
+  "merchantOfflineRetry": "Retrying…",
   "uiMerchantPreviewLink": "View merchant preview",
   "@uiMerchantPreviewLink": {
     "description": "Merchant preview label."

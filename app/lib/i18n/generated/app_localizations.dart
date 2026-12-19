@@ -2862,6 +2862,78 @@ abstract class AppLocalizations {
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
 
+  /// No description provided for @merchantLoadingEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate loading offers'**
+  String get merchantLoadingEntry;
+
+  /// No description provided for @merchantOfflineEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate offline mode'**
+  String get merchantOfflineEntry;
+
+  /// No description provided for @merchantOfflineStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get merchantOfflineStatus;
+
+  /// No description provided for @merchantOfflineUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data from 18:20 WIB'**
+  String get merchantOfflineUpdated;
+
+  /// Stock in a read-only example from the offline preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} available as of 18:20 WIB'**
+  String merchantOfflineStock(int count);
+
+  /// No description provided for @merchantOfflineDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up by 20:00 WIB'**
+  String get merchantOfflineDeadline;
+
+  /// No description provided for @merchantOfflineLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · Stock locked'**
+  String get merchantOfflineLock;
+
+  /// Stock in a read-only example from the offline preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Last stock count · {count} packs'**
+  String merchantOfflineCount(int count);
+
+  /// No description provided for @merchantOfflineDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a draft offline'**
+  String get merchantOfflineDraftTitle;
+
+  /// No description provided for @merchantOfflineDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts stay in this session and will not be uploaded.'**
+  String get merchantOfflineDraftHint;
+
+  /// No description provided for @merchantOfflineDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Create offline draft'**
+  String get merchantOfflineDraft;
+
+  /// No description provided for @merchantOfflineRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying…'**
+  String get merchantOfflineRetry;
+
   /// Merchant preview label.
   ///
   /// In en, this message translates to:

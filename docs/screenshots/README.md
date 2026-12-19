@@ -1,7 +1,5 @@
 # PanganKita screenshot catalog
 
-**92 unique captures** grouped by user-facing flow.
-
 The 30 emulator images are 1080 × 2338 pixels. Flutter widget captures use
 the app theme and bundled fonts. The seven consumer navigation images use
 390 × 814 logical pixels rendered at 2×. Other standard widget captures
@@ -22,17 +20,17 @@ Keep those design references outside the repository unless explicitly approved.
 
 ## Browse by flow
 
-- [Home page](#home-page) (1)
-- [Welcome and account recovery](#welcome-and-account-recovery) (2)
-- [Search and filters](#search-and-filters) (3)
-- [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (44)
-- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
-- [Messaging previews](#messaging-previews) (2)
-- [Notifications](#notifications) (1)
-- [Profile, settings and support](#profile-settings-and-support) (6)
-- [Location selection](#location-selection) (1)
+- [Home page](#home-page)
+- [Welcome and account recovery](#welcome-and-account-recovery)
+- [Search and filters](#search-and-filters)
+- [Product details](#product-details)
+- [Merchants and stores](#merchants-and-stores)
+- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews)
+- [Order previews, pickup and review](#order-previews-pickup-and-review)
+- [Messaging previews](#messaging-previews)
+- [Notifications](#notifications)
+- [Profile, settings and support](#profile-settings-and-support)
+- [Location selection](#location-selection)
 
 ## Screenshot inventory
 
@@ -66,6 +64,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [nearby-map-preview.png](merchants/nearby-map-preview.png)
 - [directions-preview.png](merchants/directions-preview.png)
 - [store-detail-preview.png](merchants/store-detail-preview.png)
+- [Loading offers](merchants/surplus-loading.png)
+- [Loading offers at 1.6× text](merchants/surplus-loading-large-text.png)
+- [Offline offers](merchants/surplus-offline.png)
+- [Offline offers at 1.6× text](merchants/surplus-offline-large-text.png)
 - [surplus-load-failure-large-text.png](merchants/surplus-load-failure-large-text.png)
 - [surplus-load-failure-widget-render.png](merchants/surplus-load-failure-widget-render.png)
 - [surplus-empty-saved-large-text.png](merchants/surplus-empty-saved-large-text.png)

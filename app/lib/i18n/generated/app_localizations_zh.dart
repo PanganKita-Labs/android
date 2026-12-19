@@ -1483,6 +1483,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
 
   @override
+  String get merchantLoadingEntry => '模拟加载优惠';
+
+  @override
+  String get merchantOfflineEntry => '模拟离线模式';
+
+  @override
+  String get merchantOfflineStatus => '当前离线';
+
+  @override
+  String get merchantOfflineUpdated => '示例数据更新于 18:20 WIB';
+
+  @override
+  String merchantOfflineStock(int count) {
+    return '截至 18:20 WIB 还有 $count 份';
+  }
+
+  @override
+  String get merchantOfflineDeadline => '请于 20:00 WIB 前取餐';
+
+  @override
+  String get merchantOfflineLock => '离线模式 · 库存已锁定';
+
+  @override
+  String merchantOfflineCount(int count) {
+    return '上次记录的库存为 $count 份';
+  }
+
+  @override
+  String get merchantOfflineDraftTitle => '离线创建草稿';
+
+  @override
+  String get merchantOfflineDraftHint => '草稿仅保存在本次会话中，不会上传。';
+
+  @override
+  String get merchantOfflineDraft => '创建离线草稿';
+
+  @override
+  String get merchantOfflineRetry => '正在重试…';
+
+  @override
   String get uiMerchantPreviewLink => '查看商家预览';
 
   @override
@@ -4575,6 +4615,46 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
+
+  @override
+  String get merchantLoadingEntry => '模拟加载优惠';
+
+  @override
+  String get merchantOfflineEntry => '模拟离线模式';
+
+  @override
+  String get merchantOfflineStatus => '当前离线';
+
+  @override
+  String get merchantOfflineUpdated => '示例数据更新于 18:20 WIB';
+
+  @override
+  String merchantOfflineStock(int count) {
+    return '截至 18:20 WIB 还有 $count 份';
+  }
+
+  @override
+  String get merchantOfflineDeadline => '请于 20:00 WIB 前取餐';
+
+  @override
+  String get merchantOfflineLock => '离线模式 · 库存已锁定';
+
+  @override
+  String merchantOfflineCount(int count) {
+    return '上次记录的库存为 $count 份';
+  }
+
+  @override
+  String get merchantOfflineDraftTitle => '离线创建草稿';
+
+  @override
+  String get merchantOfflineDraftHint => '草稿仅保存在本次会话中，不会上传。';
+
+  @override
+  String get merchantOfflineDraft => '创建离线草稿';
+
+  @override
+  String get merchantOfflineRetry => '正在重试…';
 
   @override
   String get uiMerchantPreviewLink => '查看商家预览';

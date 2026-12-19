@@ -196,6 +196,8 @@ The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
 
+- The Surplus menu also previews a four-second loading state and an offline list with two timestamped examples. Leaving cancels pending transitions. Retry returns to the active sample tab after a short delay. The draft belongs to the current app session. There is no connectivity check, disk cache, background upload or stock edit.
+
 - The Surplus overflow offers an explicit **Simulasi gagal memuat** preview. Retry briefly runs a cancellable local simulation; back or leaving this area cancels it. It never checks connectivity, loads orders or stock, or contacts support. A saved-draft action reopens the app-owned Editor draft only if one was saved during the session; otherwise it says no draft is saved.
 
 
