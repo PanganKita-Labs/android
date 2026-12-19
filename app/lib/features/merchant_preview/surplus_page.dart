@@ -6,13 +6,17 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_example.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'surplus_load_failure_preview.dart';
 part 'surplus_empty_preview.dart';
+part 'merchant_surplus_listing.dart';
 
 enum _Preview { failure, empty }
 
@@ -45,6 +49,10 @@ class SurplusPage extends StatefulWidget {
 }
 
 class _SurplusPageState extends State<SurplusPage> {
+  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
+    context,
+  );
+
   static const _closedTab = 2;
 
   int _tab = 0;
@@ -127,6 +135,7 @@ class _SurplusPageState extends State<SurplusPage> {
             hasDraft: widget.offerDraft.value != null,
           ),
           null => _SurplusNormalPanel(
+            session: _session,
             drafts: widget.offerDraft,
             selected: _tab,
             onSelected: (value) => setState(() => _tab = value),
@@ -135,7 +144,10 @@ class _SurplusPageState extends State<SurplusPage> {
           ),
         },
       ),
-      bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
+      bottomNavigationBar: MerchantBottomNavigation(
+        session: _session,
+        selectedIndex: 0,
+      ),
     ),
   );
 }
@@ -195,6 +207,7 @@ class _SurplusNormalPanel extends StatelessWidget {
     required this.onSelected,
     required this.onCreate,
     required this.drafts,
+    required this.session,
     required this.onCopy,
   });
 
@@ -202,6 +215,7 @@ class _SurplusNormalPanel extends StatelessWidget {
   final ValueChanged<int> onSelected;
   final VoidCallback onCreate;
   final VoidCallback onCopy;
+  final MerchantPreviewSession session;
   final ValueNotifier<MerchantOfferDraft?> drafts;
 
   @override
@@ -209,6 +223,7 @@ class _SurplusNormalPanel extends StatelessWidget {
     children: [
       Expanded(
         child: _SurplusOverview(
+          session: session,
           selected: selected,
           onSelected: onSelected,
           drafts: drafts,
@@ -244,20 +259,48 @@ class _AddOfferButton extends StatelessWidget {
   );
 }
 
-class _SurplusOverview extends StatelessWidget {
+class _SurplusOverview extends StatefulWidget {
   const new({
     required this.selected,
     required this.onSelected,
     required this.drafts,
+    required this.session,
     required this.onCopy,
     required this.onResume,
   });
   final VoidCallback onCopy;
+  final MerchantPreviewSession session;
   final ValueNotifier<MerchantOfferDraft?> drafts;
   final VoidCallback onResume;
 
   final int selected;
   final ValueChanged<int> onSelected;
+
+  @override
+  State<_SurplusOverview> createState() => _SurplusOverviewState();
+}
+
+class _SurplusOverviewState extends State<_SurplusOverview> {
+  late bool _paused = widget.session.paused.contains(
+    MerchantOfferExample.croissant,
+  );
+
+  void _openOrders() => Navigator.pushReplacementNamed(
+    context,
+    AppRoutes.merchantOrdersPreview,
+    arguments: widget.session,
+  ).ignore();
+
+  Future<void> _manage(MerchantOfferExample example) async {
+    await Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferManagementPreview,
+      arguments: (example: example, session: widget.session),
+    );
+    if (mounted) {
+      setState(() => _paused = widget.session.paused.contains(example));
+    }
+  }
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -279,40 +322,40 @@ class _SurplusOverview extends StatelessWidget {
             ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: PanganKitaSpacing.sm),
-      _OrderAlert(
-        onTap: () => Navigator.pushReplacementNamed(
-          context,
-          AppRoutes.merchantOrdersPreview,
-        ).ignore(),
-      ),
+      _OrderAlert(onTap: _openOrders),
       const SizedBox(height: PanganKitaSpacing.sm),
       const _ExpiryNotice(),
       const SizedBox(height: PanganKitaSpacing.lg),
-      _SurplusTabs(selected: selected, onSelected: onSelected),
+      _SurplusTabs(
+        selected: widget.selected,
+        onSelected: widget.onSelected,
+        hasPaused: _paused,
+      ),
       const Divider(height: 1, color: PanganKitaColors.borderNeutral),
       const SizedBox(height: PanganKitaSpacing.lg),
-      if (selected == 0)
-        const _ActiveListings()
-      else if (selected == 1)
+      if (widget.selected == 0)
+        _ActiveListings(
+          paused: _paused,
+          onManage: (example) => _manage(example).ignore(),
+        )
+      else if (widget.selected == 1)
         ValueListenableBuilder(
-          valueListenable: drafts,
+          valueListenable: widget.drafts,
           builder: (context, draft, _) => draft == null
               ? _TabMessage(_labels(context).merchantSurplusDraftEmpty)
-              : _ResumeDraft(onResume: onResume),
+              : _ResumeDraft(onResume: widget.onResume),
         )
       else
-        _ClosedCopyExample(onCopy: onCopy),
+        _ClosedCopyExample(onCopy: widget.onCopy),
     ],
   );
 }
 
 class _ActiveListings extends StatelessWidget {
-  const new();
-
-  static const ({int available, int reserved}) _croissant = (
-    available: 3,
-    reserved: 4,
-  );
+  const new({required this.paused, required this.onManage});
+  final bool paused;
+  final ValueChanged<MerchantOfferExample> onManage;
+  static const MerchantOfferExample _croissant = MerchantOfferExample.croissant;
   static const ({int available, int reserved}) _bread = (
     available: 5,
     reserved: 2,
@@ -323,18 +366,25 @@ class _ActiveListings extends StatelessWidget {
     final labels = _labels(context);
     return Column(
       children: [
-        _SurplusItem(
+        MerchantSurplusListing(
           name: labels.merchantSurplusCroissant,
           symbol: PreviewPhoto.croissant,
-          price: 'Rp15.000',
-          oldPrice: 'Rp30.000',
+          example: _croissant,
+          onManage: onManage,
+          price: formatRupiah(_croissant.priceRupiah),
+          oldPrice: formatRupiah(_croissant.originalPriceRupiah),
           count: labels.merchantSurplusStock(
             _croissant.available,
             _croissant.reserved,
           ),
         ),
+        if (paused)
+          Text(
+            labels.merchantManagePaused,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
         const Divider(height: 28, color: PanganKitaColors.borderNeutral),
-        _SurplusItem(
+        MerchantSurplusListing(
           name: labels.merchantSurplusChocolateBread,
           symbol: PreviewPhoto.chocolate,
           price: 'Rp10.000',
@@ -342,14 +392,16 @@ class _ActiveListings extends StatelessWidget {
           count: labels.merchantSurplusStock(_bread.available, _bread.reserved),
         ),
         const Divider(height: 28, color: PanganKitaColors.borderNeutral),
-        const Row(
+        Row(
           children: [
-            Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
-            SizedBox(width: 10),
+            const Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
+            const SizedBox(width: 10),
             Expanded(
-              child: I18nText(
-                'Total 8 paket tersedia hari ini',
-                style: TextStyle(color: _muted),
+              child: Text(
+                paused
+                    ? labels.merchantManagePausedStock
+                    : labels.uiEightPackagesToday,
+                style: const TextStyle(color: _muted),
               ),
             ),
           ],
@@ -450,7 +502,12 @@ class _ExpiryNotice extends StatelessWidget {
 }
 
 class _SurplusTabs extends StatelessWidget {
-  const new({required this.selected, required this.onSelected});
+  const new({
+    required this.selected,
+    required this.onSelected,
+    required this.hasPaused,
+  });
+  final bool hasPaused;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -459,7 +516,10 @@ class _SurplusTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final labels = _labels(context);
     final tabs = [
-      labels.merchantSurplusActiveTab,
+      if (hasPaused)
+        labels.merchantManageMixed
+      else
+        labels.merchantSurplusActiveTab,
       labels.merchantSurplusDraftTab,
       labels.merchantSurplusClosedTab,
     ];
@@ -519,157 +579,6 @@ class _SurplusTabButton extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    ),
-  );
-}
-
-class _SurplusItem extends StatelessWidget {
-  const new({
-    required this.name,
-    required this.symbol,
-    required this.price,
-    required this.oldPrice,
-    required this.count,
-  });
-
-  final String name;
-  final PreviewPhoto symbol;
-  final String price;
-  final String oldPrice;
-  final String count;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      PreviewThumbnail(symbol, size: _photoWidth),
-      const SizedBox(width: 12),
-      Expanded(
-        child: _SurplusItemDetails(
-          name: name,
-          price: price,
-          oldPrice: oldPrice,
-          count: count,
-        ),
-      ),
-      PopupMenuButton<String>(
-        tooltip: translateDisplayText(context, 'Opsi penawaran contoh'),
-        onSelected: (_) => DemoNotice.show(
-          context,
-          'Mengelola penawaran belum tersedia dalam pratinjau ini.',
-        ),
-        itemBuilder: (context) => [
-          const PopupMenuItem(value: 'edit', child: I18nText('Edit penawaran')),
-        ],
-      ),
-    ],
-  );
-}
-
-class _SurplusItemDetails extends StatelessWidget {
-  const new({
-    required this.name,
-    required this.price,
-    required this.oldPrice,
-    required this.count,
-  });
-
-  final String name;
-  final String price;
-  final String oldPrice;
-  final String count;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        name,
-        style: const TextStyle(
-          fontFamily: PanganKitaTheme.emphasisFontFamily,
-          fontWeight: FontWeight.w700,
-          color: _ink,
-          fontSize: 16,
-        ),
-      ),
-      const SizedBox(height: 3),
-      _SurplusPrices(price: price, oldPrice: oldPrice),
-      const SizedBox(height: PanganKitaSpacing.xs),
-      Text(count, style: const TextStyle(color: _ink, fontSize: 13)),
-      const SizedBox(height: PanganKitaSpacing.xs),
-      const Row(
-        children: [
-          Icon(Icons.schedule, size: 15, color: _muted),
-          SizedBox(width: PanganKitaSpacing.xs),
-          Flexible(
-            child: I18nText(
-              'Ambil 18.00–20.00 WIB',
-              style: TextStyle(
-                color: _muted,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
-    ],
-  );
-}
-
-class _SurplusPrices extends StatelessWidget {
-  const new({required this.price, required this.oldPrice});
-
-  final String price;
-  final String oldPrice;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: _priceGap,
-    runSpacing: PanganKitaSpacing.xs,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      Text(
-        price,
-        style: const TextStyle(
-          fontFamily: PanganKitaTheme.emphasisFontFamily,
-          fontWeight: FontWeight.w700,
-          color: _green,
-        ),
-      ),
-      Text(
-        oldPrice,
-        style: const TextStyle(
-          decoration: TextDecoration.lineThrough,
-          color: _muted,
-          fontSize: 11,
-        ),
-      ),
-      const _SurplusSavingsBadge(),
-    ],
-  );
-}
-
-class _SurplusSavingsBadge extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.positiveSurface,
-      borderRadius: _cardRadius,
-    ),
-    padding: const EdgeInsets.symmetric(
-      horizontal: PanganKitaSpacing.xs,
-      vertical: 2,
-    ),
-    child: const I18nText(
-      'Hemat 50%',
-      style: TextStyle(
-        color: _green,
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
       ),
     ),
   );

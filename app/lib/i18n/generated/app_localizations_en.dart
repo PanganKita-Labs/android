@@ -2889,4 +2889,114 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get merchantReviewChecked =>
       'I checked the price, stock and food information.';
+
+  @override
+  String get merchantManageTitle => 'Manage offer';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · Medan (sample)';
+
+  @override
+  String get merchantManageDemo => 'Store simulation · sample data and stock';
+
+  @override
+  String get merchantManageActive => 'Active (sample)';
+
+  @override
+  String get merchantManagePaused => 'Paused (sample)';
+
+  @override
+  String get merchantManageActiveTitle => 'Sample offer active';
+
+  @override
+  String get merchantManagePausedTitle => 'Sample offer paused';
+
+  @override
+  String get merchantManageActiveDescription => 'Visible only in this preview.';
+
+  @override
+  String get merchantManagePausedDescription => 'New orders are paused.';
+
+  @override
+  String get merchantManageDismiss => 'Dismiss notice';
+
+  @override
+  String get merchantManageAvailable => 'Available';
+
+  @override
+  String get merchantManageReserved => 'Reserved';
+
+  @override
+  String get merchantManageSampleStats =>
+      'Sample counts · stock cannot be changed here';
+
+  @override
+  String get merchantManageDetails => 'Sample offer details';
+
+  @override
+  String get merchantManagePickup => 'Sample pickup window · 18:00–20:00 WIB';
+
+  @override
+  String get merchantManageConsume =>
+      'No consumption deadline is set in this simulation.';
+
+  @override
+  String get merchantManageStorage => 'Storage unavailable.';
+
+  @override
+  String get merchantManagePause => 'Pause sample offer';
+
+  @override
+  String get merchantManageResume => 'Resume sample offer';
+
+  @override
+  String get merchantManagePauseQuestion => 'Pause the sample offer?';
+
+  @override
+  String get merchantManagePauseExplanation =>
+      'This preview pauses only the sample offer. No real orders or stock change.';
+
+  @override
+  String get merchantManageCancel => 'Cancel (keep active)';
+
+  @override
+  String get merchantManageBack => 'Back to surplus';
+
+  @override
+  String get merchantManageUnavailable => 'Offer example unavailable.';
+
+  @override
+  String merchantManagePauseOrders(int count) {
+    return '$count packages reserved. Existing sample orders remain unchanged.';
+  }
+
+  @override
+  String get merchantManagePauseSchedule => 'Pickup still ends at 20:00 WIB.';
+
+  @override
+  String get merchantManageCollected => 'Collected';
+
+  @override
+  String get merchantManageEdit => 'Edit offer';
+
+  @override
+  String get merchantManageEditHint => 'This sample offer cannot be edited.';
+
+  @override
+  String get merchantManageOrdersHint =>
+      'Sample orders are not linked to this offer.';
+
+  @override
+  String get merchantManageHandling => 'Handling instructions unavailable.';
+
+  @override
+  String merchantManageOrders(int count) {
+    return 'View orders ($count)';
+  }
+
+  @override
+  String get merchantManageMixed => '1 active · 1 paused';
+
+  @override
+  String get merchantManagePausedStock => '5 active packages · 3 paused';
 }

@@ -1,8 +1,8 @@
 # PanganKita screenshot catalog
 
-**78 unique captures** grouped by user-facing flow.
+**82 unique captures** grouped by user-facing flow.
 
-The original 37 emulator images are 1080 × 2338 pixels. The 41 additional
+The original 37 emulator images are 1080 × 2338 pixels. The 45 additional
 merchant, food information and report captures use Flutter widget tests with
 the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
@@ -25,7 +25,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (30)
+- [Merchants and stores](#merchants-and-stores) (34)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)
@@ -81,6 +81,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [merchant-offer-review-actions.png](merchants/merchant-offer-review-actions.png)
 - [merchant-offer-review-large-text.png](merchants/merchant-offer-review-large-text.png)
 - [merchant-offer-review-widget-render.png](merchants/merchant-offer-review-widget-render.png)
+- [merchant-offer-management-active.png](merchants/merchant-offer-management-active.png)
+- [merchant-offer-management-confirmation.png](merchants/merchant-offer-management-confirmation.png)
+- [merchant-offer-management-large-text.png](merchants/merchant-offer-management-large-text.png)
+- [merchant-offer-management-paused.png](merchants/merchant-offer-management-paused.png)
 - [store-tab-tentang.png](merchants/store-tab-tentang.png)
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
 - [surplus-id.png](merchants/surplus-id.png)

@@ -216,6 +216,9 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
 - **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing and storage details. Returning keeps unsaved changes in the open Editor. It does not set the saved indicator, add timing or ingredients data, or publish.
 
+
+- **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot

@@ -3237,5 +3237,57 @@
   "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
   "merchantReviewOpen": "Tinjau draf contoh",
   "merchantReviewPublish": "Terbitkan penawaran",
-  "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan."
+  "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan.",
+  "merchantManageTitle": "Kelola penawaran",
+  "merchantManageMerchant": "Toko Roti Sore · Medan",
+  "merchantManageDemo": "Simulasi toko · data dan stok contoh",
+  "merchantManageActive": "Aktif (contoh)",
+  "merchantManagePaused": "Dijeda (contoh)",
+  "merchantManageActiveTitle": "Penawaran contoh aktif",
+  "merchantManagePausedTitle": "Penawaran contoh dijeda",
+  "merchantManageActiveDescription": "Penawaran hanya terlihat di pratinjau.",
+  "merchantManagePausedDescription": "Pesanan baru dihentikan sementara.",
+  "merchantManageDismiss": "Tutup pemberitahuan",
+  "merchantManageAvailable": "Tersedia",
+  "merchantManageReserved": "Dipesan",
+  "merchantManageSampleStats": "Jumlah contoh · stok tidak dapat diubah di sini",
+  "merchantManageDetails": "Rincian penawaran contoh",
+  "merchantManagePickup": "Jadwal pengambilan contoh · 18.00–20.00 WIB",
+  "merchantManageConsume": "Batas konsumsi tidak ditetapkan dalam simulasi.",
+  "merchantManageStorage": "Penyimpanan belum tersedia.",
+  "merchantManagePause": "Jeda penawaran contoh",
+  "merchantManageResume": "Aktifkan kembali contoh",
+  "merchantManagePauseQuestion": "Jeda penawaran contoh?",
+  "merchantManagePauseExplanation": "Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.",
+  "merchantManageCancel": "Batal (tetap aktif)",
+  "merchantManageBack": "Kembali ke surplus",
+  "merchantManageUnavailable": "Contoh penawaran tidak tersedia.",
+  "merchantManagePauseOrders": "{count} paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.",
+  "@merchantManagePauseOrders": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManagePauseSchedule": "Pengambilan tetap berakhir pukul 20.00 WIB.",
+  "@merchantManagePauseSchedule": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  },
+  "merchantManageCollected": "Diambil",
+  "merchantManageEdit": "Ubah penawaran",
+  "merchantManageEditHint": "Penawaran contoh ini tidak dapat diubah.",
+  "merchantManageOrdersHint": "Pesanan contoh belum terhubung ke penawaran ini.",
+  "merchantManageHandling": "Petunjuk penanganan belum tersedia.",
+  "merchantManageOrders": "Lihat daftar pesanan ({count})",
+  "@merchantManageOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManageMixed": "Aktif 1 · Dijeda 1",
+  "merchantManagePausedStock": "5 paket aktif · 3 paket dijeda"
 }

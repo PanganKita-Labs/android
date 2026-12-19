@@ -5279,6 +5279,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I checked the price, stock and food information.'**
   String get merchantReviewChecked;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage offer'**
+  String get merchantManageTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore · Medan (sample)'**
+  String get merchantManageMerchant;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Store simulation · sample data and stock'**
+  String get merchantManageDemo;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (sample)'**
+  String get merchantManageActive;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused (sample)'**
+  String get merchantManagePaused;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer active'**
+  String get merchantManageActiveTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer paused'**
+  String get merchantManagePausedTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible only in this preview.'**
+  String get merchantManageActiveDescription;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'New orders are paused.'**
+  String get merchantManagePausedDescription;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss notice'**
+  String get merchantManageDismiss;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get merchantManageAvailable;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get merchantManageReserved;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample counts · stock cannot be changed here'**
+  String get merchantManageSampleStats;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer details'**
+  String get merchantManageDetails;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pickup window · 18:00–20:00 WIB'**
+  String get merchantManagePickup;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'No consumption deadline is set in this simulation.'**
+  String get merchantManageConsume;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage unavailable.'**
+  String get merchantManageStorage;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause sample offer'**
+  String get merchantManagePause;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume sample offer'**
+  String get merchantManageResume;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the sample offer?'**
+  String get merchantManagePauseQuestion;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'This preview pauses only the sample offer. No real orders or stock change.'**
+  String get merchantManagePauseExplanation;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel (keep active)'**
+  String get merchantManageCancel;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to surplus'**
+  String get merchantManageBack;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer example unavailable.'**
+  String get merchantManageUnavailable;
+
+  /// What stays unchanged when pausing an illustrative offer on the merchant preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} packages reserved. Existing sample orders remain unchanged.'**
+  String merchantManagePauseOrders(int count);
+
+  /// What stays unchanged when pausing an illustrative offer on the merchant preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup still ends at 20:00 WIB.'**
+  String get merchantManagePauseSchedule;
+
+  /// No description provided for @merchantManageCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get merchantManageCollected;
+
+  /// No description provided for @merchantManageEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit offer'**
+  String get merchantManageEdit;
+
+  /// No description provided for @merchantManageEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample offer cannot be edited.'**
+  String get merchantManageEditHint;
+
+  /// No description provided for @merchantManageOrdersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample orders are not linked to this offer.'**
+  String get merchantManageOrdersHint;
+
+  /// No description provided for @merchantManageHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'Handling instructions unavailable.'**
+  String get merchantManageHandling;
+
+  /// No description provided for @merchantManageOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders ({count})'**
+  String merchantManageOrders(int count);
+
+  /// No description provided for @merchantManageMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'1 active · 1 paused'**
+  String get merchantManageMixed;
+
+  /// No description provided for @merchantManagePausedStock.
+  ///
+  /// In en, this message translates to:
+  /// **'5 active packages · 3 paused'**
+  String get merchantManagePausedStock;
 }
 
 class _AppLocalizationsDelegate

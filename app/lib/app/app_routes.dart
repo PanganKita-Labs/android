@@ -105,6 +105,10 @@ abstract final class AppRoutes {
   static const merchantOfferCopyDraftPreview =
       '/merchant/offer-copy-draft-preview';
 
+  /// Illustrative management detail for the Surplus croissant example.
+  static const merchantOfferManagementPreview =
+      '/merchant/offer-management-preview';
+
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 
