@@ -2520,6 +2520,119 @@ class AppLocalizationsEn extends AppLocalizations {
       'No sample illustration selected';
 
   @override
+  String get merchantCopyTitle => 'Copied Draft';
+
+  @override
+  String get merchantCopyUnpublished => 'Unpublished';
+
+  @override
+  String get merchantCopyNotice =>
+      'Merchant preview. This is a sample copy, not real stock or an actual offer.';
+
+  @override
+  String get merchantCopyBanner => 'Copied to the sample draft';
+
+  @override
+  String get merchantCopyClosedSample => 'Previous offer · sample';
+
+  @override
+  String get merchantCopyEntry => 'Offer again';
+
+  @override
+  String get merchantCopyProductName => 'Product name';
+
+  @override
+  String get merchantCopySampleName => 'Cream-filled croissant';
+
+  @override
+  String get merchantCopyNormalPrice => 'Sample regular price';
+
+  @override
+  String get merchantCopyDiscountPrice => 'Sample surplus price';
+
+  @override
+  String get merchantCopyDiscount => '50% off';
+
+  @override
+  String get merchantCopyBatch => 'Complete the new batch details';
+
+  @override
+  String get merchantCopyQuantity => 'Sample pack quantity';
+
+  @override
+  String get merchantCopyPrepared => 'Prepared / cooked on';
+
+  @override
+  String get merchantCopyLimit => 'Store\'s consumption limit (sample)';
+
+  @override
+  String get merchantCopyPickup => 'Sample pickup window · WIB';
+
+  @override
+  String get merchantCopyPreparedDate => 'Preparation date';
+
+  @override
+  String get merchantCopyPreparedTime => 'Preparation time';
+
+  @override
+  String get merchantCopyLimitDate => 'Sample limit date';
+
+  @override
+  String get merchantCopyLimitTime => 'Sample limit time';
+
+  @override
+  String get merchantCopyPickupStart => 'Pickup start time';
+
+  @override
+  String get merchantCopyPickupEnd => 'Pickup end time';
+
+  @override
+  String get merchantCopyStart => 'Start';
+
+  @override
+  String get merchantCopyEnd => 'End';
+
+  @override
+  String get merchantCopyChooseDate => 'Choose date';
+
+  @override
+  String get merchantCopyChooseTime => 'Choose time';
+
+  @override
+  String get merchantCopyFresh =>
+      'Only the sample name and prices are copied. Pickup is on the preparation date.';
+
+  @override
+  String get merchantCopySave => 'Save Draft First';
+
+  @override
+  String get merchantCopySaved =>
+      'Sample draft saved for this preview session.';
+
+  @override
+  String get merchantCopyIncomplete =>
+      'Enter a positive pack quantity and the sample batch dates and times.';
+
+  @override
+  String get merchantCopyLimitOrder =>
+      'The sample limit must be after preparation.';
+
+  @override
+  String get merchantCopyPickupOrder =>
+      'The sample pickup end must be after its start.';
+
+  @override
+  String get merchantCopyPickupBounds =>
+      'Pickup must start at or after preparation and end before the sample limit.';
+
+  @override
+  String get merchantCopyUnavailable =>
+      'No offer was published. This button is for preview only.';
+
+  @override
+  String get merchantCopyCheck => 'Check sample draft';
+
+  @override
   String get uiMerchantVerificationAction => 'Check code';
 
   @override

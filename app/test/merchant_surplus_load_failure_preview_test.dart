@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
@@ -107,7 +108,7 @@ void main() {
       await _tap(tester, find.widgetWithText(TextButton, 'Ditutup'));
       expect(find.text(_title), findsNothing);
       final closed = find.text(
-        lookupAppLocalizations(const Locale('id')).merchantSurplusClosedEmpty,
+        lookupAppLocalizations(const Locale('id')).merchantCopyClosedSample,
       );
       await _reveal(tester, closed);
       expect(closed, findsOneWidget);
@@ -156,7 +157,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        lookupAppLocalizations(const Locale('id')).merchantSurplusClosedEmpty,
+        lookupAppLocalizations(const Locale('id')).merchantCopyClosedSample,
       ),
       findsOneWidget,
     );
@@ -287,6 +288,8 @@ Future<void> _pump(
   Locale locale = const Locale('id'),
   double scale = 1,
 }) async {
+  final copyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
+  addTearDown(copyDraft.dispose);
   final draft = ValueNotifier<MerchantOfferDraft?>(null);
   addTearDown(draft.dispose);
   await tester.pumpWidget(
@@ -300,7 +303,7 @@ Future<void> _pump(
             .copyWith(textScaler: TextScaler.linear(scale)),
         child: child ?? const SizedBox.shrink(),
       ),
-      home: SurplusPage(offerDraft: draft),
+      home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
     ),
   );
 }
