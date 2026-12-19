@@ -2,6 +2,7 @@
 
 import subprocess
 import unittest
+from io import StringIO
 from unittest.mock import patch
 
 from classify_quality_changes import ALL, JOBS, classify_paths, decide
@@ -17,6 +18,13 @@ class QualityClassifierTests(unittest.TestCase):
 
     def test_only_markdown_skips_heavy_quality_jobs(self):
         self.assertEqual(selected("README.md", "app/lib/AGENTS.md"), set())
+
+    @patch("classify_quality_changes.diff_paths")
+    def test_docs_only_pr_and_main_push_skip_all_heavy_checks(self, diff):
+        diff.return_value = ["README.md", "docs/APP_WALKTHROUGH.md", "docs/screenshots/home.png"]
+        for event in ("pull_request", "push"):
+            with self.subTest(event=event):
+                self.assertEqual(decide(event, "base", "head"), dict.fromkeys(JOBS, False))
 
     def test_dart_implementation_runs_every_job(self):
         self.assertEqual(selected("app/lib/features/discovery/home_page.dart"), ALL)
@@ -54,6 +62,10 @@ class QualityClassifierTests(unittest.TestCase):
             ".github/workflows/quality.yml",
             ".github/scripts/classify_quality_changes.py",
             ".github/scripts/test_classify_quality_changes.py",
+            ".github/scripts/flutter_test_shards.py",
+            ".github/scripts/test_flutter_test_shards.py",
+            ".github/scripts/merge_flutter_coverage.py",
+            ".github/scripts/test_merge_flutter_coverage.py",
         ):
             with self.subTest(path=path):
                 self.assertEqual(selected(path), ALL)
@@ -77,6 +89,18 @@ class QualityClassifierTests(unittest.TestCase):
         self.assertEqual(selected("../outside.txt"), ALL)
         self.assertEqual(selected("app\\lib\\main.dart"), ALL)
         self.assertEqual(selected(*[f"README-{i}.md" for i in range(301)]), ALL)
+
+    def test_line_breaks_in_paths_run_every_job(self):
+        for path in ("app/lib/a\nfile.dart", "app/test/a\rfile.dart"):
+            with self.subTest(path=path):
+                self.assertEqual(selected(path), ALL)
+
+    def test_changed_path_diagnostic_stays_on_one_line(self):
+        path = "app/lib/a\r\n::warning::file.dart"
+        with patch("classify_quality_changes.diff_paths", return_value=[path]):
+            with patch("sys.stdout", new_callable=StringIO) as log:
+                decide("pull_request", "base", "head")
+        self.assertEqual(log.getvalue().splitlines()[1:], [f"  {path!r}"])
 
     def test_multiple_domains_use_union(self):
         self.assertEqual(

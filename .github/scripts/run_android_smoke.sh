@@ -1,28 +1,41 @@
 #!/usr/bin/env bash
 # Run inside android-emulator-runner while the emulator remains booted.
-# Requires Flutter, adb, and an active emulator-5554 device.
+# Requires locked dependencies, GNU timeout, Flutter, adb and emulator-5554.
 # On failure, writes diagnostic artifacts to SMOKE_ARTIFACT_DIR or RUNNER_TEMP.
 set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 artifact_dir="${SMOKE_ARTIFACT_DIR:-${RUNNER_TEMP:-/tmp}/android-smoke}"
 mkdir -p "$artifact_dir"
 
-# Capture device state when the smoke test exits unsuccessfully.
-# Leave the original test exit status unchanged.
+# A stalled device must not block the other diagnostics or artifact upload.
+bounded_adb() {
+  timeout --kill-after=2s 10s adb "$@"
+}
+
 capture_failure() {
-  result=$?
+  local result=$?
   if [[ "$result" -ne 0 ]]; then
     echo "Android smoke failed (exit $result). Collecting emulator evidence..."
-    adb devices -l > "$artifact_dir/devices.txt" 2>&1 || true
-    adb logcat -d -v time -s flutter:E AndroidRuntime:E ActivityManager:E \
+    bounded_adb devices -l > "$artifact_dir/devices.txt" 2>&1 || true
+    bounded_adb logcat -d -v time -s flutter:E AndroidRuntime:E ActivityManager:E \
       > "$artifact_dir/startup-errors.txt" 2>&1 || true
-    adb exec-out screencap -p > "$artifact_dir/failure-screen.png" 2>/dev/null || true
-    if [[ ! -s "$artifact_dir/failure-screen.png" ]]; then
-      rm -f "$artifact_dir/failure-screen.png"
+    if ! bounded_adb exec-out screencap -p > "$artifact_dir/failure-screen.png" 2>/dev/null ||
+        [[ ! -s "$artifact_dir/failure-screen.png" ]]; then
+      rm -f "$artifact_dir/failure-screen.png" || true
     fi
   fi
+  exit "$result"
 }
 trap capture_failure EXIT
 cd "$repo_root/app"
-flutter devices
-flutter test integration_test/launch_smoke_test.dart -d emulator-5554 --reporter expanded
+if [[ -n "${EXPECTED_API_LEVEL:-}" ]]; then
+  actual_api="$(bounded_adb -s emulator-5554 shell getprop ro.build.version.sdk)"
+  if [[ "${actual_api%$'\r'}" != "$EXPECTED_API_LEVEL" ]]; then
+    echo "Expected Android API $EXPECTED_API_LEVEL, got $actual_api" >&2
+    exit 1
+  fi
+fi
+
+# Leave time for diagnostics if the build, install or test stalls.
+timeout --kill-after=30s 12m flutter test --no-pub \
+  integration_test/launch_smoke_test.dart -d emulator-5554 --reporter expanded
