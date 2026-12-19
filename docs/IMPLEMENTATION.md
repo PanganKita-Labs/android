@@ -198,6 +198,13 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
 - The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
 
+
+- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
+  labeled closed-offer example. Only the sample name and prices are shown
+  again. New example quantity and schedule start empty and can be saved
+  separately in the current app session. It does not change the Editor
+  draft, listing totals or stock; its check button cannot publish.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot
