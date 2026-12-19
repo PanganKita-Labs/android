@@ -2449,7 +2449,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyBanner => '已复制到示例草稿';
 
   @override
-  String get merchantCopyClosedSample => '过往优惠 · 示例';
+  String get merchantCopyClosedSample => '取餐时段已结束';
 
   @override
   String get merchantCopyEntry => '再次提供';
@@ -2703,6 +2703,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
 
   @override
+  String get merchantOrdersHandledTitle => '已全部处理';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '今天已领取 $count 份示例餐品。';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => '查看已完成的订单';
+
+  @override
+  String get pickupSimulateDenied => '模拟拒绝相机权限';
+
+  @override
+  String get pickupPermissionTitle => '未授权使用相机';
+
+  @override
+  String get pickupPermissionPrompt => '允许访问相机以扫描取餐码。';
+
+  @override
+  String get pickupPermissionSettings => '打开设置';
+
+  @override
+  String get pickupPermissionDemoTitle => '相机设置预览';
+
+  @override
+  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+
+  @override
+  String get pickupPermissionOrCode => '或输入取餐码';
+
+  @override
+  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
+
+  @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
 
   @override
@@ -2760,6 +2795,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantReviewOpen => '查看示例草稿';
+
+  @override
+  String get closedSold => '已售罄';
+
+  @override
+  String get closedZero => '剩余 0 份';
+
+  @override
+  String closedQueue(int count) {
+    return '店铺有 $count 笔订单正在备餐';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return '查看订单 ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => '再次上架面包';
+
+  @override
+  String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
+
+  @override
+  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+
+  @override
+  String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
+
+  @override
+  String get publishedEntry => '预览已发布的优惠';
+
+  @override
+  String get publishedTitle => '优惠已发布';
+
+  @override
+  String get publishedNote => '仅供演示 · 顾客不可见';
+
+  @override
+  String get publishedReset => '重置演示';
+
+  @override
+  String get publishedStock => '调整剩余库存';
+
+  @override
+  String get publishedLess => '减少示例库存';
+
+  @override
+  String get publishedMore => '增加示例库存';
+
+  @override
+  String get publishedShare => '分享给顾客';
+
+  @override
+  String get publishedShareNote => '消息预览 · 未发送任何内容';
+
+  @override
+  String get publishedBuyer => '预览顾客页面';
+
+  @override
+  String publishedAvailable(int count) {
+    return '演示剩余 $count 份';
+  }
 
   @override
   String get merchantReviewPublish => '发布优惠';
@@ -5583,7 +5681,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyBanner => '已复制到示例草稿';
 
   @override
-  String get merchantCopyClosedSample => '过往优惠 · 示例';
+  String get merchantCopyClosedSample => '取餐时段已结束';
 
   @override
   String get merchantCopyEntry => '再次提供';
@@ -5837,6 +5935,41 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
 
   @override
+  String get merchantOrdersHandledTitle => '已全部处理';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '今天已领取 $count 份示例餐品。';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => '查看已完成的订单';
+
+  @override
+  String get pickupSimulateDenied => '模拟拒绝相机权限';
+
+  @override
+  String get pickupPermissionTitle => '未授权使用相机';
+
+  @override
+  String get pickupPermissionPrompt => '允许访问相机以扫描取餐码。';
+
+  @override
+  String get pickupPermissionSettings => '打开设置';
+
+  @override
+  String get pickupPermissionDemoTitle => '相机设置预览';
+
+  @override
+  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+
+  @override
+  String get pickupPermissionOrCode => '或输入取餐码';
+
+  @override
+  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
+
+  @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
 
   @override
@@ -5894,6 +6027,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get merchantReviewOpen => '查看示例草稿';
+
+  @override
+  String get closedSold => '已售罄';
+
+  @override
+  String get closedZero => '剩余 0 份';
+
+  @override
+  String closedQueue(int count) {
+    return '店铺有 $count 笔订单正在备餐';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return '查看订单 ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => '再次上架面包';
+
+  @override
+  String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
+
+  @override
+  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+
+  @override
+  String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
+
+  @override
+  String get publishedEntry => '预览已发布的优惠';
+
+  @override
+  String get publishedTitle => '优惠已发布';
+
+  @override
+  String get publishedNote => '仅供演示 · 顾客不可见';
+
+  @override
+  String get publishedReset => '重置演示';
+
+  @override
+  String get publishedStock => '调整剩余库存';
+
+  @override
+  String get publishedLess => '减少示例库存';
+
+  @override
+  String get publishedMore => '增加示例库存';
+
+  @override
+  String get publishedShare => '分享给顾客';
+
+  @override
+  String get publishedShareNote => '消息预览 · 未发送任何内容';
+
+  @override
+  String get publishedBuyer => '预览顾客页面';
+
+  @override
+  String publishedAvailable(int count) {
+    return '演示剩余 $count 份';
+  }
 
   @override
   String get merchantReviewPublish => '发布优惠';

@@ -34,7 +34,11 @@ class _MerchantOfferManagementSections extends StatelessWidget {
       ),
       children: [
         _OfferContext(labels: labels),
-        if (noticeVisible) _OfferNotice(paused: paused, onDismiss: onDismiss),
+        if (noticeVisible)
+          _OfferNotice(
+            status: paused ? _OfferStatus.paused : _OfferStatus.active,
+            onDismiss: onDismiss,
+          ),
         _OfferSummary(example: example, paused: paused),
         _OfferCounts(example: example),
         const _MerchantOfferManagementDetails(),
@@ -88,15 +92,18 @@ class _OfferContext extends StatelessWidget {
   );
 }
 
-class _OfferNotice extends StatelessWidget {
-  const new({required this.paused, required this.onDismiss});
+enum _OfferStatus { active, paused, published }
 
-  final bool paused;
+class _OfferNotice extends StatelessWidget {
+  const new({required this.status, required this.onDismiss});
+
+  final _OfferStatus status;
   final VoidCallback onDismiss;
 
   @override
   Widget build(BuildContext context) {
     final labels = context._offerLabels;
+    final paused = status == _OfferStatus.paused;
     final ink = paused
         ? PanganKitaColors.textPrimary
         : PanganKitaColors.brandPrimaryStrong;
@@ -116,7 +123,7 @@ class _OfferNotice extends StatelessWidget {
             ),
             const SizedBox(width: PanganKitaSpacing.sm),
             Expanded(
-              child: _NoticeText(paused: paused, ink: ink),
+              child: _NoticeText(status: status, ink: ink),
             ),
             IconButton(
               tooltip: labels.merchantManageDismiss,
@@ -131,30 +138,30 @@ class _OfferNotice extends StatelessWidget {
 }
 
 class _NoticeText extends StatelessWidget {
-  const new({required this.paused, required this.ink});
+  const new({required this.status, required this.ink});
 
-  final bool paused;
+  final _OfferStatus status;
   final Color ink;
 
   @override
   Widget build(BuildContext context) {
     final labels = context._offerLabels;
     final type = Theme.of(context).textTheme;
+    final title = switch (status) {
+      _OfferStatus.active => labels.merchantManageActiveTitle,
+      _OfferStatus.paused => labels.merchantManagePausedTitle,
+      _OfferStatus.published => labels.publishedTitle,
+    };
+    final detail = switch (status) {
+      _OfferStatus.active => labels.merchantManageActiveDescription,
+      _OfferStatus.paused => labels.merchantManagePausedDescription,
+      _OfferStatus.published => labels.publishedNote,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          paused
-              ? labels.merchantManagePausedTitle
-              : labels.merchantManageActiveTitle,
-          style: type.titleSmall?.copyWith(color: ink),
-        ),
-        Text(
-          paused
-              ? labels.merchantManagePausedDescription
-              : labels.merchantManageActiveDescription,
-          style: type.bodySmall?.copyWith(color: ink),
-        ),
+        Text(title, style: type.titleSmall?.copyWith(color: ink)),
+        Text(detail, style: type.bodySmall?.copyWith(color: ink)),
       ],
     );
   }
@@ -213,7 +220,12 @@ class _OfferSummaryText extends StatelessWidget {
               paused
                   ? labels.merchantManagePaused
                   : labels.merchantManageActive,
-              style: type.bodySmall,
+              style: type.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: paused
+                    ? PanganKitaColors.attentionText
+                    : PanganKitaColors.brandPrimaryStrong,
+              ),
             ),
           ),
         ),
@@ -258,7 +270,13 @@ class _OfferPrices extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: PanganKitaSpacing.xs,
             ),
-            child: I18nText('Hemat 50%', style: type.bodySmall),
+            child: I18nText(
+              'Hemat 50%',
+              style: type.labelMedium?.copyWith(
+                color: PanganKitaColors.brandPrimaryStrong,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ),
       ],

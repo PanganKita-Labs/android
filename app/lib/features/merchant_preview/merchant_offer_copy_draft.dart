@@ -47,13 +47,21 @@ class MerchantOfferCopyDraft {
   }
 }
 
-/// Display-only attributes that can be copied from the closed offer example.
-abstract final class MerchantCopyExample {
+/// Display fields from each closed sample. Stock and dates start blank.
+enum MerchantCopyExample {
+  /// Cream croissant.
+  croissant(30000, 15000),
+
+  /// Chocolate bread.
+  bread(20000, 10000);
+
+  new(this.normalRupiah, this.surplusRupiah);
+
   /// Illustrative normal price in whole rupiah.
-  static const normalRupiah = 30000;
+  final int normalRupiah;
 
   /// Illustrative surplus price in whole rupiah.
-  static const surplusRupiah = 15000;
+  final int surplusRupiah;
 }
 
 /// Available date fields for the example, not eligibility dates.

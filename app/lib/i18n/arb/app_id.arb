@@ -2894,7 +2894,7 @@
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyClosedSample": "Penawaran lama · contoh",
+  "merchantCopyClosedSample": "Jadwal berakhir",
   "@merchantCopyClosedSample": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3230,6 +3230,56 @@
   "@uiMerchantVerificationCorrection": {
     "description": "Offline merchant pickup verification sample label."
   },
+  "merchantOrdersHandledTitle": "Semua sudah ditangani",
+  "@merchantOrdersHandledTitle": {
+    "description": "Sample pickup queue with no real order data."
+  },
+  "merchantOrdersPickupTotal": "{count} paket diambil hari ini.",
+  "@merchantOrdersPickupTotal": {
+    "description": "Sample pickup queue with no real order data.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "0"
+      }
+    }
+  },
+  "merchantOrdersViewCompleted": "Lihat pesanan selesai",
+  "@merchantOrdersViewCompleted": {
+    "description": "Sample pickup queue with no real order data."
+  },
+  "pickupSimulateDenied": "Simulasikan izin ditolak",
+  "@pickupSimulateDenied": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionTitle": "Kamera belum diizinkan",
+  "@pickupPermissionTitle": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionPrompt": "Izinkan akses kamera untuk memindai kode pengambilan.",
+  "@pickupPermissionPrompt": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionSettings": "Buka pengaturan",
+  "@pickupPermissionSettings": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionDemoTitle": "Simulasi pengaturan kamera",
+  "@pickupPermissionDemoTitle": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionDemoBody": "Demo ini tidak membuka pengaturan perangkat atau meminta izin kamera. Masukkan kode contoh untuk melanjutkan.",
+  "@pickupPermissionDemoBody": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionOrCode": "Atau masukkan kode",
+  "@pickupPermissionOrCode": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionHint": "Kode contoh bisa digunakan tanpa kamera.",
+  "@pickupPermissionHint": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
   "uiMerchantVerificationManualFallback": "Masukkan kode tanpa kamera",
   "@uiMerchantVerificationManualFallback": {
     "description": "Offline merchant pickup verification sample label."
@@ -3265,6 +3315,49 @@
   "merchantReviewBack": "Kembali ke draf",
   "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
   "merchantReviewOpen": "Tinjau draf contoh",
+  "closedSold": "Stok habis",
+  "closedZero": "0 tersisa",
+  "closedQueue": "{count} pesanan toko sedang disiapkan",
+  "@closedQueue": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedOrderLink": "Lihat pesanan ({count})",
+  "@closedOrderLink": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedRepeatBread": "Tawarkan roti lagi",
+  "closedEnd": "Berakhir pukul 20.00 WIB · 3 paket tidak terjual",
+  "closedLimit": "Batas konsumsi dari toko (contoh) · 21.00 WIB",
+  "closedTip": "Berakhirnya jadwal hanya menutup penawaran. Periksa kembali kondisi makanan sebelum menawarkannya lagi.",
+  "publishedEntry": "Simulasi penawaran terbit",
+  "publishedTitle": "Penawaran diterbitkan",
+  "publishedNote": "Simulasi saja · tidak terlihat oleh pembeli",
+  "publishedReset": "Atur ulang simulasi",
+  "publishedStock": "Atur sisa stok",
+  "publishedLess": "Kurangi stok contoh",
+  "publishedMore": "Tambah stok contoh",
+  "publishedShare": "Bagikan ke pelanggan",
+  "publishedShareNote": "Pratinjau pesan · tidak ada yang dikirim",
+  "publishedBuyer": "Lihat tampilan pembeli",
+  "publishedAvailable": "{count} paket tersedia dalam simulasi",
+  "@publishedAvailable": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "merchantReviewPublish": "Terbitkan penawaran",
   "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan.",
   "merchantManageTitle": "Kelola penawaran",

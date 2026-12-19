@@ -2577,7 +2577,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopyBanner => 'Copied to the sample draft';
 
   @override
-  String get merchantCopyClosedSample => 'Previous offer · sample';
+  String get merchantCopyClosedSample => 'Pickup window ended';
 
   @override
   String get merchantCopyEntry => 'Offer again';
@@ -2858,6 +2858,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check all six digits of the sample code again.';
 
   @override
+  String get merchantOrdersHandledTitle => 'All caught up';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return 'Sample packages picked up today: $count.';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => 'View completed orders';
+
+  @override
+  String get pickupSimulateDenied => 'Simulate denied permission';
+
+  @override
+  String get pickupPermissionTitle => 'Camera access denied';
+
+  @override
+  String get pickupPermissionPrompt =>
+      'Allow camera access to scan a pickup code.';
+
+  @override
+  String get pickupPermissionSettings => 'Open settings';
+
+  @override
+  String get pickupPermissionDemoTitle => 'Camera settings preview';
+
+  @override
+  String get pickupPermissionDemoBody =>
+      'This demo does not open your device settings or request camera access. Enter a sample code to continue.';
+
+  @override
+  String get pickupPermissionOrCode => 'Or enter a code';
+
+  @override
+  String get pickupPermissionHint =>
+      'You can still enter a sample code without the camera.';
+
+  @override
   String get uiMerchantVerificationManualFallback =>
       'Enter a code without a camera';
 
@@ -2926,6 +2964,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantReviewOpen => 'Review sample draft';
+
+  @override
+  String get closedSold => 'Sold out';
+
+  @override
+  String get closedZero => '0 left';
+
+  @override
+  String closedQueue(int count) {
+    return '$count store orders in preparation';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return 'View orders ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => 'Offer bread again';
+
+  @override
+  String get closedEnd => 'Ended at 20:00 WIB · 3 packs unsold';
+
+  @override
+  String get closedLimit =>
+      'Sample consumption deadline from the store · 21:00 WIB';
+
+  @override
+  String get closedTip =>
+      'The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.';
+
+  @override
+  String get publishedEntry => 'Preview a published offer';
+
+  @override
+  String get publishedTitle => 'Offer published';
+
+  @override
+  String get publishedNote => 'Simulation only · hidden from buyers';
+
+  @override
+  String get publishedReset => 'Reset preview';
+
+  @override
+  String get publishedStock => 'Adjust remaining stock';
+
+  @override
+  String get publishedLess => 'Decrease sample stock';
+
+  @override
+  String get publishedMore => 'Increase sample stock';
+
+  @override
+  String get publishedShare => 'Share with customers';
+
+  @override
+  String get publishedShareNote => 'Message preview · nothing was sent';
+
+  @override
+  String get publishedBuyer => 'Preview buyer view';
+
+  @override
+  String publishedAvailable(int count) {
+    return 'Available packs in preview · $count';
+  }
 
   @override
   String get merchantReviewPublish => 'Publish offer';

@@ -204,11 +204,9 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 - The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
 
 
-- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
-  labeled closed-offer example. Only the sample name and prices are shown
-  again. New example quantity and schedule start empty and can be saved
-  separately in the current app session. It does not change the Editor
-  draft, listing totals or stock; its check button cannot publish.
+- **Ditutup** separates a sold-out bread example from a croissant whose pickup window has ended. The order shortcut opens the store queue. Each re-offer starts a separate session draft with the matching name and prices. A new quantity and schedule are required. Re-offering does not change the Editor draft, listing totals or stock.
+
+- The croissant management screen opens a separate publication simulation. Its sample quantity changes only on that route. The customer and sharing previews neither publish a listing nor contact a customer.
 
 
 - **Cek kode** opens the merchant pickup verification preview. It checks the
@@ -224,6 +222,8 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
 - **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
 
+
+- The empty **Siap Diambil** tab shows the sample completion count and links to **Selesai** and **Surplus**. From the camera fallback, the permission-denied simulation keeps manual entry available. The settings action displays local information. No permission, camera or operating system settings are accessed.
 
 - From Surplus or Pesanan, open **Toko** to edit example pickup hours and instructions.
   A valid same-day interval can be kept only while the merchant preview stays

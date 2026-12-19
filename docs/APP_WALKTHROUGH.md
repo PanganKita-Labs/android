@@ -39,6 +39,14 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 ## Merchant and customer previews
 
+### Seller pickup queue and camera access
+
+In **Pesanan**, choose **Siap Diambil** to see the [empty pickup queue](screenshots/merchants/merchant-pickup-queue-empty.png). Use the shortcuts to open completed examples or manage offers.
+
+Choose **Cek kode** → **Pratinjau pindai QR** → **Simulasikan izin ditolak** to see [manual entry after a denied permission](screenshots/merchants/merchant-pickup-permission-denied.png). **Buka pengaturan** explains the simulation. No camera access or system setting changes occur.
+
+### Merchant and customer walkthrough
+
 | Preview | How to open it | What to try |
 | --- | --- | --- |
 | [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
@@ -56,6 +64,11 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 
 
+
+### Closed and published offers
+
+- Open **Ditutup** on the seller dashboard to compare [sold-out and expired offers](screenshots/merchants/surplus-closed-offers.png). Check the store orders link and start a fresh copy for either item. The two sample drafts keep separate quantities and schedules.
+- In **Aktif**, open the croissant menu and select **Kelola penawaran**. Choose **Simulasi penawaran terbit** to [preview a published offer](screenshots/merchants/merchant-offer-published.png). Try adjusting the local count or reviewing the customer view. The preview publishes nothing and sends no message.
 
 ### Manage sample merchant offer
 

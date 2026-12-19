@@ -2586,7 +2586,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopyBanner => 'Berhasil disalin ke draf contoh';
 
   @override
-  String get merchantCopyClosedSample => 'Penawaran lama · contoh';
+  String get merchantCopyClosedSample => 'Jadwal berakhir';
 
   @override
   String get merchantCopyEntry => 'Tawarkan lagi';
@@ -2867,6 +2867,43 @@ class AppLocalizationsId extends AppLocalizations {
       'Periksa kembali keenam digit kode contoh.';
 
   @override
+  String get merchantOrdersHandledTitle => 'Semua sudah ditangani';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return '$count paket diambil hari ini.';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => 'Lihat pesanan selesai';
+
+  @override
+  String get pickupSimulateDenied => 'Simulasikan izin ditolak';
+
+  @override
+  String get pickupPermissionTitle => 'Kamera belum diizinkan';
+
+  @override
+  String get pickupPermissionPrompt =>
+      'Izinkan akses kamera untuk memindai kode pengambilan.';
+
+  @override
+  String get pickupPermissionSettings => 'Buka pengaturan';
+
+  @override
+  String get pickupPermissionDemoTitle => 'Simulasi pengaturan kamera';
+
+  @override
+  String get pickupPermissionDemoBody =>
+      'Demo ini tidak membuka pengaturan perangkat atau meminta izin kamera. Masukkan kode contoh untuk melanjutkan.';
+
+  @override
+  String get pickupPermissionOrCode => 'Atau masukkan kode';
+
+  @override
+  String get pickupPermissionHint => 'Kode contoh bisa digunakan tanpa kamera.';
+
+  @override
   String get uiMerchantVerificationManualFallback =>
       'Masukkan kode tanpa kamera';
 
@@ -2928,6 +2965,70 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantReviewOpen => 'Tinjau draf contoh';
+
+  @override
+  String get closedSold => 'Stok habis';
+
+  @override
+  String get closedZero => '0 tersisa';
+
+  @override
+  String closedQueue(int count) {
+    return '$count pesanan toko sedang disiapkan';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return 'Lihat pesanan ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => 'Tawarkan roti lagi';
+
+  @override
+  String get closedEnd => 'Berakhir pukul 20.00 WIB · 3 paket tidak terjual';
+
+  @override
+  String get closedLimit => 'Batas konsumsi dari toko (contoh) · 21.00 WIB';
+
+  @override
+  String get closedTip =>
+      'Berakhirnya jadwal hanya menutup penawaran. Periksa kembali kondisi makanan sebelum menawarkannya lagi.';
+
+  @override
+  String get publishedEntry => 'Simulasi penawaran terbit';
+
+  @override
+  String get publishedTitle => 'Penawaran diterbitkan';
+
+  @override
+  String get publishedNote => 'Simulasi saja · tidak terlihat oleh pembeli';
+
+  @override
+  String get publishedReset => 'Atur ulang simulasi';
+
+  @override
+  String get publishedStock => 'Atur sisa stok';
+
+  @override
+  String get publishedLess => 'Kurangi stok contoh';
+
+  @override
+  String get publishedMore => 'Tambah stok contoh';
+
+  @override
+  String get publishedShare => 'Bagikan ke pelanggan';
+
+  @override
+  String get publishedShareNote => 'Pratinjau pesan · tidak ada yang dikirim';
+
+  @override
+  String get publishedBuyer => 'Lihat tampilan pembeli';
+
+  @override
+  String publishedAvailable(int count) {
+    return '$count paket tersedia dalam simulasi';
+  }
 
   @override
   String get merchantReviewPublish => 'Terbitkan penawaran';
