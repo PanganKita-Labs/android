@@ -15,51 +15,50 @@ void main() {
   setUpAll(loadBrandFonts);
 
   // Exercise real app route registration, not a duplicated test-only route map.
-  Future<void> openNotifications(WidgetTester tester) async {
+  Future<void> openHome(WidgetTester tester) async {
     await tester.pumpWidget(const PanganKitaApp());
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     tester
         .state<NavigatorState>(find.byType(Navigator))
-        .pushNamed<void>(AppRoutes.notifications)
+        .pushNamed<void>(AppRoutes.home)
         .ignore();
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Home bell opens Notifications', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const HomePage(),
-        routes: {
-          AppRoutes.notifications: (context) => const NotificationsPage(),
-        },
-      ),
+  Future<void> openNotifications(WidgetTester tester) async {
+    await openHome(tester);
+    await tester.tap(find.byTooltip('Notifikasi'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Home bell opens Notifications and Back restores Home', (
+    tester,
+  ) async {
+    await openHome(tester);
+    final home = tester.state<State<HomePage>>(find.byType(HomePage));
+    final destinations = tester.widgetList<NavigationDestination>(
+      find.byType(NavigationDestination),
     );
-    await tester.tap(
-      find.byWidgetPredicate(
-        (widget) => widget is IconButton && widget.tooltip == 'Notifikasi',
-      ),
-    );
+    expect(destinations.map((item) => item.label), [
+      'Beranda',
+      'Pesanan',
+      'Chat',
+      'Peta',
+    ]);
+    await tester.tap(find.byTooltip('Notifikasi'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationsPage), findsOneWidget);
+    expect(find.byType(AppBottomNavigation), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(tester.state<State<HomePage>>(find.byType(HomePage)), same(home));
   });
 
   testWidgets('Notifications opens from Home and filters local examples', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const HomePage(),
-        routes: {
-          AppRoutes.home: (context) => const HomePage(),
-          AppRoutes.notifications: (context) => const NotificationsPage(),
-        },
-      ),
-    );
-    await tester.tap(find.text('Notifikasi'));
-    await tester.pumpAndSettle();
+    await openNotifications(tester);
     expect(find.textContaining('belum ada notifikasi nyata'), findsOneWidget);
     expect(find.text('Pesanan siap diambil!'), findsNWidgets(2));
     await tester.tap(find.text('Promo'));
@@ -76,7 +75,7 @@ void main() {
 
   testWidgets('notification cards open relevant preview pages', (tester) async {
     await openNotifications(tester);
-    expect(find.byType(AppBottomNavigation), findsOneWidget);
+    expect(find.byType(AppBottomNavigation), findsNothing);
     await tester.tap(find.text('Pesanan siap diambil!').first);
     await tester.pumpAndSettle();
     expect(find.byType(OrdersPage), findsOneWidget);
@@ -129,7 +128,7 @@ void main() {
   testWidgets('Orders tab defaults to active when opened from navigation', (
     tester,
   ) async {
-    await openNotifications(tester);
+    await openHome(tester);
     await tester.tap(
       find.descendant(
         of: find.byType(AppBottomNavigation),

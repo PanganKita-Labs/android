@@ -175,6 +175,14 @@ class _StoresFilters extends StatelessWidget {
 class _StoresSectionHeader extends StatelessWidget {
   const new();
 
+  void _showMap(BuildContext context) {
+    if (ModalRoute.settingsOf(context)?.arguments == NearbyOrigin.mapTab) {
+      Navigator.pop(context);
+    } else {
+      Navigator.pushNamed(context, AppRoutes.nearbyMap).ignore();
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -192,8 +200,7 @@ class _StoresSectionHeader extends StatelessWidget {
         ),
       ),
       TextButton(
-        onPressed: () =>
-            Navigator.pushNamed(context, AppRoutes.nearbyMap).ignore(),
+        onPressed: () => _showMap(context),
         child: const I18nText('Lihat Peta'),
       ),
     ],

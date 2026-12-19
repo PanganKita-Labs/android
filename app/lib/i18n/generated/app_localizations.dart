@@ -119,6 +119,12 @@ abstract class AppLocalizations {
   /// **'Chat'**
   String get navChat;
 
+  /// No description provided for @navMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get navMap;
+
   /// No description provided for @navNotifications.
   ///
   /// In en, this message translates to:

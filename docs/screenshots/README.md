@@ -1,10 +1,11 @@
 # PanganKita screenshot catalog
 
-**88 unique captures** grouped by user-facing flow.
+**92 unique captures** grouped by user-facing flow.
 
-The original 37 emulator images are 1080 × 2338 pixels. The 51 additional
-merchant, food information and report captures use Flutter widget tests with
-the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
+The 30 emulator images are 1080 × 2338 pixels. Flutter widget captures use
+the app theme and bundled fonts. The seven consumer navigation images use
+390 × 814 logical pixels rendered at 2×. Other standard widget captures
+use 390 × 844 pixels.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
 text scaling. Some captures use an expanded height to show the entire page. Others show a scrolled viewport.
 On a phone, scroll to reach the lower controls.
@@ -25,7 +26,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Welcome and account recovery](#welcome-and-account-recovery) (2)
 - [Search and filters](#search-and-filters) (3)
 - [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (40)
+- [Merchants and stores](#merchants-and-stores) (44)
 - [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
 - [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
 - [Messaging previews](#messaging-previews) (2)

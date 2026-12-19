@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
+import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -43,6 +44,9 @@ const _listButtonWidth = 145.0;
 const _sheetHandleWidth = 34.0;
 const _sheetHandleHeight = 4.0;
 
+bool _isMapTab(BuildContext context) =>
+    ModalRoute.settingsOf(context)?.arguments == NearbyOrigin.bottomNavigation;
+
 /// Display-only map of four local merchant examples.
 class NearbyMapPage extends StatefulWidget {
   /// Creates the map without device location or live map tiles.
@@ -57,26 +61,50 @@ class NearbyMapPage extends StatefulWidget {
 /// A marker tap updates a page-local index, and the details panel reads the
 /// corresponding item from a fixed fixture list. No GPS lookup is performed.
 class _NearbyMapPageState extends State<NearbyMapPage> {
+  static const _tabMinHeight = 748.0;
+  static const _mapMinHeight = 320.0;
   int _selected = 0;
 
   @override
   Widget build(BuildContext context) {
     final stores = DemoFood.examples.take(_markerPositions.length).toList();
+    final map = _MerchantMap(
+      stores: stores,
+      selected: _selected,
+      onSelected: (index) => setState(() => _selected = index),
+    );
+    final sheet = _MapStoreSheet(food: stores[_selected]);
+    final tab = _isMapTab(context);
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
+      bottomNavigationBar: tab
+          ? const AppBottomNavigation(
+              selectedIndex: AppBottomNavigation.mapIndex,
+            )
+          : null,
       body: SafeArea(
-        child: Column(
-          children: [
-            const _MapHeader(),
-            Expanded(
-              child: _MerchantMap(
-                stores: stores,
-                selected: _selected,
-                onSelected: (index) => setState(() => _selected = index),
-              ),
-            ),
-            _MapStoreSheet(food: stores[_selected]),
-          ],
+        child: LayoutBuilder(
+          builder: (context, bounds) {
+            // Keep the fixture pins clear of the controls on shorter screens.
+            final scale = MediaQuery.textScalerOf(context);
+            if (tab && bounds.maxHeight < scale.scale(_tabMinHeight)) {
+              return ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  const _MapHeader(),
+                  SizedBox(height: scale.scale(_mapMinHeight), child: map),
+                  sheet,
+                ],
+              );
+            }
+            return Column(
+              children: [
+                const _MapHeader(),
+                Expanded(child: map),
+                sheet,
+              ],
+            );
+          },
         ),
       ),
     );
@@ -105,8 +133,10 @@ class _MapLocationHeadline extends StatelessWidget {
           Expanded(
             child: I18nText(
               'Mandala by Pass, Medan',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              maxLines: _isMapTab(context) ? null : 1,
+              overflow: _isMapTab(context)
+                  ? TextOverflow.clip
+                  : TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
@@ -142,6 +172,18 @@ class _MapDeviceLocationButton extends StatelessWidget {
 class _MapStoreSheetHeader extends StatelessWidget {
   const new();
 
+  void _showStores(BuildContext context) {
+    if (_isMapTab(context)) {
+      Navigator.pushNamed(
+        context,
+        AppRoutes.nearbyStores,
+        arguments: NearbyOrigin.mapTab,
+      ).ignore();
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -157,18 +199,16 @@ class _MapStoreSheetHeader extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      Row(
-        children: [
-          const Spacer(),
-          SizedBox(
-            width: _listButtonWidth,
-            child: OutlinedButton.icon(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.list, size: 18),
-              label: const I18nText('Lihat daftar'),
-            ),
+      Align(
+        alignment: Alignment.centerRight,
+        child: SizedBox(
+          width: MediaQuery.textScalerOf(context).scale(_listButtonWidth),
+          child: OutlinedButton.icon(
+            onPressed: () => _showStores(context),
+            icon: const Icon(Icons.list, size: 18),
+            label: const I18nText('Lihat daftar'),
           ),
-        ],
+        ),
       ),
     ],
   );
@@ -221,11 +261,12 @@ class _MapHeader extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
     child: Row(
       children: [
-        IconButton(
-          tooltip: translateDisplayText(context, 'Kembali ke daftar toko'),
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back),
-        ),
+        if (!_isMapTab(context))
+          IconButton(
+            tooltip: translateDisplayText(context, 'Kembali ke daftar toko'),
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back),
+          ),
         const SizedBox(width: 8),
         const Expanded(child: _MapLocationHeadline()),
         IconButton.filledTonal(
@@ -260,16 +301,19 @@ class _MerchantMap extends StatelessWidget {
     children: [
       ClipRect(child: CustomPaint(painter: _StreetPainter())),
       const Align(alignment: Alignment(-.42, .08), child: _CurrentLocation()),
-      const Positioned(
-        left: 28,
-        top: 170,
-        child: _RoadLabel('Jl. Setia Budi', angle: -.35),
-      ),
-      const Positioned(
-        right: 70,
-        bottom: 115,
-        child: _RoadLabel('Mandala\nby Pass'),
-      ),
+      if (!_isMapTab(context) ||
+          MediaQuery.textScalerOf(context).scale(1) <= 1) ...[
+        const Positioned(
+          left: 28,
+          top: 170,
+          child: _RoadLabel('Jl. Setia Budi', angle: -.35),
+        ),
+        const Positioned(
+          right: PanganKitaSpacing.lg,
+          bottom: 107,
+          child: _RoadLabel('Mandala\nby Pass'),
+        ),
+      ],
       for (var index = 0; index < stores.length; index++)
         Align(
           alignment: _markerPositions[index],
@@ -283,14 +327,18 @@ class _MerchantMap extends StatelessWidget {
       const _MapDeviceLocationButton(),
       Positioned(
         left: _mapLabelInset,
+        right: _mapInset + kMinInteractiveDimension + PanganKitaSpacing.sm,
         bottom: _mapBottomInset,
-        child: DecoratedBox(
-          decoration: const BoxDecoration(color: Colors.white),
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: I18nText(
-              'Peta ilustrasi • posisi toko contoh',
-              style: Theme.of(context).textTheme.bodySmall,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: I18nText(
+                'Peta ilustrasi • posisi toko contoh',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
           ),
         ),
@@ -450,12 +498,17 @@ class _MapStoreSheet extends StatelessWidget {
 
   final DemoFood food;
 
+  BoxConstraints? _sheetConstraints(BuildContext context) {
+    if (_isMapTab(context)) return null;
+    return BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * _sheetHeightFraction,
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    constraints: BoxConstraints(
-      maxHeight: MediaQuery.sizeOf(context).height * _sheetHeightFraction,
-    ),
+    constraints: _sheetConstraints(context),
     decoration: const BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -466,6 +519,7 @@ class _MapStoreSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const _MapStoreSheetHeader(),
+          if (_isMapTab(context)) const SizedBox(height: PanganKitaSpacing.sm),
           _MapStoreSummary(food: food),
           const SizedBox(height: 14),
           OutlinedButton.icon(
@@ -517,8 +571,10 @@ class _MapStoreSummary extends StatelessWidget {
           children: [
             I18nText(
               food.merchant,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              maxLines: _isMapTab(context) ? null : 2,
+              overflow: _isMapTab(context)
+                  ? TextOverflow.clip
+                  : TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 5),
