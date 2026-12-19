@@ -92,6 +92,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
   final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
   final _merchantCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
+  final _breadCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
   Locale _locale = const Locale('id');
 
   @override
@@ -122,6 +123,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     _selectedArea.dispose();
     _merchantOfferDraft.dispose();
     _merchantCopyDraft.dispose();
+    _breadCopyDraft.dispose();
     super.dispose();
   }
 
@@ -178,6 +180,13 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     ),
     AppRoutes.merchantOfferCopyDraftPreview: (context) {
       final owner = ModalRoute.of(context)?.settings.arguments;
+      if (owner case (owner: final source, example: MerchantCopyExample.bread)
+          when identical(source, _merchantCopyDraft)) {
+        return MerchantOfferCopyDraftPage(
+          session: _breadCopyDraft,
+          example: MerchantCopyExample.bread,
+        );
+      }
       return MerchantOfferCopyDraftPage(
         session: identical(owner, _merchantCopyDraft)
             ? _merchantCopyDraft

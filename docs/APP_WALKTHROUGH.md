@@ -67,6 +67,11 @@ Choose **Cek kode** → **Pratinjau pindai QR** → **Simulasikan izin ditolak**
 
 
 
+### Closed and published offers
+
+- Open **Ditutup** on the seller dashboard to compare [sold-out and expired offers](screenshots/merchants/surplus-closed-offers.png). Check the store orders link and start a fresh copy for either item. The two sample drafts keep separate quantities and schedules.
+- In **Aktif**, open the croissant menu and select **Kelola penawaran**. Choose **Simulasi penawaran terbit** to [preview a published offer](screenshots/merchants/merchant-offer-published.png). Try adjusting the local count or reviewing the customer view. The preview publishes nothing and sends no message.
+
 ### Manage sample merchant offer
 
 **How to reach it:** From **Home → Lihat pratinjau untuk toko**, open the croissant example menu in **Aktif** and choose **Kelola penawaran**.
