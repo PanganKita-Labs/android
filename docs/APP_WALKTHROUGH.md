@@ -82,6 +82,13 @@ Choose **Cek kode** → **Pratinjau pindai QR** → **Simulasikan izin ditolak**
 
 From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the editor fields and tap **Tinjau draf contoh**. This [early preview](screenshots/merchants/merchant-offer-review-widget-render.png) is read-only. It shows the current offer and any matching timing, storage and ingredient entries. Missing values stay unavailable. **Kembali ke draf** returns to your form without saving. To reach Step 4, continue through timing and ingredients.
 
+### Loading and offline offers
+
+From the seller dashboard, open the preview menu.
+
+- **Simulasi memuat penawaran** shows [three loading rows](screenshots/merchants/surplus-loading.png). Wait four seconds to return to **Aktif**, or use Back to return to the previous tab.
+- **Simulasi offline** shows [sample listings with locked stock](screenshots/merchants/surplus-offline.png). **Coba lagi** simulates a retry. **Buat draf offline** opens an empty editor. Only an explicit save changes the in-memory draft.
+
 ### Simulate an empty Surplus list
 
 **How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi surplus kosong** from the preview options. **Tambah makanan** opens a blank Editor. A previously saved session draft stays available when you go back; only **Simpan draf** replaces it. Standard sample offers, stock, and orders do not change.
