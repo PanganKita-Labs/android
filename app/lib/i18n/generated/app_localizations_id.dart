@@ -2527,4 +2527,98 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get merchantEmptyEditorMissingArtwork =>
       'Belum memilih ilustrasi contoh';
+
+  @override
+  String get merchantIngredientsTitle => 'Bahan & Alergen';
+
+  @override
+  String get merchantIngredientsStep => 'Langkah 3 dari 3 · Bahan & alergen';
+
+  @override
+  String get merchantIngredientsNotice =>
+      'Pratinjau toko. Isian ini hanya contoh, bukan informasi makanan yang diverifikasi.';
+
+  @override
+  String get merchantIngredientsMain => 'Bahan utama';
+
+  @override
+  String get merchantIngredientsMainHint => 'Tulis bahan utama contoh';
+
+  @override
+  String get merchantIngredientsSpecial => 'Bahan & penanganan khusus';
+
+  @override
+  String get merchantIngredientsSpecialHint => 'Catatan contoh (opsional)';
+
+  @override
+  String get merchantIngredientsAllergens => 'Mengandung alergen';
+
+  @override
+  String get merchantIngredientsAllergenHint =>
+      'Pilih alergen yang ingin dicantumkan pada contoh.';
+
+  @override
+  String get merchantIngredientsWheat => 'Gandum';
+
+  @override
+  String get merchantIngredientsMilk => 'Susu';
+
+  @override
+  String get merchantIngredientsEgg => 'Telur';
+
+  @override
+  String get merchantIngredientsPeanut => 'Kacang tanah';
+
+  @override
+  String get merchantIngredientsSoy => 'Kedelai';
+
+  @override
+  String get merchantIngredientsSeafood => 'Makanan laut';
+
+  @override
+  String get merchantIngredientsNone =>
+      'Tidak ada yang dicantumkan pada contoh';
+
+  @override
+  String get merchantIngredientsCross => 'Kontak silang';
+
+  @override
+  String get merchantIngredientsCrossSelect => 'Status contoh';
+
+  @override
+  String get merchantIngredientsCrossUnknown => 'Belum diketahui';
+
+  @override
+  String get merchantIngredientsCrossPossible => 'Mungkin terjadi (contoh)';
+
+  @override
+  String get merchantIngredientsAllergenCaution =>
+      'Pilihan kosong atau tidak dicantumkan bukan jaminan bebas alergen.';
+
+  @override
+  String get merchantIngredientsConfirmed =>
+      'Saya sudah memeriksa isian contoh ini.';
+
+  @override
+  String get merchantIngredientsNext => 'Tinjau penawaran';
+
+  @override
+  String get merchantIngredientsSaved =>
+      'Draf bahan tersimpan untuk sesi pratinjau ini.';
+
+  @override
+  String get merchantIngredientsRequired =>
+      'Isi bahan utama contoh terlebih dahulu.';
+
+  @override
+  String get merchantIngredientsAllergenRequired =>
+      'Pilih alergen contoh atau nyatakan tidak ada yang dicantumkan.';
+
+  @override
+  String get merchantIngredientsReviewRequired =>
+      'Centang bahwa kamu sudah memeriksa isian contoh.';
+
+  @override
+  String get merchantIngredientsNextUnavailable =>
+      'Tinjau penawaran belum tersambung. Penawaran tidak diterbitkan.';
 }

@@ -98,6 +98,10 @@ abstract final class AppRoutes {
   /// The schedule and storage step of the local merchant offer preview.
   static const merchantOfferTimingPreview = '/merchant/offer-timing-preview';
 
+  /// Ingredients preview in the existing in-memory merchant offer flow.
+  static const merchantOfferIngredientsPreview =
+      '/merchant/offer-ingredients-preview';
+
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 

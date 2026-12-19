@@ -155,6 +155,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     draft.value = (
       details: _details,
       timing: _startingFresh ? null : draft.value?.timing,
+      ingredients: _startingFresh ? null : draft.value?.ingredients,
       savedAt: savedAt,
     );
     setState(() {

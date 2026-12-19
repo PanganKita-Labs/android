@@ -365,18 +365,16 @@ void main() {
     },
   );
 
-  testWidgets('valid example stays on Step 2 without publishing', (
+  testWidgets('valid example opens Step 3 without saving on Continue', (
     tester,
   ) async {
     final data = _draft(_example());
     addTearDown(data.dispose);
-    await _pumpTiming(tester, draft: data);
+    final prior = data.value;
+    await _pumpTiming(tester, draft: data, allowIngredientsRoute: true);
     await _tapText(tester, _next);
-    expect(
-      find.text('Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.'),
-      findsOneWidget,
-    );
-    expect(find.byType(MerchantOfferTimingPage), findsOneWidget);
+    expect(find.text('ingredients route'), findsOneWidget);
+    expect(data.value, same(prior));
   });
 
   testWidgets('uses the calendar and clock dialogs for example inputs', (
@@ -465,7 +463,12 @@ const MerchantOfferDetails _details = (
 );
 
 ValueNotifier<MerchantOfferDraft?> _draft(MerchantOfferTimingDraft value) =>
-    ValueNotifier((details: _details, timing: value, savedAt: DateTime(2026)));
+    ValueNotifier((
+      details: _details,
+      timing: value,
+      ingredients: null,
+      savedAt: DateTime(2026),
+    ));
 
 MerchantOfferTimingDraft _example({
   TimeOfDay limit = const TimeOfDay(hour: 21, minute: 0),
@@ -497,6 +500,7 @@ Future<void> _pumpTiming(
   ValueNotifier<MerchantOfferDraft?>? draft,
   Locale locale = const Locale('id'),
   double scale = 1,
+  bool allowIngredientsRoute = false,
 }) => tester.pumpWidget(
   MaterialApp(
     theme: PanganKitaTheme.light,
@@ -508,6 +512,11 @@ Future<void> _pumpTiming(
           .copyWith(textScaler: TextScaler.linear(scale)),
       child: child ?? const SizedBox.shrink(),
     ),
+    routes: {
+      if (allowIngredientsRoute)
+        AppRoutes.merchantOfferIngredientsPreview: (_) =>
+            const Scaffold(body: Text('ingredients route')),
+    },
     home: MerchantOfferTimingPage(
       entry: draft == null
           ? null

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
@@ -47,6 +48,8 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
   late final _customerNote = TextEditingController(
     text: _priorTiming?.customerNote,
   );
+  var _hasSaved = false;
+  bool get _startingFresh => widget.entry?.startFresh == true && !_hasSaved;
   late bool _saved =
       _priorTiming != null && _previous?.details == widget.entry?.details;
 
@@ -111,22 +114,59 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     entry.owner.value = (
       details: entry.details,
       timing: _current,
+      ingredients: _startingFresh ? null : entry.owner.value?.ingredients,
       savedAt: DateTime.now(),
     );
-    setState(() => _saved = true);
+    setState(() {
+      _hasSaved = true;
+      _saved = true;
+    });
   }
 
   void _continue() {
     FocusScope.of(context).unfocus();
     final labels = _copy(context);
-    final message = switch (_current.issue) {
+    final current = _current;
+    final message = switch (current.issue) {
       MerchantOfferTimingIssue.incomplete => labels.merchantTimingIncomplete,
       MerchantOfferTimingIssue.limitOrder => labels.merchantTimingLimitError,
       MerchantOfferTimingIssue.pickupOrder => labels.merchantTimingPickupError,
       MerchantOfferTimingIssue.pickupBounds => labels.merchantTimingBoundsError,
-      null => labels.merchantTimingNextUnavailable,
+      null => null,
     };
-    DemoNotice.show(context, message);
+    if (message != null) {
+      DemoNotice.show(context, message);
+      return;
+    }
+    final entry = widget.entry;
+    if (entry == null) {
+      DemoNotice.show(context, labels.merchantOfferNextUnavailable);
+      return;
+    }
+    _openIngredients(entry, current).ignore();
+  }
+
+  Future<void> _openIngredients(
+    MerchantOfferTimingEntry entry,
+    MerchantOfferTimingDraft current,
+  ) async {
+    final previous = entry.owner.value;
+    final args = (
+      owner: entry.owner,
+      details: entry.details,
+      timing: current,
+      startFresh: _startingFresh,
+    );
+    await Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferIngredientsPreview,
+      arguments: args,
+    );
+    if (!mounted || identical(entry.owner.value, previous)) return;
+    setState(() {
+      _hasSaved = true;
+      _saved = identical(entry.owner.value?.timing, current);
+    });
   }
 
   void _edit(VoidCallback update) => setState(() {

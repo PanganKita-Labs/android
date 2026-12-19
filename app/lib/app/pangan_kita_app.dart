@@ -8,6 +8,7 @@ import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
@@ -188,7 +189,20 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
             : null,
       );
     },
+    AppRoutes.merchantOfferIngredientsPreview: _ingredientsRoute,
   };
+
+  Widget _ingredientsRoute(BuildContext context) {
+    final entry = ModalRoute.of(context)?.settings.arguments;
+    return MerchantOfferIngredientsPage(
+      entry:
+          entry is MerchantOfferIngredientsEntry &&
+              identical(entry.owner, _merchantOfferDraft) &&
+              entry.timing.issue == null
+          ? entry
+          : null,
+    );
+  }
 
   /// Resolves example order routes from their supplied arguments.
   ///

@@ -204,7 +204,13 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   save. Pickup must end strictly before the seller-entered example limit. The
   optional suggestion requires an explicit tap and only checks schedule
   arithmetic. The note chips are sample text, not food-safety instructions.
-  Bahan & alergen is not connected, and no listing is published.
+  Valid Timing continues to **Bahan & alergen** without changing the saved
+  draft. Step 3 saves details, timing and ingredients together only after
+  **Simpan draf**. No listing is published.
+- The ingredients form distinguishes unanswered allergen selections from an
+  explicit sample declaration. Neither asserts absence or safety. Contact
+  status remains unanswered until explicitly selected, and the review action
+  explains that the next step is not connected.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the
