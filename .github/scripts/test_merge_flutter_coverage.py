@@ -43,6 +43,8 @@ class MergeCoverageTests(unittest.TestCase):
             self.record + "SF:lib/b.dart\nDA:1,2\n",
             self.record.removesuffix("end_of_record\n"),
             self.record.replace("lib/a.dart", ""),
+            self.record.replace("lib/a.dart", "  "),
+            self.record.replace("SF:", "TN:"),
             self.record.replace("DA:2,3", "DA:0,3"),
             self.record.replace("DA:2,3", "DA:2,-1"),
             self.record.replace("DA:10,0", "DA:2,0"),

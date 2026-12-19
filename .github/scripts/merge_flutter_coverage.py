@@ -25,14 +25,19 @@ def _read_hits(lines: Iterator[str], path: Path) -> dict[int, int]:
     return hits
 
 
+def _source_name(header: str, path: Path) -> str:
+    tag, _, source = header.partition(":")
+    if tag != "SF" or not source.strip():
+        raise ValueError(f"Invalid LCOV source in {path}")
+    return source
+
+
 def _read_coverage(path: Path) -> dict[str, dict[int, int]]:
     """Reject incomplete or unsupported records instead of dropping coverage."""
     files: dict[str, dict[int, int]] = {}
     lines = iter(path.read_text(encoding="utf-8").splitlines())
     for header in lines:
-        tag, _, source = header.partition(":")
-        if tag != "SF" or not source.strip():
-            raise ValueError(f"Invalid LCOV source in {path}")
+        source = _source_name(header, path)
         if source in files:
             raise ValueError(f"Duplicate LCOV source in {path}")
         files[source] = _read_hits(lines, path)
