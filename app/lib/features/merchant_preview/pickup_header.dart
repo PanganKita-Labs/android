@@ -62,7 +62,7 @@ class _PickupHeader extends StatelessWidget {
   );
 }
 
-class _PickupCodeEntry extends StatelessWidget {
+class _PickupCodeEntry extends StatefulWidget {
   const new({
     required this.form,
     required this.cameraUnavailable,
@@ -74,44 +74,70 @@ class _PickupCodeEntry extends StatelessWidget {
   final VoidCallback onToggleCamera;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      if (cameraUnavailable) ...[
-        const _StatusHero(
-          icon: Icons.no_photography_outlined,
-          title: 'Kamera tidak tersedia dalam demo',
-          subtitle:
-              'Tidak ada akses kamera. Gunakan kode contoh secara manual.',
+  State<_PickupCodeEntry> createState() => _PickupCodeEntryState();
+}
+
+/// The permission example changes the camera explanation only. The route
+/// continues to own the form controller, validation and sample pickup state.
+class _PickupCodeEntryState extends State<_PickupCodeEntry> {
+  bool _permissionDenied = false;
+
+  void _simulateDenial() {
+    FocusScope.of(context).unfocus();
+    setState(() => _permissionDenied = true);
+    final scroll = Scrollable.of(context).position;
+    scroll.jumpTo(scroll.minScrollExtent);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_permissionDenied) return _PickupCameraPermission(form: widget.form);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.cameraUnavailable) ...[
+          const _StatusHero(
+            icon: Icons.no_photography_outlined,
+            title: 'Kamera tidak tersedia dalam demo',
+            subtitle:
+                'Tidak ada akses kamera. Gunakan kode contoh secara manual.',
+          ),
+          TextButton(
+            onPressed: _simulateDenial,
+            child: Text(
+              _cameraStrings(context).pickupSimulateDenied,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: _itemSpacing),
+          const I18nText(
+            'Masukkan kode tanpa kamera',
+            textAlign: TextAlign.center,
+          ),
+          const Divider(color: PanganKitaColors.borderNeutral),
+          const SizedBox(height: _itemSpacing),
+        ],
+        I18nText(
+          'Masukkan kode pengambilan contoh.',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: _itemSpacing),
+        const I18nText(
+          'Coba 000000 untuk kode cocok atau 000001 untuk status belum pasti. '
+          'Jangan gunakan kode pelanggan.',
         ),
         const SizedBox(height: _sectionSpacing),
-        const I18nText(
-          'Masukkan kode tanpa kamera',
-          textAlign: TextAlign.center,
-        ),
-        const Divider(color: PanganKitaColors.borderNeutral),
+        widget.form,
         const SizedBox(height: _itemSpacing),
+        if (!widget.cameraUnavailable)
+          OutlinedButton.icon(
+            onPressed: widget.onToggleCamera,
+            icon: const Icon(Icons.qr_code_scanner),
+            label: const I18nText('Pratinjau pindai QR'),
+          ),
       ],
-      I18nText(
-        'Masukkan kode pengambilan contoh.',
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
-      const SizedBox(height: _itemSpacing),
-      const I18nText(
-        'Coba 000000 untuk kode cocok atau 000001 untuk status belum pasti. '
-        'Jangan gunakan kode pelanggan.',
-      ),
-      const SizedBox(height: _sectionSpacing),
-      form,
-      const SizedBox(height: _itemSpacing),
-      if (!cameraUnavailable)
-        OutlinedButton.icon(
-          onPressed: onToggleCamera,
-          icon: const Icon(Icons.qr_code_scanner),
-          label: const I18nText('Pratinjau pindai QR'),
-        ),
-    ],
-  );
+    );
+  }
 }
 
 class _CodeInput extends StatelessWidget {

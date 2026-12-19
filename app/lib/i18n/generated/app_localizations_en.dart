@@ -2817,6 +2817,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check all six digits of the sample code again.';
 
   @override
+  String get merchantOrdersHandledTitle => 'All caught up';
+
+  @override
+  String merchantOrdersPickupTotal(int count) {
+    return 'Sample packages picked up today: $count.';
+  }
+
+  @override
+  String get merchantOrdersViewCompleted => 'View completed orders';
+
+  @override
+  String get pickupSimulateDenied => 'Simulate denied permission';
+
+  @override
+  String get pickupPermissionTitle => 'Camera access denied';
+
+  @override
+  String get pickupPermissionPrompt =>
+      'Allow camera access to scan a pickup code.';
+
+  @override
+  String get pickupPermissionSettings => 'Open settings';
+
+  @override
+  String get pickupPermissionDemoTitle => 'Camera settings preview';
+
+  @override
+  String get pickupPermissionDemoBody =>
+      'This demo does not open your device settings or request camera access. Enter a sample code to continue.';
+
+  @override
+  String get pickupPermissionOrCode => 'Or enter a code';
+
+  @override
+  String get pickupPermissionHint =>
+      'You can still enter a sample code without the camera.';
+
+  @override
   String get uiMerchantVerificationManualFallback =>
       'Enter a code without a camera';
 

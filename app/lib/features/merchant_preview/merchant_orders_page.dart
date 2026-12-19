@@ -9,6 +9,10 @@ import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
+part 'merchant_pickup_queue_empty.dart';
+
+const _completedTab = 2;
+const _completedCount = 0;
 const _ink = Color(0xFF142638);
 const _muted = Color(0xFF5B6573);
 const _green = Color(0xFF0D5D38);
@@ -62,14 +66,21 @@ class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
           const SizedBox(height: PanganKitaSpacing.sm),
           if (_tab == 0)
             const _PreparingOrders()
+          else if (_tab == 1)
+            _MerchantPickupQueueEmpty(
+              onCompleted: () => setState(() => _tab = _completedTab),
+              onOffers: () => Navigator.pushReplacementNamed<void, void>(
+                context,
+                AppRoutes.merchantSurplusPreview,
+                arguments: _session,
+              ).ignore(),
+            )
           else
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 56),
               child: Center(
                 child: Text(
-                  _tab == 1
-                      ? _labels(context).merchantOrdersReadyEmpty
-                      : _labels(context).merchantOrdersCompletedEmpty,
+                  _labels(context).merchantOrdersCompletedEmpty,
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: _muted),
                 ),
@@ -151,7 +162,7 @@ class _OrderTabs extends StatelessWidget {
         count: MerchantOrderExample.values.length,
       ),
       (label: labels.merchantOrdersReadyTab, count: 0),
-      (label: labels.merchantOrdersCompletedTab, count: 0),
+      (label: labels.merchantOrdersCompletedTab, count: _completedCount),
     ];
     final buttons = [
       for (final (index, tab) in tabs.indexed)

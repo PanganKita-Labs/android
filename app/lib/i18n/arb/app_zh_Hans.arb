@@ -3202,6 +3202,56 @@
   "@uiMerchantVerificationCorrection": {
     "description": "Offline merchant pickup verification sample label."
   },
+  "merchantOrdersHandledTitle": "已全部处理",
+  "@merchantOrdersHandledTitle": {
+    "description": "Sample pickup queue with no real order data."
+  },
+  "merchantOrdersPickupTotal": "今天已领取 {count} 份示例餐品。",
+  "@merchantOrdersPickupTotal": {
+    "description": "Sample pickup queue with no real order data.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "0"
+      }
+    }
+  },
+  "merchantOrdersViewCompleted": "查看已完成的订单",
+  "@merchantOrdersViewCompleted": {
+    "description": "Sample pickup queue with no real order data."
+  },
+  "pickupSimulateDenied": "模拟拒绝相机权限",
+  "@pickupSimulateDenied": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionTitle": "未授权使用相机",
+  "@pickupPermissionTitle": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionPrompt": "允许访问相机以扫描取餐码。",
+  "@pickupPermissionPrompt": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionSettings": "打开设置",
+  "@pickupPermissionSettings": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionDemoTitle": "相机设置预览",
+  "@pickupPermissionDemoTitle": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionDemoBody": "此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。",
+  "@pickupPermissionDemoBody": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionOrCode": "或输入取餐码",
+  "@pickupPermissionOrCode": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
+  "pickupPermissionHint": "没有相机也可以输入示例取餐码。",
+  "@pickupPermissionHint": {
+    "description": "Local merchant pickup preview. No device settings or camera access."
+  },
   "uiMerchantVerificationManualFallback": "不使用相机输入取餐码",
   "@uiMerchantVerificationManualFallback": {
     "description": "Offline merchant pickup verification sample label."
