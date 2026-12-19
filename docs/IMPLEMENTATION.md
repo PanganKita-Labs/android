@@ -197,6 +197,7 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   tabs are empty. The application owns one in-memory offer draft. Saving the
   first editor step changes neither the example listing counts nor the sample
   draft tab. Reopening the editor restores the saved fields within that session.
+- The Surplus overflow offers an explicit **Simulasi gagal memuat** preview. Retry briefly runs a cancellable local simulation; back or leaving this area cancels it. It never checks connectivity, loads orders or stock, or contacts support. A saved-draft action reopens the app-owned Editor draft only if one was saved during the session; otherwise it says no draft is saved.
 - Product information keeps the selected product and its example chat together.
   Missing allergen, storage and consumption data stay unknown. The menu opens
   an independent fictional croissant example. Its dates and handling text

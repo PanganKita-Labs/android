@@ -2739,5 +2739,65 @@
   "foodPreviewAsk": "Separate example. This store is offline.",
   "@foodPreviewAsk": {
     "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "merchantFailureMenu": "Merchant preview options",
+  "@merchantFailureMenu": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureEntry": "Simulate loading failure",
+  "@merchantFailureEntry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureBack": "Back to sample offers",
+  "@merchantFailureBack": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTitle": "Couldn’t load offers",
+  "@merchantFailureTitle": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureDescription": "This is a simulated loading failure. Retry returns to the sample list without contacting a server.",
+  "@merchantFailureDescription": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetry": "Retry",
+  "@merchantFailureRetry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureOpenDraft": "Open saved drafts",
+  "@merchantFailureOpenDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoDraft": "No drafts are saved in this preview session.",
+  "@merchantFailureNoDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureSupport": "Contact us (demo)",
+  "@merchantFailureSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoSupport": "Merchant support is not connected in this simulation.",
+  "@merchantFailureNoSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabActive": "Active",
+  "@merchantFailureTabActive": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabDraft": "Drafts",
+  "@merchantFailureTabDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabClosed": "Closed",
+  "@merchantFailureTabClosed": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetrying": "Retrying the sample list. No server is contacted.",
+  "merchantFailureSavedDraft": "Open saved draft (1)",
+  "@merchantFailureRetrying": {
+    "description": "Local wait announcement while the retry simulation restores the example list."
+  },
+  "@merchantFailureSavedDraft": {
+    "description": "Opens the one offer draft explicitly saved in this app session."
   }
 }

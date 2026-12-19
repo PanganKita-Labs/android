@@ -2580,5 +2580,59 @@
   "foodPreviewIngredients": "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.",
   "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
   "foodPreviewContact": "Kontak silang belum diinformasikan.",
-  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung."
+  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "merchantFailureMenu": "Opsi pratinjau toko",
+  "@merchantFailureMenu": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureEntry": "Simulasi gagal memuat",
+  "@merchantFailureEntry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureBack": "Kembali ke daftar contoh",
+  "@merchantFailureBack": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTitle": "Gagal memuat penawaran",
+  "@merchantFailureTitle": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureDescription": "Ini simulasi gagal memuat. Coba lagi untuk kembali ke daftar contoh tanpa menghubungi server.",
+  "@merchantFailureDescription": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetry": "Coba lagi",
+  "@merchantFailureRetry": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureOpenDraft": "Buka draf tersimpan",
+  "@merchantFailureOpenDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoDraft": "Tidak ada draf yang tersimpan dalam sesi pratinjau ini.",
+  "@merchantFailureNoDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureSupport": "Hubungi kami (demo)",
+  "@merchantFailureSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureNoSupport": "Kontak bantuan toko tidak tersambung dalam simulasi ini.",
+  "@merchantFailureNoSupport": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabActive": "Aktif",
+  "@merchantFailureTabActive": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabDraft": "Draf",
+  "@merchantFailureTabDraft": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureTabClosed": "Ditutup",
+  "@merchantFailureTabClosed": {
+    "description": "Text for the explicitly simulated Surplus loading failure."
+  },
+  "merchantFailureRetrying": "Mencoba lagi daftar contoh. Tidak menghubungi server.",
+  "merchantFailureSavedDraft": "Buka draf tersimpan (1)"
 }
