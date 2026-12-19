@@ -5,10 +5,88 @@ import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_results_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
+import 'helpers/font_test_utils.dart';
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadBrandFonts);
+  testWidgets(
+    'custom range opens a calendar and cancellation preserves selection',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: PanganKitaTheme.light,
+          locale: const Locale('id'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const MerchantResultsPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final ctx = tester.element(find.byType(MerchantResultsPage));
+      final labels = AppLocalizations.of(ctx)!;
+      expect(
+        find.text(labels.merchantResultsChangePeriod).hitTestable(),
+        findsOneWidget,
+      );
+      expect(
+        tester.getBottomLeft(find.text(labels.merchantResultsDemoNotice)).dy,
+        lessThan(tester.getTopLeft(find.byType(NavigationBar)).dy),
+      );
+      expect(
+        tester
+            .widget<MerchantSurplusIcon>(find.byType(MerchantSurplusIcon))
+            .neutral,
+        isTrue,
+      );
+      await _tapText(tester, labels.merchantResultsCustom);
+      expect(find.byType(DateRangePickerDialog), findsOneWidget);
+      final year = DateTime.now().year;
+      final range = DateTimeRange(
+        start: DateTime(year, 12, 7),
+        end: DateTime(year, 12, 13),
+      );
+      final format = MaterialLocalizations.of(ctx);
+      await tester.tap(find.byTooltip(format.inputDateModeButtonLabel));
+      await tester.pumpAndSettle();
+      final fields = find.descendant(
+        of: find.byType(DateRangePickerDialog),
+        matching: find.byType(TextField),
+      );
+      expect(fields, findsNWidgets(2));
+      await tester.enterText(
+        fields.first,
+        format.formatCompactDate(range.start),
+      );
+      await tester.enterText(fields.last, format.formatCompactDate(range.end));
+      await tester.tap(find.text(format.okButtonLabel));
+      await tester.pumpAndSettle();
+      final title = [
+        format.formatShortDate(range.start),
+        format.formatShortDate(range.end),
+      ].join(' – ');
+      expect(find.text(title), findsOneWidget);
+      await _tapText(tester, title);
+      expect(
+        tester
+            .widget<DateRangePickerDialog>(find.byType(DateRangePickerDialog))
+            .initialDateRange,
+        range,
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      expect(find.text(labels.merchantResultsUnavailable), findsNWidgets(3));
+    },
+  );
   testWidgets('Hasil shows unavailable metrics and opens merchant orders', (
     tester,
   ) async {
@@ -87,7 +165,20 @@ void main() {
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       2,
     );
+    await _tapText(tester, 'Toko');
+    expect(find.text('Siapkan toko'), findsOneWidget);
+    final note = find.byType(TextField);
+    await _show(tester, note);
+    await tester.enterText(note, 'Pintu samping toko contoh');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Simpan dan lanjutkan');
+    expect(find.byType(MerchantResultsPage), findsOneWidget);
     await _tapText(tester, 'Minggu');
+    await _tapText(tester, 'Kustom');
+    expect(find.byType(DateRangePickerDialog), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
 
     expect(find.text('86 dari 112 paket contoh ditawarkan'), findsOneWidget);
     final progress = tester.widget<LinearProgressIndicator>(
@@ -113,6 +204,12 @@ void main() {
     await _tapText(tester, 'Tinjau penawaran');
     expect(find.byType(SurplusPage), findsOneWidget);
     expect(find.byType(MerchantResultsPage), findsNothing);
+    await _tapText(tester, 'Toko');
+    await _show(tester, note);
+    expect(
+      tester.widget<TextField>(note).controller?.text,
+      'Pintu samping toko contoh',
+    );
   });
 
   for (final locale in const [

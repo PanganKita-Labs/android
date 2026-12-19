@@ -5,8 +5,8 @@ import 'package:intl/intl.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 
 part 'merchant_results_week.dart';
@@ -20,7 +20,7 @@ const _cardRadius = BorderRadius.all(Radius.circular(16));
 const _selectedBorderWidth = 3.0;
 const _unselectedBorderWidth = 1.0;
 const _weekPeriod = 1;
-const _emptySectionGap = 20.0;
+const _customPeriod = 3;
 
 AppLocalizations _strings(BuildContext context) =>
     context.i18n ?? lookupAppLocalizations(const Locale('id'));
@@ -36,6 +36,42 @@ class MerchantResultsPage extends StatefulWidget {
 
 class _MerchantResultsPageState extends State<MerchantResultsPage> {
   int _period = 0;
+  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
+    context,
+  );
+  DateTimeRange? _range;
+  Future<void> _select(int index) async {
+    if (index != _customPeriod) {
+      setState(() => _period = index);
+      return;
+    }
+    const yearWindow = 2;
+    final year = DateTime.now().year;
+    final value = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(year - yearWindow),
+      lastDate: DateTime(year + yearWindow, DateTime.december, 31),
+      initialDateRange: _range,
+    );
+    if (!mounted || value == null) return;
+    setState(() {
+      _range = value;
+      _period = index;
+    });
+  }
+
+  String _periodLabel() {
+    if (_period == _weekPeriod) return _sampleWeekRange(context);
+    final range = _range;
+    if (_period != _customPeriod || range == null) {
+      return _strings(context).merchantResultsPeriodExample;
+    }
+    final formatter = MaterialLocalizations.of(context);
+    return [
+      formatter.formatShortDate(range.start),
+      formatter.formatShortDate(range.end),
+    ].join(' – ');
+  }
 
   Future<void> _choosePeriod() async {
     final strings = _strings(context);
@@ -64,52 +100,51 @@ class _MerchantResultsPageState extends State<MerchantResultsPage> {
       ),
     );
     if (!mounted || selected == null) return;
-    setState(() => _period = selected);
+    await _select(selected);
   }
 
   @override
   Widget build(BuildContext context) {
-    final strings = _strings(context);
     final showingWeek = _period == _weekPeriod;
     return Scaffold(
       backgroundColor: _cream,
       body: SafeArea(
         child: ListView(
-          padding: showingWeek
-              ? const EdgeInsets.symmetric(horizontal: 20, vertical: 16)
-              : const EdgeInsets.fromLTRB(20, 28, 20, 24),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           children: [
-            const _ResultsHeader(),
-            SizedBox(
-              height: showingWeek ? PanganKitaSpacing.sm : PanganKitaSpacing.lg,
-            ),
+            _ResultsHeader(session: _session),
+            const SizedBox(height: 8),
             _PeriodTabs(
               selected: _period,
-              onSelected: (index) => setState(() => _period = index),
+              onSelected: (index) => _select(index).ignore(),
             ),
-            SizedBox(
-              height: showingWeek ? PanganKitaSpacing.sm : _emptySectionGap,
-            ),
+            const SizedBox(height: 8),
             _ResultsPeriodButton(
-              label: showingWeek
-                  ? _sampleWeekRange(context)
-                  : strings.merchantResultsPeriodExample,
-              onPressed: () => _choosePeriod().ignore(),
+              label: _periodLabel(),
+              onPressed: () =>
+                  (_period == _customPeriod
+                          ? _select(_customPeriod)
+                          : _choosePeriod())
+                      .ignore(),
             ),
-            SizedBox(
-              height: showingWeek ? PanganKitaSpacing.sm : _emptySectionGap,
-            ),
+            const SizedBox(height: 8),
             if (showingWeek)
               const _MerchantResultsWeek()
             else ...[
               const _ResultsMetrics(),
-              const SizedBox(height: 48),
-              _EmptyResults(onChoosePeriod: () => _choosePeriod().ignore()),
+              const SizedBox(height: 12),
+              _EmptyResults(
+                session: _session,
+                onChoosePeriod: () => _choosePeriod().ignore(),
+              ),
             ],
           ],
         ),
       ),
-      bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 2),
+      bottomNavigationBar: MerchantBottomNavigation(
+        session: _session,
+        selectedIndex: 2,
+      ),
     );
   }
 }
@@ -135,7 +170,8 @@ class _ResultsPeriodButton extends StatelessWidget {
 }
 
 class _ResultsHeader extends StatelessWidget {
-  const new();
+  const new({required this.session});
+  final MerchantPreviewSession session;
 
   @override
   Widget build(BuildContext context) {
@@ -164,8 +200,11 @@ class _ResultsHeader extends StatelessWidget {
         ),
         IconButton.outlined(
           tooltip: strings.merchantResultsStoreButton,
-          onPressed: () =>
-              DemoNotice.show(context, strings.merchantResultsStoreUnavailable),
+          onPressed: () => Navigator.pushNamed<void>(
+            context,
+            AppRoutes.merchantStoreSetupPreview,
+            arguments: session,
+          ).ignore(),
           icon: const Icon(Icons.storefront_outlined),
         ),
       ],
@@ -179,35 +218,39 @@ class _ResultsMetrics extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = _strings(context);
-    return Row(
-      children: [
-        Expanded(
-          child: _ResultMetric(
-            label: strings.merchantResultsRevenue,
-            value: strings.merchantResultsUnavailable,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _ResultMetric(
+              label: strings.merchantResultsRevenue,
+              value: strings.merchantResultsUnavailable,
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _ResultMetric(
-            label: strings.merchantResultsPackages,
-            value: strings.merchantResultsUnavailable,
+          const SizedBox(width: 8),
+          Expanded(
+            child: _ResultMetric(
+              label: strings.merchantResultsPackages,
+              value: strings.merchantResultsUnavailable,
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _ResultMetric(
-            label: strings.merchantResultsSaved,
-            value: strings.merchantResultsUnavailable,
+          const SizedBox(width: 8),
+          Expanded(
+            child: _ResultMetric(
+              label: strings.merchantResultsSaved,
+              value: strings.merchantResultsUnavailable,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
 class _EmptyResults extends StatelessWidget {
-  const new({required this.onChoosePeriod});
+  const new({required this.onChoosePeriod, required this.session});
+  final MerchantPreviewSession session;
 
   final VoidCallback onChoosePeriod;
 
@@ -216,15 +259,15 @@ class _EmptyResults extends StatelessWidget {
     final strings = _strings(context);
     return Column(
       children: [
-        const Icon(Icons.bar_chart_rounded, size: 82, color: _green),
-        const SizedBox(height: 20),
+        const _ResultsIllustration(),
+        const SizedBox(height: 8),
         Text(
           strings.merchantResultsEmptyTitle,
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: _ink,
             fontFamily: PanganKitaTheme.emphasisFontFamily,
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -234,13 +277,14 @@ class _EmptyResults extends StatelessWidget {
           textAlign: TextAlign.center,
           style: const TextStyle(color: _muted, fontSize: 15),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
           child: FilledButton(
             onPressed: () => Navigator.pushReplacementNamed(
               context,
               AppRoutes.merchantOrdersPreview,
+              arguments: session,
             ),
             child: Text(strings.merchantResultsViewOrders),
           ),
@@ -253,7 +297,7 @@ class _EmptyResults extends StatelessWidget {
             child: Text(strings.merchantResultsChangePeriod),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 8),
         const _ResultsNotice(),
       ],
     );
@@ -265,7 +309,7 @@ class _ResultsNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(15),
+    padding: const EdgeInsets.all(12),
     decoration: const BoxDecoration(
       color: Color(0xFFE8F4ED),
       borderRadius: _cardRadius,
@@ -349,7 +393,7 @@ class _ResultMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 106),
+    constraints: const BoxConstraints(minHeight: 86),
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
       color: Colors.white,
@@ -373,4 +417,73 @@ class _ResultMetric extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _ResultsIllustration extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) => const ExcludeSemantics(
+    child: SizedBox(
+      width: 94,
+      height: 74,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            top: 0,
+            child: Icon(Icons.schedule_outlined, size: 26, color: _muted),
+          ),
+          Positioned(
+            left: 2,
+            bottom: 0,
+            child: CustomPaint(size: Size(64, 64), painter: _BarsPainter()),
+          ),
+          Positioned(
+            right: 0,
+            bottom: 0,
+            child: Icon(
+              Icons.shopping_bag_rounded,
+              size: 48,
+              color: Color(0xFFB5E3C5),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            bottom: 0,
+            child: Icon(Icons.shopping_bag_outlined, size: 48, color: _green),
+          ),
+          Positioned(
+            right: 14,
+            bottom: 9,
+            child: Icon(Icons.check, size: 18, color: _green),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _BarsPainter extends CustomPainter {
+  const new();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = Paint()
+      ..color = _green
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    final fill = Paint()..color = const Color(0xFFC0E3CA);
+    for (final bar in const [
+      Rect.fromLTRB(5, 39, 17, 59),
+      Rect.fromLTRB(25, 22, 37, 59),
+      Rect.fromLTRB(45, 4, 57, 59),
+    ]) {
+      canvas
+        ..drawRect(bar, fill)
+        ..drawRect(bar, outline);
+    }
+    canvas.drawLine(const Offset(0, 60), const Offset(60, 60), outline);
+  }
+
+  @override
+  bool shouldRepaint(_BarsPainter oldDelegate) => false;
 }

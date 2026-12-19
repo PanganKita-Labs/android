@@ -136,11 +136,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(find.text('Memuat informasi makanan…'), findsOneWidget);
+    expect(find.text('Bahan'), findsOneWidget);
+    expect(find.text('Alergen'), findsOneWidget);
+    expect(find.text('Gandum'), findsNothing);
     expect(find.textContaining('0–4'), findsNothing);
     expect(find.textContaining('14 Des'), findsNothing);
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
     expect(find.text('Informasi tersimpan'), findsOneWidget);
+    for (final allergen in ['Gandum', 'Susu', 'Telur']) {
+      expect(find.text(allergen), findsOneWidget);
+    }
     expect(find.text('Kontak silang belum diinformasikan.'), findsOneWidget);
     expect(find.text('Perubahan belum dapat diperiksa.'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -199,6 +205,13 @@ void main() {
       expect(find.text(unknown), findsOneWidget);
       await _show(tester, find.text(chat));
       expect(find.text(chat), findsOneWidget);
+      final labels = lookupAppLocalizations(locale);
+      await tester.tap(find.byTooltip(labels.foodPreviewMenu));
+      await tester.pumpAndSettle();
+      await _tap(tester, labels.foodPreviewOffline);
+      expect(find.text(labels.foodDemoWheat), findsOneWidget);
+      expect(find.text(labels.foodDemoMilk), findsOneWidget);
+      expect(find.text(labels.foodDemoEggs), findsOneWidget);
     });
   }
 }

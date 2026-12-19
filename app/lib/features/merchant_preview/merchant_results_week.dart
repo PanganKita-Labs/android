@@ -22,7 +22,7 @@ class _MerchantResultsWeek extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: PanganKitaSpacing.md,
+      spacing: PanganKitaSpacing.sm,
       children: [
         _WeekDataNotice(copy.merchantResultsWeekDemo),
         const _WeekProgress(),
@@ -65,6 +65,17 @@ class _WeekHeading extends StatelessWidget {
 class _WeekProgress extends StatelessWidget {
   const new();
 
+  static const _countSize = 44.0;
+  static const _countLineHeight = 1.1;
+
+  TextStyle? _countStyle(BuildContext context) =>
+      Theme.of(context).textTheme.displayMedium?.copyWith(
+        color: _green,
+        fontSize: _countSize,
+        height: _countLineHeight,
+        fontWeight: FontWeight.w700,
+      );
+
   @override
   Widget build(BuildContext context) {
     final copy = _strings(context);
@@ -84,11 +95,7 @@ class _WeekProgress extends StatelessWidget {
             spacing: PanganKitaSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                collected,
-                style: Theme.of(context).textTheme.headlineLarge
-                    ?.copyWith(color: _green, fontWeight: FontWeight.w700),
-              ),
+              Text(collected, style: _countStyle(context)),
               Text(copy.merchantResultsWeekPicked),
             ],
           ),
@@ -123,6 +130,7 @@ class _WeekUncollected extends StatelessWidget {
     Navigator.pushReplacementNamed<void, void>(
       context,
       AppRoutes.merchantSurplusPreview,
+      arguments: MerchantPreviewSession.fromRoute(context),
     ).ignore();
   }
 
@@ -132,30 +140,41 @@ class _WeekUncollected extends StatelessWidget {
     final remaining = MaterialLocalizations.of(context)
         .formatDecimal(_sampleOffered - _sampleCollected);
 
+    final label = Text(
+      copy.merchantResultsWeekNotPicked(remaining),
+      style: const TextStyle(color: _ink),
+    );
+    final action = TextButton.icon(
+      onPressed: () => _openSurplus(context),
+      style: TextButton.styleFrom(
+        foregroundColor: _green,
+        minimumSize: const Size(0, 48),
+        alignment: AlignmentDirectional.centerStart,
+      ),
+      icon: const Icon(Icons.arrow_forward),
+      iconAlignment: IconAlignment.end,
+      label: Text(
+        copy.merchantResultsWeekReviewOffers,
+        textAlign: TextAlign.start,
+      ),
+    );
     return _WeekPanel(
       background: PanganKitaColors.urgencySurface,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            copy.merchantResultsWeekNotPicked(remaining),
-            style: const TextStyle(color: _ink),
-          ),
-          TextButton.icon(
-            onPressed: () => _openSurplus(context),
-            style: TextButton.styleFrom(
-              foregroundColor: _green,
-              minimumSize: const Size(0, 48),
-              alignment: AlignmentDirectional.centerStart,
-            ),
-            icon: const Icon(Icons.arrow_forward),
-            iconAlignment: IconAlignment.end,
-            label: Text(
-              copy.merchantResultsWeekReviewOffers,
-              textAlign: TextAlign.start,
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          if (_needsRoomierWeekLayout(context, bounds)) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [label, action],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: label),
+              Flexible(child: action),
+            ],
+          );
+        },
       ),
     );
   }
