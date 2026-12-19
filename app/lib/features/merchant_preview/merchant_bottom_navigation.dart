@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_destination_icon.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -11,15 +12,14 @@ import 'package:pangankita/shared/demo_notice.dart';
 /// Navigation for the available merchant-side preview pages.
 class MerchantBottomNavigation extends StatelessWidget {
   /// Marks [selectedIndex] as selected in the merchant preview.
-  const new({required this.selectedIndex, this.onStore, super.key});
+  const new({required this.selectedIndex, required this.session, super.key});
 
   /// Zero selects Surplus; one selects Pesanan.
   final int selectedIndex;
 
-  /// Opens the local setup when supplied by the Surplus route.
-  final VoidCallback? onStore;
+  /// Keeps local sample changes across merchant tabs.
+  final MerchantPreviewSession session;
 
-  static const _storeDestination = 3;
   static const _labelSize = 14.0;
   static const _ink = Color(0xFF4F5C6C);
   static const _ordersGreen = Color(0xFF0C5933);
@@ -45,11 +45,16 @@ class MerchantBottomNavigation extends StatelessWidget {
   AppLocalizations _labels(BuildContext context) =>
       context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
+  static const _storeDestination = 3;
+
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
-    final openStore = onStore;
-    if (index == _storeDestination && openStore != null) {
-      openStore();
+    if (index == _storeDestination) {
+      Navigator.pushNamed<void>(
+        context,
+        AppRoutes.merchantStoreSetupPreview,
+        arguments: session,
+      ).ignore();
       return;
     }
     if (index == 0 || index == 1) {
@@ -58,6 +63,7 @@ class MerchantBottomNavigation extends StatelessWidget {
         index == 0
             ? AppRoutes.merchantSurplusPreview
             : AppRoutes.merchantOrdersPreview,
+        arguments: session,
       ).ignore();
     } else {
       DemoNotice.show(context, _labels(context).merchantSurplusUnavailableNav);

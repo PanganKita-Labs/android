@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
@@ -17,14 +18,21 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
   late ValueNotifier<MerchantOfferDraft?> draft;
+  late ValueNotifier<MerchantOfferCopyDraft?> copyDraft;
   setUp(() {
     draft = ValueNotifier<MerchantOfferDraft?>(null);
+    copyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
     addTearDown(draft.dispose);
+    addTearDown(copyDraft.dispose);
   });
   testWidgets('merchant surplus preview separates its sample tabs', (
     tester,
   ) async {
-    await tester.pumpWidget(MaterialApp(home: SurplusPage(offerDraft: draft)));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+      ),
+    );
 
     expect(find.text('Croissant isi krim'), findsOneWidget);
     expect(find.text('Pratinjau toko · data dan stok contoh'), findsOneWidget);
@@ -36,10 +44,9 @@ void main() {
 
     await tester.tap(find.text('Ditutup'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Belum ada penawaran ditutup dalam contoh ini'),
-      findsOneWidget,
-    );
+    expect(find.text('Croissant isi krim'), findsOneWidget);
+    expect(find.text('Tawarkan lagi'), findsOneWidget);
+    expect(find.text('Rp15.000'), findsNothing);
   });
 
   testWidgets('Home opens the separate merchant preview', (tester) async {
@@ -48,7 +55,7 @@ void main() {
         home: const HomePage(),
         routes: {
           AppRoutes.merchantSurplusPreview: (context) =>
-              SurplusPage(offerDraft: draft),
+              SurplusPage(offerDraft: draft, copyDraft: copyDraft),
         },
       ),
     );
@@ -77,7 +84,7 @@ void main() {
               locale: language,
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
-              home: SurplusPage(offerDraft: draft),
+              home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
             ),
           ),
         );
@@ -119,7 +126,8 @@ void main() {
         await tester.ensureVisible(closed);
         await tester.tap(closed);
         await tester.pumpAndSettle();
-        expect(find.text(zh.merchantSurplusClosedEmpty), findsOneWidget);
+        expect(find.text(zh.merchantCopyClosedSample), findsOneWidget);
+        expect(find.text(zh.merchantCopyEntry), findsOneWidget);
         expect(tester.takeException(), isNull);
       } finally {
         semantics.dispose();
@@ -137,7 +145,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: PanganKitaTheme.light,
-        home: SurplusPage(offerDraft: draft),
+        home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
       ),
     );
     await tester.pumpAndSettle();
@@ -169,7 +177,7 @@ void main() {
         MaterialApp(
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
-            child: SurplusPage(offerDraft: draft),
+            child: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
           ),
         ),
       );

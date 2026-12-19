@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_store_setup_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
@@ -31,10 +31,10 @@ extension _SetupLocale on BuildContext {
 /// Store setup preview. It does not update an account or a real pickup window.
 class MerchantStoreSetupPage extends StatefulWidget {
   /// Creates the setup preview with an optional caller-owned session draft.
-  const new({this.draft, super.key});
+  const new({this.session, super.key});
 
   /// The saved settings for this merchant preview route, never persisted.
-  final ValueNotifier<MerchantStoreSetupDraft?>? draft;
+  final MerchantPreviewSession? session;
 
   @override
   State<MerchantStoreSetupPage> createState() => _MerchantStoreSetupPageState();
@@ -42,6 +42,7 @@ class MerchantStoreSetupPage extends StatefulWidget {
 
 class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
   final _instructions = TextEditingController();
+  final _scroll = ScrollController();
   TimeOfDay _start = _sampleStart;
   TimeOfDay _end = _sampleEnd;
   var _initialized = false;
@@ -53,7 +54,7 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
-    final draft = widget.draft?.value;
+    final draft = widget.session?.setup;
     _start = draft?.start ?? _sampleStart;
     _end = draft?.end ?? _sampleEnd;
     _instructions.text =
@@ -64,6 +65,7 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
 
   @override
   void dispose() {
+    _scroll.dispose();
     _instructions.dispose();
     super.dispose();
   }
@@ -87,11 +89,11 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
     });
   }
 
-  void _save({bool returnToSurplus = false}) {
+  void _save({bool returnToTab = false}) {
     FocusScope.of(context).unfocus();
     final strings = context.setupStrings;
-    final draft = widget.draft;
-    if (draft == null) {
+    final session = widget.session;
+    if (session == null) {
       DemoNotice.show(context, strings.merchantSetupSaveUnavailable);
       return;
     }
@@ -100,14 +102,17 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
       DemoNotice.show(context, strings.merchantSetupRangeError);
       return;
     }
-    draft.value = (
+    session.setup = (
       start: _start,
       end: _end,
       instructions: _instructions.text.trim(),
     );
     setState(() => _saved = true);
+    if (!returnToTab && _scroll.hasClients) {
+      _scroll.jumpTo(0);
+    }
     DemoNotice.show(context, strings.merchantSetupSaved);
-    if (returnToSurplus) Navigator.maybePop(context).ignore();
+    if (returnToTab) Navigator.maybePop(context).ignore();
   }
 
   void _editInstructions(String _) {
@@ -124,6 +129,7 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
             _SetupHeader(onSave: _save),
             Expanded(
               child: ListView(
+                controller: _scroll,
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.all(_space),
@@ -140,12 +146,12 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
                     hours: (start: _start, end: _end),
                     onPick: (boundary) => _pickTime(boundary).ignore(),
                     invalid: _invalidRange,
+                    instructions: _PickupInstructions(
+                      controller: _instructions,
+                      onChanged: _editInstructions,
+                    ),
                   ),
-                  _PickupInstructions(
-                    controller: _instructions,
-                    onChanged: _editInstructions,
-                  ),
-                  _SetupActions(onContinue: () => _save(returnToSurplus: true)),
+                  _SetupActions(onContinue: () => _save(returnToTab: true)),
                 ],
               ),
             ),
@@ -210,10 +216,9 @@ class _StoreSummary extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: ListTile(
-        leading: const CircleAvatar(
-          backgroundColor: PanganKitaColors.savingsSurface,
-          foregroundColor: _green,
-          child: Icon(Icons.storefront_outlined),
+        leading: const SizedBox.square(
+          dimension: 48,
+          child: CustomPaint(painter: _StorefrontPainter()),
         ),
         title: Text(
           strings.merchantSetupStoreName,
@@ -293,7 +298,8 @@ class _SamplePrerequisites extends StatelessWidget {
             title: Text(name, style: Theme.of(context).textTheme.titleSmall),
             subtitle: Text(detail),
             trailing: TextButton(
-              onPressed: null,
+              onPressed: () =>
+                  DemoNotice.show(context, strings.merchantSetupEditHelp),
               child: Text(strings.uiChange),
             ),
           ),
@@ -305,7 +311,13 @@ class _SamplePrerequisites extends StatelessWidget {
 }
 
 class _PickupHours extends StatelessWidget {
-  const new({required this.hours, required this.onPick, required this.invalid});
+  const new({
+    required this.hours,
+    required this.onPick,
+    required this.invalid,
+    required this.instructions,
+  });
+  final _PickupInstructions instructions;
 
   final ({TimeOfDay start, TimeOfDay end}) hours;
   final ValueChanged<_PickupBoundary> onPick;
@@ -314,38 +326,45 @@ class _PickupHours extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.setupStrings;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _space),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: _small,
-        children: [
-          Row(
-            spacing: _small,
-            children: [
-              const Icon(Icons.schedule_outlined, color: _green),
-              Expanded(
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        border: Border(left: BorderSide(color: _green, width: 3)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(_small),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: _small,
+          children: [
+            Row(
+              spacing: _small,
+              children: [
+                const Icon(Icons.schedule_outlined, color: _green),
+                Expanded(
+                  child: Text(
+                    strings.merchantSetupHours,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            _TimeFields(hours: hours, onPick: onPick),
+            Text(
+              strings.merchantSetupZone,
+              style: const TextStyle(color: _muted),
+            ),
+            if (invalid)
+              Semantics(
+                liveRegion: true,
                 child: Text(
-                  strings.merchantSetupHours,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  strings.merchantSetupRangeError,
+                  style: const TextStyle(color: PanganKitaColors.danger),
                 ),
               ),
-            ],
-          ),
-          _TimeFields(hours: hours, onPick: onPick),
-          Text(
-            strings.merchantSetupZone,
-            style: const TextStyle(color: _muted),
-          ),
-          if (invalid)
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                strings.merchantSetupRangeError,
-                style: const TextStyle(color: PanganKitaColors.danger),
-              ),
-            ),
-        ],
+            const SizedBox(height: _tiny),
+            instructions,
+          ],
+        ),
       ),
     );
   }
@@ -436,18 +455,25 @@ class _PickupInstructions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _small,
       children: [
-        TextField(
-          controller: controller,
-          onChanged: onChanged,
-          minLines: 2,
-          maxLines: _instructionMaxLines,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            labelText: strings.merchantSetupDirections,
-            alignLabelWithHint: true,
-            enabledBorder: const OutlineInputBorder(
-              borderSide: BorderSide(color: _fieldBorder),
-              borderRadius: _radius,
+        ExcludeSemantics(
+          child: Text(
+            strings.merchantSetupDirections,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ),
+        Semantics(
+          label: strings.merchantSetupDirections,
+          child: TextField(
+            controller: controller,
+            onChanged: onChanged,
+            minLines: 2,
+            maxLines: _instructionMaxLines,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: const InputDecoration(
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: _fieldBorder),
+                borderRadius: _radius,
+              ),
             ),
           ),
         ),
@@ -491,4 +517,52 @@ class _SetupActions extends StatelessWidget {
       ),
     );
   }
+}
+
+class _StorefrontPainter extends CustomPainter {
+  const new();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = Paint()
+      ..color = _green
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.7
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = PanganKitaColors.savingsSurface;
+    const shop = Rect.fromLTRB(6, 16, 42, 43);
+    const door = Rect.fromLTRB(11, 25, 22, 43);
+    const window = Rect.fromLTRB(26, 25, 38, 35);
+    final awning = Path()
+      ..addPolygon(const [
+        Offset(3, 17),
+        Offset(9, 5),
+        Offset(39, 5),
+        Offset(45, 17),
+      ], true);
+    final stripes = Path()
+      ..addPolygon(const [
+        Offset(12, 17),
+        Offset(16, 5),
+        Offset(21, 5),
+        Offset(20, 17),
+      ], true)
+      ..addPolygon(const [
+        Offset(28, 17),
+        Offset(27, 5),
+        Offset(32, 5),
+        Offset(36, 17),
+      ], true);
+    canvas
+      ..drawRect(shop, fill)
+      ..drawRect(shop, outline)
+      ..drawRect(door, outline)
+      ..drawRect(window, outline)
+      ..drawPath(awning, Paint()..color = const Color(0xFFF7B853))
+      ..drawPath(stripes, Paint()..color = _green)
+      ..drawPath(awning, outline)
+      ..drawLine(const Offset(3, 43), const Offset(45, 43), outline);
+  }
+
+  @override
+  bool shouldRepaint(_StorefrontPainter oldDelegate) => false;
 }

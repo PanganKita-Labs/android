@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_store_setup_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_store_setup_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
+import 'helpers/font_test_utils.dart';
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadBrandFonts);
+
   testWidgets(
     'merchant Toko opens setup and retains saved values for its session',
     (tester) async {
@@ -36,6 +42,27 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Kelola surplus'), findsOneWidget);
 
+      await tester.tap(find.text('Pesanan').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Toko'));
+      await tester.pumpAndSettle();
+      expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
+      await _show(tester, note);
+      expect(
+        tester.widget<TextField>(note).controller?.text,
+        'Ambil contoh di meja depan.',
+      );
+      await _leaveSetup(tester);
+      await tester.tap(find.text('Surplus').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Toko'));
+      await tester.pumpAndSettle();
+      await _show(tester, note);
+      expect(
+        tester.widget<TextField>(note).controller?.text,
+        'Ambil contoh di meja depan.',
+      );
+      await _leaveSetup(tester);
       await tester.tap(find.byTooltip('Toko contoh'));
       await tester.pumpAndSettle();
       expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
@@ -143,25 +170,24 @@ void main() {
   testWidgets(
     'pickup time is editable and only a valid same-day interval saves',
     (tester) async {
-      final draft = ValueNotifier<MerchantStoreSetupDraft?>(null);
-      addTearDown(draft.dispose);
+      final draft = MerchantPreviewSession();
       await _pumpSetup(tester, draft: draft);
       await _chooseStart(tester, previous: '18.00', hour: '21');
       await tester.tap(find.text('Simpan'));
       await tester.pumpAndSettle();
       expect(find.textContaining('pada hari yang sama'), findsWidgets);
-      expect(draft.value, isNull);
+      expect(draft.setup, isNull);
 
       await _chooseStart(tester, previous: '21.00', hour: '20');
       await tester.tap(find.text('Simpan'));
       await tester.pumpAndSettle();
-      expect(draft.value, isNull);
+      expect(draft.setup, isNull);
 
       await _chooseStart(tester, previous: '20.00', hour: '19');
       await tester.tap(find.text('Simpan'));
       await tester.pumpAndSettle();
-      expect(draft.value?.start, const TimeOfDay(hour: 19, minute: 0));
-      expect(draft.value?.end, const TimeOfDay(hour: 20, minute: 0));
+      expect(draft.setup?.start, const TimeOfDay(hour: 19, minute: 0));
+      expect(draft.setup?.end, const TimeOfDay(hour: 20, minute: 0));
       expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
     },
   );
@@ -169,14 +195,25 @@ void main() {
   testWidgets(
     'sample identity stays non-editable; Later does not save changes',
     (tester) async {
-      final draft = ValueNotifier<MerchantStoreSetupDraft?>(null);
-      addTearDown(draft.dispose);
+      final draft = MerchantPreviewSession();
       await _pumpSetup(tester, draft: draft);
       final edits = tester.widgetList<TextButton>(
         find.widgetWithText(TextButton, 'Ubah'),
       );
       expect(edits, hasLength(2));
-      expect(edits.every((button) => button.onPressed == null), isTrue);
+      expect(edits.every((button) => button.onPressed != null), isTrue);
+      for (var index = 0; index < 2; index++) {
+        final button = find.widgetWithText(TextButton, 'Ubah').at(index);
+        await _show(tester, button);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('Anda dapat mengubah jam pengambilan'),
+          findsOneWidget,
+        );
+        await tester.pump(const Duration(seconds: 6));
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('Jl.'), findsNothing);
       final note = find.byType(TextField);
       await _show(tester, note);
@@ -187,7 +224,7 @@ void main() {
       await _show(tester, later);
       await tester.tap(later);
       await tester.pumpAndSettle();
-      expect(draft.value, isNull);
+      expect(draft.setup, isNull);
     },
   );
 
@@ -203,6 +240,15 @@ void main() {
       await _pumpSetup(tester, scale: 1.6);
       final note = find.byType(TextField);
       await _show(tester, note);
+      final label = find.text('Petunjuk untuk pelanggan');
+      expect(
+        tester.renderObject<RenderParagraph>(label).didExceedMaxLines,
+        isFalse,
+      );
+      expect(
+        tester.getBottomLeft(label).dy,
+        lessThan(tester.getTopLeft(note).dy),
+      );
       await tester.tap(note);
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
@@ -290,7 +336,7 @@ Future<void> _pumpSetup(
   WidgetTester tester, {
   Locale locale = const Locale('id'),
   double scale = 1,
-  ValueNotifier<MerchantStoreSetupDraft?>? draft,
+  MerchantPreviewSession? draft,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -303,7 +349,7 @@ Future<void> _pumpSetup(
             .copyWith(textScaler: TextScaler.linear(scale)),
         child: child!,
       ),
-      home: MerchantStoreSetupPage(draft: draft),
+      home: MerchantStoreSetupPage(session: draft),
     ),
   );
   await tester.pumpAndSettle();

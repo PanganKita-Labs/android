@@ -6,10 +6,17 @@ import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_management_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_store_setup_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_store_setup_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
@@ -82,6 +89,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   /// This value is not persisted across application restarts.
   final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
   final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
+  final _merchantCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
   Locale _locale = const Locale('id');
 
   @override
@@ -111,6 +119,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     _cart.dispose();
     _selectedArea.dispose();
     _merchantOfferDraft.dispose();
+    _merchantCopyDraft.dispose();
     super.dispose();
   }
 
@@ -161,20 +170,66 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   Map<String, WidgetBuilder> get _merchantRoutes => {
     AppRoutes.nearbyStores: (context) => const NearbyStoresPage(),
     AppRoutes.nearbyMap: (context) => const NearbyMapPage(),
-    AppRoutes.merchantSurplusPreview: (context) =>
-        SurplusPage(offerDraft: _merchantOfferDraft),
-    AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
-    AppRoutes.merchantStoreSetupPreview: (context) {
-      final draft = ModalRoute.of(context)?.settings.arguments;
-      return MerchantStoreSetupPage(
-        draft: draft is ValueNotifier<MerchantStoreSetupDraft?> ? draft : null,
+    AppRoutes.merchantSurplusPreview: (context) => SurplusPage(
+      offerDraft: _merchantOfferDraft,
+      copyDraft: _merchantCopyDraft,
+    ),
+    AppRoutes.merchantOfferCopyDraftPreview: (context) {
+      final owner = ModalRoute.of(context)?.settings.arguments;
+      return MerchantOfferCopyDraftPage(
+        session: identical(owner, _merchantCopyDraft)
+            ? _merchantCopyDraft
+            : null,
       );
     },
+    AppRoutes.merchantPickupVerificationPreview: (context) =>
+        const MerchantPickupVerificationPage(),
+    AppRoutes.merchantOfferManagementPreview: (context) {
+      final args = ModalRoute.settingsOf(context)?.arguments;
+      final entry = args is MerchantManagementEntry ? args : null;
+      return MerchantOfferManagementPage(
+        example: entry?.example,
+        session: entry?.session,
+      );
+    },
+    AppRoutes.merchantStoreSetupPreview: (context) {
+      final session = ModalRoute.settingsOf(context)?.arguments;
+      return MerchantStoreSetupPage(
+        session: session is MerchantPreviewSession ? session : null,
+      );
+    },
+    AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
+    ..._merchantEditorRoutes,
+  };
+
+  Map<String, WidgetBuilder> get _merchantEditorRoutes => {
+    AppRoutes.merchantOfferReviewPreview: (context) => MerchantOfferReviewPage(
+      offer: merchantOfferReviewData(
+        ModalRoute.of(context)?.settings.arguments,
+      ),
+    ),
     AppRoutes.merchantOfferEditorPreview: (context) {
-      final draft = ModalRoute.of(context)?.settings.arguments;
+      final entry = ModalRoute.of(context)?.settings.arguments;
+      if (entry is MerchantOfferEditorEntry &&
+          identical(entry.owner, _merchantOfferDraft)) {
+        return MerchantOfferEditorPage(
+          draft: _merchantOfferDraft,
+          startFresh: entry.startFresh,
+        );
+      }
       return MerchantOfferEditorPage(
-        draft: identical(draft, _merchantOfferDraft)
+        draft: identical(entry, _merchantOfferDraft)
             ? _merchantOfferDraft
+            : null,
+      );
+    },
+    AppRoutes.merchantOfferTimingPreview: (context) {
+      final entry = ModalRoute.of(context)?.settings.arguments;
+      return MerchantOfferTimingPage(
+        entry:
+            entry is MerchantOfferTimingEntry &&
+                identical(entry.owner, _merchantOfferDraft)
+            ? entry
             : null,
       );
     },

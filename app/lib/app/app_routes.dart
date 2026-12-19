@@ -92,14 +92,32 @@ abstract final class AppRoutes {
   /// Illustrative merchant surplus dashboard; no inventory is connected.
   static const merchantSurplusPreview = '/merchant/surplus-preview';
 
-  /// Session-only merchant setup preview. No store account is updated.
-  static const merchantStoreSetupPreview = '/merchant/store-setup-preview';
+  /// Read-only in-session review of the current merchant Editor form.
+  static const merchantOfferReviewPreview = '/merchant/offer-review-preview';
 
   /// Merchant offer details preview. No listing is published or persisted.
   static const merchantOfferEditorPreview = '/merchant/offer-editor-preview';
 
+  /// The schedule and storage step of the local merchant offer preview.
+  static const merchantOfferTimingPreview = '/merchant/offer-timing-preview';
+
+  /// A separate mock draft based on one finished offer example.
+  static const merchantOfferCopyDraftPreview =
+      '/merchant/offer-copy-draft-preview';
+
+  /// Illustrative management detail for the Surplus croissant example.
+  static const merchantOfferManagementPreview =
+      '/merchant/offer-management-preview';
+
+  /// Session-only merchant setup preview. No store account is updated.
+  static const merchantStoreSetupPreview = '/merchant/store-setup-preview';
+
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
+
+  /// Synthetic pickup verification without access to device or server state.
+  static const merchantPickupVerificationPreview =
+      '/merchant/pickup-verification-preview';
 
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';
