@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -41,13 +43,16 @@ extension _EditorLocale on BuildContext {
 
 /// The details step of the local merchant offer preview.
 class MerchantOfferEditorPage extends StatefulWidget {
-  /// Creates the editor with an optional app-session draft.
-  const new({this.draft, super.key});
+  /// Creates the editor with optional app-session details and timing drafts.
+  const new({this.draft, this.timingDraft, super.key});
 
   /// The saved snapshot for the lifetime of its application session.
   ///
   /// The caller owns this notifier. No changes reach inventory or storage.
   final ValueNotifier<MerchantOfferDraft?>? draft;
+
+  /// The caller-owned timing snapshot for the same preview session.
+  final ValueNotifier<MerchantOfferTimingDraft?>? timingDraft;
 
   @override
   State<MerchantOfferEditorPage> createState() =>
@@ -139,10 +144,19 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     FocusScope.of(context).unfocus();
     final invalid = _form.currentState?.validateGranularly() ?? {};
     if (invalid.isEmpty) {
-      DemoNotice.show(
-        context,
-        context.editorStrings.merchantOfferNextUnavailable,
-      );
+      final timingDraft = widget.timingDraft;
+      if (widget.draft == null || timingDraft == null) {
+        DemoNotice.show(
+          context,
+          context.editorStrings.merchantOfferNextUnavailable,
+        );
+      } else {
+        await Navigator.pushNamed<void>(
+          context,
+          AppRoutes.merchantOfferTimingPreview,
+          arguments: timingDraft,
+        );
+      }
       return;
     }
     await WidgetsBinding.instance.endOfFrame;

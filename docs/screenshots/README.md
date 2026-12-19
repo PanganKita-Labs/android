@@ -69,6 +69,9 @@ Keep those design references outside the repository unless explicitly approved.
 - [surplus-id.png](merchants/surplus-id.png)
 - [surplus-id-large-text.png](merchants/surplus-id-large-text.png)
 - [offer-editor.png](merchants/offer-editor.png)
+- [merchant-offer-timing.png](merchants/merchant-offer-timing.png)
+- [merchant-offer-timing-validation.png](merchants/merchant-offer-timing-validation.png)
+- [merchant-offer-timing-large-text.png](merchants/merchant-offer-timing-large-text.png)
 - [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 
 ### Cart, checkout and payment previews
