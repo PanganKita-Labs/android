@@ -42,6 +42,11 @@ void main() {
         _filled(end: const TimeOfDay(hour: 22, minute: 0)).issue,
         MerchantCopyIssue.pickupBounds,
       );
+      expect(
+        _filled(end: const TimeOfDay(hour: 21, minute: 0)).issue,
+        MerchantCopyIssue.pickupBounds,
+      );
+      expect(_filled(end: const TimeOfDay(hour: 20, minute: 59)).issue, isNull);
       expect(_filled().issue, isNull);
     },
   );
@@ -74,9 +79,10 @@ void main() {
       expect(find.text('Rp15.000'), findsOneWidget);
       expect(
         find.descendant(of: page, matching: find.byType(Image)),
-        findsNothing,
+        findsOneWidget,
       );
-      expect(find.byIcon(Icons.bakery_dining_outlined), findsOneWidget);
+      expect(find.text(_save).hitTestable(), findsOneWidget);
+      expect(find.text(_check).hitTestable(), findsOneWidget);
       expect(find.textContaining('3 tersedia'), findsNothing);
 
       final quantity = find.widgetWithText(TextFormField, _quantity);
@@ -104,6 +110,7 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(_copyEntry));
       await _show(tester, quantity);
+      expect(find.text(_banner), findsNothing);
       expect(tester.widget<TextFormField>(quantity).controller?.text, '9');
 
       await tester.tap(find.byType(BackButton));
@@ -113,6 +120,7 @@ void main() {
       await _tap(tester, find.text('Ditutup'));
       await _tap(tester, find.text(_copyEntry));
       await _show(tester, quantity);
+      expect(find.text(_banner), findsNothing);
       expect(tester.widget<TextFormField>(quantity).controller?.text, '9');
     },
   );
@@ -173,7 +181,21 @@ void main() {
     },
   );
 
-  testWidgets('dismissible sample banner and draft check never publish', (
+  testWidgets('a new copy has a dismissible success banner', (tester) async {
+    final session = ValueNotifier<MerchantOfferCopyDraft?>(null);
+    addTearDown(session.dispose);
+    _viewport(tester, 390);
+    await _pump(tester, session: session);
+    expect(find.text(_banner), findsOneWidget);
+    final closeLabel = MaterialLocalizations.of(
+      tester.element(find.byType(MerchantOfferCopyDraftPage)),
+    ).closeButtonTooltip;
+    await _tap(tester, find.byTooltip(closeLabel));
+    expect(find.text(_banner), findsNothing);
+
+    expect(session.value, isNull);
+  });
+  testWidgets('a reopened copy omits the banner and cannot publish', (
     tester,
   ) async {
     final session = ValueNotifier<MerchantOfferCopyDraft?>(_filled());
@@ -181,12 +203,7 @@ void main() {
     _viewport(tester, 390);
     await _pump(tester, session: session);
 
-    final closeLabel = MaterialLocalizations.of(
-      tester.element(find.byType(MerchantOfferCopyDraftPage)),
-    ).closeButtonTooltip;
-    await _tap(tester, find.byTooltip(closeLabel));
     expect(find.text(_banner), findsNothing);
-
     final check = find.widgetWithText(FilledButton, _check);
     await _tap(tester, check);
     final message = find.text(
@@ -283,7 +300,7 @@ MerchantOfferCopyDraft _filled({
 
 void _viewport(WidgetTester tester, double width) {
   tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = Size(width, 840);
+  tester.view.physicalSize = Size(width, 844);
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.view.resetPhysicalSize);
 }

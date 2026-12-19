@@ -38,7 +38,7 @@ class MerchantOfferCopyDraft {
         when count != null && count > 0) {
       if (!limit.isAfter(prepared)) return MerchantCopyIssue.limit;
       if (!end.isAfter(start)) return MerchantCopyIssue.pickupOrder;
-      if (start.isBefore(prepared) || end.isAfter(limit)) {
+      if (start.isBefore(prepared) || !end.isBefore(limit)) {
         return MerchantCopyIssue.pickupBounds;
       }
       return null;

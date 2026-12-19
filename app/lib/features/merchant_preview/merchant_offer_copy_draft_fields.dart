@@ -1,5 +1,7 @@
 part of 'merchant_offer_copy_draft_page.dart';
 
+const _copyHelpStyle = TextStyle(fontSize: 12, color: _muted);
+
 class _MerchantOfferCopyDraftFields extends StatelessWidget {
   const new({
     required this.introduction,
@@ -16,11 +18,11 @@ class _MerchantOfferCopyDraftFields extends StatelessWidget {
     padding: const EdgeInsets.all(_gutter),
     children: [
       introduction,
-      const SizedBox(height: _gutter),
+      const SizedBox(height: PanganKitaSpacing.xs),
       const _CopyDisplayAttributes(),
-      const Divider(height: PanganKitaSpacing.lg),
+      const SizedBox(height: _gap),
       batch,
-      const SizedBox(height: _gutter),
+      const SizedBox(height: PanganKitaSpacing.xs),
       actions,
     ],
   );
@@ -41,10 +43,10 @@ class _CopyIntroduction extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(copy.uiDemoStoreMedan, style: const TextStyle(color: _muted)),
-        const SizedBox(height: _gap),
-        Text(copy.merchantCopyNotice, style: const TextStyle(color: _muted)),
+        const SizedBox(height: PanganKitaSpacing.xs),
+        Text(copy.merchantCopyNotice, style: _copyHelpStyle),
         if (dismiss != null && copiedFromExample) ...[
-          const SizedBox(height: _gutter),
+          const SizedBox(height: PanganKitaSpacing.xs),
           DecoratedBox(
             decoration: const BoxDecoration(
               color: PanganKitaColors.positiveSurface,
@@ -97,20 +99,7 @@ class _CopyDisplayAttributes extends StatelessWidget {
       children: [
         Row(
           children: [
-            const ClipRRect(
-              borderRadius: BorderRadius.all(
-                Radius.circular(PanganKitaSpacing.sm),
-              ),
-              child: SizedBox.square(
-                dimension: _photoSize,
-                child: ColoredBox(
-                  color: PanganKitaColors.positiveSurfaceMuted,
-                  child: Center(
-                    child: Icon(Icons.bakery_dining_outlined, color: _green),
-                  ),
-                ),
-              ),
-            ),
+            const PreviewThumbnail(PreviewPhoto.croissant, size: _photoSize),
             const SizedBox(width: _gap),
             Expanded(
               child: _CopyReadOnly(
@@ -120,16 +109,17 @@ class _CopyDisplayAttributes extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: _gap),
-        _CopyReadOnly(
-          heading: copy.merchantCopyNormalPrice,
-          value: formatRupiah(MerchantCopyExample.normalRupiah),
-        ),
-        const SizedBox(height: _gap),
-        _CopyReadOnly(
-          heading: copy.merchantCopyDiscountPrice,
-          value: formatRupiah(MerchantCopyExample.surplusRupiah),
-          detail: copy.merchantCopyDiscount,
+        const SizedBox(height: PanganKitaSpacing.xs),
+        _CopyPair(
+          first: _CopyReadOnly(
+            heading: copy.merchantCopyNormalPrice,
+            value: formatRupiah(MerchantCopyExample.normalRupiah),
+          ),
+          second: _CopyReadOnly(
+            heading: copy.merchantCopyDiscountPrice,
+            value: formatRupiah(MerchantCopyExample.surplusRupiah),
+            detail: copy.merchantCopyDiscount,
+          ),
         ),
       ],
     );
@@ -152,10 +142,15 @@ class _CopyReadOnly extends StatelessWidget {
         Text(heading),
         const SizedBox(height: PanganKitaSpacing.xs),
         InputDecorator(
-          decoration: const InputDecoration(),
+          decoration: const InputDecoration(
+            isDense: true,
+            contentPadding: EdgeInsets.all(_gap),
+            filled: true,
+            fillColor: PanganKitaColors.surfaceWarm,
+          ),
           child: Wrap(
-            spacing: _gap,
-            runSpacing: PanganKitaSpacing.xs,
+            spacing: PanganKitaSpacing.xs,
+            runSpacing: _gap,
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
@@ -167,8 +162,13 @@ class _CopyReadOnly extends StatelessWidget {
                     shape: StadiumBorder(),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: _gap),
-                    child: Text(badge, style: const TextStyle(color: _green)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: PanganKitaSpacing.xs,
+                    ),
+                    child: Text(
+                      badge,
+                      style: const TextStyle(fontSize: 12, color: _green),
+                    ),
                   ),
                 ),
             ],
@@ -202,7 +202,7 @@ class _CopyBatchFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _CopyHeading(copy.merchantCopyBatch),
-        const SizedBox(height: _gap),
+        const SizedBox(height: PanganKitaSpacing.xs),
         TextFormField(
           controller: quantity,
           keyboardType: TextInputType.number,
@@ -212,7 +212,7 @@ class _CopyBatchFields extends StatelessWidget {
             prefixIcon: const Icon(Icons.inventory_2_outlined),
           ),
         ),
-        const SizedBox(height: _gutter),
+        const SizedBox(height: PanganKitaSpacing.xs),
         _CopyDatedField(
           day: MerchantCopyDay.prepared,
           clock: MerchantCopyClock.prepared,
@@ -220,7 +220,7 @@ class _CopyBatchFields extends StatelessWidget {
           onDay: onDay,
           onClock: onClock,
         ),
-        const SizedBox(height: _gutter),
+        const SizedBox(height: PanganKitaSpacing.xs),
         _CopyDatedField(
           day: MerchantCopyDay.limit,
           clock: MerchantCopyClock.limit,
@@ -228,10 +228,10 @@ class _CopyBatchFields extends StatelessWidget {
           onDay: onDay,
           onClock: onClock,
         ),
-        const SizedBox(height: _gutter),
+        const SizedBox(height: PanganKitaSpacing.xs),
         _CopyPickupFields(draft: draft, onClock: onClock),
-        const SizedBox(height: _gap),
-        Text(copy.merchantCopyFresh, style: const TextStyle(color: _muted)),
+        const SizedBox(height: PanganKitaSpacing.xs),
+        Text(copy.merchantCopyFresh, style: _copyHelpStyle),
       ],
     );
   }
@@ -375,6 +375,7 @@ class _CopyPair extends StatelessWidget {
         );
       }
       return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         spacing: _gap,
         children: [
           Expanded(child: first),

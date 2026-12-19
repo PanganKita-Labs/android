@@ -3,6 +3,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'merchant_offer_copy_draft_fields.dart';
 
@@ -37,7 +38,7 @@ class _MerchantOfferCopyDraftPageState
   late final Map<MerchantCopyClock, TimeOfDay> _clocks = {
     ...?widget.session?.value?.clocks,
   };
-  bool _showBanner = true;
+  late bool _showBanner = widget.session?.value == null;
   String? _feedback;
 
   MerchantOfferCopyDraft get _current => MerchantOfferCopyDraft(
@@ -99,7 +100,10 @@ class _MerchantOfferCopyDraftPageState
       days: Map.unmodifiable(_days),
       clocks: Map.unmodifiable(_clocks),
     );
-    setState(() => _feedback = _copy(context).merchantCopySaved);
+    setState(() {
+      _showBanner = false;
+      _feedback = _copy(context).merchantCopySaved;
+    });
   }
 
   void _checkDraft() {
