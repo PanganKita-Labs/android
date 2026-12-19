@@ -2739,5 +2739,45 @@
   "foodPreviewAsk": "Separate example. This store is offline.",
   "@foodPreviewAsk": {
     "description": "Food information demo only. Fictional bakery example from the supplied UI reference."
+  },
+  "foodDemoBakery": "Toko Roti Sore bakery",
+  "@foodDemoBakery": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoCity": "In Medan",
+  "@foodDemoCity": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergyHeading": "Contains allergens",
+  "@foodDemoAllergyHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoWheat": "Wheat",
+  "@foodDemoWheat": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoMilk": "Milk",
+  "@foodDemoMilk": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoEggs": "Eggs",
+  "@foodDemoEggs": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoIngredientsHeading": "Ingredients",
+  "@foodDemoIngredientsHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoAllergensHeading": "Allergens",
+  "@foodDemoAllergensHeading": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoLoadingHint": "Details will appear when loading finishes.",
+  "@foodDemoLoadingHint": {
+    "description": "Label in the separate fictional bakery information example."
+  },
+  "foodDemoHandling": "Special handling",
+  "@foodDemoHandling": {
+    "description": "Label in the separate fictional bakery information example."
   }
 }

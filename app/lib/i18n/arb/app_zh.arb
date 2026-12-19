@@ -2580,5 +2580,15 @@
   "foodPreviewIngredients": "小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。",
   "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
   "foodPreviewContact": "暂无交叉接触信息。",
-  "foodPreviewAsk": "此为独立示例，商家未连接。"
+  "foodPreviewAsk": "此为独立示例，商家未连接。",
+  "foodDemoBakery": "晚间面包店",
+  "foodDemoCity": "棉兰",
+  "foodDemoAllergyHeading": "含有过敏原",
+  "foodDemoWheat": "小麦",
+  "foodDemoMilk": "牛奶",
+  "foodDemoEggs": "鸡蛋",
+  "foodDemoIngredientsHeading": "配料",
+  "foodDemoAllergensHeading": "过敏原",
+  "foodDemoLoadingHint": "加载完成后将显示详细信息。",
+  "foodDemoHandling": "特殊处理"
 }

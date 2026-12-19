@@ -2153,6 +2153,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get foodDemoBakery => '晚间面包店';
+
+  @override
+  String get foodDemoCity => '棉兰';
+
+  @override
+  String get foodDemoAllergyHeading => '含有过敏原';
+
+  @override
+  String get foodDemoWheat => '小麦';
+
+  @override
+  String get foodDemoMilk => '牛奶';
+
+  @override
+  String get foodDemoEggs => '鸡蛋';
+
+  @override
+  String get foodDemoIngredientsHeading => '配料';
+
+  @override
+  String get foodDemoAllergensHeading => '过敏原';
+
+  @override
+  String get foodDemoLoadingHint => '加载完成后将显示详细信息。';
+
+  @override
+  String get foodDemoHandling => '特殊处理';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4303,4 +4333,34 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get foodDemoBakery => '晚间面包店';
+
+  @override
+  String get foodDemoCity => '棉兰';
+
+  @override
+  String get foodDemoAllergyHeading => '含有过敏原';
+
+  @override
+  String get foodDemoWheat => '小麦';
+
+  @override
+  String get foodDemoMilk => '牛奶';
+
+  @override
+  String get foodDemoEggs => '鸡蛋';
+
+  @override
+  String get foodDemoIngredientsHeading => '配料';
+
+  @override
+  String get foodDemoAllergensHeading => '过敏原';
+
+  @override
+  String get foodDemoLoadingHint => '加载完成后将显示详细信息。';
+
+  @override
+  String get foodDemoHandling => '特殊处理';
 }

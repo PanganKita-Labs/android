@@ -2256,4 +2256,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Separate example. This store is offline.';
+
+  @override
+  String get foodDemoBakery => 'Toko Roti Sore bakery';
+
+  @override
+  String get foodDemoCity => 'In Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Contains allergens';
+
+  @override
+  String get foodDemoWheat => 'Wheat';
+
+  @override
+  String get foodDemoMilk => 'Milk';
+
+  @override
+  String get foodDemoEggs => 'Eggs';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Ingredients';
+
+  @override
+  String get foodDemoAllergensHeading => 'Allergens';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Details will appear when loading finishes.';
+
+  @override
+  String get foodDemoHandling => 'Special handling';
 }

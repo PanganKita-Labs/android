@@ -4151,6 +4151,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Separate example. This store is offline.'**
   String get foodPreviewAsk;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore bakery'**
+  String get foodDemoBakery;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'In Medan'**
+  String get foodDemoCity;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains allergens'**
+  String get foodDemoAllergyHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get foodDemoWheat;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get foodDemoMilk;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get foodDemoEggs;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get foodDemoIngredientsHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get foodDemoAllergensHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Details will appear when loading finishes.'**
+  String get foodDemoLoadingHint;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Special handling'**
+  String get foodDemoHandling;
 }
 
 class _AppLocalizationsDelegate

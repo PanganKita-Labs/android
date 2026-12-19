@@ -2580,5 +2580,15 @@
   "foodPreviewIngredients": "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.",
   "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
   "foodPreviewContact": "Kontak silang belum diinformasikan.",
-  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung."
+  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "foodDemoBakery": "Toko Roti Sore",
+  "foodDemoCity": "Medan",
+  "foodDemoAllergyHeading": "Mengandung alergen",
+  "foodDemoWheat": "Gandum",
+  "foodDemoMilk": "Susu",
+  "foodDemoEggs": "Telur",
+  "foodDemoIngredientsHeading": "Bahan",
+  "foodDemoAllergensHeading": "Alergen",
+  "foodDemoLoadingHint": "Informasi akan tampil setelah data diterima.",
+  "foodDemoHandling": "Penanganan khusus"
 }

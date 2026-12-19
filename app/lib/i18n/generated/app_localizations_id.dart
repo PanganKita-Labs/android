@@ -2267,4 +2267,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get foodDemoBakery => 'Toko Roti Sore';
+
+  @override
+  String get foodDemoCity => 'Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Mengandung alergen';
+
+  @override
+  String get foodDemoWheat => 'Gandum';
+
+  @override
+  String get foodDemoMilk => 'Susu';
+
+  @override
+  String get foodDemoEggs => 'Telur';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Bahan';
+
+  @override
+  String get foodDemoAllergensHeading => 'Alergen';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Informasi akan tampil setelah data diterima.';
+
+  @override
+  String get foodDemoHandling => 'Penanganan khusus';
 }

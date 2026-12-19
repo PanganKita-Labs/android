@@ -17,14 +17,14 @@ const _samplePackages = 3;
 const _stepCount = 3;
 const _invalidFieldAlignment = .25;
 const _largeTextScale = 1.25;
-const _photoWidth = 84.0;
+const _photoWidth = 96.0;
 const _controlSize = 48.0;
 const _quantityWidth = 88.0;
 const _inlinePricesWidth = 340.0;
 const _rupiahDigits = 12;
 const _percentScale = 100;
 const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
-const _fieldOutline = Color(0xFF82888B);
+const _fieldOutline = Color(0xFF89938D);
 const _editorInput = InputDecoration(
   contentPadding: EdgeInsets.symmetric(horizontal: _space, vertical: 10),
   enabledBorder: OutlineInputBorder(
@@ -333,11 +333,14 @@ class _EditorHeader extends StatelessWidget {
             ),
           ),
           Flexible(
-            child: TextButton(
-              onPressed: onSave,
-              child: Text(
-                strings.merchantOfferSaveDraft,
-                textAlign: TextAlign.center,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: onSave,
+                child: Text(
+                  strings.merchantOfferSaveDraft,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
@@ -425,13 +428,14 @@ class _EditorPhoto extends StatelessWidget {
                   minimumSize: const Size(0, _controlSize),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                icon: const Icon(Icons.image_outlined),
+                icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(strings.merchantOfferChangePhoto),
               ),
               const SizedBox(height: 4),
               Text(
                 strings.merchantOfferPhotoHelp,
-                style: const TextStyle(color: _muted),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: _muted),
               ),
             ],
           ),
@@ -715,7 +719,7 @@ class _EditorFooter extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: _footerGap,
         children: [
-          const Divider(height: 1),
+          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           if (saved == null)
             Text(
               canSave
@@ -725,24 +729,11 @@ class _EditorFooter extends StatelessWidget {
               textAlign: TextAlign.center,
             )
           else
-            Semantics(
-              liveRegion: true,
-              child: Row(
-                spacing: _smallGap,
-                children: [
-                  const Icon(Icons.check, color: _green),
-                  Expanded(
-                    child: Text(
-                      strings.merchantOfferSaved(
-                        TimeOfDay.fromDateTime(saved).format(context),
-                      ),
-                      style: const TextStyle(color: _green),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _SavedNotice(saved),
           FilledButton(
+            style: FilledButton.styleFrom(
+              textStyle: Theme.of(context).textTheme.titleMedium,
+            ),
             onPressed: onNext,
             child: Text(strings.merchantOfferNext, textAlign: TextAlign.center),
           ),
@@ -750,4 +741,29 @@ class _EditorFooter extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SavedNotice extends StatelessWidget {
+  const new(this.saved);
+
+  final DateTime saved;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Row(
+      spacing: _smallGap,
+      children: [
+        const Icon(Icons.check, color: _green),
+        Expanded(
+          child: Text(
+            context.editorStrings.merchantOfferSaved(
+              TimeOfDay.fromDateTime(saved).format(context),
+            ),
+            style: const TextStyle(color: _green),
+          ),
+        ),
+      ],
+    ),
+  );
 }
