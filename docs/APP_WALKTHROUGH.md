@@ -1,548 +1,557 @@
 # PanganKita | Full App Walkthrough
 
-A screen-by-screen tour of the **Flutter demonstration**. The original tour uses **1080 × 2338** Android emulator images. The [screenshot catalog](screenshots/README.md) also includes standard and large-text Flutter widget captures. This is a guided navigation/reference document, not proof of a running backend or mobile responsiveness across other devices.
+<a name="screen-index"></a>
+<a name="merchant-and-customer-previews"></a>
 
-> **Demo-only:** Example stores, food, users, prices, orders, pickup windows, payment screens and conversations are illustrative. This repository does not operate real authentication, reservations, payments, messaging or GPS navigation.
+**[Consumer journey](#consumer-journey)** · **[Seller journey](#seller-journey)** · [Screenshot catalog](screenshots/README.md)
 
-## At a glance
+Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-preview) as a customer. To try the seller tools, scroll down on **Beranda** and tap **Lihat pratinjau untuk toko**. From there you can [create an offer](#create-an-offer) or [check a pickup code](#pickup-verification).
 
-```text
-Welcome / demo account screens
-              |
-              v
-Home --> Search --> Product --> Cart --> Checkout --> Payment previews
-  |                      |
-  +--> Nearby merchants -+--> Store --> Map / Directions
-  |
-  +--> Orders --> Details / Pickup preview --> Review preview
-  |
-  +--> Chat --> Merchant chat
-  +--> Peta --> Nearby merchant list
-  +--> Header bell --> Notifications
-  +--> Profile --> Edit / Favorites / Settings / Support / Location
-```
+> **Flutter demo** · Stores, listings, orders and pickup codes are examples. The app does not create accounts, reserve stock, charge payments, deliver messages or confirm real pickups. Opening the seller preview leaves account permissions unchanged.
 
-Routes and buttons shown below are the **implemented prototype interactions**. Some screenshots were taken through direct test-route navigation, so a capture is not proof that every screen is accessible through a complete real-world journey.
+## Consumer journey
 
-## Screen index
+| Task | Jump to a screen |
+| --- | --- |
+| Get started | [Welcome](#welcome) · [Password recovery](#password-recovery) |
+| Find food | [Home](#home-feed) · [Results](#search-results) · [Filters](#search-filters) · [No results](#no-search-results) · [Product](#product-details) · [Food information](#food-information) |
+| Find a store | [Nearby stores](#nearby-merchant-list) · [Map](#illustrative-merchant-map) · [Directions](#directions-preview) · [Products](#store-detail-products) · [Reviews](#store-reviews-tab) · [About](#store-about-tab) · [Location](#location-selection) |
+| Check out | [Cart](#cart) · [Checkout](#checkout) · [Payment method](#payment-method-sheet) · [Status](#payment-status) · [Success](#success-layout-preview) · [Unsuccessful payment](#unsuccessful-payment-layout-preview) |
+| Find an order | [Active](#active-order-examples) · [Completed](#completed-order-examples) · [Canceled](#canceled-order-examples) · [Search](#search-order-examples) · [Details](#order-detail) |
+| Pick up or get help | [Help](#order-help-sheet) · [Report a problem](#report-a-problem) · [Report status](#report-status) · [Pickup](#pickup-preview) · [Leave a review](#review-form-preview) |
+| Stay in touch | [Chat list](#chat-list) · [Chat with a store](#merchant-chat-example) · [Notifications](#notifications) |
+| Manage your profile | [Profile](#example-profile) · [Edit](#edit-profile-form) · [Favorites](#favorites-preview) · [Settings](#settings) · [Terms](#terms-status) · [Support](#support-conversation-preview) |
 
-- [Merchant and customer previews](#merchant-and-customer-previews)
-- [Onboarding & recovery](#onboarding--recovery) (2 screenshots)
-- [Home & food discovery](#home--food-discovery) (5 screenshots)
-- [Merchants & locations](#merchants--locations) (7 screenshots)
-- [Cart, checkout & payment previews](#cart-checkout--payment-previews) (6 screenshots)
-- [Orders, pickup & reviews](#orders-pickup--reviews) (8 screenshots)
-- [Chat & notifications](#chat--notifications) (3 screenshots)
-- [Profile, settings & support](#profile-settings--support) (6 screenshots)
+### Onboarding & recovery
+
+#### Welcome
+
+<img src="screenshots/onboarding/welcome-preview.png" alt="Welcome" width="270" />
+
+Launch PanganKita and continue past the splash screen. Choose **Daftar** for the local registration preview or **Login** for the sign-in form.
+
+Forms and verification are local demonstrations. No real account is created.
+
+#### Password recovery
+
+<img src="screenshots/onboarding/recovery-preview.png" alt="Password recovery" width="270" />
+
+From Login, choose the password-recovery action. Enter an example email and choose **Kirim Kode OTP** to proceed to the demonstration verification flow.
+
+No email, SMS, or password-reset request is sent.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
 ---
 
-## Merchant and customer previews
+### Home & food discovery
 
-### Seller pickup queue and camera access
+#### Home feed
 
-In **Pesanan**, choose **Siap Diambil** to see the [empty pickup queue](screenshots/merchants/merchant-pickup-queue-empty.png). Use the shortcuts to open completed examples or manage offers.
+<img src="screenshots/home-page/homepage-widget-render.png" alt="Home feed" width="270" />
 
-Choose **Cek kode** → **Pratinjau pindai QR** → **Simulasikan izin ditolak** to see [manual entry after a denied permission](screenshots/merchants/merchant-pickup-permission-denied.png). **Buka pengaturan** explains the simulation. No camera access or system setting changes occur.
+Continue through the local introductory flow to **Beranda**. Use the search field for local listings, select a category, open product cards, use the cart and notification icons, or use the bottom navigation. The merchant discovery section opens nearby-store previews. Scroll to **Lihat pratinjau untuk toko** for the [seller dashboard](#seller-dashboard).
 
-### Merchant and customer walkthrough
+Inventory, pickup deadlines, ratings, and locations are illustrative.
 
-| Preview | How to open it | What to try |
-| --- | --- | --- |
-| [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
-| [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. The next button opens [Waktu & penyimpanan](screenshots/merchants/merchant-offer-timing.png) after valid details. No offer is published. |
-| [Copy draft](screenshots/merchants/merchant-copy-draft-widget-render.png) | From **Kelola surplus**, select **Ditutup** then **Tawarkan lagi**. | Check the blank new example quantity and schedule, return to the same tab, and reopen any separately saved session copy. **Periksa draf contoh** never publishes an offer. |
-| [Pickup verification](screenshots/merchants/merchant-pickup-verification.png) | Open **Pesanan** in the store preview and tap **Cek kode**. | Use six digits. Try `000001` for an uncertain status or `000000` for a match. After a match, tick both checks and tap **Simulasikan penyerahan**. The sample queue stays unchanged. |
-| [Used pickup code](screenshots/merchants/merchant-pickup-verification-used.png) | After the simulated handoff, choose **Lihat rincian** → **Periksa kode lain** and submit `000000` again during the same visit. | **Kode sudah digunakan** shows the sample pickup time and customer. Tap the product for order details. **Bersihkan** clears the field and **Pindai QR** shows the camera fallback. Neither permits a second handoff. |
-| [Store setup](screenshots/merchants/merchant-store-setup-preview.png) | Tap **Toko** from Surplus or Pesanan, or use the Surplus storefront action. | Edit example pickup hours and instructions. Save and reopen across tabs in the same merchant preview; no store account is changed. |
-| [Hasil toko](screenshots/merchants/merchant-results-empty.png) | Open **Hasil** from Surplus or Pesanan. | **Kustom** selects a local date range. The default and custom results are unavailable. **Minggu** shows a labeled example; **Tinjau penawaran** returns to Surplus. |
-| [Time and storage](screenshots/merchants/merchant-offer-timing-validation.png) | On the merchant Editor, tap **Lanjut ke waktu & penyimpanan**. | Pickup must end strictly before the store’s example limit. Choose the suggestion explicitly, then scroll to the [sample instruction chips](screenshots/merchants/merchant-offer-timing-instructions.png) to preview optional note text. **Simpan draf** keeps both steps in this preview session. Continue opens Step 3 without saving. |
-| [Ingredients and allergens](screenshots/merchants/merchant-offer-ingredients-normal.png) | From valid **Waktu & penyimpanan**, tap **Lanjut ke bahan & alergen**. | Enter sample ingredients, select allergens or explicitly choose none, then check **Saya sudah memeriksa isian contoh ini.** Tap **Simpan draf** to save all three steps in this session or **Tinjau penawaran** to continue without saving. |
-| [Final offer review](screenshots/merchants/merchant-offer-ingredients-review.png) | Tap **Tinjau penawaran** in Step 3. | Check the customer card. Expand the pickup time to see the preparation time and the store’s example limit. Use **Edit** to revisit any section. Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections for this session and returns to Step 3. **Terbitkan Penawaran** is disabled. |
-| [Food information](screenshots/products/food-unknown.png) | On a product, tap **Lihat informasi makanan**. | The menu shows a [separate example](screenshots/products/food-example.png), loading and offline states. The selected product has no verified allergen information. |
-| [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
-| [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
+#### Search results
 
+<img src="screenshots/search/search-results-preview.png" alt="Search results" width="270" />
 
+From Home, submit a food search such as **Roti**. Select a result to open its product detail. Change the query or open **Filter pencarian** to refine local examples.
 
+Search uses a local catalog.
 
+#### Search filters
 
-### Closed and published offers
+<img src="screenshots/search/search-filter-preview.png" alt="Search filters" width="270" />
 
-- Open **Ditutup** on the seller dashboard to compare [sold-out and expired offers](screenshots/merchants/surplus-closed-offers.png). Check the store orders link and start a fresh copy for either item. The two sample drafts keep separate quantities and schedules.
-- In **Aktif**, open the croissant menu and select **Kelola penawaran**. Choose **Simulasi penawaran terbit** to [preview a published offer](screenshots/merchants/merchant-offer-published.png). Try adjusting the local count or reviewing the customer view. The preview publishes nothing and sends no message.
+On Search, select the **Filter pencarian** control. Adjust supported category/price and sort options, then select **Tampilkan Hasil**. **Reset** clears local filters.
 
-### Manage sample merchant offer
+Actual distance and merchant opening-hours filters are unavailable.
 
-**How to reach it:** From **Home → Lihat pratinjau untuk toko**, open the croissant example menu in **Aktif** and choose **Kelola penawaran**.
+#### No search results
 
-**What happens when you interact:** **Jeda penawaran contoh** opens a confirmation sheet. **Batal (tetap aktif)** or system back keeps it active; confirm to show the paused preview, then use **Aktifkan kembali contoh** to resume. Reopening keeps the paused status across merchant tabs until you leave the merchant preview. No stock, orders or listing changes are made.
+<img src="screenshots/search/search-empty-preview.png" alt="No search results" width="270" />
+
+Search for a term with no matching sample foods, such as **Sushi**. Use **Ubah Pencarian**, **Reset Filter**, or a sample recommendation to recover.
+
+An empty result reflects only the local demonstration catalog.
+
+#### Product details
+
+<img src="screenshots/products/product-detail-widget-render.png" alt="Product details" width="270" />
+
+Tap a food card in Home, Search, or a store listing. View the illustrative merchant and food information. Choose optional add-ons and quantity, then use **Tambah ke Keranjang (Demo)** to open the session cart.
+
+Favorites, stock, ratings and prices are illustrative. Adding to cart does not reserve inventory.
+
+#### Food information
+
+<img src="screenshots/products/food-unknown.png" alt="Food details with no verified allergen information" width="250" />
+<img src="screenshots/products/food-example.png" alt="Separate example of seller-provided food information" width="250" />
+
+Open **Lihat informasi makanan** on a product. The selected product has no verified allergen information. The menu lets you see a separate example or try the [loading](screenshots/products/food-loading.png) and [offline](screenshots/products/food-offline.png) states.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+### Merchants & locations
+
+#### Nearby merchant list
+
+<img src="screenshots/merchants/nearby-stores-preview.png" alt="Nearby merchant list" width="270" />
+
+Tap **Lihat daftar** on the **Peta** tab or open nearby stores from Home. Search example merchants, select a store card to view its details, or press **Lihat Peta**.
+
+The list is not ranked using live geolocation or live merchant data.
+
+#### Illustrative merchant map
+
+<img src="screenshots/merchants/nearby-map-preview.png" alt="Illustrative merchant map" width="270" />
+
+Tap **Peta**, the fourth bottom tab, or choose **Lihat Peta** from nearby stores. Select a sample map marker to inspect a merchant. From the detail sheet choose **Lihat Toko** or **Petunjuk Arah**.
+
+Map markers and distances use example data.
+
+#### Directions preview
+
+<img src="screenshots/merchants/directions-preview.png" alt="Directions preview" width="270" />
+
+From an illustrative merchant map sheet, choose **Petunjuk Arah**. Toggle **Jalan kaki**, **Motor**, or **Mobil**. **Lihat Toko** opens the example merchant.
+
+No real route, ETA, or live external map launch is provided.
+
+#### Store detail products
+
+<img src="screenshots/merchants/store-detail-preview.png" alt="Store detail: products" width="270" />
+
+Select a merchant from the nearby-store list or map. Explore **Produk**, **Ulasan**, and **Tentang** tabs. Product add controls affect only the demo cart.
+
+Merchant information, pickup times and ratings are sample data.
+
+#### Store reviews tab
+
+<img src="screenshots/merchants/store-tab-ulasan.png" alt="Store reviews tab" width="270" />
+
+On Store Detail, select **Ulasan**. View the sample rating and the empty local review state. Switch tabs to continue browsing.
+
+No real customer reviews are fetched.
+
+#### Store about tab
+
+<img src="screenshots/merchants/store-tab-tentang.png" alt="Store about tab" width="270" />
+
+On Store Detail, select **Tentang**. Read example category, pickup address and timing. Use another tab to return to products.
+
+These details do not establish operational store hours or pickup availability.
+
+#### Location selection
+
+<img src="screenshots/location/location-selection-preview.png" alt="Location selection" width="270" />
+
+Tap the area label on Home, or open location selection from the example profile. Choose one of the example Medan areas and confirm to change the Home area for the current session.
+
+The app does not request or use live device location and the area is not persisted.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+### Cart, checkout & payment previews
+
+#### Cart
+
+<img src="screenshots/cart-checkout/cart-widget-render.png" alt="Cart" width="270" />
+
+From Product Details, select **Tambah ke Keranjang (Demo)**, or tap the Home cart button. Modify quantities, remove items, clear the example cart, or continue to Checkout.
+
+The cart lasts for this session. It creates no order or reservation.
+
+#### Checkout
+
+<img src="screenshots/cart-checkout/checkout-widget-render.png" alt="Checkout" width="270" />
+
+Continue from a non-empty demo cart. Review line items, amounts and sample pickup details. Select **Ubah** to inspect the payment-method sheet. After acknowledging the demo terms, **Bayar Sekarang** opens the payment-status preview.
+
+No charge, reservation, payment request or actual order is created.
+
+#### Payment-method sheet
+
+<img src="screenshots/cart-checkout/payment-method-selection.png" alt="Payment-method sheet" width="270" />
+
+On Checkout, select **Ubah** next to the illustrative QRIS method. Inspect the QRIS-only example, then choose **Gunakan QRIS (contoh)** to dismiss the sheet.
+
+No payment token, account, or scannable payment request is generated.
+
+#### Payment status
+
+<img src="screenshots/cart-checkout/payment-status-widget-render.png" alt="Payment status" width="270" />
+
+Acknowledge demo pickup terms on Checkout, then select **Bayar Sekarang**. Use the explicit preview actions to view sample successful or unsuccessful payment layouts. Navigate back to Checkout or Home.
+
+The QR code, countdown, transaction ID and payment confirmation are unavailable.
+
+#### Success layout preview
+
+<img src="screenshots/cart-checkout/payment-success-preview.png" alt="Success layout preview" width="270" />
+
+On the payment-status page, choose **Lihat contoh pembayaran berhasil**. Review the example success layout and return to Home or view illustrative orders.
+
+This is a sample state. A real payment has not succeeded.
+
+#### Unsuccessful payment layout preview
+
+<img src="screenshots/cart-checkout/payment-failed-preview.png" alt="Unsuccessful payment layout preview" width="270" />
+
+On the payment-status page, choose **Lihat contoh pembayaran belum berhasil**. Review example next steps or the payment-method preview.
+
+No failed transaction has actually been recorded.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+### Orders, pickup & reviews
+
+#### Active order examples
+
+<img src="screenshots/orders/active-orders-widget-render.png" alt="Active order examples" width="270" />
+
+Select **Pesanan** in the bottom navigation. Use **Aktif**, **Selesai**, and **Dibatalkan** to switch examples. On an active example, **Detail Pesanan** opens order details and **Chat Toko** opens a sample conversation.
+
+These cards are demonstrations and are not connected to checkout.
+
+#### Completed order examples
+
+<img src="screenshots/orders/completed-orders-widget-render.png" alt="Completed order examples" width="270" />
+
+On Orders, select **Selesai**. Explore the example completed cards and their **Lihat Detail** / **Beri Ulasan** actions when visible.
+
+Completion and pickup times are illustrative. The snapshot may be scrolled below the page title.
+
+#### Canceled order examples
+
+<img src="screenshots/orders/canceled-orders-widget-render.png" alt="Canceled order examples" width="270" />
+
+On Orders, select **Dibatalkan**. Review the cancellation example and use **Cari Menu Lain** to return to discovery.
+
+No cancellation or inventory restoration occurred.
+
+#### Search order examples
+
+<img src="screenshots/orders/order-search-preview.png" alt="Search order examples" width="270" />
+
+On Orders, tap the search icon labelled **Cari pesanan**. Type a sample merchant or product name to filter the local cards across tabs.
+
+Search does not query real order history.
+
+#### Order detail
+
+<img src="screenshots/orders/order-detail-preview.png" alt="Order detail" width="270" />
+
+From an active example, select **Detail Pesanan**. Review the sample product, merchant and timeline and select **Bantuan Pesanan** for offline guidance.
+
+Real order IDs, payments, codes and pickup confirmations are unavailable.
+
+#### Order help sheet
+
+<img src="screenshots/orders/order-help-preview.png" alt="Order help sheet" width="270" />
+
+From Order Detail, select **Bantuan Pesanan** or the help icon. Expand the offline question-and-answer rows. Close the sheet to return.
+
+This is not a live support channel.
+
+#### Report a problem
+
+<img src="screenshots/orders/report-form.png" alt="Example order report with a choice of requested outcome" width="250" />
+<img src="screenshots/orders/report-photo-failed.png" alt="Simulated photo failure on the order report" width="250" />
+
+From an active order, open **Detail Pesanan → Laporkan masalah (contoh)**. Use the menu to try [sending](screenshots/orders/report-sending.png), a [failed submission](screenshots/orders/report-failed.png) or a photo failure. The draft lasts until you leave the form. The app uploads no files.
+
+#### Report status
+
+<img src="screenshots/orders/report-status.png" alt="Example report status in order help" width="250" />
+<img src="screenshots/orders/report-needs-information.png" alt="Example follow-up asking for more information" width="250" />
+
+In **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. Use the menu to try a request for more information or a [closed report](screenshots/orders/report-closed.png). These examples are independent of the form.
+
+#### Pickup preview
+
+<img src="screenshots/orders/pickup-preview.png" alt="Pickup preview" width="270" />
+
+On completed-order examples, select **Lihat Detail** to open a pickup illustration. Inspect the placeholder pickup details and use **Beri Ulasan** to open the review form.
+
+No usable pickup code or confirmed pickup exists.
+
+#### Review form preview
+
+<img src="screenshots/orders/review-preview.png" alt="Review form preview" width="270" />
+
+From an example completed order or pickup page, choose **Beri Ulasan**. Adjust rating, tags and draft text. Inspect the photo and submission controls.
+
+The review is not uploaded or saved.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+### Chat & notifications
+
+#### Chat list
+
+<img src="screenshots/messaging/chat-widget-render.png" alt="Chat list" width="270" />
+
+Select **Chat** from bottom navigation. Search sample conversations and tap a merchant row to enter the example thread.
+
+Conversations, unread counts and timestamps are static examples.
+
+#### Merchant chat example
+
+<img src="screenshots/messaging/merchant-chat-preview.png" alt="Merchant chat example" width="270" />
+
+Select a chat row or choose **Chat Toko** from an active order example. Type messages into the temporary local conversation preview.
+
+Messages are not delivered to a merchant, synced or persisted.
+
+#### Notifications
+
+<img src="screenshots/notifications/notifications-widget-render.png" alt="Notifications" width="270" />
+
+Tap the **Notifikasi** bell in the Home header. Filter example notices, open a card or change its read state locally.
+
+There is no push delivery or persisted notification history.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+### Profile, settings & support
+
+#### Example profile
+
+<img src="screenshots/profile/profile-preview.png" alt="Example profile" width="270" />
+
+Tap the Home avatar. Choose **Edit Profil**, **Favorit Saya**, **Pengaturan**, **Pusat Bantuan**, or the example area selector.
+
+The profile shows sample identity and account information.
+
+#### Edit profile form
+
+<img src="screenshots/profile/edit-profile-preview.png" alt="Edit profile form" width="270" />
+
+From Profile, choose **Edit Profil**. Inspect and edit the illustrative fields.
+
+Profile changes are not saved to an account.
+
+#### Favorites preview
+
+<img src="screenshots/profile/favorites-preview.png" alt="Favorites preview" width="270" />
+
+From Profile, choose **Favorit Saya**. Switch between sample food and store favorites. Remove local examples if offered.
+
+These are not persisted account favorites.
+
+#### Settings
+
+<img src="screenshots/profile/settings-preview.png" alt="Settings" width="270" />
+
+From Profile, choose **Pengaturan**. Open **Syarat & Ketentuan**, **Kebijakan Privasi**, **Pusat Bantuan**, or example password recovery. Notification switches are display-only.
+
+Preferences and notification switches are not saved to an account.
+
+#### Terms status
+
+<img src="screenshots/profile/settings-terms-preview.png" alt="Terms status" width="270" />
+
+From Settings, select **Syarat & Ketentuan**. Read the status of the currently unpublished formal terms and navigate back.
+
+This is not a published legal agreement or a production policy.
+
+#### Support conversation preview
+
+<img src="screenshots/profile/support-preview.png" alt="Support conversation preview" width="270" />
+
+From Profile or Settings, choose **Pusat Bantuan**. Select sample help prompts or compose text in the local support UI.
+
+No message, attachment, or support request is submitted.
+
+[Consumer index](#consumer-journey) · [Seller index](#seller-journey)
+
+---
+
+## Seller journey
+
+On **Beranda**, scroll to **Lihat pratinjau untuk toko** and tap it to open **Surplus**. Use Android Back from the dashboard to return to the [consumer home feed](#home-feed).
+
+| Task | Jump to a screen |
+| --- | --- |
+| Open the store | [Dashboard](#seller-dashboard) · [Pickup hours](#store-setup) · [Results](#store-results) |
+| Create an offer | [1. Details](#step-1-offer-details) · [2. Pickup and storage](#step-2-pickup-and-storage) · [3. Ingredients](#step-3-ingredients-and-allergens) · [4. Final review](#step-4-final-offer-review) |
+| Manage surplus | [Pause or resume](#manage-sample-merchant-offer) · [Publication preview](#publication-preview) · [Closed offers](#closed-offers) · [Copy a draft](#copy-a-draft) |
+| Check other states | [Early draft](#preview-a-draft-from-step-1) · [Empty list](#simulate-an-empty-surplus-list) · [Load failure](#simulate-surplus-load-failure) |
+| Prepare orders | [Orders](#store-orders) · [Empty pickup queue](#empty-pickup-queue) · [Camera access](#camera-access) |
+| Verify pickup | [Check a code](#pickup-verification) · [Unmatched or uncertain](#code-problems) · [Handoff](#simulated-handoff) · [Used code](#used-pickup-code) |
+
+### Seller dashboard
+
+<img src="screenshots/merchants/surplus-id.png" alt="Surplus dashboard with active offers and a preparation alert" width="270" />
+
+Use **Tambah makanan** to start a draft. Select **Pesanan** or the preparation alert to see [store orders](#store-orders). **Toko** opens pickup settings and **Hasil** opens store results. Some earlier captures omit the top-right menu used for simulations.
+
+### Create an offer
+
+#### Step 1. Offer details
+
+<img src="screenshots/merchants/offer-editor.png" alt="Offer editor for the food, package contents, prices and quantity" width="270" />
+
+From **Surplus → Tambah makanan**, enter the product details, prices and quantity. **Simpan draf** lets you reopen your work in this session. **Tinjau draf contoh** opens an [early read-only preview](#preview-a-draft-from-step-1).
+
+#### Step 2. Pickup and storage
+
+<img src="screenshots/merchants/merchant-offer-timing.png" alt="Preparation time and pickup window" width="250" />
+<img src="screenshots/merchants/merchant-offer-timing-instructions.png" alt="Storage choices and optional store instructions" width="250" />
+
+Tap **Lanjut ke waktu & penyimpanan**. Set pickup to end before the store’s example limit. If the [validation message](screenshots/merchants/merchant-offer-timing-validation.png) appears, edit the times or tap the suggestion to apply it. Choose a storage option and try the sample notes. The notes illustrate what a store might enter and provide no safety guidance.
+
+**Simpan draf** keeps both steps together. Continuing leaves the saved draft unchanged.
+
+#### Step 3. Ingredients and allergens
+
+<img src="screenshots/merchants/merchant-offer-ingredients-normal.png" alt="Ingredients and allergen choices" width="250" />
+<img src="screenshots/merchants/merchant-offer-ingredients-declaration.png" alt="Optional cross-contact choices in the ingredients form" width="250" />
+
+Tap **Lanjut ke bahan & alergen**. Enter ingredients and select allergens or explicitly choose none. Check **Saya sudah memeriksa isian contoh ini.** These are seller entries and carry no safety guarantee.
+
+**Simpan draf** saves all three sections for this session. **Tinjau penawaran** continues without saving.
+
+#### Step 4. Final offer review
+
+<img src="screenshots/merchants/merchant-offer-ingredients-review.png" alt="Customer card and editable summaries in the final offer review" width="270" />
+
+Check the customer card. Expand the pickup time to see preparation time and the store’s example limit. Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers.
+
+Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections and returns to Step 3. **Terbitkan Penawaran** stays disabled. The [publication preview](#publication-preview) uses a separate sample offer.
+
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
+
+### Manage surplus
+
+#### Manage sample merchant offer
+
+<img src="screenshots/merchants/merchant-offer-management-active.png" alt="Active croissant offer with sample stock" width="250" />
+<img src="screenshots/merchants/merchant-offer-management-paused.png" alt="Paused offer with the option to resume" width="250" />
+
+In **Surplus → Aktif**, open the croissant menu and choose **Kelola penawaran**. Tap **Jeda penawaran contoh** to open the [confirmation sheet](screenshots/merchants/merchant-offer-management-confirmation.png). Cancel or go back to keep the offer active. Confirm to pause it, then tap **Aktifkan kembali contoh** to resume. The pause lasts across tabs until you leave the seller preview.
+
+#### Publication preview
+
+<img src="screenshots/merchants/merchant-offer-published.png" alt="Simulated publication with a sample quantity and customer preview" width="270" />
+
+From **Kelola penawaran**, choose **Simulasi penawaran terbit**. Change the local quantity or inspect the customer view. This publishes nothing and sends no message.
+
+#### Closed offers
+
+<img src="screenshots/merchants/surplus-closed-offers.png" alt="Closed offers showing sold-out bread and an expired croissant pickup window" width="270" />
+
+Open **Ditutup** to compare sold-out bread with a croissant whose pickup window has ended. Use the order shortcut to see the store queue. To see how an active offer would look after publication, open the [publication preview](#publication-preview).
+
+#### Copy a draft
+
+<img src="screenshots/merchants/merchant-copy-draft-widget-render.png" alt="Copy of a closed offer awaiting a new quantity and pickup schedule" width="270" />
+
+Choose **Tawarkan roti lagi** or **Tawarkan lagi**. Enter a new quantity and schedule. Each item keeps its own session copy, separate from the offer editor. **Periksa draf contoh** does not publish it.
+
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
 ### Preview a draft from Step 1
 
-From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the editor fields and tap **Tinjau draf contoh**. This [early preview](screenshots/merchants/merchant-offer-review-widget-render.png) is read-only. It shows the current offer and any matching timing, storage and ingredient entries. Missing values stay unavailable. **Kembali ke draf** returns to your form without saving. To reach Step 4, continue through timing and ingredients.
+<img src="screenshots/merchants/merchant-offer-review-widget-render.png" alt="Read-only preview of a partially completed draft" width="270" />
+
+From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the editor fields and tap **Tinjau draf contoh**. This early preview is read-only. It shows the current offer and any matching timing, storage and ingredient entries. Missing values stay unavailable. **Kembali ke draf** returns to your form without saving. For [Step 4](#step-4-final-offer-review), continue through timing and ingredients.
 
 ### Simulate an empty Surplus list
 
-**How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi surplus kosong** from the preview options. **Tambah makanan** opens a blank Editor. A previously saved session draft stays available when you go back; only **Simpan draf** replaces it. Standard sample offers, stock, and orders do not change.
+<img src="screenshots/merchants/surplus-empty-widget-render.png" alt="Empty active list with an action to add food" width="270" />
+
+On **Kelola surplus**, open **Opsi pratinjau toko** at the top right and choose **Simulasi surplus kosong**. **Tambah makanan** opens a blank editor. Going back keeps the previous draft. Only **Simpan draf** replaces it. The sample listings, stock and orders stay unchanged.
 
 ### Simulate Surplus load failure
 
-**How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi gagal memuat** from the preview options menu. **Coba lagi** returns to **Aktif** after a local retry. Back cancels the retry and restores the previous tab. **Buka draf tersimpan** only opens a draft previously saved in this app session; simulated support does not contact anyone.
+<img src="screenshots/merchants/surplus-load-failure-widget-render.png" alt="Failed Surplus preview with retry and saved draft actions" width="270" />
 
-## Onboarding & recovery
+On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi gagal memuat**. **Coba lagi** returns to **Aktif** after a local retry. Back cancels the retry and restores the previous tab. **Buka draf tersimpan** can reopen a draft saved in this session. The support simulation contacts no one.
 
-### Welcome
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
-<img src="screenshots/onboarding/welcome-preview.png" alt="PanganKita Flutter demo: Welcome" width="270" />
+### Store orders
 
-**How to reach it:** Launch PanganKita and continue past the splash screen.
+<img src="screenshots/orders/merchant-orders-id.png" alt="Seller order queue with preparation and pickup tabs" width="270" />
 
-**What happens when you interact:** Choose **Daftar** for the local registration preview or **Login** for the sign-in form.
+Open **Pesanan** from the dashboard or tap the preparation alert. Use **Surplus** to return. These sample orders are independent of the consumer checkout.
 
-**Important limitation:** Forms and verification are local demonstrations; no real account is created.
+#### Empty pickup queue
 
+<img src="screenshots/merchants/merchant-pickup-queue-empty.png" alt="Empty ready-for-pickup tab with shortcuts to completed orders and Surplus" width="270" />
 
-### Password recovery
+Choose **Siap Diambil**. Tap **Lihat pesanan selesai** to see completed orders or **Kelola penawaran** to return to **Surplus**. Use **Cek kode** in **Pesanan** for manual entry or the QR preview.
 
-<img src="screenshots/onboarding/recovery-preview.png" alt="PanganKita Flutter demo: Password recovery" width="270" />
+#### Camera access
 
-**How to reach it:** From Login, choose the password-recovery action.
+<img src="screenshots/merchants/merchant-pickup-verification-camera.png" alt="QR preview with a manual entry option" width="250" />
+<img src="screenshots/merchants/merchant-pickup-permission-denied.png" alt="Manual entry remains available after simulated camera permission denial" width="250" />
 
-**What happens when you interact:** Enter an example email and choose **Kirim Kode OTP** to proceed to the demonstration verification flow.
+Choose **Cek kode → Pratinjau pindai QR → Simulasikan izin ditolak**. **Buka pengaturan** explains the simulation. The app never opens the camera or changes system settings.
 
-**Important limitation:** No email, SMS, or password-reset request is sent.
+### Pickup verification
 
+<img src="screenshots/merchants/merchant-pickup-verification.png" alt="Matching pickup order with both handoff checks selected" width="270" />
 
-[Back to screen index](#screen-index)
+Open **Pesanan → Cek kode**. Enter exactly six digits. Use `000000` for a [matching order](#simulated-handoff) or try one of the cases below.
 
----
+#### Code problems
 
-## Home & food discovery
+<img src="screenshots/merchants/merchant-pickup-verification-mismatch.png" alt="Correction hint for an unknown pickup code" width="250" />
+<img src="screenshots/merchants/merchant-pickup-verification-uncertain.png" alt="Uncertain pickup status blocks handoff" width="250" />
 
-### Home feed
+Try `483291` for an unknown code or `000001` for an uncertain status. Neither permits a handoff.
 
-<img src="screenshots/home-page/homepage-widget-render.png" alt="PanganKita Flutter demo: Home feed" width="270" />
+#### Simulated handoff
 
-**How to reach it:** Continue through the local introductory flow to **Beranda**.
+<img src="screenshots/merchants/merchant-pickup-verification-completion.png" alt="Completion screen for the simulated pickup" width="270" />
 
-**What happens when you interact:** Use the search field for local listings, select a category, open product cards, use the cart and notification icons, or use the bottom navigation. The merchant discovery section opens nearby-store previews.
+Enter `000000` and tap **Periksa kode**. Tick both checks and tap **Simulasikan penyerahan**. The example queue and stock stay unchanged.
 
-**Important limitation:** Inventory, pickup deadlines, ratings, and locations are illustrative.
+#### Used pickup code
 
+<img src="screenshots/merchants/merchant-pickup-verification-used.png" alt="Already-used code with the sample customer, pickup time and product card" width="270" />
 
-### Search results
+After the simulated handoff, choose **Lihat rincian → Periksa kode lain**. Enter `000000` again during the same visit. **Kode sudah digunakan** shows the sample customer and pickup time. Tap the product for order details.
 
-<img src="screenshots/search/search-results-preview.png" alt="PanganKita Flutter demo: Search results" width="270" />
+**Bersihkan** clears the field. **Pindai QR** opens the camera fallback. Neither permits a second handoff during this visit.
 
-**How to reach it:** From Home, submit a food search such as **Roti**.
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
-**What happens when you interact:** Select a result to open its product detail; change the query or open **Filter pencarian** to refine local examples.
+### Store setup
 
-**Important limitation:** Search runs against bundled fixtures, not a live listing service.
+<img src="screenshots/merchants/merchant-store-setup-preview.png" alt="Store pickup hours and editable pickup instructions" width="270" />
 
+Tap **Toko** from **Surplus** or **Pesanan**, or use the storefront icon on the dashboard. Edit the example pickup hours and instructions. Tap **Simpan dan lanjutkan**. You can reopen the settings across tabs until you leave the seller preview. No account changes are saved.
 
-### Search filters
+### Store results
 
-<img src="screenshots/search/search-filter-preview.png" alt="PanganKita Flutter demo: Search filters" width="270" />
+<img src="screenshots/merchants/merchant-results-empty.png" alt="Store results without available metrics" width="250" />
+<img src="screenshots/merchants/merchant-results-week.png" alt="Illustrative weekly results with daily bars" width="250" />
 
-**How to reach it:** On Search, select the **Filter pencarian** control.
+Open **Hasil** from **Surplus** or **Pesanan**. Choose **Kustom** and select a [custom date range](screenshots/merchants/merchant-results-custom.png). Default and custom results are unavailable. **Minggu** shows sample figures. **Tinjau penawaran** returns to **Surplus**.
 
-**What happens when you interact:** Adjust supported category/price and sort options, then select **Tampilkan Hasil**; **Reset** clears local filters.
-
-**Important limitation:** Actual distance and merchant opening-hours filters are unavailable.
-
-
-### No search results
-
-<img src="screenshots/search/search-empty-preview.png" alt="PanganKita Flutter demo: No search results" width="270" />
-
-**How to reach it:** Search for a term with no matching sample foods, such as **Sushi**.
-
-**What happens when you interact:** Use **Ubah Pencarian**, **Reset Filter**, or a sample recommendation to recover.
-
-**Important limitation:** An empty result reflects only the local demonstration catalog.
-
-
-### Product details
-
-<img src="screenshots/products/product-detail-widget-render.png" alt="PanganKita Flutter demo: Product details" width="270" />
-
-**How to reach it:** Tap a food card in Home, Search, or a store listing.
-
-**What happens when you interact:** View the illustrative merchant and food information; choose optional add-ons and quantity, then use **Tambah ke Keranjang (Demo)** to open the session cart.
-
-**Important limitation:** Favorites, stock, ratings and prices are illustrative; adding to cart does not reserve inventory.
-
-
-[Back to screen index](#screen-index)
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
 ---
 
-## Merchants & locations
+**About these screenshots**
 
-### Nearby merchant list
+The [screenshot catalog](screenshots/README.md) includes Android emulator captures and Flutter widget renders, including large-text examples. Device insets vary. Some captures start on a test route. They illustrate the demo and do not establish backend behavior or device coverage.
 
-<img src="screenshots/merchants/nearby-stores-preview.png" alt="PanganKita Flutter demo: Nearby merchant list" width="270" />
-
-**How to reach it:** Tap **Lihat daftar** on the **Peta** tab or open nearby stores from Home.
-
-**What happens when you interact:** Search example merchants, select a store card to view its details, or press **Lihat Peta**.
-
-**Important limitation:** The list is not ranked using live geolocation or live merchant data.
-
-
-### Illustrative merchant map
-
-<img src="screenshots/merchants/nearby-map-preview.png" alt="PanganKita Flutter demo: Illustrative merchant map" width="270" />
-
-**How to reach it:** Tap **Peta**, the fourth bottom tab, or choose **Lihat Peta** from nearby stores.
-
-**What happens when you interact:** Select a sample map marker to inspect a merchant; from the detail sheet choose **Lihat Toko** or **Petunjuk Arah**.
-
-**Important limitation:** Markers and distances are illustrative rather than live map coordinates.
-
-
-### Directions preview
-
-<img src="screenshots/merchants/directions-preview.png" alt="PanganKita Flutter demo: Directions preview" width="270" />
-
-**How to reach it:** From an illustrative merchant map sheet, choose **Petunjuk Arah**.
-
-**What happens when you interact:** Toggle **Jalan kaki**, **Motor**, or **Mobil**; **Lihat Toko** opens the example merchant.
-
-**Important limitation:** No real route, ETA, or live external map launch is provided.
-
-
-### Store detail: products
-
-<img src="screenshots/merchants/store-detail-preview.png" alt="PanganKita Flutter demo: Store detail: products" width="270" />
-
-**How to reach it:** Select a merchant from the nearby-store list or map.
-
-**What happens when you interact:** Explore **Produk**, **Ulasan**, and **Tentang** tabs; product add controls affect only the demo cart.
-
-**Important limitation:** Merchant information, pickup times and ratings are sample data.
-
-
-### Store reviews tab
-
-<img src="screenshots/merchants/store-tab-ulasan.png" alt="PanganKita Flutter demo: Store reviews tab" width="270" />
-
-**How to reach it:** On Store Detail, select **Ulasan**.
-
-**What happens when you interact:** View the sample rating and the empty local review state; switch tabs to continue browsing.
-
-**Important limitation:** No real customer reviews are fetched.
-
-
-### Store about tab
-
-<img src="screenshots/merchants/store-tab-tentang.png" alt="PanganKita Flutter demo: Store about tab" width="270" />
-
-**How to reach it:** On Store Detail, select **Tentang**.
-
-**What happens when you interact:** Read example category, pickup address and timing; use another tab to return to products.
-
-**Important limitation:** These details do not establish operational store hours or pickup availability.
-
-
-### Location selection
-
-<img src="screenshots/location/location-selection-preview.png" alt="PanganKita Flutter demo: Location selection" width="270" />
-
-**How to reach it:** Tap the area label on Home, or open location selection from the example profile.
-
-**What happens when you interact:** Choose one of the example Medan areas and confirm to change the Home area for the current session.
-
-**Important limitation:** The app does not request or use live device location and the area is not persisted.
-
-
-[Back to screen index](#screen-index)
-
----
-
-## Cart, checkout & payment previews
-
-### Cart
-
-<img src="screenshots/cart-checkout/cart-widget-render.png" alt="PanganKita Flutter demo: Cart" width="270" />
-
-**How to reach it:** From Product Details, select **Tambah ke Keranjang (Demo)**, or tap the Home cart button.
-
-**What happens when you interact:** Modify quantities, remove items, clear the example cart, or continue to Checkout.
-
-**Important limitation:** This is session-only state, not an order or reservation.
-
-
-### Checkout
-
-<img src="screenshots/cart-checkout/checkout-widget-render.png" alt="PanganKita Flutter demo: Checkout" width="270" />
-
-**How to reach it:** Continue from a non-empty demo cart.
-
-**What happens when you interact:** Review line items, amounts and sample pickup details; select **Ubah** to inspect the payment-method sheet. After acknowledging the demo terms, **Bayar Sekarang** opens the payment-status preview.
-
-**Important limitation:** No charge, reservation, payment request or actual order is created.
-
-
-### Payment-method sheet
-
-<img src="screenshots/cart-checkout/payment-method-selection.png" alt="PanganKita Flutter demo: Payment-method sheet" width="270" />
-
-**How to reach it:** On Checkout, select **Ubah** next to the illustrative QRIS method.
-
-**What happens when you interact:** Inspect the QRIS-only example, then choose **Gunakan QRIS (contoh)** to dismiss the sheet.
-
-**Important limitation:** No payment token, account, or scannable payment request is generated.
-
-
-### Payment status
-
-<img src="screenshots/cart-checkout/payment-status-widget-render.png" alt="PanganKita Flutter demo: Payment status" width="270" />
-
-**How to reach it:** Acknowledge demo pickup terms on Checkout, then select **Bayar Sekarang**.
-
-**What happens when you interact:** Use the explicit preview actions to view sample successful or unsuccessful payment layouts; navigate back to Checkout or Home.
-
-**Important limitation:** The QR code, countdown, transaction ID and payment confirmation are unavailable.
-
-
-### Success layout preview
-
-<img src="screenshots/cart-checkout/payment-success-preview.png" alt="PanganKita Flutter demo: Success layout preview" width="270" />
-
-**How to reach it:** On the payment-status page, choose **Lihat contoh pembayaran berhasil**.
-
-**What happens when you interact:** Review the example success layout and return to Home or view illustrative orders.
-
-**Important limitation:** This is a sample state; a real payment has not succeeded.
-
-
-### Unsuccessful payment layout preview
-
-<img src="screenshots/cart-checkout/payment-failed-preview.png" alt="PanganKita Flutter demo: Unsuccessful payment layout preview" width="270" />
-
-**How to reach it:** On the payment-status page, choose **Lihat contoh pembayaran belum berhasil**.
-
-**What happens when you interact:** Review example next steps or the payment-method preview.
-
-**Important limitation:** No failed transaction has actually been recorded.
-
-
-[Back to screen index](#screen-index)
-
----
-
-## Orders, pickup & reviews
-
-### Active order examples
-
-<img src="screenshots/orders/active-orders-widget-render.png" alt="PanganKita Flutter demo: Active order examples" width="270" />
-
-**How to reach it:** Select **Pesanan** in the bottom navigation.
-
-**What happens when you interact:** Use **Aktif**, **Selesai**, and **Dibatalkan** to switch examples. On an active example, **Detail Pesanan** opens order details and **Chat Toko** opens a sample conversation.
-
-**Important limitation:** These cards are demonstrations and are not connected to checkout.
-
-
-### Completed order examples
-
-<img src="screenshots/orders/completed-orders-widget-render.png" alt="PanganKita Flutter demo: Completed order examples" width="270" />
-
-**How to reach it:** On Orders, select **Selesai**.
-
-**What happens when you interact:** Explore the example completed cards and their **Lihat Detail** / **Beri Ulasan** actions when visible.
-
-**Important limitation:** Completion and pickup times are illustrative; the snapshot may be scrolled below the page title.
-
-
-### Canceled order examples
-
-<img src="screenshots/orders/canceled-orders-widget-render.png" alt="PanganKita Flutter demo: Canceled order examples" width="270" />
-
-**How to reach it:** On Orders, select **Dibatalkan**.
-
-**What happens when you interact:** Review the cancellation example and use **Cari Menu Lain** to return to discovery.
-
-**Important limitation:** No cancellation or inventory restoration occurred.
-
-
-### Search order examples
-
-<img src="screenshots/orders/order-search-preview.png" alt="PanganKita Flutter demo: Search order examples" width="270" />
-
-**How to reach it:** On Orders, tap the search icon labelled **Cari pesanan**.
-
-**What happens when you interact:** Type a sample merchant or product name to filter the local cards across tabs.
-
-**Important limitation:** Search does not query real order history.
-
-
-### Order detail
-
-<img src="screenshots/orders/order-detail-preview.png" alt="PanganKita Flutter demo: Order detail" width="270" />
-
-**How to reach it:** From an active example, select **Detail Pesanan**.
-
-**What happens when you interact:** Review the sample product, merchant and timeline and select **Bantuan Pesanan** for offline guidance.
-
-**Important limitation:** Real order IDs, payments, codes and pickup confirmations are unavailable.
-
-
-### Order help sheet
-
-<img src="screenshots/orders/order-help-preview.png" alt="PanganKita Flutter demo: Order help sheet" width="270" />
-
-**How to reach it:** From Order Detail, select **Bantuan Pesanan** or the help icon.
-
-**What happens when you interact:** Expand the offline question-and-answer rows; close the sheet to return.
-
-**Important limitation:** This is not a live support channel.
-
-
-### Pickup preview
-
-<img src="screenshots/orders/pickup-preview.png" alt="PanganKita Flutter demo: Pickup preview" width="270" />
-
-**How to reach it:** On completed-order examples, select **Lihat Detail** to open a pickup illustration.
-
-**What happens when you interact:** Inspect the placeholder pickup details and use **Beri Ulasan** to open the review form.
-
-**Important limitation:** No usable pickup code or confirmed pickup exists.
-
-
-### Review form preview
-
-<img src="screenshots/orders/review-preview.png" alt="PanganKita Flutter demo: Review form preview" width="270" />
-
-**How to reach it:** From an example completed order or pickup page, choose **Beri Ulasan**.
-
-**What happens when you interact:** Adjust rating, tags and draft text; inspect the photo and submission controls.
-
-**Important limitation:** The review is not uploaded or saved.
-
-
-[Back to screen index](#screen-index)
-
----
-
-## Chat & notifications
-
-### Chat list
-
-<img src="screenshots/messaging/chat-widget-render.png" alt="PanganKita Flutter demo: Chat list" width="270" />
-
-**How to reach it:** Select **Chat** from bottom navigation.
-
-**What happens when you interact:** Search sample conversations and tap a merchant row to enter the example thread.
-
-**Important limitation:** Conversations, unread counts and timestamps are static examples.
-
-
-### Merchant chat example
-
-<img src="screenshots/messaging/merchant-chat-preview.png" alt="PanganKita Flutter demo: Merchant chat example" width="270" />
-
-**How to reach it:** Select a chat row or choose **Chat Toko** from an active order example.
-
-**What happens when you interact:** Type messages into the temporary local conversation preview.
-
-**Important limitation:** Messages are not delivered to a merchant, synced or persisted.
-
-
-### Notifications
-
-<img src="screenshots/notifications/notifications-widget-render.png" alt="PanganKita Flutter demo: Notifications" width="270" />
-
-**How to reach it:** Tap the **Notifikasi** bell in the Home header.
-
-**What happens when you interact:** Filter example notices, open a card or change its read state locally.
-
-**Important limitation:** There is no push delivery or persisted notification history.
-
-
-[Back to screen index](#screen-index)
-
----
-
-## Profile, settings & support
-
-### Example profile
-
-<img src="screenshots/profile/profile-preview.png" alt="PanganKita Flutter demo: Example profile" width="270" />
-
-**How to reach it:** Tap the Home avatar.
-
-**What happens when you interact:** Choose **Edit Profil**, **Favorit Saya**, **Pengaturan**, **Pusat Bantuan**, or the example area selector.
-
-**Important limitation:** Displayed identity and account information are placeholders, not a signed-in user.
-
-
-### Edit profile form
-
-<img src="screenshots/profile/edit-profile-preview.png" alt="PanganKita Flutter demo: Edit profile form" width="270" />
-
-**How to reach it:** From Profile, choose **Edit Profil**.
-
-**What happens when you interact:** Inspect and edit the illustrative fields.
-
-**Important limitation:** Profile changes are not saved to an account.
-
-
-### Favorites preview
-
-<img src="screenshots/profile/favorites-preview.png" alt="PanganKita Flutter demo: Favorites preview" width="270" />
-
-**How to reach it:** From Profile, choose **Favorit Saya**.
-
-**What happens when you interact:** Switch between sample food and store favorites; remove local examples if offered.
-
-**Important limitation:** These are not persisted account favorites.
-
-
-### Settings
-
-<img src="screenshots/profile/settings-preview.png" alt="PanganKita Flutter demo: Settings" width="270" />
-
-**How to reach it:** From Profile, choose **Pengaturan**.
-
-**What happens when you interact:** Open **Syarat & Ketentuan**, **Kebijakan Privasi**, **Pusat Bantuan**, or example password recovery; notification switches are display-only.
-
-**Important limitation:** Preferences and notification switches are not saved to an account.
-
-
-### Terms status
-
-<img src="screenshots/profile/settings-terms-preview.png" alt="PanganKita Flutter demo: Terms status" width="270" />
-
-**How to reach it:** From Settings, select **Syarat & Ketentuan**.
-
-**What happens when you interact:** Read the status of the currently unpublished formal terms and navigate back.
-
-**Important limitation:** This is not a published legal agreement or a production policy.
-
-
-### Support conversation preview
-
-<img src="screenshots/profile/support-preview.png" alt="PanganKita Flutter demo: Support conversation preview" width="270" />
-
-**How to reach it:** From Profile or Settings, choose **Pusat Bantuan**.
-
-**What happens when you interact:** Select sample help prompts or compose text in the local support UI.
-
-**Important limitation:** No message, attachment, or support request is submitted.
-
-
-[Back to screen index](#screen-index)
-
----
-
-## Notes for contributors
-
-- These screenshots document current app-output examples, not third-party approved design references.
-- When a screen changes, recapture it using the standardized automated runner and update the relevant screenshot and this walkthrough.
-- Preserve the distinction between a visible interactive demo and a real server-backed operation.
-- For the raw organized inventory, see the [screenshot catalog](screenshots/README.md).
-- For setup and quality checks, see the [repository README](../README.md) and [Flutter app guide](../app/README.md).
+When a screen changes, refresh the affected image and update this guide and the catalog. See the [repository README](../README.md) and [Flutter app guide](../app/README.md) for setup and checks.

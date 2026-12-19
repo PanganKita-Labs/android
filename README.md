@@ -22,48 +22,37 @@ The longer-term product direction is **local discovery → reservation → picku
 
 ## App preview
 
-Six screenshots from the current Flutter demonstration, captured at the same **1080 × 2338** resolution. Listings, prices, merchants, locations and orders are illustrative, not live marketplace data.
+**[Consumer walkthrough](docs/APP_WALKTHROUGH.md#consumer-journey)** · **[Seller walkthrough](docs/APP_WALKTHROUGH.md#seller-journey)** · [All screenshots](docs/screenshots/README.md)
 
-Select a screenshot to see the full-resolution image.
+Select any preview to open the full image. Each row pairs captures from the same screen size. Some include space for Android’s system bars. All data is illustrative.
 
 <table align="center">
   <tr>
-    <th align="center">Home & discovery</th>
-    <th align="center">Search & filters</th>
+    <th align="center">Home &amp; discovery</th>
+    <th align="center">Order examples</th>
   </tr>
   <tr>
     <td align="center" valign="top"><a href="docs/screenshots/home-page/homepage-widget-render.png"><img src="docs/screenshots/home-page/homepage-widget-render.png" width="300" alt="Local PanganKita home feed" /></a></td>
-    <td align="center" valign="top"><a href="docs/screenshots/search/search-results-preview.png"><img src="docs/screenshots/search/search-results-preview.png" width="300" alt="Example food search results" /></a></td>
+    <td align="center" valign="top"><a href="docs/screenshots/orders/active-orders-widget-render.png"><img src="docs/screenshots/orders/active-orders-widget-render.png" width="300" alt="Sample order states" /></a></td>
   </tr>
-</table>
-
-<p>&nbsp;</p>
-
-<table align="center">
   <tr>
+    <th align="center">Search results</th>
     <th align="center">Product details</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/search/search-results-preview.png"><img src="docs/screenshots/search/search-results-preview.png" width="289" alt="Example food search results" /></a></td>
+    <td align="center" valign="top"><a href="docs/screenshots/products/product-detail-widget-render.png"><img src="docs/screenshots/products/product-detail-widget-render.png" width="289" alt="Local product detail preview" /></a></td>
+  </tr>
+  <tr>
     <th align="center">Nearby merchants</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><a href="docs/screenshots/products/product-detail-widget-render.png"><img src="docs/screenshots/products/product-detail-widget-render.png" width="300" alt="Local product detail preview" /></a></td>
-    <td align="center" valign="top"><a href="docs/screenshots/merchants/nearby-stores-preview.png"><img src="docs/screenshots/merchants/nearby-stores-preview.png" width="300" alt="Example merchant discovery" /></a></td>
-  </tr>
-</table>
-
-<p>&nbsp;</p>
-
-<table align="center">
-  <tr>
-    <th align="center">Order examples</th>
     <th align="center">Profile preview</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/screenshots/orders/active-orders-widget-render.png"><img src="docs/screenshots/orders/active-orders-widget-render.png" width="300" alt="Sample order states" /></a></td>
-    <td align="center" valign="top"><a href="docs/screenshots/profile/profile-preview.png"><img src="docs/screenshots/profile/profile-preview.png" width="300" alt="Local account preview" /></a></td>
+    <td align="center" valign="top"><a href="docs/screenshots/merchants/nearby-stores-preview.png"><img src="docs/screenshots/merchants/nearby-stores-preview.png" width="289" alt="Example merchant discovery" /></a></td>
+    <td align="center" valign="top"><a href="docs/screenshots/profile/profile-preview.png"><img src="docs/screenshots/profile/profile-preview.png" width="289" alt="Local account preview" /></a></td>
   </tr>
 </table>
 
-**Want to see the complete interface?** [Explore the full app walkthrough](docs/APP_WALKTHROUGH.md) for each screen, how to reach it and what the buttons do. [Browse the screenshot catalog](docs/screenshots/README.md) for the complete collection.
 ## Designed product journey
 
 PanganKita is designed as a **hyperlocal, pickup-first surplus-food marketplace** with two sides: food businesses and nearby customers. With a connected backend, the intended experience is:
@@ -74,7 +63,7 @@ PanganKita is designed as a **hyperlocal, pickup-first surplus-food marketplace*
 4. **Pick up:** The merchant prepares the food, pickup is verified, and the order reaches its final state.
 5. **Learn:** The service records outcomes such as completed pickups and expired listings for product evaluation, rather than assuming an environmental impact.
 
-**This is the intended product flow, not current production functionality.** Today's app demonstrates the customer-facing screens using example data and temporary local state. Merchant publishing, live inventory, server-backed reservations, payments and pickup confirmation are not implemented here. See the [product requirements](PRD.md) for the larger scope and research assumptions.
+**Current demo.** The app demonstrates customer and seller screens using example data and temporary local state. Merchant publishing, live inventory, server-backed reservations, payments and pickup confirmation are not implemented here. See the [product requirements](PRD.md) for the larger scope and research assumptions.
 
 ## What works today?
 
@@ -85,7 +74,7 @@ The table below separates **what you can interact with locally** from **what wou
 | --- | --- | --- |
 | Welcome and account flows | Splash, welcome, login/registration forms, local OTP and password-recovery previews | Server accounts, real authentication, email or SMS |
 | Food discovery | Example feed, category filtering, local search, price filters, product details and add-ons | Live inventory, availability, distance-based matching |
-| Merchant preview | Surplus listings, example preparation queue and a session draft for the first offer step | Role authorization, publishing, stock changes or pickup verification |
+| Merchant preview | Surplus management, a four-step offer draft, sample orders and pickup code checks | Role authorization, live publishing, stock changes or real pickup verification |
 | Merchants and location | Example store profiles, nearby-store list, illustrative map/directions, session-only area selection | Live merchant data, maps, GPS or route computation |
 | Cart and checkout | Session-only cart with quantities and integer-rupiah totals; checkout and payment-result screens | Reservations, payment capture, QR payment generation or persisted orders |
 | Orders and reviews | Active/completed/canceled example tabs, local order search, detail/help/pickup/review previews | Actual order history, pickup codes, confirmations or submitted reviews |
