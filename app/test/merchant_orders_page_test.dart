@@ -145,7 +145,7 @@ void main() {
       for (final item in items.evaluate()) {
         expect(item.size!.height, greaterThanOrEqualTo(48));
       }
-      await tester.tap(items.at(2));
+      await tester.tap(items.at(3));
       await tester.pumpAndSettle();
       expect(find.text('Halaman toko ini belum tersedia.'), findsOneWidget);
       expect(

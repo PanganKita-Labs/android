@@ -13,9 +13,10 @@ class MerchantBottomNavigation extends StatelessWidget {
   /// Marks [selectedIndex] as selected in the merchant preview.
   const new({required this.selectedIndex, super.key});
 
-  /// Zero selects Surplus; one selects Pesanan.
+  /// Zero selects Surplus; one selects Pesanan; two selects Hasil.
   final int selectedIndex;
 
+  static const _resultsDestination = 2;
   static const _labelSize = 14.0;
   static const _ink = Color(0xFF4F5C6C);
   static const _ordersGreen = Color(0xFF0C5933);
@@ -43,16 +44,17 @@ class MerchantBottomNavigation extends StatelessWidget {
 
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
-    if (index == 0 || index == 1) {
-      Navigator.pushReplacementNamed(
-        context,
-        index == 0
-            ? AppRoutes.merchantSurplusPreview
-            : AppRoutes.merchantOrdersPreview,
-      ).ignore();
-    } else {
+    final route = switch (index) {
+      0 => AppRoutes.merchantSurplusPreview,
+      1 => AppRoutes.merchantOrdersPreview,
+      _resultsDestination => AppRoutes.merchantResultsPreview,
+      _ => null,
+    };
+    if (route == null) {
       DemoNotice.show(context, _labels(context).merchantSurplusUnavailableNav);
+      return;
     }
+    Navigator.pushReplacementNamed<void, void>(context, route).ignore();
   }
 
   @override
@@ -85,6 +87,7 @@ class MerchantBottomNavigation extends StatelessWidget {
             ),
             NavigationDestination(
               icon: MerchantDestinationIcon.chart(filled: orders),
+              selectedIcon: const MerchantDestinationIcon.chart(filled: true),
               label: labels.merchantSurplusResultsNav,
             ),
             NavigationDestination(

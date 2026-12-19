@@ -2267,4 +2267,114 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get merchantResultsTitle => 'Hasil toko';
+
+  @override
+  String get merchantResultsStore => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantResultsStoreButton => 'Toko contoh';
+
+  @override
+  String get merchantResultsStoreUnavailable =>
+      'Profil toko belum tersedia dalam pratinjau ini.';
+
+  @override
+  String get merchantResultsDay => 'Hari';
+
+  @override
+  String get merchantResultsWeek => 'Minggu';
+
+  @override
+  String get merchantResultsMonth => 'Bulan';
+
+  @override
+  String get merchantResultsCustom => 'Kustom';
+
+  @override
+  String get merchantResultsPeriodExample => 'Periode contoh · pilih rentang';
+
+  @override
+  String get merchantResultsRevenue => 'Total pendapatan';
+
+  @override
+  String get merchantResultsPackages => 'Paket terjual';
+
+  @override
+  String get merchantResultsSaved => 'Diselamatkan';
+
+  @override
+  String get merchantResultsUnavailable => 'Belum ada data';
+
+  @override
+  String get merchantResultsEmptyTitle =>
+      'Belum ada pengambilan pada periode ini';
+
+  @override
+  String get merchantResultsEmptyDescription =>
+      'Hasil akan tampil setelah data pengambilan tersedia.';
+
+  @override
+  String get merchantResultsViewOrders => 'Lihat pesanan aktif';
+
+  @override
+  String get merchantResultsChangePeriod => 'Ubah periode';
+
+  @override
+  String get merchantResultsDemoNotice =>
+      'Pratinjau toko: belum ada data transaksi atau dampak yang terukur.';
+
+  @override
+  String get merchantResultsWeekDemo =>
+      'Data simulasi. Ini bukan hasil toko yang nyata.';
+
+  @override
+  String get merchantResultsWeekAchievements => 'Capaian periode contoh';
+
+  @override
+  String get merchantResultsWeekPicked => 'paket surplus diambil';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '$collected dari $offered paket contoh ditawarkan';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '$count paket contoh belum tercatat diambil';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => 'Tinjau penawaran';
+
+  @override
+  String get merchantResultsWeekDaily => 'Pengambilan per hari (contoh)';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day: $count pengambilan contoh';
+  }
+
+  @override
+  String get merchantResultsWeekValue => 'Nilai pengambilan contoh';
+
+  @override
+  String get merchantResultsWeekRate => 'Tingkat pengambilan';
+
+  @override
+  String get merchantResultsWeekCarbon => 'Dampak karbon';
+
+  @override
+  String get merchantResultsWeekNotCalculated => 'Belum dihitung';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation =>
+      'Belum ada data berat atau metode perhitungan terverifikasi.';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start–$end';
+  }
 }

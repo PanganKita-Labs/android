@@ -192,6 +192,10 @@ This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
+- **Hasil** shows unavailable metrics by default. **Minggu** opens a
+  labeled example of counts, daily bars and illustrative pickup value.
+  Nothing is derived from actual pickups, orders, inventory or payments,
+  and no carbon value is calculated.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

@@ -98,6 +98,9 @@ abstract final class AppRoutes {
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 
+  /// Empty and illustrative weekly merchant results, never measured values.
+  static const merchantResultsPreview = '/merchant/results-preview';
+
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';
 

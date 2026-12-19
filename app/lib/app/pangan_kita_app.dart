@@ -9,6 +9,7 @@ import 'package:pangankita/features/discovery/search_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_results_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
 import 'package:pangankita/features/merchants/nearby_map_page.dart';
@@ -162,6 +163,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.merchantSurplusPreview: (context) =>
         SurplusPage(offerDraft: _merchantOfferDraft),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
+    AppRoutes.merchantResultsPreview: (context) => const MerchantResultsPage(),
     AppRoutes.merchantOfferEditorPreview: (context) {
       final draft = ModalRoute.of(context)?.settings.arguments;
       return MerchantOfferEditorPage(

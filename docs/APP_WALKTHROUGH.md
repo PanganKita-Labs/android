@@ -41,6 +41,7 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 | Preview | How to open it | What to try |
 | --- | --- | --- |
 | [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
+| [Hasil toko](screenshots/merchants/merchant-results-empty.png) | Open **Hasil** from Surplus or Pesanan. | The default results are unavailable. **Minggu** shows a labeled example; **Tinjau penawaran** returns to Surplus. |
 | [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. Only the first step is available. No offer is published. |
 | [Food information](screenshots/products/food-unknown.png) | On a product, tap **Lihat informasi makanan**. | The menu shows a [separate example](screenshots/products/food-example.png), loading and offline states. The selected product has no verified allergen information. |
 | [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |

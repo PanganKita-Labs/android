@@ -2580,5 +2580,169 @@
   "foodPreviewIngredients": "小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。",
   "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
   "foodPreviewContact": "暂无交叉接触信息。",
-  "foodPreviewAsk": "此为独立示例，商家未连接。"
+  "foodPreviewAsk": "此为独立示例，商家未连接。",
+  "merchantResultsTitle": "店铺成果",
+  "@merchantResultsTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStore": "晚间面包店 · 棉兰",
+  "@merchantResultsStore": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreButton": "示例商店",
+  "@merchantResultsStoreButton": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreUnavailable": "此预览中尚无店铺资料。",
+  "@merchantResultsStoreUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDay": "日",
+  "@merchantResultsDay": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeek": "周",
+  "@merchantResultsWeek": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsMonth": "月",
+  "@merchantResultsMonth": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsCustom": "自定义",
+  "@merchantResultsCustom": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPeriodExample": "示例时段 · 选择范围",
+  "@merchantResultsPeriodExample": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsRevenue": "总收入",
+  "@merchantResultsRevenue": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPackages": "售出份数",
+  "@merchantResultsPackages": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsSaved": "挽救数量",
+  "@merchantResultsSaved": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsUnavailable": "暂无数据",
+  "@merchantResultsUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyTitle": "此时段尚无取货记录",
+  "@merchantResultsEmptyTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyDescription": "取货数据可用后，成果将显示在这里。",
+  "@merchantResultsEmptyDescription": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsViewOrders": "查看进行中的订单",
+  "@merchantResultsViewOrders": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsChangePeriod": "更改时段",
+  "@merchantResultsChangePeriod": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDemoNotice": "店铺预览：暂无已核实的交易或影响数据。",
+  "@merchantResultsDemoNotice": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeekDemo": "以下是模拟数据，并非门店的真实经营结果。",
+  "@merchantResultsWeekDemo": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekAchievements": "本期示例成果",
+  "@merchantResultsWeekAchievements": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekPicked": "份剩余食品已取走",
+  "@merchantResultsWeekPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekOffered": "示例供应 {offered} 份，已取走 {collected} 份",
+  "@merchantResultsWeekOffered": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "offered": {
+        "type": "String",
+        "example": "112"
+      },
+      "collected": {
+        "type": "String",
+        "example": "86"
+      }
+    }
+  },
+  "merchantResultsWeekNotPicked": "有 {count} 份示例套餐尚未记录为已取走",
+  "@merchantResultsWeekNotPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekReviewOffers": "查看优惠",
+  "@merchantResultsWeekReviewOffers": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDaily": "每日取餐量（示例）",
+  "@merchantResultsWeekDaily": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDayValue": "{day}：{count} 次示例取餐",
+  "@merchantResultsWeekDayValue": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      },
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekValue": "示例取餐金额",
+  "@merchantResultsWeekValue": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRate": "取餐率",
+  "@merchantResultsWeekRate": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbon": "碳影响",
+  "@merchantResultsWeekCarbon": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekNotCalculated": "尚未计算",
+  "@merchantResultsWeekNotCalculated": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbonExplanation": "没有经验证的重量数据或计算方法。",
+  "@merchantResultsWeekCarbonExplanation": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRange": "{start}至{end}",
+  "@merchantResultsWeekRange": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Dec 7"
+      },
+      "end": {
+        "type": "String",
+        "example": "Dec 13, 2026"
+      }
+    }
+  }
 }
