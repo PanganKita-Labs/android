@@ -1921,5 +1921,664 @@
   "uiTryAnotherSearchTerm": "试试其他搜索词。",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
-  }
+  },
+  "uiMerchantPreviewLink": "查看商家预览",
+  "@uiMerchantPreviewLink": {
+    "description": "Merchant preview label."
+  },
+  "uiManageSurplus": "管理剩余食品",
+  "@uiManageSurplus": {
+    "description": "Merchant preview label."
+  },
+  "uiAddFood": "添加食品",
+  "@uiAddFood": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStoreMedan": "晚间面包店 · 棉兰",
+  "@uiDemoStoreMedan": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantDemoStock": "商家预览 · 示例数据与库存",
+  "@uiMerchantDemoStock": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoDate": "2026年12月14日，星期一",
+  "@uiDemoDate": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesToday": "今日共有8份可用",
+  "@uiEightPackagesToday": {
+    "description": "Merchant preview label."
+  },
+  "uiThreeOrdersToPrepare": "3笔待准备订单 · 示例",
+  "@uiThreeOrdersToPrepare": {
+    "description": "Merchant preview label."
+  },
+  "uiNearestDeadline": "最近截止时间 19:00 WIB",
+  "@uiNearestDeadline": {
+    "description": "Merchant preview label."
+  },
+  "uiView": "查看",
+  "@uiView": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesExpire": "8份剩余食品于20:00 WIB到期",
+  "@uiEightPackagesExpire": {
+    "description": "Merchant preview label."
+  },
+  "uiEditOffer": "编辑商品",
+  "@uiEditOffer": {
+    "description": "Merchant preview label."
+  },
+  "uiSaveFiftyPercent": "节省50%",
+  "@uiSaveFiftyPercent": {
+    "description": "Merchant preview label."
+  },
+  "uiPickupTimeDemo": "18:00–20:00 WIB取货",
+  "@uiPickupTimeDemo": {
+    "description": "Merchant preview label."
+  },
+  "uiBackToCustomerHome": "返回顾客首页",
+  "@uiBackToCustomerHome": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStore": "示例商家",
+  "@uiDemoStore": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoOfferOptions": "示例商品选项",
+  "@uiDemoOfferOptions": {
+    "description": "Merchant preview label."
+  },
+  "merchantSurplusNav": "优惠",
+  "@merchantSurplusNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusResultsNav": "成果",
+  "@merchantSurplusResultsNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusActiveTab": "进行中（2）",
+  "@merchantSurplusActiveTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftTab": "草稿（1）",
+  "@merchantSurplusDraftTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedTab": "已关闭",
+  "@merchantSurplusClosedTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftEmpty": "1 份示例草稿 · 暂不可编辑",
+  "@merchantSurplusDraftEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedEmpty": "此预览中没有已关闭的优惠",
+  "@merchantSurplusClosedEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusUnavailableNav": "此商家页面暂不可用。",
+  "@merchantSurplusUnavailableNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusCroissant": "奶油夹心可颂",
+  "@merchantSurplusCroissant": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusChocolateBread": "巧克力夹心面包",
+  "@merchantSurplusChocolateBread": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusStock": "{available} 份可领取 · {reserved} 份已预订",
+  "@merchantSurplusStock": {
+    "description": "Localized text for the merchant Surplus fixture, not live data.",
+    "placeholders": {
+      "available": {
+        "type": "int",
+        "example": "3"
+      },
+      "reserved": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "uiMerchantOrdersTitle": "店铺订单",
+  "@uiMerchantOrdersTitle": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantScanQr": "扫描二维码",
+  "@uiMerchantScanQr": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersDemo": "店铺预览 · 所有订单均为示例",
+  "@uiMerchantOrdersDemo": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersSort": "排序：最近取货截止时间",
+  "@uiMerchantOrdersSort": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantReadyAction": "标记为可取货",
+  "@uiMerchantReadyAction": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantSampleBuyer": "示例订单 · 示例买家",
+  "@uiMerchantSampleBuyer": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantChatTooltip": "示例订单聊天",
+  "@uiMerchantChatTooltip": {
+    "description": "Merchant orders preview label."
+  },
+  "merchantOrdersPreparingTab": "准备中",
+  "@merchantOrdersPreparingTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersReadyTab": "待取餐",
+  "@merchantOrdersReadyTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedTab": "已完成",
+  "@merchantOrdersCompletedTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersTabCount": "{label}，{count} 笔示例订单",
+  "@merchantOrdersTabCount": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Preparing"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersReadyEmpty": "此预览中没有待取餐的订单。",
+  "@merchantOrdersReadyEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedEmpty": "此预览中没有已完成的订单。",
+  "@merchantOrdersCompletedEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersQueueAlert": "有 {count} 笔订单需要准备（示例）",
+  "@merchantOrdersQueueAlert": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersEarliest": "最早截止时间：{time} WIB",
+  "@merchantOrdersEarliest": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersDeadline": "取餐截止时间：{time} WIB 前",
+  "@merchantOrdersDeadline": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersCroissant": "奶油夹心可颂",
+  "@merchantOrdersCroissant": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersChocolateBread": "巧克力夹心面包",
+  "@merchantOrdersChocolateBread": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersBuyer": "{reference} · 示例顾客 {buyer}",
+  "@merchantOrdersBuyer": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "DEMO-1042"
+      },
+      "buyer": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "merchantOrdersProduct": "{product} × {quantity}",
+  "@merchantOrdersProduct": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Croissant"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersPayment": "{amount} · 到店支付（示例）",
+  "@merchantOrdersPayment": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "Rp30.000"
+      }
+    }
+  },
+  "merchantOrdersColdNote": "示例备注：交付时保持冷藏",
+  "@merchantOrdersColdNote": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOfferTitle": "添加食品",
+  "merchantOfferPreview": "商家预览 · 示例数据",
+  "merchantOfferMerchant": "Toko Roti Sore · 棉兰",
+  "merchantOfferStep": "第 1 步，共 3 步 · 优惠详情",
+  "merchantOfferChangePhoto": "更换照片",
+  "merchantOfferPhotoHelp": "为预览选择示例照片。",
+  "merchantOfferCroissant": "奶油夹心可颂",
+  "merchantOfferChocolateBread": "巧克力夹心面包",
+  "merchantOfferSampleContents": "1 个可颂",
+  "merchantOfferFoodName": "食品名称",
+  "merchantOfferCategory": "类别",
+  "merchantOfferBakery": "面包和糕点",
+  "merchantOfferRice": "米饭类",
+  "merchantOfferSnacks": "小吃",
+  "merchantOfferOriginalPrice": "原价",
+  "merchantOfferSurplusPrice": "余量食品价",
+  "merchantOfferSavings": "节省 {percent}%",
+  "merchantOfferPackages": "可售份数",
+  "merchantOfferPackagesHelp": "仅填写未预订的份数（示例）。",
+  "merchantOfferAddPack": "增加一份",
+  "merchantOfferRemovePack": "减少一份",
+  "merchantOfferContents": "每份内容",
+  "merchantOfferContentsHint": "例如：1 个可颂、2 个面包等。",
+  "merchantOfferSaveDraft": "保存草稿",
+  "merchantOfferSaveUnavailable": "无法从此入口保存草稿。",
+  "merchantOfferSaved": "草稿已在本次会话中保存 · {time}",
+  "merchantOfferLocalOnly": "草稿仅在本次预览会话中保留。",
+  "merchantOfferNext": "继续设置时间和储存条件",
+  "merchantOfferNextUnavailable": "暂未提供时间和储存设置。优惠未发布。",
+  "merchantOfferRequired": "必填。",
+  "merchantOfferPriceError": "请输入大于零的整数印尼盾金额。",
+  "merchantOfferDiscountError": "余量食品价必须低于原价。",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiOrderReportStatusEntry": "查看示例报告状态",
+  "@uiOrderReportStatusEntry": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusTitle": "报告状态",
+  "@uiOrderReportStatusTitle": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusIdentifiers": "#LP-DEMO-0241 · 订单 #PK-DEMO-1042",
+  "@uiOrderReportStatusIdentifiers": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDisclaimer": "离线预览 · 并非真实报告",
+  "@uiOrderReportStatusDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhoto": "示例附件",
+  "@uiOrderReportStatusPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewed": "审核中",
+  "@uiOrderReportStatusReviewed": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewedHint": "此示例展示报告已收到并正在处理的状态。",
+  "@uiOrderReportStatusReviewedHint": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRequest": "示例请求",
+  "@uiOrderReportStatusRequest": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRefund": "退款申请 · 30,000 印尼盾",
+  "@uiOrderReportStatusRefund": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPending": "尚未作出决定",
+  "@uiOrderReportStatusPending": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusSampleAttachment": "1 个示例附件",
+  "@uiOrderReportStatusSampleAttachment": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusMoreInfo": "还有补充信息吗？",
+  "@uiOrderReportStatusMoreInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoUpload": "离线预览无法发送信息或照片。",
+  "@uiOrderReportStatusNoUpload": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusAddInfo": "补充信息",
+  "@uiOrderReportStatusAddInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoSupport": "离线预览未连接实时客服。",
+  "@uiOrderReportStatusNoSupport": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusContact": "联系支持",
+  "@uiOrderReportStatusContact": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhotoDisclaimer": "仅为示意图，未上传任何照片。",
+  "@uiOrderReportStatusPhotoDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceived": "已收到报告",
+  "@uiOrderReportStatusReceived": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceivedTime": "12 月 14 日 · 19:32（印尼西部时间）",
+  "@uiOrderReportStatusReceivedTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusEvidenceReview": "正在核查证据",
+  "@uiOrderReportStatusEvidenceReview": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewTime": "12 月 14 日 · 19:40（印尼西部时间）",
+  "@uiOrderReportStatusReviewTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewNote": "在此示例中，与店铺一起核查详情。",
+  "@uiOrderReportStatusReviewNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecision": "报告处理结果",
+  "@uiOrderReportStatusDecision": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecisionNote": "此示例尚未作出决定。",
+  "@uiOrderReportStatusDecisionNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusViewPhoto": "查看",
+  "@uiOrderReportStatusViewPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "reportStatusPreviewOptions": "报告状态预览选项",
+  "reportStatusNeedsInfo": "需要补充信息",
+  "reportStatusClosed": "报告已结束",
+  "reportStatusClosedSample": "报告已结束 · 示例",
+  "reportStatusPhotoNeeded": "需要包装照片",
+  "reportStatusPhotoRequest": "在此示例中，店铺请求提供商品标签或包装照片。",
+  "reportStatusReplyHint": "没有照片？也可以预览不附照片的回复。",
+  "reportStatusSampleRequest": "示例请求",
+  "reportStatusReplyWithoutPhoto": "回复但不附照片",
+  "reportStatusSampleReceivedAt": "示例时间 · 19:32（印尼西部时间）",
+  "reportStatusInfoRequested": "已请求补充信息",
+  "reportStatusSampleRequestedAt": "示例时间 · 20:05（印尼西部时间）",
+  "reportStatusRefundOutcome": "已收到退款",
+  "reportStatusSampleConfirmation": "顾客确认 · 示例",
+  "reportStatusAmount": "金额",
+  "reportStatusSampleAmount": "30,000 印尼盾 · 示例",
+  "reportStatusMethod": "方式",
+  "reportStatusSampleMethod": "由店铺直接退还 · 示例",
+  "reportStatusConfirmed": "已确认",
+  "reportStatusSampleDoneAt": "示例时间 · 20:20（印尼西部时间）",
+  "reportStatusStoreApproved": "店铺已同意",
+  "reportStatusSampleApprovalAt": "示例时间 · 18:00（印尼西部时间）",
+  "reportStatusReceiptConfirmed": "已确认收款",
+  "reportStatusNoRefund": "这只是示例，没有发生任何退款。",
+  "reportStatusBackToOrder": "返回订单",
+  "reportStatusStillAnIssue": "还有问题？",
+  "uiFoodInformationTitle": "食品信息",
+  "@uiFoodInformationTitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOpen": "查看食品信息",
+  "@uiFoodInformationOpen": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationSubtitle": "配料、储存与处理详情",
+  "@uiFoodInformationSubtitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationPrepared": "制作时间",
+  "@uiFoodInformationPrepared": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationExamplePickup": "示例取餐时间",
+  "@uiFoodInformationExamplePickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOffline": "离线预览 · 未连接店铺数据",
+  "@uiFoodInformationOffline": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAsk": "询问店铺（预览）",
+  "@uiFoodInformationAsk": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationUseBy": "店铺提供的食用期限",
+  "@uiFoodInformationUseBy": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoLimit": "此预览未提供店铺标注的食用期限。",
+  "@uiFoodInformationNoLimit": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationStorage": "储存与处理",
+  "@uiFoodInformationStorage": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAtStore": "在店内",
+  "@uiFoodInformationAtStore": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAfterPickup": "取餐后",
+  "@uiFoodInformationAfterPickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationIngredients": "配料与过敏原",
+  "@uiFoodInformationIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationMainIngredients": "主要配料",
+  "@uiFoodInformationMainIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAllergenUnknown": "过敏原和交叉接触情况未知",
+  "@uiFoodInformationAllergenUnknown": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoAssumption": "缺少信息并不意味着不含过敏原。",
+  "@uiFoodInformationNoAssumption": {
+    "description": "Customer food information preview label."
+  },
+  "orderReportLink": "报告问题（预览）",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "报告问题",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "示例订单",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleReference": "示例订单 · {reference}",
+  "@orderReportSampleReference": {
+    "description": "Clearly fictional reference of the active order fixture.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportQuantityTitle": "{quantity} 份 · {title}",
+  "@orderReportQuantityTitle": {
+    "description": "Product title and the quantity displayed on the active order fixture.",
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportAttachmentLimit": "最多添加一张示例图片，不会上传文件。",
+  "@orderReportAttachmentLimit": {
+    "description": "Limit and local-only behavior on the normal report example attachment."
+  },
+  "orderReportOffline": "离线预览。填写的内容不会发送或保存。",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "问题类型",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "食品质量",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "取餐问题",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "请选择问题类型。",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "描述问题",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "请至少填写 {count} 个字符来描述问题。",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "辅助照片（可选）",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "示例图片",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "添加示例照片",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "移除示例照片",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "期望的解决方式",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "更换餐品",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "退款",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "请选择期望的解决方式。",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "不会处理任何更换或退款请求。",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "检查示例表单",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "示例表单已填写完整。未发送任何报告。",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDemoOptions": "报告模拟选项",
+  "orderReportDemoNormal": "常规表单",
+  "orderReportDemoSendOption": "模拟提交报告",
+  "orderReportDemoPhotoOption": "模拟照片上传失败",
+  "orderReportDemoStart": "模拟发送",
+  "orderReportDemoSending": "正在模拟提交…",
+  "orderReportDemoProgressHint": "请稍候。此模拟不会生成报告编号。",
+  "orderReportDemoSendFailed": "报告未发送 · 模拟",
+  "orderReportDemoFailureRetains": "此页面保持打开时会保留已填内容。",
+  "orderReportDemoRetryHint": "可再次模拟，不会发送数据。",
+  "orderReportDemoRetrySend": "模拟重新发送",
+  "orderReportDemoKeepDraft": "在本次会话中保留草稿",
+  "orderReportDemoDraftKept": "已填内容仅保留在此表单中，关闭页面后清除。",
+  "orderReportDemoPhotoFailed": "照片上传失败 · 模拟",
+  "orderReportDemoRetryPhoto": "重试",
+  "orderReportDemoNoPhotoHint": "未访问任何文件。无需照片即可继续模拟。",
+  "orderReportDemoSendWithoutPhoto": "模拟不附照片发送",
+  "orderReportDemoPhotoReady": "示例图片已就绪。未上传任何照片。",
+  "orderReportDemoRemovePhoto": "移除",
+  "orderReportDemoOffline": "离线模拟。已填内容只在此页面打开时保留。",
+  "foodPreviewMenu": "食品信息示例",
+  "foodPreviewMissing": "当前商品 · 暂无信息",
+  "foodPreviewLoaded": "完整示例",
+  "foodPreviewLoading": "加载示例",
+  "foodPreviewOffline": "离线示例",
+  "foodPreviewDemo": "模拟 · 非当前商品信息",
+  "foodPreviewFetching": "正在加载食品信息…",
+  "foodPreviewCached": "已离线 · 示例副本 17:40 WIB",
+  "foodPreviewSaved": "已保存信息",
+  "foodPreviewRetry": "尝试重新连接",
+  "foodPreviewStale": "暂时无法检查更新。",
+  "foodPreviewUpdated": "商家示例 · 更新于12月14日 17:40 WIB",
+  "foodPreviewLimit": "12月14日 · 21:00 WIB",
+  "foodPreviewCondition": "以遵照示例商家的要求冷藏为前提。",
+  "foodPreviewMade": "12月14日 · 14:00 WIB",
+  "foodPreviewWindow": "12月14日 · 18:00–20:00 WIB",
+  "foodPreviewChilled": "冷藏（0–4°C）",
+  "foodPreviewCarry": "用保冷袋携带，尽快放入冰箱冷藏。",
+  "foodPreviewCream": "乳脂馅需保持冷藏。",
+  "foodPreviewIngredients": "小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。",
+  "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
+  "foodPreviewContact": "暂无交叉接触信息。",
+  "foodPreviewAsk": "此为独立示例，商家未连接。"
 }

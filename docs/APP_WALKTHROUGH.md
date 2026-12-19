@@ -1,6 +1,6 @@
 # PanganKita | Full App Walkthrough
 
-A screen-by-screen tour of the **Flutter demonstration**. The screenshots were captured on a single Android emulator viewport (**1080 × 2338 physical pixels**); all retained images have the same dimensions. This is a guided navigation/reference document, not proof of a running backend or mobile responsiveness across other devices.
+A screen-by-screen tour of the **Flutter demonstration**. The original tour uses **1080 × 2338** Android emulator images. The [screenshot catalog](screenshots/README.md) also includes standard and large-text Flutter widget captures. This is a guided navigation/reference document, not proof of a running backend or mobile responsiveness across other devices.
 
 > **Demo-only:** Example stores, food, users, prices, orders, pickup windows, payment screens and conversations are illustrative. This repository does not operate real authentication, reservations, payments, messaging or GPS navigation.
 
@@ -25,6 +25,7 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 ## Screen index
 
+- [Merchant and customer previews](#merchant-and-customer-previews)
 - [Onboarding & recovery](#onboarding--recovery) (2 screenshots)
 - [Home & food discovery](#home--food-discovery) (5 screenshots)
 - [Merchants & locations](#merchants--locations) (7 screenshots)
@@ -34,6 +35,16 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 - [Profile, settings & support](#profile-settings--support) (6 screenshots)
 
 ---
+
+## Merchant and customer previews
+
+| Preview | How to open it | What to try |
+| --- | --- | --- |
+| [Seller dashboard](screenshots/merchants/surplus-id.png) | Scroll to **Lihat pratinjau untuk toko** on Home. | Open **Pesanan** or the preparation alert to see [store orders](screenshots/orders/merchant-orders-id.png). Use **Surplus** to return or Android Back to leave the seller preview. This does not switch account permissions. |
+| [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. Only the first step is available. No offer is published. |
+| [Food information](screenshots/products/food-unknown.png) | On a product, tap **Lihat informasi makanan**. | The menu shows a [separate example](screenshots/products/food-example.png), loading and offline states. The selected product has no verified allergen information. |
+| [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
+| [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
 
 ## Onboarding & recovery
 

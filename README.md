@@ -85,6 +85,7 @@ The table below separates **what you can interact with locally** from **what wou
 | --- | --- | --- |
 | Welcome and account flows | Splash, welcome, login/registration forms, local OTP and password-recovery previews | Server accounts, real authentication, email or SMS |
 | Food discovery | Example feed, category filtering, local search, price filters, product details and add-ons | Live inventory, availability, distance-based matching |
+| Merchant preview | Surplus listings, example preparation queue and a session draft for the first offer step | Role authorization, publishing, stock changes or pickup verification |
 | Merchants and location | Example store profiles, nearby-store list, illustrative map/directions, session-only area selection | Live merchant data, maps, GPS or route computation |
 | Cart and checkout | Session-only cart with quantities and integer-rupiah totals; checkout and payment-result screens | Reservations, payment capture, QR payment generation or persisted orders |
 | Orders and reviews | Active/completed/canceled example tabs, local order search, detail/help/pickup/review previews | Actual order history, pickup codes, confirmations or submitted reviews |
@@ -137,7 +138,7 @@ The branded UI uses **Geist** for prominent titles and actions, and **Satoshi** 
 │   └── assets/                   # Brand and prototype artwork
 ├── docs/
 │   ├── architecture/             # Engineering boundaries and guidance
-│   └── screenshots/             # 37 unique captures grouped by user-facing flow
+│   └── screenshots/             # 58 unique captures grouped by user-facing flow
 ├── backend/                     # Future-facing documentation; no active API
 ├── research/                    # Research guidance and material
 ├── PRD.md                        # Product requirements and hypotheses

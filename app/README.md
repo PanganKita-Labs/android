@@ -7,7 +7,7 @@ this repository neither builds nor deploys a browser app. Restore web assets onl
 if browser support becomes an approved target (using `flutter create . --platforms web`
 from `app/` and reviewing the generated files).
 
-For the product story and screenshots, start with the [root README](../README.md). For all 37 distinct UI captures, browse the [screenshot catalog](../docs/screenshots/README.md).
+For the product story and screenshots, start with the [root README](../README.md). For all 58 distinct UI captures, browse the [screenshot catalog](../docs/screenshots/README.md).
 
 ## Development environment
 
@@ -50,6 +50,7 @@ app/
 │   ├── features/
 │   │   ├── onboarding/        # Welcome and local authentication demos
 │   │   ├── discovery/         # Home, search, product detail, area selection
+│   │   ├── merchant_preview/  # Store-side surplus, order queue and offer draft
 │   │   ├── merchants/         # Nearby shops, map, directions and details
 │   │   ├── shopping/          # Local cart, checkout and payment previews
 │   │   ├── orders/            # Example order, pickup and review screens

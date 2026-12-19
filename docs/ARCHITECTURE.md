@@ -131,9 +131,10 @@ app/lib/main.dart
 app/lib/app/                       # composition, named routes, navigation and theme
 app/lib/features/onboarding/       # local welcome/auth UI
 app/lib/features/discovery/        # home, search, product and area selection
+app/lib/features/merchant_preview/ # surplus, order queue and session offer editor
 app/lib/features/merchants/        # store/map/directions previews
 app/lib/features/shopping/         # local cart, checkout, payment previews
-app/lib/features/orders/           # sample orders, pickup and reviews
+app/lib/features/orders/           # sample orders, pickup, reviews and reports
 app/lib/features/messaging/        # local messaging/support examples
 app/lib/features/notifications/    # illustrative notices
 app/lib/features/profile/          # account/settings demonstrations

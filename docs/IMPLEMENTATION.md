@@ -185,3 +185,33 @@ Recovery email opens /recover and the example OTP screen; no email is sent.
 ## Integrated payment preview examples (PRs #39, #40, #43)
 
 The payment-status screen links to illustrative success and unsuccessful-payment layouts. Both are previews only: no charge, confirmed order, or server transaction is created. The success example handles multiple merchants without attributing their pickup times to one merchant. The unsuccessful example also lists merchants accurately. The checkout and failure screens can open the local payment-method selection preview; no payment method is saved or charged. These screens reconcile contributions from @Serthonss in PRs #39, #40, and #43.
+
+## Merchant, food and report previews
+
+This integration builds on @Serthonss's contributions in PRs #75–80.
+The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
+entry points and the [catalog](screenshots/README.md) includes narrow screens.
+
+- The merchant Surplus and Orders tabs replace each other in the route stack.
+  Both read the same two synthetic preparation orders. The ready and completed
+  tabs are empty. The application owns one in-memory offer draft. Saving the
+  first editor step changes neither the example listing counts nor the sample
+  draft tab. Reopening the editor restores the saved fields within that session.
+- Product information keeps the selected product and its example chat together.
+  Missing allergen, storage and consumption data stay unknown. The menu opens
+  an independent fictional croissant example. Its dates and handling text
+  illustrate the supplied design. They are neither verified nor applied to
+  other products. Reconnecting simulates loading followed by an offline view.
+- The report form validates both choices and a description of at least ten
+  characters after trimming. The optional illustration is bundled. No user
+  file, camera, upload or refund service is accessed. Closing the form discards
+  the draft. The status timeline is a separate fixed example and cannot reflect
+  changes to this form.
+- The food and report simulations cancel their pending timers on disposal.
+  Widget tests cover retry, navigation, larger text and failure states.
+
+The synthetic food thumbnails use `app/assets/prototype/preview-food-grid.png`,
+an original OpenAI ImageGen illustration created for this demo. The supplied
+design archive stays outside version control. The existing
+[asset review requirements](RELEASING.md#asset-provenance-and-redistribution)
+still apply to the rest of the prototype.
