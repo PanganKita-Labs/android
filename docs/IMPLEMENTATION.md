@@ -197,6 +197,7 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   tabs are empty. The application owns one in-memory offer draft. Saving the
   first editor step changes neither the example listing counts nor the sample
   draft tab. Reopening the editor restores the saved fields within that session.
+- The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
 - Product information keeps the selected product and its example chat together.
   Missing allergen, storage and consumption data stay unknown. The menu opens
   an independent fictional croissant example. Its dates and handling text

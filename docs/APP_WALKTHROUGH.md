@@ -46,6 +46,10 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 | [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
 | [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
 
+### Simulate an empty Surplus list
+
+**How to reach it:** Open **Home → Lihat pratinjau untuk toko → Kelola surplus**, then choose **Simulasi surplus kosong** from the preview options. **Tambah makanan** opens a blank Editor. A previously saved session draft stays available when you go back; only **Simpan draf** replaces it. Standard sample offers, stock, and orders do not change.
+
 ## Onboarding & recovery
 
 ### Welcome

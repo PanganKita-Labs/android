@@ -2267,4 +2267,67 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get merchantEmptyMenu => 'Opsi pratinjau toko';
+
+  @override
+  String get merchantEmptyEntry => 'Simulasi surplus kosong';
+
+  @override
+  String get merchantEmptyBack => 'Kembali ke daftar contoh';
+
+  @override
+  String get merchantEmptyTitle => 'Belum ada penawaran aktif';
+
+  @override
+  String get merchantEmptyNotice =>
+      'Contoh tab Aktif kosong. Daftar penawaran biasa tidak diubah.';
+
+  @override
+  String get merchantEmptyChecklist => 'Siapkan 3 hal untuk contoh';
+
+  @override
+  String get merchantEmptyPhoto => 'Foto dan deskripsi contoh';
+
+  @override
+  String get merchantEmptyTiming =>
+      'Jadwal pengambilan belum terhubung di pratinjau ini.';
+
+  @override
+  String get merchantEmptyPriceQuantity => 'Harga surplus dan jumlah contoh';
+
+  @override
+  String get merchantEmptyAdd => 'Tambah makanan';
+
+  @override
+  String get merchantEmptyResume => 'Lanjutkan draf tersimpan (1 draf)';
+
+  @override
+  String get merchantEmptyNoDraft =>
+      'Belum ada draf tersimpan di sesi pratinjau ini.';
+
+  @override
+  String get merchantEmptyReplacementNote =>
+      'Menyimpan draf baru akan menggantikan draf contoh sesi ini.';
+
+  @override
+  String get merchantEmptyTabActive => 'Aktif';
+
+  @override
+  String get merchantEmptyTabDraft => 'Draf';
+
+  @override
+  String get merchantEmptyTabClosed => 'Ditutup';
+
+  @override
+  String get merchantEmptyTabSaved => 'Draf (1)';
+
+  @override
+  String get merchantEmptyEditorFresh =>
+      'Draf baru kosong. Draf sesi yang lama hanya diganti jika Anda menekan Simpan draf.';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork =>
+      'Belum memilih ilustrasi contoh';
 }

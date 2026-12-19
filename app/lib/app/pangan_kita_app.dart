@@ -163,9 +163,16 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
         SurplusPage(offerDraft: _merchantOfferDraft),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
     AppRoutes.merchantOfferEditorPreview: (context) {
-      final draft = ModalRoute.of(context)?.settings.arguments;
+      final entry = ModalRoute.of(context)?.settings.arguments;
+      if (entry is MerchantOfferEditorEntry &&
+          identical(entry.owner, _merchantOfferDraft)) {
+        return MerchantOfferEditorPage(
+          draft: _merchantOfferDraft,
+          startFresh: entry.startFresh,
+        );
+      }
       return MerchantOfferEditorPage(
-        draft: identical(draft, _merchantOfferDraft)
+        draft: identical(entry, _merchantOfferDraft)
             ? _merchantOfferDraft
             : null,
       );

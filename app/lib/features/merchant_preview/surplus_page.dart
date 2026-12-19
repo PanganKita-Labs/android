@@ -10,6 +10,8 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
+part 'surplus_empty_preview.dart';
+
 const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
 const _green = Color(0xFF096237);
@@ -37,7 +39,10 @@ class SurplusPage extends StatefulWidget {
 }
 
 class _SurplusPageState extends State<SurplusPage> {
+  static const _closedTab = 2;
+
   int _tab = 0;
+  bool _showEmpty = false;
 
   void _storeUnavailable() => DemoNotice.show(
     context,
@@ -50,52 +55,139 @@ class _SurplusPageState extends State<SurplusPage> {
     arguments: widget.offerDraft,
   ).ignore();
 
+  void _openFreshOffer() => Navigator.pushNamed<void>(
+    context,
+    AppRoutes.merchantOfferEditorPreview,
+    arguments: (owner: widget.offerDraft, startFresh: true),
+  ).ignore();
+
+  void _openEmpty() => setState(() => _showEmpty = true);
+
+  void _closeEmpty() => setState(() => _showEmpty = false);
+
+  void _openClosedTab() => setState(() {
+    _tab = _closedTab;
+    _showEmpty = false;
+  });
+
+  void _handleBack() {
+    if (_showEmpty) {
+      _closeEmpty();
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
+  void _handlePop(bool didPop, void _) {
+    if (!didPop && _showEmpty) _closeEmpty();
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      leading: IconButton(
-        tooltip: translateDisplayText(context, 'Kembali ke Home pembeli'),
-        onPressed: () => Navigator.pop(context),
-        icon: const Icon(Icons.arrow_back),
+  Widget build(BuildContext context) => PopScope<void>(
+    canPop: !_showEmpty,
+    onPopInvokedWithResult: _handlePop,
+    child: Scaffold(
+      appBar: _SurplusHeader(
+        empty: _showEmpty,
+        toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
+        onBack: _handleBack,
+        onStore: _storeUnavailable,
+        onEmpty: _openEmpty,
       ),
-      actions: [
+      body: SafeArea(
+        child: _showEmpty
+            ? _SurplusEmptyPreview(
+                drafts: widget.offerDraft,
+                onAdd: _openFreshOffer,
+                onResume: _openOfferEditor,
+                onClosed: _openClosedTab,
+              )
+            : _SurplusNormalPanel(
+                selected: _tab,
+                onSelected: (value) => setState(() => _tab = value),
+                onCreate: _openOfferEditor,
+              ),
+      ),
+      bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
+    ),
+  );
+}
+
+class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
+  const new({
+    required this.empty,
+    required this.toolbarHeight,
+    required this.onBack,
+    required this.onStore,
+    required this.onEmpty,
+  });
+
+  final bool empty;
+  final double toolbarHeight;
+  final VoidCallback onBack;
+  final VoidCallback onStore;
+  final VoidCallback onEmpty;
+
+  @override
+  Size get preferredSize => Size.fromHeight(toolbarHeight);
+
+  @override
+  Widget build(BuildContext context) => AppBar(
+    leading: IconButton(
+      tooltip: empty
+          ? _labels(context).merchantEmptyBack
+          : translateDisplayText(context, 'Kembali ke Home pembeli'),
+      onPressed: onBack,
+      icon: const Icon(Icons.arrow_back),
+    ),
+    actions: [
+      if (!empty) ...[
         IconButton(
           tooltip: translateDisplayText(context, 'Toko contoh'),
-          onPressed: _storeUnavailable,
+          onPressed: onStore,
           icon: const Icon(Icons.storefront_outlined),
         ),
+        _SurplusEmptyMenu(onOpen: onEmpty),
       ],
-      toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
-      titleSpacing: 0,
-      title: const I18nText('Kelola surplus', maxLines: 2),
-      titleTextStyle: const TextStyle(
-        fontFamily: PanganKitaTheme.emphasisFontFamily,
-        fontSize: _surplusTitleSize,
-        fontWeight: FontWeight.w700,
-        color: _ink,
-      ),
+    ],
+    toolbarHeight: toolbarHeight,
+    titleSpacing: 0,
+    title: const I18nText('Kelola surplus', maxLines: 2),
+    titleTextStyle: const TextStyle(
+      fontFamily: PanganKitaTheme.emphasisFontFamily,
+      fontSize: _surplusTitleSize,
+      fontWeight: FontWeight.w700,
+      color: _ink,
     ),
-    body: SafeArea(
-      child: Column(
-        children: [
-          Expanded(
-            child: _SurplusOverview(
-              selected: _tab,
-              onSelected: (value) => setState(() => _tab = value),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
-            child: FilledButton.icon(
-              onPressed: _openOfferEditor,
-              icon: const Icon(Icons.add),
-              label: const I18nText('Tambah makanan'),
-            ),
-          ),
-        ],
+  );
+}
+
+class _SurplusNormalPanel extends StatelessWidget {
+  const new({
+    required this.selected,
+    required this.onSelected,
+    required this.onCreate,
+  });
+
+  final int selected;
+  final ValueChanged<int> onSelected;
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: _SurplusOverview(selected: selected, onSelected: onSelected),
       ),
-    ),
-    bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 0),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+        child: FilledButton.icon(
+          onPressed: onCreate,
+          icon: const Icon(Icons.add),
+          label: const I18nText('Tambah makanan'),
+        ),
+      ),
+    ],
   );
 }
 

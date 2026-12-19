@@ -2256,4 +2256,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Separate example. This store is offline.';
+
+  @override
+  String get merchantEmptyMenu => 'Merchant preview options';
+
+  @override
+  String get merchantEmptyEntry => 'Simulate empty surplus';
+
+  @override
+  String get merchantEmptyBack => 'Back to sample offers';
+
+  @override
+  String get merchantEmptyTitle => 'No active offers';
+
+  @override
+  String get merchantEmptyNotice =>
+      'An empty Active tab example. The regular offer list is unchanged.';
+
+  @override
+  String get merchantEmptyChecklist =>
+      'Three things to prepare for the example';
+
+  @override
+  String get merchantEmptyPhoto => 'Sample photo and description';
+
+  @override
+  String get merchantEmptyTiming =>
+      'Pickup scheduling is not connected in this preview.';
+
+  @override
+  String get merchantEmptyPriceQuantity => 'Sample surplus price and quantity';
+
+  @override
+  String get merchantEmptyAdd => 'Add food';
+
+  @override
+  String get merchantEmptyResume => 'Resume saved draft (1 draft)';
+
+  @override
+  String get merchantEmptyNoDraft =>
+      'No drafts are saved in this preview session.';
+
+  @override
+  String get merchantEmptyReplacementNote =>
+      'Saving a new draft replaces the sample draft in this session.';
+
+  @override
+  String get merchantEmptyTabActive => 'Active';
+
+  @override
+  String get merchantEmptyTabDraft => 'Drafts';
+
+  @override
+  String get merchantEmptyTabClosed => 'Closed';
+
+  @override
+  String get merchantEmptyTabSaved => 'Drafts (1)';
+
+  @override
+  String get merchantEmptyEditorFresh =>
+      'New blank draft. Your existing session draft is replaced only if you select Save draft.';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork =>
+      'No sample illustration selected';
 }

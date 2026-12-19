@@ -2580,5 +2580,72 @@
   "foodPreviewIngredients": "小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。",
   "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
   "foodPreviewContact": "暂无交叉接触信息。",
-  "foodPreviewAsk": "此为独立示例，商家未连接。"
+  "foodPreviewAsk": "此为独立示例，商家未连接。",
+  "merchantEmptyMenu": "商家预览选项",
+  "@merchantEmptyMenu": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyEntry": "模拟余量空状态",
+  "@merchantEmptyEntry": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyBack": "返回示例优惠列表",
+  "@merchantEmptyBack": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTitle": "暂无进行中的优惠",
+  "@merchantEmptyTitle": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyNotice": "这是进行中标签页为空的示例。常规优惠列表没有变化。",
+  "@merchantEmptyNotice": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyChecklist": "为示例准备三项信息",
+  "@merchantEmptyChecklist": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyPhoto": "示例照片和描述",
+  "@merchantEmptyPhoto": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTiming": "此预览尚未接入取餐时间。",
+  "@merchantEmptyTiming": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyPriceQuantity": "示例余量价格和数量",
+  "@merchantEmptyPriceQuantity": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyAdd": "添加食物",
+  "@merchantEmptyAdd": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyResume": "继续已保存的草稿（1 份）",
+  "@merchantEmptyResume": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyNoDraft": "本次预览会话中还没有保存的草稿。",
+  "@merchantEmptyNoDraft": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyReplacementNote": "保存新草稿后，将替换本次会话中的示例草稿。",
+  "@merchantEmptyReplacementNote": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabActive": "进行中",
+  "@merchantEmptyTabActive": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabDraft": "草稿",
+  "@merchantEmptyTabDraft": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabClosed": "已关闭",
+  "@merchantEmptyTabClosed": {
+    "description": "Merchant preview copy for the intentional empty Active state."
+  },
+  "merchantEmptyTabSaved": "草稿（1）",
+  "merchantEmptyEditorFresh": "这是新建的空白草稿。只有点击保存草稿，才会替换当前会话已保存的草稿。",
+  "merchantEmptyEditorMissingArtwork": "尚未选择示例图片"
 }
