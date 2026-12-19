@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -72,14 +73,15 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     if (_initialized) return;
     _initialized = true;
     final draft = widget.draft?.value;
+    final details = draft?.details;
     final strings = context.editorStrings;
-    _name.text = draft?.name ?? strings.merchantOfferCroissant;
-    _original.text = draft?.originalPrice ?? '30.000';
-    _surplus.text = draft?.surplusPrice ?? '15.000';
-    _contents.text = draft?.contents ?? strings.merchantOfferSampleContents;
-    _category = draft?.category ?? 0;
-    _packages = draft?.packages ?? _samplePackages;
-    _alternatePhoto = draft?.alternatePhoto ?? false;
+    _name.text = details?.name ?? strings.merchantOfferCroissant;
+    _original.text = details?.originalPrice ?? '30.000';
+    _surplus.text = details?.surplusPrice ?? '15.000';
+    _contents.text = details?.contents ?? strings.merchantOfferSampleContents;
+    _category = details?.category ?? 0;
+    _packages = details?.packages ?? _samplePackages;
+    _alternatePhoto = details?.alternatePhoto ?? false;
     _savedAt = draft?.savedAt;
   }
 
@@ -111,6 +113,16 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     return null;
   }
 
+  MerchantOfferDetails get _details => (
+    name: _name.text,
+    category: _category,
+    originalPrice: _original.text,
+    surplusPrice: _surplus.text,
+    packages: _packages,
+    contents: _contents.text,
+    alternatePhoto: _alternatePhoto,
+  );
+
   void _saveDraft() {
     FocusScope.of(context).unfocus();
     final draft = widget.draft;
@@ -123,13 +135,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     }
     final savedAt = DateTime.now();
     draft.value = (
-      name: _name.text,
-      category: _category,
-      originalPrice: _original.text,
-      surplusPrice: _surplus.text,
-      packages: _packages,
-      contents: _contents.text,
-      alternatePhoto: _alternatePhoto,
+      details: _details,
+      timing: draft.value?.timing,
       savedAt: savedAt,
     );
     setState(() => _savedAt = savedAt);
@@ -139,10 +146,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     FocusScope.of(context).unfocus();
     final invalid = _form.currentState?.validateGranularly() ?? {};
     if (invalid.isEmpty) {
-      DemoNotice.show(
-        context,
-        context.editorStrings.merchantOfferNextUnavailable,
-      );
+      await _openTiming();
       return;
     }
     await WidgetsBinding.instance.endOfFrame;
@@ -151,6 +155,26 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       invalid.first.context,
       alignment: _invalidFieldAlignment,
     );
+  }
+
+  Future<void> _openTiming() async {
+    final owner = widget.draft;
+    if (owner == null) {
+      DemoNotice.show(
+        context,
+        context.editorStrings.merchantOfferNextUnavailable,
+      );
+      return;
+    }
+    final previous = owner.value;
+    final args = (owner: owner, details: _details);
+    await Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferTimingPreview,
+      arguments: args,
+    );
+    if (!mounted || identical(owner.value, previous)) return;
+    setState(() => _savedAt = owner.value?.savedAt);
   }
 
   Future<void> _changePhoto() async {

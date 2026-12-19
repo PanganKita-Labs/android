@@ -2183,6 +2183,113 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodDemoHandling => '特殊处理';
+
+  @override
+  String get merchantTimingTitle => '时间与储存';
+
+  @override
+  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+
+  @override
+  String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
+
+  @override
+  String get merchantTimingPrepared => '制作或烹饪时间';
+
+  @override
+  String get merchantTimingPreparedDate => '制作日期';
+
+  @override
+  String get merchantTimingPreparedTime => '制作时间';
+
+  @override
+  String get merchantTimingLimit => '商家的食用时限（示例）';
+
+  @override
+  String get merchantTimingLimitDate => '示例截止日期';
+
+  @override
+  String get merchantTimingLimitTime => '示例截止时间';
+
+  @override
+  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+
+  @override
+  String get merchantTimingPickup => '取餐时段示例 · WIB';
+
+  @override
+  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+
+  @override
+  String get merchantTimingPickupStart => '开始';
+
+  @override
+  String get merchantTimingPickupEnd => '结束';
+
+  @override
+  String get merchantTimingStorage => '制作后的储存方式';
+
+  @override
+  String get merchantTimingStorageSelect => '选择示例储存条件';
+
+  @override
+  String get merchantTimingChilled => '冷藏（示例）';
+
+  @override
+  String get merchantTimingFrozen => '冷冻（示例）';
+
+  @override
+  String get merchantTimingRoom => '室温（示例）';
+
+  @override
+  String get merchantTimingUnknown => '尚不清楚';
+
+  @override
+  String get merchantTimingStoreNote => '商家备注（可选）';
+
+  @override
+  String get merchantTimingAfterPickup => '添加自定义提示（可选）';
+
+  @override
+  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+
+  @override
+  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+
+  @override
+  String get merchantTimingNext => '继续填写食材与过敏原';
+
+  @override
+  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+
+  @override
+  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+
+  @override
+  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+
+  @override
+  String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
+
+  @override
+  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return '使用 $time WIB（建议）';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions => '提示文案示例，不构成食品安全指引';
+
+  @override
+  String get merchantTimingExampleRefrigerate => '请尽快冷藏';
+
+  @override
+  String get merchantTimingExampleConsume => '请尽快食用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4363,4 +4470,111 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get foodDemoHandling => '特殊处理';
+
+  @override
+  String get merchantTimingTitle => '时间与储存';
+
+  @override
+  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+
+  @override
+  String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
+
+  @override
+  String get merchantTimingPrepared => '制作或烹饪时间';
+
+  @override
+  String get merchantTimingPreparedDate => '制作日期';
+
+  @override
+  String get merchantTimingPreparedTime => '制作时间';
+
+  @override
+  String get merchantTimingLimit => '商家的食用时限（示例）';
+
+  @override
+  String get merchantTimingLimitDate => '示例截止日期';
+
+  @override
+  String get merchantTimingLimitTime => '示例截止时间';
+
+  @override
+  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+
+  @override
+  String get merchantTimingPickup => '取餐时段示例 · WIB';
+
+  @override
+  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+
+  @override
+  String get merchantTimingPickupStart => '开始';
+
+  @override
+  String get merchantTimingPickupEnd => '结束';
+
+  @override
+  String get merchantTimingStorage => '制作后的储存方式';
+
+  @override
+  String get merchantTimingStorageSelect => '选择示例储存条件';
+
+  @override
+  String get merchantTimingChilled => '冷藏（示例）';
+
+  @override
+  String get merchantTimingFrozen => '冷冻（示例）';
+
+  @override
+  String get merchantTimingRoom => '室温（示例）';
+
+  @override
+  String get merchantTimingUnknown => '尚不清楚';
+
+  @override
+  String get merchantTimingStoreNote => '商家备注（可选）';
+
+  @override
+  String get merchantTimingAfterPickup => '添加自定义提示（可选）';
+
+  @override
+  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+
+  @override
+  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+
+  @override
+  String get merchantTimingNext => '继续填写食材与过敏原';
+
+  @override
+  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+
+  @override
+  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+
+  @override
+  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+
+  @override
+  String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
+
+  @override
+  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return '使用 $time WIB（建议）';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions => '提示文案示例，不构成食品安全指引';
+
+  @override
+  String get merchantTimingExampleRefrigerate => '请尽快冷藏';
+
+  @override
+  String get merchantTimingExampleConsume => '请尽快食用';
 }

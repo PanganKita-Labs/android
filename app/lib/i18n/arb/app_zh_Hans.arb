@@ -2590,5 +2590,142 @@
   "foodDemoIngredientsHeading": "配料",
   "foodDemoAllergensHeading": "过敏原",
   "foodDemoLoadingHint": "加载完成后将显示详细信息。",
-  "foodDemoHandling": "特殊处理"
+  "foodDemoHandling": "特殊处理",
+  "merchantTimingTitle": "时间与储存",
+  "@merchantTimingTitle": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStep": "第 2 步（共 3 步）· 时间与储存",
+  "@merchantTimingStep": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNotice": "商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。",
+  "@merchantTimingNotice": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPrepared": "制作或烹饪时间",
+  "@merchantTimingPrepared": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedDate": "制作日期",
+  "@merchantTimingPreparedDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPreparedTime": "制作时间",
+  "@merchantTimingPreparedTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimit": "商家的食用时限（示例）",
+  "@merchantTimingLimit": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitDate": "示例截止日期",
+  "@merchantTimingLimitDate": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitTime": "示例截止时间",
+  "@merchantTimingLimitTime": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCondition": "示例时限对应所选的储存条件。",
+  "@merchantTimingCondition": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickup": "取餐时段示例 · WIB",
+  "@merchantTimingPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSameDay": "示例取餐日期与制作日期相同。",
+  "@merchantTimingSameDay": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupStart": "开始",
+  "@merchantTimingPickupStart": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupEnd": "结束",
+  "@merchantTimingPickupEnd": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorage": "制作后的储存方式",
+  "@merchantTimingStorage": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStorageSelect": "选择示例储存条件",
+  "@merchantTimingStorageSelect": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingChilled": "冷藏（示例）",
+  "@merchantTimingChilled": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingFrozen": "冷冻（示例）",
+  "@merchantTimingFrozen": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingRoom": "室温（示例）",
+  "@merchantTimingRoom": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingUnknown": "尚不清楚",
+  "@merchantTimingUnknown": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingStoreNote": "商家备注（可选）",
+  "@merchantTimingStoreNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingAfterPickup": "添加自定义提示（可选）",
+  "@merchantTimingAfterPickup": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingCustomerNote": "给顾客的示例备注（可选）",
+  "@merchantTimingCustomerNote": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingSaved": "优惠详情和时间已保存到本次预览的草稿。",
+  "@merchantTimingSaved": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNext": "继续填写食材与过敏原",
+  "@merchantTimingNext": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingNextUnavailable": "食材与过敏原步骤尚未开放，未发布任何优惠。",
+  "@merchantTimingNextUnavailable": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingIncomplete": "请填写示例日期、时间和储存选项。",
+  "@merchantTimingIncomplete": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingLimitError": "示例截止时间必须晚于制作时间。",
+  "@merchantTimingLimitError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingPickupError": "取餐结束时间必须晚于开始时间。",
+  "@merchantTimingPickupError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingBoundsError": "示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。",
+  "@merchantTimingBoundsError": {
+    "description": "Merchant time and storage demo form text."
+  },
+  "merchantTimingEndAfterLimit": "自取必须在商家填写的示例截止时间之前结束。",
+  "merchantTimingUseSuggestedEnd": "使用 {time} WIB（建议）",
+  "@merchantTimingEndAfterLimit": {
+    "description": "Inline error when pickup end exceeds the seller-entered example limit."
+  },
+  "@merchantTimingUseSuggestedEnd": {
+    "description": "Applies an earlier example pickup end on explicit tap, not food guidance.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "20.00"
+      }
+    }
+  },
+  "merchantTimingExampleInstructions": "提示文案示例，不构成食品安全指引",
+  "merchantTimingExampleRefrigerate": "请尽快冷藏",
+  "merchantTimingExampleConsume": "请尽快食用"
 }
