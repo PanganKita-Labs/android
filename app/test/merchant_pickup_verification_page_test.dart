@@ -12,6 +12,7 @@ import 'package:pangankita/features/merchant_preview/merchant_order_example.dart
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 const _confirmLabel = 'Simulasikan penyerahan';
 
@@ -144,6 +145,10 @@ void main() {
     _setViewport(tester, const Size(390, 844), 1);
     await _openAppPreview(tester);
     await _check(tester, '000000');
+    expect(
+      tester.widget<PreviewThumbnail>(find.byType(PreviewThumbnail)).photo,
+      PreviewPhoto.croissant,
+    );
     for (final label in [_confirmLabel, 'Periksa kode lain']) {
       final target = find.text(label);
       expect(target, findsOneWidget);
@@ -191,6 +196,7 @@ void main() {
     await _tap(tester, 'Periksa kode lain');
     await _check(tester, '000000');
     expect(find.text('Pesanan contoh sudah diambil'), findsOneWidget);
+    expect(find.text('Dicatat oleh kasir contoh'), findsOneWidget);
     expect(find.text('#DEMO-VER-1042'), findsOneWidget);
     expect(find.text('14 Des · 18.42 WIB'), findsOneWidget);
     expect(
@@ -382,6 +388,12 @@ Future<void> _loadPreviewFonts() async {
 }
 
 Future<void> _capture(WidgetTester tester, String dir, String state) async {
+  for (final image in tester.widgetList<Image>(find.byType(Image))) {
+    await tester.runAsync(
+      () => precacheImage(image.image, tester.element(find.byWidget(image))),
+    );
+  }
+  await tester.pumpAndSettle();
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(_captureBoundary),
   );

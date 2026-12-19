@@ -133,7 +133,7 @@ class _CodeInput extends StatelessWidget {
     children: [
       TextField(
         controller: controller,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
           color: PanganKitaColors.inkDeep,
           fontWeight: FontWeight.w500,
         ),
@@ -152,6 +152,9 @@ class _CodeInput extends StatelessWidget {
             final String message => translateDisplayText(context, message),
             null => null,
           },
+          suffixIcon: error == null
+              ? null
+              : const Icon(Icons.error_outline, color: PanganKitaColors.danger),
           errorMaxLines: _errorLineLimit,
         ),
       ),

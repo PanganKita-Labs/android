@@ -3072,5 +3072,6 @@
   "uiMerchantVerificationUnpaidStatus": "未付款（示例）",
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
-  }
+  },
+  "merchantDemoCashier": "由示例收银员记录"
 }

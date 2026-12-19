@@ -4961,6 +4961,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not paid (sample)'**
   String get uiMerchantVerificationUnpaidStatus;
+
+  /// No description provided for @merchantDemoCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by the sample cashier'**
+  String get merchantDemoCashier;
 }
 
 class _AppLocalizationsDelegate

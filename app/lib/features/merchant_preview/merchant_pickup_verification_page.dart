@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'pickup_header.dart';
 part 'pickup_matched.dart';

@@ -208,7 +208,9 @@ class _SampleOrderCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _SamplePastryIllustration(),
+          const ExcludeSemantics(
+            child: PreviewThumbnail(PreviewPhoto.croissant, size: _imageSize),
+          ),
           const SizedBox(width: _pageGutter),
           Expanded(
             child: Column(
@@ -244,26 +246,6 @@ class _SampleOrderCard extends StatelessWidget {
 }
 
 // This locally drawn icon avoids food photographs with unverified rights.
-class _SamplePastryIllustration extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => const ExcludeSemantics(
-    child: SizedBox.square(
-      dimension: _imageSize,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Color(0xFFFFEDD8),
-          borderRadius: BorderRadius.all(
-            Radius.circular(PanganKitaRadii.control),
-          ),
-        ),
-        child: Icon(Icons.bakery_dining_outlined, color: _bodyInk),
-      ),
-    ),
-  );
-}
-
 class _PickupCard extends StatelessWidget {
   const new({required this.child});
 

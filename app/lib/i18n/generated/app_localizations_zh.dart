@@ -2562,6 +2562,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
+
+  @override
+  String get merchantDemoCashier => '由示例收银员记录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -5121,4 +5124,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
+
+  @override
+  String get merchantDemoCashier => '由示例收银员记录';
 }

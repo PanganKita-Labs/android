@@ -2719,4 +2719,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiMerchantVerificationUnpaidStatus => 'Belum dibayar (contoh)';
+
+  @override
+  String get merchantDemoCashier => 'Dicatat oleh kasir contoh';
 }

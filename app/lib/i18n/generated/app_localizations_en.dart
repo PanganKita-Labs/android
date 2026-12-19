@@ -2710,4 +2710,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiMerchantVerificationUnpaidStatus => 'Not paid (sample)';
+
+  @override
+  String get merchantDemoCashier => 'Recorded by the sample cashier';
 }

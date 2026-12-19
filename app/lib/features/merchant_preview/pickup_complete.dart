@@ -95,13 +95,7 @@ class _PickupUsed extends StatelessWidget {
       const SizedBox(height: _pageGutter),
       const _SampleOrderCard(view: _PickupView.used),
       const SizedBox(height: _itemSpacing),
-      const _PickupCard(
-        child: _DetailLine(
-          icon: Icons.calendar_today_outlined,
-          label: 'Waktu konfirmasi contoh',
-          value: '14 Des · 18.42 WIB',
-        ),
-      ),
+      const _UsedReceipt(),
       const SizedBox(height: _itemSpacing),
       const _PickupNotice(
         icon: Icons.info_outline,
@@ -166,5 +160,39 @@ class _PickupUncertain extends StatelessWidget {
         child: const I18nText('Bantuan toko'),
       ),
     ],
+  );
+}
+
+class _UsedReceipt extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) => _PickupCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _itemSpacing,
+      children: [
+        const _DetailLine(
+          icon: Icons.calendar_today_outlined,
+          label: 'Waktu konfirmasi contoh',
+          value: '14 Des · 18.42 WIB',
+        ),
+        Row(
+          children: [
+            const Icon(
+              Icons.person_outline,
+              size: _detailIconSize,
+              color: _green,
+            ),
+            const SizedBox(width: _itemSpacing),
+            Expanded(
+              child: Text(
+                (context.i18n ?? lookupAppLocalizations(const Locale('id')))
+                    .merchantDemoCashier,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
   );
 }

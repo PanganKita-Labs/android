@@ -3285,5 +3285,6 @@
   "uiMerchantVerificationUnpaidStatus": "Not paid (sample)",
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
-  }
+  },
+  "merchantDemoCashier": "Recorded by the sample cashier"
 }

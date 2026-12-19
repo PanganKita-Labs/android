@@ -3072,5 +3072,6 @@
   "uiMerchantVerificationUnpaidStatus": "Belum dibayar (contoh)",
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
-  }
+  },
+  "merchantDemoCashier": "Dicatat oleh kasir contoh"
 }
