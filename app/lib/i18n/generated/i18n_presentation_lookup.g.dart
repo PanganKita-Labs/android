@@ -56,6 +56,13 @@ final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
 String translateI18nPresentation(AppLocalizations? strings, String value) {
   if (strings == null) return value;
   final literal = switch (value) {
+    "Masukkan kode tanpa kamera" =>
+      strings.uiMerchantVerificationManualFallback,
+    "Periksa kembali keenam digit kode contoh." =>
+      strings.uiMerchantVerificationCorrection,
+    "Kode contoh ini tidak dapat digunakan kembali." =>
+      strings.uiMerchantVerificationAlreadyUsed,
+    "Belum dibayar (contoh)" => strings.uiMerchantVerificationUnpaidStatus,
     "Cek kode" => strings.uiMerchantVerificationAction,
     "Cek kode pengambilan" => strings.uiMerchantVerificationEnterTitle,
     "Verifikasi Pengambilan" => strings.uiMerchantVerificationTitle,

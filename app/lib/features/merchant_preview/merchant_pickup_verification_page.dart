@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -15,6 +14,9 @@ const double _sectionSpacing = PanganKitaSpacing.lg;
 const double _itemSpacing = PanganKitaSpacing.sm;
 const _fixtureNumber = '#DEMO-VER-1042';
 const _matchingCode = '000000';
+const _invalidCode = 'Masukkan 6 digit kode contoh.';
+const _mismatchCode = 'Kode tidak ditemukan dalam contoh toko ini.';
+final _sixAsciiDigits = RegExp(r'^[0-9]{6}$');
 const _uncertainCode = '000001';
 const _shownMatchingCode = '000 000';
 const _previewPrice = 'Rp30.000';
@@ -60,6 +62,10 @@ class _MerchantPickupVerificationPageState
 
   void _check() {
     final code = _code.text;
+    if (code.length != _codeLength || !_sixAsciiDigits.hasMatch(code)) {
+      _showCodeError(_invalidCode);
+      return;
+    }
     if (code == _matchingCode) {
       _show(_sampleUsed ? _PickupView.used : _PickupView.matched);
       return;
@@ -69,12 +75,12 @@ class _MerchantPickupVerificationPageState
       return;
     }
 
+    _showCodeError(_mismatchCode);
+  }
+
+  void _showCodeError(String message) {
     FocusManager.instance.primaryFocus?.unfocus();
-    setState(() {
-      _error = code.length == _codeLength
-          ? 'Kode tidak ditemukan dalam contoh toko ini.'
-          : 'Masukkan 6 digit kode contoh.';
-    });
+    setState(() => _error = message);
   }
 
   void _clearError() {

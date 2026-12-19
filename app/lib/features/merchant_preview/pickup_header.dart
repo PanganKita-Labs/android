@@ -3,7 +3,7 @@ part of 'merchant_pickup_verification_page.dart';
 const _codeLength = 6;
 const _previewNoticeFontSize = 12.0;
 const _headerTop = 12.0;
-const _headerBottom = 20.0;
+const _headerBottom = 12.0;
 
 class _PickupHeader extends StatelessWidget {
   const new({required this.title, required this.matched});
@@ -85,6 +85,10 @@ class _PickupCodeEntry extends StatelessWidget {
               'Tidak ada akses kamera. Gunakan kode contoh secara manual.',
         ),
         const SizedBox(height: _sectionSpacing),
+        const I18nText(
+          'Masukkan kode tanpa kamera',
+          textAlign: TextAlign.center,
+        ),
         const Divider(color: PanganKitaColors.borderNeutral),
         const SizedBox(height: _itemSpacing),
       ],
@@ -138,16 +142,12 @@ class _CodeInput extends StatelessWidget {
         enableSuggestions: false,
         autocorrect: false,
         smartDashesType: SmartDashesType.disabled,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        maxLength: _codeLength,
-        maxLengthEnforcement: MaxLengthEnforcement.none,
         onChanged: (_) => onChanged(),
         onSubmitted: (_) => onCheck(),
         decoration: InputDecoration(
           labelText: translateDisplayText(context, 'Kode pengambilan'),
           hintText: translateDisplayText(context, '6 digit'),
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          counterText: '',
           errorText: switch (error) {
             final String message => translateDisplayText(context, message),
             null => null,
@@ -155,6 +155,13 @@ class _CodeInput extends StatelessWidget {
           errorMaxLines: _errorLineLimit,
         ),
       ),
+      if (error == _mismatchCode) ...[
+        const SizedBox(height: PanganKitaSpacing.xs),
+        I18nText(
+          'Periksa kembali keenam digit kode contoh.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
       const SizedBox(height: _sectionSpacing),
       FilledButton(
         onPressed: onCheck,

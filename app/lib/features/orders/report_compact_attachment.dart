@@ -1,9 +1,8 @@
 part of 'order_report_preview_page.dart';
 
-const _sampleAttachmentWidth = 96.0;
+const _sampleAttachmentWidth = 104.0;
 const _sampleAttachmentHeight = 56.0;
 const _sampleAttachmentTouchSize = 48.0;
-const _sampleAddTileWidth = 168.0;
 
 class _ReportCompactAttachment extends StatelessWidget {
   const new({
@@ -20,17 +19,10 @@ class _ReportCompactAttachment extends StatelessWidget {
   Widget build(BuildContext context) {
     final labels = _labels(context);
     final sending = simulation == _ReportSimulation.sending;
-    if (added && sending) {
-      return Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Semantics(
-          image: true,
-          label: labels.orderReportSamplePhoto,
-          child: const PreviewThumbnail(
-            PreviewPhoto.package,
-            size: _sampleAttachmentHeight,
-          ),
-        ),
+    final submitted = sending || simulation == _ReportSimulation.sendFailed;
+    if (added && submitted) {
+      return _ReportAttachmentSummary(
+        onRemove: sending ? null : () => onChange(false),
       );
     }
     return Column(
@@ -44,24 +36,73 @@ class _ReportCompactAttachment extends StatelessWidget {
           children: [
             if (added)
               _ReportAttachmentThumbnail(onRemove: () => onChange(false)),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _sampleAddTileWidth),
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, _sampleAttachmentHeight),
-                ),
-                onPressed: added ? null : () => onChange(true),
-                icon: const Icon(Icons.add),
-                label: Text(labels.orderReportAddPhoto),
+            OutlinedButton.icon(
+              style: _addButtonStyle,
+              onPressed: added ? null : () => onChange(true),
+              icon: const Icon(Icons.add),
+              label: Text(
+                labels.orderReportAddPhoto,
+                textAlign: TextAlign.center,
               ),
             ),
           ],
         ),
-        if (!sending && simulation != _ReportSimulation.sendFailed)
+        if (!submitted)
           Text(
             labels.orderReportAttachmentLimit,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: _muted),
           ),
+      ],
+    );
+  }
+
+  ButtonStyle get _addButtonStyle => OutlinedButton.styleFrom(
+    minimumSize: const Size(kMinInteractiveDimension, _sampleAttachmentHeight),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: _gap),
+    disabledForegroundColor: _muted,
+    side: BorderSide(
+      color: added
+          ? PanganKitaColors.borderNeutral
+          : PanganKitaColors.brandPrimary,
+    ),
+  );
+}
+
+class _ReportAttachmentSummary extends StatelessWidget {
+  const new({required this.onRemove});
+
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    final remove = onRemove;
+    return Row(
+      spacing: _gap,
+      children: [
+        if (remove == null)
+          Semantics(
+            image: true,
+            label: labels.orderReportSamplePhoto,
+            child: const PreviewThumbnail(
+              PreviewPhoto.package,
+              size: _sampleAttachmentHeight,
+            ),
+          )
+        else
+          _ReportAttachmentThumbnail(onRemove: remove),
+        const Icon(
+          Icons.check_circle_outline,
+          color: PanganKitaColors.brandPrimaryStrong,
+        ),
+        Expanded(
+          child: Text(
+            labels.uiOrderReportStatusSampleAttachment,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: _ink),
+          ),
+        ),
       ],
     );
   }
@@ -93,7 +134,7 @@ class _ReportAttachmentThumbnail extends StatelessWidget {
                 label: labels.orderReportSamplePhoto,
                 child: const PreviewThumbnail(
                   PreviewPhoto.package,
-                  size: _sampleAttachmentTouchSize,
+                  size: _sampleAttachmentHeight,
                 ),
               ),
             ),

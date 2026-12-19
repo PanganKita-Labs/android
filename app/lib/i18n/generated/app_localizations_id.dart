@@ -2269,6 +2269,266 @@ class AppLocalizationsId extends AppLocalizations {
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
 
   @override
+  String get foodDemoBakery => 'Toko Roti Sore';
+
+  @override
+  String get foodDemoCity => 'Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Mengandung alergen';
+
+  @override
+  String get foodDemoWheat => 'Gandum';
+
+  @override
+  String get foodDemoMilk => 'Susu';
+
+  @override
+  String get foodDemoEggs => 'Telur';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Bahan';
+
+  @override
+  String get foodDemoAllergensHeading => 'Alergen';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Informasi akan tampil setelah data diterima.';
+
+  @override
+  String get foodDemoHandling => 'Penanganan khusus';
+
+  @override
+  String get merchantTimingTitle => 'Waktu & penyimpanan';
+
+  @override
+  String get merchantTimingStep => 'Langkah 2 dari 3 · Waktu & penyimpanan';
+
+  @override
+  String get merchantTimingNotice =>
+      'Pratinjau toko, bukan panduan keamanan pangan. Simpan draf menyimpan detail penawaran dan waktu untuk sesi ini.';
+
+  @override
+  String get merchantTimingPrepared => 'Dibuat / dimasak pada';
+
+  @override
+  String get merchantTimingPreparedDate => 'Tanggal dibuat';
+
+  @override
+  String get merchantTimingPreparedTime => 'Jam dibuat';
+
+  @override
+  String get merchantTimingLimit => 'Batas konsumsi dari toko (contoh)';
+
+  @override
+  String get merchantTimingLimitDate => 'Tanggal batas contoh';
+
+  @override
+  String get merchantTimingLimitTime => 'Jam batas contoh';
+
+  @override
+  String get merchantTimingCondition =>
+      'Batas contoh mengikuti kondisi penyimpanan yang diisi.';
+
+  @override
+  String get merchantTimingPickup => 'Jadwal pengambilan contoh · WIB';
+
+  @override
+  String get merchantTimingSameDay => 'Pengambilan contoh pada tanggal dibuat.';
+
+  @override
+  String get merchantTimingPickupStart => 'Mulai';
+
+  @override
+  String get merchantTimingPickupEnd => 'Selesai';
+
+  @override
+  String get merchantTimingStorage => 'Penyimpanan sejak dibuat';
+
+  @override
+  String get merchantTimingStorageSelect => 'Pilih kondisi contoh';
+
+  @override
+  String get merchantTimingChilled => 'Dingin (contoh)';
+
+  @override
+  String get merchantTimingFrozen => 'Beku (contoh)';
+
+  @override
+  String get merchantTimingRoom => 'Suhu ruang (contoh)';
+
+  @override
+  String get merchantTimingUnknown => 'Belum diketahui';
+
+  @override
+  String get merchantTimingStoreNote => 'Petunjuk toko (opsional)';
+
+  @override
+  String get merchantTimingAfterPickup => 'Tambah petunjuk sendiri (opsional)';
+
+  @override
+  String get merchantTimingCustomerNote =>
+      'Catatan contoh untuk pelanggan (opsional)';
+
+  @override
+  String get merchantTimingSaved =>
+      'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
+
+  @override
+  String get merchantTimingNext => 'Lanjut ke bahan & alergen';
+
+  @override
+  String get merchantTimingNextUnavailable =>
+      'Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.';
+
+  @override
+  String get merchantTimingIncomplete =>
+      'Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.';
+
+  @override
+  String get merchantTimingLimitError =>
+      'Batas contoh harus setelah waktu dibuat.';
+
+  @override
+  String get merchantTimingPickupError =>
+      'Jam selesai harus setelah jam mulai pengambilan.';
+
+  @override
+  String get merchantTimingBoundsError =>
+      'Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.';
+
+  @override
+  String get merchantTimingEndAfterLimit =>
+      'Pengambilan harus selesai sebelum batas contoh dari toko.';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return 'Gunakan $time WIB (saran)';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions =>
+      'Contoh teks petunjuk, bukan panduan keamanan pangan';
+
+  @override
+  String get merchantTimingExampleRefrigerate => 'Segera simpan di kulkas';
+
+  @override
+  String get merchantTimingExampleConsume => 'Konsumsi segera';
+
+  @override
+  String get merchantFailureMenu => 'Opsi pratinjau toko';
+
+  @override
+  String get merchantFailureEntry => 'Simulasi gagal memuat';
+
+  @override
+  String get merchantFailureBack => 'Kembali ke daftar contoh';
+
+  @override
+  String get merchantFailureTitle => 'Gagal memuat penawaran';
+
+  @override
+  String get merchantFailureDescription =>
+      'Ini simulasi gagal memuat. Coba lagi untuk kembali ke daftar contoh tanpa menghubungi server.';
+
+  @override
+  String get merchantFailureRetry => 'Coba lagi';
+
+  @override
+  String get merchantFailureOpenDraft => 'Buka draf tersimpan';
+
+  @override
+  String get merchantFailureNoDraft =>
+      'Tidak ada draf yang tersimpan dalam sesi pratinjau ini.';
+
+  @override
+  String get merchantFailureSupport => 'Hubungi kami (demo)';
+
+  @override
+  String get merchantFailureNoSupport =>
+      'Kontak bantuan toko tidak tersambung dalam simulasi ini.';
+
+  @override
+  String get merchantFailureTabActive => 'Aktif';
+
+  @override
+  String get merchantFailureTabDraft => 'Draf';
+
+  @override
+  String get merchantFailureTabClosed => 'Ditutup';
+
+  @override
+  String get merchantFailureRetrying =>
+      'Mencoba lagi daftar contoh. Tidak menghubungi server.';
+
+  @override
+  String get merchantFailureSavedDraft => 'Buka draf tersimpan (1)';
+
+  @override
+  String get merchantEmptyMenu => 'Opsi pratinjau toko';
+
+  @override
+  String get merchantEmptyEntry => 'Simulasi surplus kosong';
+
+  @override
+  String get merchantEmptyBack => 'Kembali ke daftar contoh';
+
+  @override
+  String get merchantEmptyTitle => 'Belum ada penawaran aktif';
+
+  @override
+  String get merchantEmptyNotice =>
+      'Contoh tab Aktif kosong. Daftar penawaran biasa tidak diubah.';
+
+  @override
+  String get merchantEmptyChecklist => 'Siapkan 3 hal untuk contoh';
+
+  @override
+  String get merchantEmptyPhoto => 'Foto dan deskripsi contoh';
+
+  @override
+  String get merchantEmptyTiming => 'Waktu pengambilan dan batas konsumsi';
+
+  @override
+  String get merchantEmptyPriceQuantity => 'Harga surplus dan jumlah contoh';
+
+  @override
+  String get merchantEmptyAdd => 'Tambah makanan';
+
+  @override
+  String get merchantEmptyResume => 'Lanjutkan draf tersimpan (1 draf)';
+
+  @override
+  String get merchantEmptyNoDraft =>
+      'Belum ada draf tersimpan di sesi pratinjau ini.';
+
+  @override
+  String get merchantEmptyReplacementNote =>
+      'Menyimpan draf baru akan menggantikan draf contoh sesi ini.';
+
+  @override
+  String get merchantEmptyTabActive => 'Aktif';
+
+  @override
+  String get merchantEmptyTabDraft => 'Draf';
+
+  @override
+  String get merchantEmptyTabClosed => 'Ditutup';
+
+  @override
+  String get merchantEmptyTabSaved => 'Draf (1)';
+
+  @override
+  String get merchantEmptyEditorFresh =>
+      'Draf baru. Simpan draf untuk mengganti draf sesi sebelumnya.';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork =>
+      'Belum memilih ilustrasi contoh';
+
+  @override
   String get uiMerchantVerificationAction => 'Cek kode';
 
   @override
@@ -2444,4 +2704,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiMerchantVerificationStoreSupport => 'Bantuan toko';
+
+  @override
+  String get uiMerchantVerificationCorrection =>
+      'Periksa kembali keenam digit kode contoh.';
+
+  @override
+  String get uiMerchantVerificationManualFallback =>
+      'Masukkan kode tanpa kamera';
+
+  @override
+  String get uiMerchantVerificationAlreadyUsed =>
+      'Kode contoh ini tidak dapat digunakan kembali.';
+
+  @override
+  String get uiMerchantVerificationUnpaidStatus => 'Belum dibayar (contoh)';
 }

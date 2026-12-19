@@ -1,4 +1,9 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
@@ -93,6 +98,10 @@ void main() {
       find.text('Kode tidak ditemukan dalam contoh toko ini.'),
       findsOneWidget,
     );
+    expect(
+      find.text('Periksa kembali keenam digit kode contoh.'),
+      findsOneWidget,
+    );
     expect(find.text('Nadia (contoh)'), findsNothing);
     await _check(tester, '000000');
     expect(find.text('Kode cocok · Pesanan #DEMO-VER-1042'), findsOneWidget);
@@ -101,6 +110,65 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       isEmpty,
     );
+  });
+
+  testWidgets('mixed pasted code is not repaired into the valid sample', (
+    tester,
+  ) async {
+    await _pumpPreview(tester);
+    final messenger = tester.binding.defaultBinaryMessenger
+      ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.getData') return {'text': '000X000'};
+        return null;
+      });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final field = find.byType(TextField);
+    await _show(tester, field);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    final editable = tester.state<EditableTextState>(find.byType(EditableText));
+    await editable.pasteText(SelectionChangedCause.toolbar);
+    await tester.pumpAndSettle();
+    expect(editable.widget.controller.text, '000X000');
+    await _tap(tester, 'Periksa kode');
+    expect(find.text('Masukkan 6 digit kode contoh.'), findsOneWidget);
+    expect(find.text('Verifikasi Pengambilan'), findsNothing);
+    await _check(tester, '000000');
+    expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
+  });
+
+  testWidgets('both handoff actions are visible at 390 × 844', (tester) async {
+    _setViewport(tester, const Size(390, 844), 1);
+    await _openAppPreview(tester);
+    await _check(tester, '000000');
+    for (final label in [_confirmLabel, 'Periksa kode lain']) {
+      final target = find.text(label);
+      expect(target, findsOneWidget);
+      expect(tester.getBottomLeft(target).dy, lessThan(844));
+    }
+  });
+
+  testWidgets('payment details stack at 320 with 1.6x text', (tester) async {
+    _setViewport(tester, const Size(320, 740), 1.6);
+    await _openAppPreview(tester);
+    await _check(tester, '000000');
+    final label = find.text('Pembayaran di toko');
+    await _show(tester, label);
+    final value = find.text('Rp30.000');
+    final status = find.text('Belum dibayar (contoh)');
+    expect(
+      tester.getTopLeft(value).dy,
+      greaterThan(tester.getTopLeft(label).dy),
+    );
+    expect(tester.getTopLeft(value).dx, tester.getTopLeft(label).dx);
+    expect(
+      tester.getTopLeft(status).dy,
+      greaterThan(tester.getTopLeft(value).dy),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('handoff needs both checks and consumed code cannot be reused', (
@@ -123,6 +191,12 @@ void main() {
     await _tap(tester, 'Periksa kode lain');
     await _check(tester, '000000');
     expect(find.text('Pesanan contoh sudah diambil'), findsOneWidget);
+    expect(find.text('#DEMO-VER-1042'), findsOneWidget);
+    expect(find.text('14 Des · 18.42 WIB'), findsOneWidget);
+    expect(
+      find.text('Kode contoh ini tidak dapat digunakan kembali.'),
+      findsOneWidget,
+    );
     expect(find.text(_confirmLabel), findsNothing);
   });
 
@@ -133,6 +207,7 @@ void main() {
       await _tap(tester, 'Pratinjau pindai QR');
       expect(find.text('Kamera tidak tersedia dalam demo'), findsOneWidget);
       expect(find.text('Buka pengaturan'), findsNothing);
+      expect(find.text('Masukkan kode tanpa kamera'), findsOneWidget);
       await _check(tester, '000000');
       expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
     },
@@ -144,6 +219,8 @@ void main() {
     await _pumpPreview(tester);
     await _check(tester, '000001');
     expect(find.text('Status belum terpastikan'), findsOneWidget);
+    expect(find.text('#DEMO-VER-1042'), findsOneWidget);
+    expect(find.text('Rp30.000'), findsOneWidget);
     expect(find.text(_confirmLabel), findsNothing);
     await _tap(tester, 'Periksa status');
     expect(
@@ -222,6 +299,100 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  final captureDir = Platform.environment['PK_PICKUP_CAPTURE_DIR'];
+  if (captureDir != null) {
+    testWidgets('capture real merchant route at normal size', (tester) async {
+      _setViewport(tester, const Size(390, 844), 1);
+      await _openAppPreview(tester);
+      await _tap(tester, 'Pratinjau pindai QR');
+      await _capture(tester, captureDir, 'camera');
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await _tap(tester, 'Cek kode');
+      await _check(tester, '483291');
+      await _capture(tester, captureDir, 'mismatch');
+      await _check(tester, '000000');
+      await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
+      await _tap(tester, 'Pembayaran contoh sudah diterima.');
+      await _capture(tester, captureDir, '');
+      await _tap(tester, _confirmLabel);
+      await _capture(tester, captureDir, 'completion');
+      await _tap(tester, 'Lihat rincian');
+      await _tap(tester, 'Periksa kode lain');
+      await _check(tester, '000000');
+      await _capture(tester, captureDir, 'used');
+      await _tap(tester, 'Periksa kode lain');
+      await _check(tester, '000001');
+      await _capture(tester, captureDir, 'uncertain');
+    });
+
+    testWidgets('capture matched payment layout at large text', (tester) async {
+      _setViewport(tester, const Size(320, 740), 1.6);
+      await _openAppPreview(tester);
+      await _check(tester, '000000');
+      await _show(tester, find.text('Belum dibayar (contoh)'));
+      await _capture(tester, captureDir, 'large-text');
+    });
+  }
+}
+
+const ValueKey<String> _captureBoundary = ValueKey('merchant-pickup-capture');
+
+void _setViewport(WidgetTester tester, Size size, double scale) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+}
+
+Future<void> _openAppPreview(WidgetTester tester) async {
+  await tester.runAsync(_loadPreviewFonts);
+  await tester.pumpWidget(
+    const RepaintBoundary(key: _captureBoundary, child: PanganKitaApp()),
+  );
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pumpAndSettle();
+  tester
+      .state<NavigatorState>(find.byType(Navigator))
+      .pushNamed<void>(AppRoutes.home)
+      .ignore();
+  await tester.pumpAndSettle();
+  await _tap(tester, 'Lihat pratinjau untuk toko');
+  await _tap(tester, 'Pesanan');
+  await _tap(tester, 'Cek kode');
+}
+
+Future<void> _loadPreviewFonts() async {
+  final materialIcons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await materialIcons.load();
+  for (final (family, weights) in [
+    ('Geist', ['SemiBold', 'Bold']),
+    ('Satoshi', ['Regular', 'Medium', 'Bold']),
+  ]) {
+    final loader = FontLoader(family);
+    for (final weight in weights) {
+      loader.addFont(rootBundle.load('assets/fonts/$family-$weight.ttf'));
+    }
+    await loader.load();
+  }
+}
+
+Future<void> _capture(WidgetTester tester, String dir, String state) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(_captureBoundary),
+  );
+  final suffix = state.isEmpty ? '' : '-$state';
+  await tester.runAsync(() async {
+    final render = await boundary.toImage();
+    final bytes = await render.toByteData(format: ui.ImageByteFormat.png);
+    render.dispose();
+    await File('$dir/merchant-pickup-verification$suffix.png')
+        .writeAsBytes(bytes!.buffer.asUint8List());
+  });
 }
 
 Future<void> _pumpPreview(

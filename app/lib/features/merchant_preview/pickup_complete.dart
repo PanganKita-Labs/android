@@ -93,7 +93,20 @@ class _PickupUsed extends StatelessWidget {
         positive: true,
       ),
       const SizedBox(height: _pageGutter),
-      const _SampleOrderCard(showStatus: false),
+      const _SampleOrderCard(view: _PickupView.used),
+      const SizedBox(height: _itemSpacing),
+      const _PickupCard(
+        child: _DetailLine(
+          icon: Icons.calendar_today_outlined,
+          label: 'Waktu konfirmasi contoh',
+          value: '14 Des · 18.42 WIB',
+        ),
+      ),
+      const SizedBox(height: _itemSpacing),
+      const _PickupNotice(
+        icon: Icons.info_outline,
+        child: I18nText('Kode contoh ini tidak dapat digunakan kembali.'),
+      ),
       const SizedBox(height: _sectionSpacing),
       FilledButton(
         onPressed: onChangeCode,
@@ -123,7 +136,7 @@ class _PickupUncertain extends StatelessWidget {
             'Periksa status sebelum mencoba lagi.',
       ),
       const SizedBox(height: _sectionSpacing),
-      const _SampleOrderCard(showStatus: false),
+      const _SampleOrderCard(view: _PickupView.uncertain),
       const SizedBox(height: _pageGutter),
       const _PickupNotice(
         icon: Icons.schedule,

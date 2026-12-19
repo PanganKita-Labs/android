@@ -241,6 +241,19 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final card = find.byKey(ValueKey(_orders.first.reference));
+      final photo = find.descendant(
+        of: card,
+        matching: find.byType(PreviewThumbnail),
+      );
+      final buyer = find.descendant(
+        of: card,
+        matching: find.textContaining(_orders.first.reference),
+      );
+      expect(
+        tester.getTopLeft(buyer).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(photo).dy),
+      );
       final action = find.text('Tandai siap diambil');
       await _show(tester, action);
       expect(action.first.hitTestable(), findsOneWidget);

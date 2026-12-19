@@ -2155,6 +2155,245 @@ class AppLocalizationsZh extends AppLocalizations {
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
 
   @override
+  String get foodDemoBakery => '晚间面包店';
+
+  @override
+  String get foodDemoCity => '棉兰';
+
+  @override
+  String get foodDemoAllergyHeading => '含有过敏原';
+
+  @override
+  String get foodDemoWheat => '小麦';
+
+  @override
+  String get foodDemoMilk => '牛奶';
+
+  @override
+  String get foodDemoEggs => '鸡蛋';
+
+  @override
+  String get foodDemoIngredientsHeading => '配料';
+
+  @override
+  String get foodDemoAllergensHeading => '过敏原';
+
+  @override
+  String get foodDemoLoadingHint => '加载完成后将显示详细信息。';
+
+  @override
+  String get foodDemoHandling => '特殊处理';
+
+  @override
+  String get merchantTimingTitle => '时间与储存';
+
+  @override
+  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+
+  @override
+  String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
+
+  @override
+  String get merchantTimingPrepared => '制作或烹饪时间';
+
+  @override
+  String get merchantTimingPreparedDate => '制作日期';
+
+  @override
+  String get merchantTimingPreparedTime => '制作时间';
+
+  @override
+  String get merchantTimingLimit => '商家的食用时限（示例）';
+
+  @override
+  String get merchantTimingLimitDate => '示例截止日期';
+
+  @override
+  String get merchantTimingLimitTime => '示例截止时间';
+
+  @override
+  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+
+  @override
+  String get merchantTimingPickup => '取餐时段示例 · WIB';
+
+  @override
+  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+
+  @override
+  String get merchantTimingPickupStart => '开始';
+
+  @override
+  String get merchantTimingPickupEnd => '结束';
+
+  @override
+  String get merchantTimingStorage => '制作后的储存方式';
+
+  @override
+  String get merchantTimingStorageSelect => '选择示例储存条件';
+
+  @override
+  String get merchantTimingChilled => '冷藏（示例）';
+
+  @override
+  String get merchantTimingFrozen => '冷冻（示例）';
+
+  @override
+  String get merchantTimingRoom => '室温（示例）';
+
+  @override
+  String get merchantTimingUnknown => '尚不清楚';
+
+  @override
+  String get merchantTimingStoreNote => '商家备注（可选）';
+
+  @override
+  String get merchantTimingAfterPickup => '添加自定义提示（可选）';
+
+  @override
+  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+
+  @override
+  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+
+  @override
+  String get merchantTimingNext => '继续填写食材与过敏原';
+
+  @override
+  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+
+  @override
+  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+
+  @override
+  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+
+  @override
+  String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
+
+  @override
+  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return '使用 $time WIB（建议）';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions => '提示文案示例，不构成食品安全指引';
+
+  @override
+  String get merchantTimingExampleRefrigerate => '请尽快冷藏';
+
+  @override
+  String get merchantTimingExampleConsume => '请尽快食用';
+
+  @override
+  String get merchantFailureMenu => '商家预览选项';
+
+  @override
+  String get merchantFailureEntry => '模拟加载失败';
+
+  @override
+  String get merchantFailureBack => '返回示例优惠列表';
+
+  @override
+  String get merchantFailureTitle => '优惠加载失败';
+
+  @override
+  String get merchantFailureDescription => '这是加载失败的模拟画面。点击重试可返回示例列表，不会连接服务器。';
+
+  @override
+  String get merchantFailureRetry => '重试';
+
+  @override
+  String get merchantFailureOpenDraft => '打开已保存的草稿';
+
+  @override
+  String get merchantFailureNoDraft => '本次预览会话中没有已保存的草稿。';
+
+  @override
+  String get merchantFailureSupport => '联系我们（演示）';
+
+  @override
+  String get merchantFailureNoSupport => '此模拟画面未连接商家客服。';
+
+  @override
+  String get merchantFailureTabActive => '进行中';
+
+  @override
+  String get merchantFailureTabDraft => '草稿';
+
+  @override
+  String get merchantFailureTabClosed => '已关闭';
+
+  @override
+  String get merchantFailureRetrying => '正在重试示例列表，不会连接服务器。';
+
+  @override
+  String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+
+  @override
+  String get merchantEmptyMenu => '商家预览选项';
+
+  @override
+  String get merchantEmptyEntry => '模拟余量空状态';
+
+  @override
+  String get merchantEmptyBack => '返回示例优惠列表';
+
+  @override
+  String get merchantEmptyTitle => '暂无进行中的优惠';
+
+  @override
+  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+
+  @override
+  String get merchantEmptyChecklist => '为示例准备三项信息';
+
+  @override
+  String get merchantEmptyPhoto => '示例照片和描述';
+
+  @override
+  String get merchantEmptyTiming => '取餐时间和食用期限';
+
+  @override
+  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+
+  @override
+  String get merchantEmptyAdd => '添加食物';
+
+  @override
+  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+
+  @override
+  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+
+  @override
+  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+
+  @override
+  String get merchantEmptyTabActive => '进行中';
+
+  @override
+  String get merchantEmptyTabDraft => '草稿';
+
+  @override
+  String get merchantEmptyTabClosed => '已关闭';
+
+  @override
+  String get merchantEmptyTabSaved => '草稿（1）';
+
+  @override
+  String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
+
+  @override
   String get uiMerchantVerificationAction => '查看取餐码';
 
   @override
@@ -2311,6 +2550,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiMerchantVerificationStoreSupport => '店铺支持';
+
+  @override
+  String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
+
+  @override
+  String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
+
+  @override
+  String get uiMerchantVerificationAlreadyUsed => '此示例码无法再次使用。';
+
+  @override
+  String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4463,6 +4714,245 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
 
   @override
+  String get foodDemoBakery => '晚间面包店';
+
+  @override
+  String get foodDemoCity => '棉兰';
+
+  @override
+  String get foodDemoAllergyHeading => '含有过敏原';
+
+  @override
+  String get foodDemoWheat => '小麦';
+
+  @override
+  String get foodDemoMilk => '牛奶';
+
+  @override
+  String get foodDemoEggs => '鸡蛋';
+
+  @override
+  String get foodDemoIngredientsHeading => '配料';
+
+  @override
+  String get foodDemoAllergensHeading => '过敏原';
+
+  @override
+  String get foodDemoLoadingHint => '加载完成后将显示详细信息。';
+
+  @override
+  String get foodDemoHandling => '特殊处理';
+
+  @override
+  String get merchantTimingTitle => '时间与储存';
+
+  @override
+  String get merchantTimingStep => '第 2 步（共 3 步）· 时间与储存';
+
+  @override
+  String get merchantTimingNotice => '商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。';
+
+  @override
+  String get merchantTimingPrepared => '制作或烹饪时间';
+
+  @override
+  String get merchantTimingPreparedDate => '制作日期';
+
+  @override
+  String get merchantTimingPreparedTime => '制作时间';
+
+  @override
+  String get merchantTimingLimit => '商家的食用时限（示例）';
+
+  @override
+  String get merchantTimingLimitDate => '示例截止日期';
+
+  @override
+  String get merchantTimingLimitTime => '示例截止时间';
+
+  @override
+  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+
+  @override
+  String get merchantTimingPickup => '取餐时段示例 · WIB';
+
+  @override
+  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+
+  @override
+  String get merchantTimingPickupStart => '开始';
+
+  @override
+  String get merchantTimingPickupEnd => '结束';
+
+  @override
+  String get merchantTimingStorage => '制作后的储存方式';
+
+  @override
+  String get merchantTimingStorageSelect => '选择示例储存条件';
+
+  @override
+  String get merchantTimingChilled => '冷藏（示例）';
+
+  @override
+  String get merchantTimingFrozen => '冷冻（示例）';
+
+  @override
+  String get merchantTimingRoom => '室温（示例）';
+
+  @override
+  String get merchantTimingUnknown => '尚不清楚';
+
+  @override
+  String get merchantTimingStoreNote => '商家备注（可选）';
+
+  @override
+  String get merchantTimingAfterPickup => '添加自定义提示（可选）';
+
+  @override
+  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+
+  @override
+  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+
+  @override
+  String get merchantTimingNext => '继续填写食材与过敏原';
+
+  @override
+  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+
+  @override
+  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+
+  @override
+  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+
+  @override
+  String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
+
+  @override
+  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+
+  @override
+  String merchantTimingUseSuggestedEnd(String time) {
+    return '使用 $time WIB（建议）';
+  }
+
+  @override
+  String get merchantTimingExampleInstructions => '提示文案示例，不构成食品安全指引';
+
+  @override
+  String get merchantTimingExampleRefrigerate => '请尽快冷藏';
+
+  @override
+  String get merchantTimingExampleConsume => '请尽快食用';
+
+  @override
+  String get merchantFailureMenu => '商家预览选项';
+
+  @override
+  String get merchantFailureEntry => '模拟加载失败';
+
+  @override
+  String get merchantFailureBack => '返回示例优惠列表';
+
+  @override
+  String get merchantFailureTitle => '优惠加载失败';
+
+  @override
+  String get merchantFailureDescription => '这是加载失败的模拟画面。点击重试可返回示例列表，不会连接服务器。';
+
+  @override
+  String get merchantFailureRetry => '重试';
+
+  @override
+  String get merchantFailureOpenDraft => '打开已保存的草稿';
+
+  @override
+  String get merchantFailureNoDraft => '本次预览会话中没有已保存的草稿。';
+
+  @override
+  String get merchantFailureSupport => '联系我们（演示）';
+
+  @override
+  String get merchantFailureNoSupport => '此模拟画面未连接商家客服。';
+
+  @override
+  String get merchantFailureTabActive => '进行中';
+
+  @override
+  String get merchantFailureTabDraft => '草稿';
+
+  @override
+  String get merchantFailureTabClosed => '已关闭';
+
+  @override
+  String get merchantFailureRetrying => '正在重试示例列表，不会连接服务器。';
+
+  @override
+  String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+
+  @override
+  String get merchantEmptyMenu => '商家预览选项';
+
+  @override
+  String get merchantEmptyEntry => '模拟余量空状态';
+
+  @override
+  String get merchantEmptyBack => '返回示例优惠列表';
+
+  @override
+  String get merchantEmptyTitle => '暂无进行中的优惠';
+
+  @override
+  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+
+  @override
+  String get merchantEmptyChecklist => '为示例准备三项信息';
+
+  @override
+  String get merchantEmptyPhoto => '示例照片和描述';
+
+  @override
+  String get merchantEmptyTiming => '取餐时间和食用期限';
+
+  @override
+  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+
+  @override
+  String get merchantEmptyAdd => '添加食物';
+
+  @override
+  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+
+  @override
+  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+
+  @override
+  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+
+  @override
+  String get merchantEmptyTabActive => '进行中';
+
+  @override
+  String get merchantEmptyTabDraft => '草稿';
+
+  @override
+  String get merchantEmptyTabClosed => '已关闭';
+
+  @override
+  String get merchantEmptyTabSaved => '草稿（1）';
+
+  @override
+  String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
+
+  @override
+  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
+
+  @override
   String get uiMerchantVerificationAction => '查看取餐码';
 
   @override
@@ -4619,4 +5109,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiMerchantVerificationStoreSupport => '店铺支持';
+
+  @override
+  String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
+
+  @override
+  String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
+
+  @override
+  String get uiMerchantVerificationAlreadyUsed => '此示例码无法再次使用。';
+
+  @override
+  String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
 }

@@ -1,6 +1,8 @@
 part of 'merchant_pickup_verification_page.dart';
 
-const _imageSize = 78.0;
+const _imageSize = 64.0;
+const _largeTextScale = 1.25;
+const _matchedGap = 10.0;
 const _noticeInset = 13.0;
 const _noticeBorderAlpha = .24;
 const _detailIconSize = 19.0;
@@ -36,11 +38,11 @@ class _PickupMatchedState extends State<_PickupMatched> {
         icon: Icons.check_circle_rounded,
         child: I18nText('Kode cocok · Pesanan #DEMO-VER-1042'),
       ),
-      const SizedBox(height: _pageGutter),
-      const _SampleOrderCard(),
-      const SizedBox(height: _pageGutter),
+      const SizedBox(height: _matchedGap),
+      const _SampleOrderCard(view: _PickupView.matched),
+      const SizedBox(height: _matchedGap),
       _MatchedDetails(onChangeCode: widget.onChangeCode),
-      const SizedBox(height: _pageGutter),
+      const SizedBox(height: _matchedGap),
       const _PickupNotice(
         icon: Icons.ac_unit,
         color: _coldInk,
@@ -91,7 +93,7 @@ class _MatchedFooter extends StatelessWidget {
           fontSize: _disclaimerFontSize,
         ),
       ),
-      const SizedBox(height: _pageGutter),
+      const SizedBox(height: _matchedGap),
       FilledButton(
         onPressed: onConfirm,
         child: const I18nText('Simulasikan penyerahan'),
@@ -186,7 +188,8 @@ class _MatchedDetails extends StatelessWidget {
         const _DetailLine(
           icon: Icons.payments_outlined,
           label: 'Pembayaran di toko',
-          value: 'Rp30.000 · belum dibayar',
+          value: _previewPrice,
+          showUnpaid: true,
         ),
       ],
     ),
@@ -194,9 +197,9 @@ class _MatchedDetails extends StatelessWidget {
 }
 
 class _SampleOrderCard extends StatelessWidget {
-  const new({this.showStatus = true});
+  const new({required this.view});
 
-  final bool showStatus;
+  final _PickupView view;
 
   @override
   Widget build(BuildContext context) {
@@ -205,20 +208,7 @@ class _SampleOrderCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const ExcludeSemantics(
-            child: SizedBox.square(
-              dimension: _imageSize,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Color(0xFFFFEDD8),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(PanganKitaRadii.control),
-                  ),
-                ),
-                child: Icon(Icons.bakery_dining_outlined, color: _bodyInk),
-              ),
-            ),
-          ),
+          const _SamplePastryIllustration(),
           const SizedBox(width: _pageGutter),
           Expanded(
             child: Column(
@@ -232,7 +222,18 @@ class _SampleOrderCard extends StatelessWidget {
                   '2 paket · Croissant isi krim',
                   style: type.titleSmall?.copyWith(color: _green),
                 ),
-                if (showStatus) const I18nText('Siap diambil (contoh)'),
+                if (view == _PickupView.matched)
+                  const I18nText('Siap diambil (contoh)')
+                else
+                  const Text(_fixtureNumber),
+                if (view == _PickupView.uncertain)
+                  const Text(
+                    _previewPrice,
+                    style: TextStyle(
+                      color: _green,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -240,6 +241,27 @@ class _SampleOrderCard extends StatelessWidget {
       ),
     );
   }
+}
+
+// This locally drawn icon avoids food photographs with unverified rights.
+class _SamplePastryIllustration extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const ExcludeSemantics(
+    child: SizedBox.square(
+      dimension: _imageSize,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Color(0xFFFFEDD8),
+          borderRadius: BorderRadius.all(
+            Radius.circular(PanganKitaRadii.control),
+          ),
+        ),
+        child: Icon(Icons.bakery_dining_outlined, color: _bodyInk),
+      ),
+    ),
+  );
 }
 
 class _PickupCard extends StatelessWidget {
@@ -250,7 +272,7 @@ class _PickupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
-    child: Padding(padding: const EdgeInsets.all(_pageGutter), child: child),
+    child: Padding(padding: const EdgeInsets.all(_noticeInset), child: child),
   );
 }
 
@@ -295,29 +317,73 @@ class _PickupNotice extends StatelessWidget {
 }
 
 class _DetailLine extends StatelessWidget {
-  const new({required this.icon, required this.label, required this.value});
+  const new({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.showUnpaid = false,
+  });
 
   final IconData icon;
   final String label;
   final String value;
+  final bool showUnpaid;
 
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) {
+    final stack = MediaQuery.textScalerOf(context).scale(1) > _largeTextScale;
+    final title = I18nText(label, style: const TextStyle(color: _bodyInk));
+    final detail = _DetailValue(
+      value: value,
+      showUnpaid: showUnpaid,
+      align: stack ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _itemSpacing,
+      children: [
+        Icon(icon, color: _green, size: _detailIconSize),
+        if (stack)
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [title, detail],
+            ),
+          )
+        else ...[
+          Expanded(child: title),
+          Expanded(child: detail),
+        ],
+      ],
+    );
+  }
+}
+
+class _DetailValue extends StatelessWidget {
+  const new({
+    required this.value,
+    required this.showUnpaid,
+    required this.align,
+  });
+
+  final String value;
+  final bool showUnpaid;
+  final CrossAxisAlignment align;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: align,
     children: [
-      Icon(icon, color: _green, size: _detailIconSize),
-      const SizedBox(width: _itemSpacing),
-      Expanded(
-        child: I18nText(label, style: const TextStyle(color: _bodyInk)),
+      I18nText(
+        value,
+        textAlign: align == CrossAxisAlignment.end ? TextAlign.end : null,
+        style: const TextStyle(fontWeight: FontWeight.w700),
       ),
-      const SizedBox(width: _itemSpacing),
-      Expanded(
-        child: I18nText(
-          value,
-          textAlign: TextAlign.end,
-          style: const TextStyle(fontWeight: FontWeight.w700),
+      if (showUnpaid)
+        I18nText(
+          'Belum dibayar (contoh)',
+          textAlign: align == CrossAxisAlignment.end ? TextAlign.end : null,
         ),
-      ),
     ],
   );
 }

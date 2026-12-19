@@ -1,11 +1,33 @@
-/// A session-only snapshot of the merchant offer form, not a live listing.
+import 'package:flutter/foundation.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+
+/// One saved session-only offer snapshot; it is never a live listing.
 typedef MerchantOfferDraft = ({
+  MerchantOfferDetails details,
+  MerchantOfferTimingDraft? timing,
+  DateTime savedAt,
+});
+
+/// Current details from the merchant offer form, before or after saving.
+typedef MerchantOfferDetails = ({
   String name,
-  int category,
+  int? category,
   String originalPrice,
   String surplusPrice,
   int packages,
   String contents,
-  bool alternatePhoto,
-  DateTime savedAt,
+  bool? alternatePhoto,
+});
+
+/// Carries current details without saving them until the timing step is saved.
+typedef MerchantOfferTimingEntry = ({
+  ValueNotifier<MerchantOfferDraft?> owner,
+  MerchantOfferDetails details,
+  bool startFresh,
+});
+
+/// Mode and exact app-session owner for a deliberate new Editor draft.
+typedef MerchantOfferEditorEntry = ({
+  ValueNotifier<MerchantOfferDraft?> owner,
+  bool startFresh,
 });
