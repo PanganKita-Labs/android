@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -27,10 +28,13 @@ AppLocalizations _labels(BuildContext context) =>
 /// A storefront-side surplus screen using local examples only.
 class SurplusPage extends StatefulWidget {
   /// Creates the merchant preview without loading real listings or orders.
-  const new({required this.offerDraft, super.key});
+  const new({required this.offerDraft, required this.copyDraft, super.key});
 
   /// Session draft owned by the application.
   final ValueNotifier<MerchantOfferDraft?> offerDraft;
+
+  /// A separate example draft owned by the same preview session.
+  final ValueNotifier<MerchantOfferCopyDraft?> copyDraft;
 
   @override
   State<SurplusPage> createState() => _SurplusPageState();
@@ -48,6 +52,12 @@ class _SurplusPageState extends State<SurplusPage> {
     context,
     AppRoutes.merchantOfferEditorPreview,
     arguments: widget.offerDraft,
+  ).ignore();
+
+  void _openCopyDraft() => Navigator.pushNamed<void>(
+    context,
+    AppRoutes.merchantOfferCopyDraftPreview,
+    arguments: widget.copyDraft,
   ).ignore();
 
   @override
@@ -82,6 +92,7 @@ class _SurplusPageState extends State<SurplusPage> {
             child: _SurplusOverview(
               selected: _tab,
               onSelected: (value) => setState(() => _tab = value),
+              onCopyClosed: _openCopyDraft,
             ),
           ),
           Padding(
@@ -100,10 +111,15 @@ class _SurplusPageState extends State<SurplusPage> {
 }
 
 class _SurplusOverview extends StatelessWidget {
-  const new({required this.selected, required this.onSelected});
+  const new({
+    required this.selected,
+    required this.onSelected,
+    required this.onCopyClosed,
+  });
 
   final int selected;
   final ValueChanged<int> onSelected;
+  final VoidCallback onCopyClosed;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -140,20 +156,60 @@ class _SurplusOverview extends StatelessWidget {
       if (selected == 0)
         const _ActiveListings()
       else
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 34),
-          child: Center(
-            child: Text(
-              selected == 1
-                  ? _labels(context).merchantSurplusDraftEmpty
-                  : _labels(context).merchantSurplusClosedEmpty,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _muted),
-            ),
-          ),
-        ),
+        _InactiveListings(isDrafts: selected == 1, onCopyClosed: onCopyClosed),
     ],
   );
+}
+
+class _InactiveListings extends StatelessWidget {
+  const new({required this.isDrafts, required this.onCopyClosed});
+
+  final bool isDrafts;
+  final VoidCallback onCopyClosed;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    if (!isDrafts) return _ClosedCopyExample(onCopy: onCopyClosed);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 34),
+      child: Center(
+        child: Text(
+          labels.merchantSurplusDraftEmpty,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: _muted),
+        ),
+      ),
+    );
+  }
+}
+
+class _ClosedCopyExample extends StatelessWidget {
+  const new({required this.onCopy});
+
+  final VoidCallback onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          leading: const ExcludeSemantics(
+            child: Icon(Icons.bakery_dining_outlined, color: _green),
+          ),
+          title: Text(labels.merchantCopySampleName),
+          subtitle: Text(labels.merchantCopyClosedSample),
+        ),
+        const SizedBox(height: PanganKitaSpacing.sm),
+        OutlinedButton(
+          onPressed: onCopy,
+          child: Text(labels.merchantCopyEntry, textAlign: TextAlign.center),
+        ),
+      ],
+    );
+  }
 }
 
 class _ActiveListings extends StatelessWidget {

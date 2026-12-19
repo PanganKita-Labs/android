@@ -95,6 +95,10 @@ abstract final class AppRoutes {
   /// Merchant offer details preview. No listing is published or persisted.
   static const merchantOfferEditorPreview = '/merchant/offer-editor-preview';
 
+  /// A separate mock draft based on one finished offer example.
+  static const merchantOfferCopyDraftPreview =
+      '/merchant/offer-copy-draft-preview';
+
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 

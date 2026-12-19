@@ -68,6 +68,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [store-tab-ulasan.png](merchants/store-tab-ulasan.png)
 - [surplus-id.png](merchants/surplus-id.png)
 - [surplus-id-large-text.png](merchants/surplus-id-large-text.png)
+- [merchant-copy-draft-widget-render.png](merchants/merchant-copy-draft-widget-render.png)
+- [merchant-copy-draft-large-text.png](merchants/merchant-copy-draft-large-text.png)
 - [offer-editor.png](merchants/offer-editor.png)
 - [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 

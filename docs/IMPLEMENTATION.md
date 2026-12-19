@@ -192,6 +192,11 @@ This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
+- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
+  labeled closed-offer example. Only the sample name and prices are shown
+  again. New example quantity and schedule start empty and can be saved
+  separately in the current app session. It does not change the Editor
+  draft, listing totals or stock; its check button cannot publish.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the
