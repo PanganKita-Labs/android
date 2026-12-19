@@ -188,12 +188,41 @@ The payment-status screen links to illustrative success and unsuccessful-payment
 
 ## Merchant, food and report previews
 
-- **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the two labeled sample counts are the same fixture shown in Surplus, not the merchant order queue. The amber confirmation sheet toggles only the detail layout; cancel/back are neutral and reopening resets to active. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
-
 This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
+
+- The Surplus overflow offers an explicit **Simulasi gagal memuat** preview. Retry briefly runs a cancellable local simulation; back or leaving this area cancels it. It never checks connectivity, loads orders or stock, or contacts support. A saved-draft action reopens the app-owned Editor draft only if one was saved during the session; otherwise it says no draft is saved.
+
+
+- The Surplus preview menu can simulate an empty Active tab without modifying the sample listings or queue. Add Food opens the existing Editor with no prefilled details, unset category and artwork, and the minimum of one package. The app verifies the same draft owner for either Editor entry. Going back keeps any earlier saved draft; only an explicit save replaces it. Resume is offered only when that session already contains a saved draft.
+
+
+- **Draf Salinan** opens from **Ditutup** → **Tawarkan lagi** on one
+  labeled closed-offer example. Only the sample name and prices are shown
+  again. New example quantity and schedule start empty and can be saved
+  separately in the current app session. It does not change the Editor
+  draft, listing totals or stock; its check button cannot publish.
+
+
+- **Cek kode** opens the merchant pickup verification preview. It checks the
+  original input for exactly six ASCII digits before matching either sample
+  code. Unknown six-digit codes show a correction hint. Both example checks
+  are required for simulated handoff, and the sample cannot be reused during
+  that visit. The example order is separate from the queue. Camera access,
+  payments, handoff, status checks, and support are not connected to services.
+
+
+- **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
+
+- **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
+  does not save. Explicitly saving the second step retains both current details
+  and timing as one session snapshot; a direct entry without the owner cannot
+  save. Pickup must end strictly before the seller-entered example limit. The
+  optional suggestion requires an explicit tap and only checks schedule
+  arithmetic. The note chips are sample text, not food-safety instructions.
+  Bahan & alergen is not connected, and no listing is published.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

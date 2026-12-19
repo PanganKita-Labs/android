@@ -1,13 +1,14 @@
 /// An illustrative listing already shown in the merchant Surplus preview.
 enum MerchantOfferExample {
   /// Cream-filled croissant sample.
-  croissant(15000, 30000, 3, 4);
+  croissant(15000, 30000, 3, 4, 0);
 
   new(
     this.priceRupiah,
     this.originalPriceRupiah,
     this.available,
     this.reserved,
+    this.collected,
   );
 
   /// Current example price in whole rupiah.
@@ -21,4 +22,7 @@ enum MerchantOfferExample {
 
   /// Illustrative quantity reserved; never an order record.
   final int reserved;
+
+  /// Example pickup count, unrelated to real orders.
+  final int collected;
 }

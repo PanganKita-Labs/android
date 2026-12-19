@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
@@ -13,10 +15,10 @@ const _green = Color(0xFF0D5D38);
 const _amber = Color(0xFFD38A24);
 const _cardRadius = BorderRadius.all(Radius.circular(18));
 const _imageRadius = BorderRadius.all(Radius.circular(12));
-const _imageSize = 78.0;
-const _scanButtonWidth = 116.0;
+const _imageSize = 82.0;
+const _checkCodeButtonWidth = 120.0;
 const _sortRadius = BorderRadius.all(Radius.circular(30));
-const _tabWrapScale = 1.25;
+const _stackedLayoutScale = 1.25;
 const _tabBorderHeight = 3.0;
 
 AppLocalizations _labels(BuildContext context) =>
@@ -32,13 +34,17 @@ class MerchantOrdersPage extends StatefulWidget {
 }
 
 class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
+  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
+    context,
+  );
+
   int _tab = 0;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
         children: [
           const _OrdersHeader(),
           const SizedBox(height: PanganKitaSpacing.md),
@@ -72,7 +78,10 @@ class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
         ],
       ),
     ),
-    bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 1),
+    bottomNavigationBar: MerchantBottomNavigation(
+      session: _session,
+      selectedIndex: 1,
+    ),
   );
 }
 
@@ -93,14 +102,22 @@ class _OrdersHeader extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: _scanButtonWidth,
+            width: _checkCodeButtonWidth,
             child: OutlinedButton.icon(
-              onPressed: () => DemoNotice.show(
-                context,
-                'Scan QR belum tersedia; tidak ada kode pickup sungguhan.',
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: PanganKitaSpacing.sm,
+                ),
+                backgroundColor: Colors.white,
+                foregroundColor: _ink,
+                side: const BorderSide(color: PanganKitaColors.borderNeutral),
               ),
-              icon: const Icon(Icons.qr_code_scanner),
-              label: const I18nText('Scan QR'),
+              onPressed: () => Navigator.pushNamed<void>(
+                context,
+                AppRoutes.merchantPickupVerificationPreview,
+              ).ignore(),
+              icon: const Icon(Icons.pin_outlined),
+              label: const I18nText('Cek kode', textAlign: TextAlign.center),
             ),
           ),
         ],
@@ -110,7 +127,7 @@ class _OrdersHeader extends StatelessWidget {
         'Toko Roti Sore · Medan',
         style: TextStyle(color: _muted, fontSize: 15),
       ),
-      const SizedBox(height: 6),
+      const SizedBox(height: 2),
       const I18nText(
         'Pratinjau toko · semua pesanan adalah contoh',
         style: TextStyle(color: _muted, fontSize: 12),
@@ -145,7 +162,7 @@ class _OrderTabs extends StatelessWidget {
           onTap: () => onSelected(index),
         ),
     ];
-    if (MediaQuery.textScalerOf(context).scale(1) > _tabWrapScale) {
+    if (MediaQuery.textScalerOf(context).scale(1) > _stackedLayoutScale) {
       return Wrap(alignment: WrapAlignment.center, children: buttons);
     }
     return Row(
@@ -299,7 +316,7 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(13),
+    padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: _cardRadius,
@@ -313,12 +330,26 @@ class _OrderCard extends StatelessWidget {
         if (highlighted)
           FilledButton(
             onPressed: () => _showUnavailable(context),
-            child: const I18nText('Tandai siap diambil'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(kMinInteractiveDimension),
+              padding: const EdgeInsets.symmetric(
+                horizontal: PanganKitaSpacing.sm,
+                vertical: 12,
+              ),
+              textStyle: Theme.of(context).textTheme.titleMedium,
+            ),
+            child: const I18nText(
+              'Tandai siap diambil',
+              textAlign: TextAlign.center,
+            ),
           )
         else
           OutlinedButton(
             onPressed: () => _showUnavailable(context),
-            child: const I18nText('Tandai siap diambil'),
+            child: const I18nText(
+              'Tandai siap diambil',
+              textAlign: TextAlign.center,
+            ),
           ),
       ],
     ),
@@ -336,27 +367,45 @@ class _OrderCardHeader extends StatelessWidget {
   final MerchantOrderExample example;
 
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      PreviewThumbnail(
-        example == MerchantOrderExample.croissant
-            ? PreviewPhoto.croissant
-            : PreviewPhoto.chocolate,
-        size: _imageSize,
+  Widget build(BuildContext context) {
+    final photo = PreviewThumbnail(
+      example == MerchantOrderExample.croissant
+          ? PreviewPhoto.croissant
+          : PreviewPhoto.chocolate,
+      size: _imageSize,
+    );
+    final chat = IconButton(
+      tooltip: translateDisplayText(context, 'Chat pesanan contoh'),
+      onPressed: () => DemoNotice.show(
+        context,
+        'Chat pesanan toko belum tersedia dalam pratinjau ini.',
       ),
-      const SizedBox(width: PanganKitaSpacing.sm),
-      Expanded(child: _OrderSummary(example: example)),
-      IconButton(
-        tooltip: translateDisplayText(context, 'Chat pesanan contoh'),
-        onPressed: () => DemoNotice.show(
-          context,
-          'Chat pesanan toko belum tersedia dalam pratinjau ini.',
-        ),
-        icon: const Icon(Icons.chat_bubble_outline),
-      ),
-    ],
-  );
+      icon: const Icon(Icons.chat_bubble_outline, size: 20, color: _ink),
+    );
+    final summary = _OrderSummary(example: example);
+    if (MediaQuery.textScalerOf(context).scale(1) > _stackedLayoutScale) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: PanganKitaSpacing.sm,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [photo, chat],
+          ),
+          summary,
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        photo,
+        const SizedBox(width: PanganKitaSpacing.sm),
+        Expanded(child: summary),
+        chat,
+      ],
+    );
+  }
 }
 
 class _OrderSummary extends StatelessWidget {
@@ -377,7 +426,7 @@ class _OrderSummary extends StatelessWidget {
       children: [
         Text(
           copy.merchantOrdersBuyer(example.reference, example.buyer),
-          style: const TextStyle(color: _muted, fontSize: 11),
+          style: const TextStyle(color: _muted, fontSize: 12),
         ),
         Text(
           copy.merchantOrdersProduct(example.quantity, product),
@@ -390,7 +439,7 @@ class _OrderSummary extends StatelessWidget {
         ),
         Text(
           copy.merchantOrdersPayment(formatRupiah(example.totalRupiah)),
-          style: const TextStyle(color: _muted, fontSize: 11),
+          style: const TextStyle(color: _muted, fontSize: 12),
         ),
         if (isCroissant) const _ExampleHandlingNote(),
       ],
@@ -405,19 +454,23 @@ class _ExampleHandlingNote extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(PanganKitaSpacing.xs),
     decoration: const BoxDecoration(
-      color: PanganKitaColors.informationSurface,
+      color: Color(0xFFE2F3FC),
       borderRadius: _imageRadius,
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.ac_unit, size: 15, color: _ink),
+        const Icon(Icons.ac_unit, size: 15, color: Color(0xFF185877)),
         const SizedBox(width: PanganKitaSpacing.xs),
         Flexible(
           child: Text(
             _labels(context).merchantOrdersColdNote,
-            style: const TextStyle(color: _ink, fontSize: 12),
+            style: const TextStyle(
+              color: Color(0xFF185877),
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ],

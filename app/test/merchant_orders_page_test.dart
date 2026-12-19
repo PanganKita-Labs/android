@@ -10,6 +10,7 @@ import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.
 import 'package:pangankita/features/merchant_preview/merchant_destination_icon.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -98,6 +99,7 @@ void main() {
           theme: PanganKitaTheme.light,
           home: Scaffold(
             bottomNavigationBar: MerchantBottomNavigation(
+              session: MerchantPreviewSession(),
               selectedIndex: orders ? 1 : 0,
             ),
           ),
@@ -241,6 +243,19 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final card = find.byKey(ValueKey(_orders.first.reference));
+      final photo = find.descendant(
+        of: card,
+        matching: find.byType(PreviewThumbnail),
+      );
+      final buyer = find.descendant(
+        of: card,
+        matching: find.textContaining(_orders.first.reference),
+      );
+      expect(
+        tester.getTopLeft(buyer).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(photo).dy),
+      );
       final action = find.text('Tandai siap diambil');
       await _show(tester, action);
       expect(action.first.hitTestable(), findsOneWidget);

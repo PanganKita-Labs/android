@@ -22,9 +22,10 @@ class _MerchantOfferManagementDetails extends StatelessWidget {
           icon: Icons.event_outlined,
           label: labels.merchantManageConsume,
         ),
+        _DetailRow(icon: Icons.ac_unit, label: labels.merchantManageStorage),
         _DetailRow(
-          icon: Icons.info_outline,
-          label: labels.merchantManageStorage,
+          icon: Icons.restaurant_outlined,
+          label: labels.merchantManageHandling,
         ),
       ],
     );
@@ -44,15 +45,20 @@ class _OfferCounts extends StatelessWidget {
       shape: _panelShape,
       color: Colors.white,
       child: Padding(
-        padding: _panelPadding,
+        padding: const EdgeInsets.all(PanganKitaSpacing.sm),
         child: Column(
           children: [
             _OfferCounters(example: example),
             const Divider(color: PanganKitaColors.borderNeutral),
-            Text(
-              labels.merchantManageSampleStats,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
+            TextButton.icon(
+              onPressed: () =>
+                  DemoNotice.show(context, labels.merchantManageOrdersHint),
+              icon: const Icon(Icons.arrow_forward),
+              iconAlignment: IconAlignment.end,
+              label: Text(
+                labels.merchantManageOrders(example.reserved),
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),
@@ -82,6 +88,11 @@ class _OfferCounters extends StatelessWidget {
           label: labels.merchantManageReserved,
           count: example.reserved,
         ),
+        _OfferCount(
+          icon: const Icon(Icons.verified_outlined),
+          label: labels.merchantManageCollected,
+          count: example.collected,
+        ),
       ],
     );
   }
@@ -100,7 +111,11 @@ class _OfferCount extends StatelessWidget {
       spacing: PanganKitaSpacing.xs,
       children: [
         ExcludeSemantics(child: icon),
-        Text(label, textAlign: TextAlign.center),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         Text(count.toString(), style: Theme.of(context).textTheme.titleMedium),
       ],
     ),
@@ -121,13 +136,16 @@ class _DetailRow extends StatelessWidget {
     children: [
       Icon(icon, size: _iconSize),
       const SizedBox(width: PanganKitaSpacing.sm),
-      Expanded(child: Text(label)),
+      Expanded(
+        child: Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ),
     ],
   );
 }
 
 class _PauseConfirmation extends StatelessWidget {
-  const new();
+  const new({required this.reserved});
+  final int reserved;
 
   static const _confirmAccent = Color(0xFFB53D0E);
   static const _minimumActionHeight = 48.0;
@@ -151,7 +169,7 @@ class _PauseConfirmation extends StatelessWidget {
               ),
             ),
             Text(labels.merchantManagePauseExplanation),
-            const _PauseContextPanel(),
+            _PauseContextPanel(reserved: reserved),
             FilledButton.icon(
               onPressed: () => Navigator.of(context).pop(true),
               style: FilledButton.styleFrom(
@@ -183,7 +201,8 @@ class _PauseConfirmation extends StatelessWidget {
 }
 
 class _PauseContextPanel extends StatelessWidget {
-  const new();
+  const new({required this.reserved});
+  final int reserved;
 
   @override
   Widget build(BuildContext context) {
@@ -202,7 +221,7 @@ class _PauseContextPanel extends StatelessWidget {
         children: [
           _DetailRow(
             icon: Icons.warning_amber_outlined,
-            label: labels.merchantManagePauseOrders,
+            label: labels.merchantManagePauseOrders(reserved),
           ),
           const Divider(color: PanganKitaColors.borderNeutral),
           _DetailRow(

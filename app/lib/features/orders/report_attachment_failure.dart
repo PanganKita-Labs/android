@@ -11,9 +11,6 @@ class _ReportAttachmentFailure extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
-    final actionStyle = OutlinedButton.styleFrom(
-      minimumSize: _attachmentActionMinSize,
-    );
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -21,25 +18,26 @@ class _ReportAttachmentFailure extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _ReportAttachmentFailureHeading(),
-            const SizedBox(height: PanganKitaSpacing.xs),
-            Wrap(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               spacing: _gap,
-              runSpacing: PanganKitaSpacing.xs,
               children: [
-                OutlinedButton.icon(
-                  onPressed: onRetry,
-                  style: actionStyle,
-                  icon: const Icon(Icons.refresh),
-                  label: Text(labels.orderReportDemoRetryPhoto),
-                ),
-                Tooltip(
-                  message: labels.orderReportRemovePhoto,
-                  child: OutlinedButton.icon(
-                    onPressed: onRemove,
-                    style: actionStyle,
-                    icon: const Icon(Icons.delete_outline),
-                    label: Text(labels.orderReportDemoRemovePhoto),
+                const _ReportAttachmentSymbol(),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: PanganKitaSpacing.xs,
+                    children: [
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          labels.orderReportDemoPhotoFailed,
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(color: _attachmentError),
+                        ),
+                      ),
+                      _AttachmentActions(onRetry: onRetry, onRemove: onRemove),
+                    ],
                   ),
                 ),
               ],
@@ -56,26 +54,38 @@ class _ReportAttachmentFailure extends StatelessWidget {
   }
 }
 
-class _ReportAttachmentFailureHeading extends StatelessWidget {
-  const new();
+const _attachmentError = Color(0xFFA32020);
+
+class _AttachmentActions extends StatelessWidget {
+  const new({required this.onRetry, required this.onRemove});
+
+  final VoidCallback onRetry;
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final labels = _labels(context);
+    final actionStyle = OutlinedButton.styleFrom(
+      minimumSize: _attachmentActionMinSize,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+    );
+    return Wrap(
+      spacing: _gap,
+      runSpacing: PanganKitaSpacing.xs,
       children: [
-        const _ReportAttachmentSymbol(),
-        const SizedBox(width: _gap),
-        Expanded(
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              _labels(context).orderReportDemoPhotoFailed,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-            ),
+        OutlinedButton.icon(
+          onPressed: onRetry,
+          style: actionStyle,
+          icon: const Icon(Icons.refresh),
+          label: Text(labels.orderReportDemoRetryPhoto),
+        ),
+        Tooltip(
+          message: labels.orderReportRemovePhoto,
+          child: OutlinedButton.icon(
+            onPressed: onRemove,
+            style: actionStyle,
+            icon: const Icon(Icons.delete_outline),
+            label: Text(labels.orderReportDemoRemovePhoto),
           ),
         ),
       ],
@@ -88,21 +98,20 @@ class _ReportAttachmentSymbol extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Color.alphaBlend(
           PanganKitaColors.danger.withValues(alpha: _warningTintOpacity),
           PanganKitaColors.surfaceWarm,
         ),
-        border: Border.all(color: colors.error),
+        border: Border.all(color: _attachmentError),
         borderRadius: const BorderRadius.all(
           Radius.circular(PanganKitaRadii.control),
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(PanganKitaSpacing.xs),
-        child: Icon(Icons.broken_image_outlined, color: colors.error),
+      child: const SizedBox.square(
+        dimension: _sampleAttachmentHeight,
+        child: Icon(Icons.broken_image_outlined, color: _attachmentError),
       ),
     );
   }

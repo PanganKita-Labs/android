@@ -7,12 +7,52 @@ import 'package:pangankita/features/merchant_preview/merchant_offer_example.dart
 import 'package:pangankita/features/merchant_preview/merchant_offer_management_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/i18n/generated/app_localizations.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import 'helpers/font_test_utils.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
+  testWidgets('artwork does not identify the manageable offer', (tester) async {
+    MerchantOfferExample? opened;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MerchantSurplusListing(
+            name: 'Croissant',
+            price: 'Rp15.000',
+            oldPrice: 'Rp30.000',
+            count: '3',
+            symbol: PreviewPhoto.chocolate,
+            example: MerchantOfferExample.croissant,
+            onManage: (value) => opened = value,
+          ),
+        ),
+      ),
+    );
+    await _openOffer(tester);
+    expect(opened, MerchantOfferExample.croissant);
+  });
+  testWidgets('unsupported management actions explain their limits', (
+    tester,
+  ) async {
+    await _openSurplus(tester);
+    await _openOffer(tester);
+    await _tapText(tester, 'Lihat daftar pesanan (4)');
+    expect(
+      find.text('Pesanan contoh belum terhubung ke penawaran ini.'),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Ubah penawaran');
+    expect(
+      find.text('Penawaran contoh ini tidak dapat diubah.'),
+      findsOneWidget,
+    );
+    expect(find.text('Aktif (contoh)'), findsOneWidget);
+  });
   testWidgets('real merchant entry handles sample pause, resume, and reset', (
     tester,
   ) async {
@@ -26,11 +66,12 @@ void main() {
     expect(find.text('Aktif (contoh)'), findsOneWidget);
     expect(find.text('Rp15.000'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
-    expect(find.text('Diambil'), findsNothing);
+    expect(find.text('Diambil'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
     expect(find.text('Penawaran Diterbitkan'), findsNothing);
     expect(
       find.descendant(of: page, matching: find.byType(Image)),
-      findsNothing,
+      findsOneWidget,
     );
 
     await _tapText(tester, 'Jeda penawaran contoh');
@@ -62,6 +103,24 @@ void main() {
     await _tapText(tester, 'Kembali ke surplus');
     expect(find.byType(SurplusPage), findsOneWidget);
     expect(find.text('3 tersedia · 4 dipesan'), findsOneWidget);
+    expect(find.text('Dijeda (contoh)'), findsOneWidget);
+    expect(find.text('Aktif 1 · Dijeda 1'), findsOneWidget);
+    expect(find.text('5 paket aktif · 3 paket dijeda'), findsOneWidget);
+    await _tapText(tester, 'Pesanan');
+    await _tapText(tester, 'Surplus');
+    expect(find.text('Dijeda (contoh)'), findsOneWidget);
+    final labels = lookupAppLocalizations(const Locale('id'));
+    await _tapText(tester, labels.merchantOrdersQueueAlert(2));
+    await _tapText(tester, 'Surplus');
+    expect(find.text('Dijeda (contoh)'), findsOneWidget);
+    await _openOffer(tester);
+    expect(find.text('Dijeda (contoh)'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomePage), findsOneWidget);
+    await _tapText(tester, 'Lihat pratinjau untuk toko');
     await _openOffer(tester);
     expect(find.text('Aktif (contoh)'), findsOneWidget);
     expect(find.text('Dijeda (contoh)'), findsNothing);
@@ -129,7 +188,7 @@ void main() {
           find.descendant(
             of: modal,
             matching: find.text(
-              'Pesanan yang sudah ada tidak berubah dalam simulasi.',
+              '4 paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.',
             ),
           ),
           findsOneWidget,
@@ -137,7 +196,7 @@ void main() {
         expect(
           find.descendant(
             of: modal,
-            matching: find.text('Jadwal pengambilan contoh tetap sama.'),
+            matching: find.text('Pengambilan tetap berakhir pukul 20.00 WIB.'),
           ),
           findsOneWidget,
         );
@@ -175,7 +234,7 @@ void main() {
       await tester.pumpAndSettle();
       final labels = lookupAppLocalizations(locale);
       expect(find.text(labels.merchantManagePauseQuestion), findsOneWidget);
-      expect(find.text(labels.merchantManagePauseOrders), findsOneWidget);
+      expect(find.text(labels.merchantManagePauseOrders(4)), findsOneWidget);
       expect(find.text(labels.merchantManagePauseSchedule), findsOneWidget);
       await _tapText(tester, labels.merchantManageCancel);
       expect(find.byType(BottomSheet), findsNothing);

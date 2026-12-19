@@ -114,10 +114,7 @@ class _ReportHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(
-      vertical: view == _ReportView.review ? _space : _gutter,
-      horizontal: _space,
-    ),
+    padding: const EdgeInsets.all(_space),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -131,7 +128,7 @@ class _ReportHeader extends StatelessWidget {
                 header: true,
                 child: I18nText(
                   'Status laporan',
-                  style: Theme.of(context).textTheme.headlineMedium
+                  style: Theme.of(context).textTheme.titleLarge
                       ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -159,7 +156,7 @@ class _ExampleReportIdentity extends StatelessWidget {
       SizedBox(height: PanganKitaSpacing.xs),
       I18nText(
         'Pratinjau offline · bukan laporan nyata',
-        style: TextStyle(color: _green),
+        style: TextStyle(color: _green, fontSize: 12),
       ),
     ],
   );

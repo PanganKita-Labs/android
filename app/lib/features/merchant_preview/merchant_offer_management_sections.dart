@@ -11,6 +11,7 @@ class _MerchantOfferManagementSections extends StatelessWidget {
     required this.example,
     required this.paused,
     required this.noticeVisible,
+    required this.scroll,
     required this.onDismiss,
     required this.onToggle,
   });
@@ -18,6 +19,7 @@ class _MerchantOfferManagementSections extends StatelessWidget {
   final MerchantOfferExample example;
   final bool paused;
   final bool noticeVisible;
+  final ScrollController scroll;
   final VoidCallback onDismiss;
   final VoidCallback onToggle;
 
@@ -25,6 +27,7 @@ class _MerchantOfferManagementSections extends StatelessWidget {
   Widget build(BuildContext context) {
     final labels = context._offerLabels;
     return ListView(
+      controller: scroll,
       padding: const EdgeInsets.symmetric(
         horizontal: PanganKitaSpacing.md,
         vertical: PanganKitaSpacing.sm,
@@ -45,6 +48,11 @@ class _MerchantOfferManagementSections extends StatelessWidget {
         ),
         const SizedBox(height: PanganKitaSpacing.sm),
         OutlinedButton(
+          onPressed: () =>
+              DemoNotice.show(context, labels.merchantManageEditHint),
+          child: Text(labels.merchantManageEdit, textAlign: TextAlign.center),
+        ),
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(labels.merchantManageBack, textAlign: TextAlign.center),
         ),
@@ -61,7 +69,7 @@ class _OfferContext extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: PanganKitaSpacing.md),
+    padding: const EdgeInsets.only(bottom: PanganKitaSpacing.sm),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -93,7 +101,7 @@ class _OfferNotice extends StatelessWidget {
         ? PanganKitaColors.textPrimary
         : PanganKitaColors.brandPrimaryStrong;
     return Card(
-      margin: const EdgeInsets.only(bottom: PanganKitaSpacing.md),
+      margin: const EdgeInsets.only(bottom: PanganKitaSpacing.sm),
       color: paused
           ? PanganKitaColors.urgencySurface
           : PanganKitaColors.positiveSurface,
@@ -160,38 +168,16 @@ class _OfferSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: PanganKitaSpacing.md),
+    padding: const EdgeInsets.only(bottom: PanganKitaSpacing.sm),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _FoodIllustration(),
+        const PreviewThumbnail(PreviewPhoto.croissant, size: 100),
         const SizedBox(width: PanganKitaSpacing.sm),
         Expanded(
           child: _OfferSummaryText(example: example, paused: paused),
         ),
       ],
-    ),
-  );
-}
-
-class _FoodIllustration extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
-      color: PanganKitaColors.positiveSurfaceMuted,
-      borderRadius: BorderRadius.all(Radius.circular(PanganKitaRadii.control)),
-    ),
-    child: Padding(
-      padding: EdgeInsets.all(PanganKitaSpacing.md),
-      child: ExcludeSemantics(
-        child: Icon(
-          Icons.bakery_dining_outlined,
-          size: 45,
-          color: PanganKitaColors.brandPrimaryStrong,
-        ),
-      ),
     ),
   );
 }
@@ -210,7 +196,7 @@ class _OfferSummaryText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PanganKitaSpacing.xs,
       children: [
-        Text(labels.merchantSurplusCroissant, style: type.titleLarge),
+        Text(labels.merchantSurplusCroissant, style: type.titleMedium),
         _OfferPrices(example: example),
         DecoratedBox(
           decoration: BoxDecoration(
