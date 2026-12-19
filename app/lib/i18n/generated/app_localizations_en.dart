@@ -2520,6 +2520,314 @@ class AppLocalizationsEn extends AppLocalizations {
       'No sample illustration selected';
 
   @override
+  String get merchantCopyTitle => 'Copied Draft';
+
+  @override
+  String get merchantCopyUnpublished => 'Unpublished';
+
+  @override
+  String get merchantCopyNotice =>
+      'Merchant preview. This is a sample copy, not real stock or an actual offer.';
+
+  @override
+  String get merchantCopyBanner => 'Copied to the sample draft';
+
+  @override
+  String get merchantCopyClosedSample => 'Previous offer · sample';
+
+  @override
+  String get merchantCopyEntry => 'Offer again';
+
+  @override
+  String get merchantCopyProductName => 'Product name';
+
+  @override
+  String get merchantCopySampleName => 'Cream-filled croissant';
+
+  @override
+  String get merchantCopyNormalPrice => 'Sample regular price';
+
+  @override
+  String get merchantCopyDiscountPrice => 'Sample surplus price';
+
+  @override
+  String get merchantCopyDiscount => '50% off';
+
+  @override
+  String get merchantCopyBatch => 'Complete the new batch details';
+
+  @override
+  String get merchantCopyQuantity => 'Sample pack quantity';
+
+  @override
+  String get merchantCopyPrepared => 'Prepared / cooked on';
+
+  @override
+  String get merchantCopyLimit => 'Store\'s consumption limit (sample)';
+
+  @override
+  String get merchantCopyPickup => 'Sample pickup window · WIB';
+
+  @override
+  String get merchantCopyPreparedDate => 'Preparation date';
+
+  @override
+  String get merchantCopyPreparedTime => 'Preparation time';
+
+  @override
+  String get merchantCopyLimitDate => 'Sample limit date';
+
+  @override
+  String get merchantCopyLimitTime => 'Sample limit time';
+
+  @override
+  String get merchantCopyPickupStart => 'Pickup start time';
+
+  @override
+  String get merchantCopyPickupEnd => 'Pickup end time';
+
+  @override
+  String get merchantCopyStart => 'Start';
+
+  @override
+  String get merchantCopyEnd => 'End';
+
+  @override
+  String get merchantCopyChooseDate => 'Choose date';
+
+  @override
+  String get merchantCopyChooseTime => 'Choose time';
+
+  @override
+  String get merchantCopyFresh =>
+      'Only the sample name and prices are copied. Pickup is on the preparation date.';
+
+  @override
+  String get merchantCopySave => 'Save Draft First';
+
+  @override
+  String get merchantCopySaved =>
+      'Sample draft saved for this preview session.';
+
+  @override
+  String get merchantCopyIncomplete =>
+      'Enter a positive pack quantity and the sample batch dates and times.';
+
+  @override
+  String get merchantCopyLimitOrder =>
+      'The sample limit must be after preparation.';
+
+  @override
+  String get merchantCopyPickupOrder =>
+      'The sample pickup end must be after its start.';
+
+  @override
+  String get merchantCopyPickupBounds =>
+      'Pickup must start at or after preparation and end before the sample limit.';
+
+  @override
+  String get merchantCopyUnavailable =>
+      'No offer was published. This button is for preview only.';
+
+  @override
+  String get merchantCopyCheck => 'Check sample draft';
+
+  @override
+  String get uiMerchantVerificationAction => 'Check code';
+
+  @override
+  String get uiMerchantVerificationEnterTitle => 'Check pickup code';
+
+  @override
+  String get uiMerchantVerificationTitle => 'Pickup Verification';
+
+  @override
+  String get uiMerchantVerificationStatus => 'Pickup status';
+
+  @override
+  String get uiMerchantVerificationDisclaimer =>
+      'Offline preview · sample orders and codes only';
+
+  @override
+  String get uiMerchantVerificationHandoffIntro =>
+      'Sample checks before handing over food';
+
+  @override
+  String get uiMerchantVerificationMismatch =>
+      'This code was not found in the store demo.';
+
+  @override
+  String get uiMerchantVerificationLength => 'Enter a six-digit sample code.';
+
+  @override
+  String get uiMerchantVerificationCameraTitle =>
+      'Camera unavailable in the demo';
+
+  @override
+  String get uiMerchantVerificationCameraHelp =>
+      'The camera is not accessed. Enter a sample code manually.';
+
+  @override
+  String get uiMerchantVerificationEnterInstruction =>
+      'Enter a sample pickup code.';
+
+  @override
+  String get uiMerchantVerificationSampleCodes =>
+      'Try 000000 for a match or 000001 for an uncertain status. Do not use customer codes.';
+
+  @override
+  String get uiMerchantVerificationQrPreview => 'Preview QR scan';
+
+  @override
+  String get uiMerchantVerificationSixDigits => '6 digits';
+
+  @override
+  String get uiMerchantVerificationCheck => 'Check code';
+
+  @override
+  String get uiMerchantVerificationRetry => 'Check again';
+
+  @override
+  String get uiMerchantVerificationMatch =>
+      'Code matches · Order #DEMO-VER-1042';
+
+  @override
+  String get uiMerchantVerificationKeepCold => 'Cold handling example';
+
+  @override
+  String get uiMerchantVerificationStoreNote =>
+      'Sample store note, not food safety guidance.';
+
+  @override
+  String get uiMerchantVerificationSimulateOnly =>
+      'Simulation only. Orders are not changed.';
+
+  @override
+  String get uiMerchantVerificationConfirm => 'Simulate handoff';
+
+  @override
+  String get uiMerchantVerificationOtherCode => 'Check another code';
+
+  @override
+  String get uiMerchantVerificationFoodCheck =>
+      'The sample items and quantity match.';
+
+  @override
+  String get uiMerchantVerificationPaymentCheck =>
+      'The sample payment has been received.';
+
+  @override
+  String get uiMerchantVerificationVerificationCode => 'Verification code';
+
+  @override
+  String get uiMerchantVerificationWindowLabel => 'Pickup window';
+
+  @override
+  String get uiMerchantVerificationWindow => '18:00–19:00 WIB';
+
+  @override
+  String get uiMerchantVerificationAtStore => 'In-store payment';
+
+  @override
+  String get uiMerchantVerificationUnpaid => 'Rp30,000 · unpaid';
+
+  @override
+  String get uiMerchantVerificationBuyer => 'Nadia (sample)';
+
+  @override
+  String get uiMerchantVerificationItem => '2 packs · Cream-filled croissants';
+
+  @override
+  String get uiMerchantVerificationReady => 'Ready for pickup (sample)';
+
+  @override
+  String get uiMerchantVerificationSuccess => 'Pickup simulation completed';
+
+  @override
+  String get uiMerchantVerificationSuccessBody =>
+      'Nadia received 2 packs in the simulation.';
+
+  @override
+  String get uiMerchantVerificationNoTransaction =>
+      'This only illustrates a surplus food handoff. No transaction was recorded.';
+
+  @override
+  String get uiMerchantVerificationReturn => 'Back to queue';
+
+  @override
+  String get uiMerchantVerificationViewDetails => 'View details';
+
+  @override
+  String get uiMerchantVerificationProduct => 'Cream-filled croissants';
+
+  @override
+  String get uiMerchantVerificationPacks => '2 packs';
+
+  @override
+  String get uiMerchantVerificationConfirmationTime =>
+      'Sample confirmation time';
+
+  @override
+  String get uiMerchantVerificationConfirmationDate => '14 Dec · 18:42 WIB';
+
+  @override
+  String get uiMerchantVerificationUsed => 'Sample order already picked up';
+
+  @override
+  String get uiMerchantVerificationUsedHelp =>
+      'This sample code has already been used in this simulation.';
+
+  @override
+  String get uiMerchantVerificationViewOrderDetails => 'View order details';
+
+  @override
+  String get uiMerchantVerificationUncertain => 'Pickup status uncertain';
+
+  @override
+  String get uiMerchantVerificationUncertainHelp =>
+      'Example of a lost connection. Check the status before retrying.';
+
+  @override
+  String get uiMerchantVerificationPending =>
+      'Waiting for a sample status check';
+
+  @override
+  String get uiMerchantVerificationDuplicateGuard =>
+      'Do not hand over the same order twice.';
+
+  @override
+  String get uiMerchantVerificationStatusUnavailable =>
+      'Status checks are unavailable in the offline demo.';
+
+  @override
+  String get uiMerchantVerificationCheckStatus => 'Check status';
+
+  @override
+  String get uiMerchantVerificationSupportUnavailable =>
+      'Store support is not connected in the offline demo.';
+
+  @override
+  String get uiMerchantVerificationStoreSupport => 'Store support';
+
+  @override
+  String get uiMerchantVerificationCorrection =>
+      'Check all six digits of the sample code again.';
+
+  @override
+  String get uiMerchantVerificationManualFallback =>
+      'Enter a code without a camera';
+
+  @override
+  String get uiMerchantVerificationAlreadyUsed =>
+      'This sample code cannot be used again.';
+
+  @override
+  String get uiMerchantVerificationUnpaidStatus => 'Not paid (sample)';
+
+  @override
+  String get merchantDemoCashier => 'Recorded by the sample cashier';
+
+  @override
   String get merchantIngredientsTitle => 'Ingredients & Allergens';
 
   @override

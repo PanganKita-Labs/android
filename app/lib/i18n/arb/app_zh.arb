@@ -2849,6 +2849,371 @@
   "merchantEmptyTabSaved": "草稿（1）",
   "merchantEmptyEditorFresh": "新草稿。保存后将替换本次会话先前保存的草稿。",
   "merchantEmptyEditorMissingArtwork": "尚未选择示例图片",
+  "merchantCopyTitle": "复制草稿",
+  "@merchantCopyTitle": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyUnpublished": "尚未发布",
+  "@merchantCopyUnpublished": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyNotice": "商家预览。这是示例副本，不代表真实库存或优惠。",
+  "@merchantCopyNotice": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyBanner": "已复制到示例草稿",
+  "@merchantCopyBanner": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyClosedSample": "过往优惠 · 示例",
+  "@merchantCopyClosedSample": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyEntry": "再次提供",
+  "@merchantCopyEntry": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyProductName": "商品名称",
+  "@merchantCopyProductName": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopySampleName": "奶油可颂",
+  "@merchantCopySampleName": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyNormalPrice": "示例原价",
+  "@merchantCopyNormalPrice": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyDiscountPrice": "示例余量价",
+  "@merchantCopyDiscountPrice": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyDiscount": "五折",
+  "@merchantCopyDiscount": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyBatch": "填写新批次信息",
+  "@merchantCopyBatch": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyQuantity": "示例份数",
+  "@merchantCopyQuantity": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPrepared": "制作或烹饪时间",
+  "@merchantCopyPrepared": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyLimit": "商家标注的食用时限（示例）",
+  "@merchantCopyLimit": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPickup": "示例取餐时段 · 印尼西部时间",
+  "@merchantCopyPickup": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPreparedDate": "制作日期",
+  "@merchantCopyPreparedDate": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPreparedTime": "制作时间",
+  "@merchantCopyPreparedTime": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyLimitDate": "示例时限日期",
+  "@merchantCopyLimitDate": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyLimitTime": "示例时限时间",
+  "@merchantCopyLimitTime": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPickupStart": "取餐开始时间",
+  "@merchantCopyPickupStart": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPickupEnd": "取餐结束时间",
+  "@merchantCopyPickupEnd": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyStart": "开始",
+  "@merchantCopyStart": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyEnd": "结束",
+  "@merchantCopyEnd": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyChooseDate": "选择日期",
+  "@merchantCopyChooseDate": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyChooseTime": "选择时间",
+  "@merchantCopyChooseTime": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyFresh": "仅复制示例名称和价格。示例取餐安排在制作当日。",
+  "@merchantCopyFresh": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopySave": "先保存草稿",
+  "@merchantCopySave": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopySaved": "示例草稿已保存在当前预览会话中。",
+  "@merchantCopySaved": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyIncomplete": "请填写大于零的份数以及示例批次的日期和时间。",
+  "@merchantCopyIncomplete": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyLimitOrder": "示例时限必须晚于制作时间。",
+  "@merchantCopyLimitOrder": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPickupOrder": "示例取餐结束时间必须晚于开始时间。",
+  "@merchantCopyPickupOrder": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyPickupBounds": "取餐起始时间不得早于制作时间，且须在示例时限前结束。",
+  "@merchantCopyPickupBounds": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyUnavailable": "未发布任何优惠。此按钮仅用于预览。",
+  "@merchantCopyUnavailable": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "merchantCopyCheck": "检查示例草稿",
+  "@merchantCopyCheck": {
+    "description": "Merchant copied draft preview form text."
+  },
+  "uiMerchantVerificationAction": "查看取餐码",
+  "@uiMerchantVerificationAction": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationEnterTitle": "检查取餐码",
+  "@uiMerchantVerificationEnterTitle": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationTitle": "取餐核验",
+  "@uiMerchantVerificationTitle": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationStatus": "取餐状态",
+  "@uiMerchantVerificationStatus": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationDisclaimer": "离线预览 · 仅限示例订单和示例码",
+  "@uiMerchantVerificationDisclaimer": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationHandoffIntro": "交付餐品前的核验示例",
+  "@uiMerchantVerificationHandoffIntro": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationMismatch": "此代码不在店铺示例中。",
+  "@uiMerchantVerificationMismatch": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationLength": "请输入六位示例码。",
+  "@uiMerchantVerificationLength": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationCameraTitle": "演示中无法使用摄像头",
+  "@uiMerchantVerificationCameraTitle": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationCameraHelp": "演示不会访问摄像头。请手动输入示例码。",
+  "@uiMerchantVerificationCameraHelp": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationEnterInstruction": "请输入示例取餐码。",
+  "@uiMerchantVerificationEnterInstruction": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSampleCodes": "输入 000000 查看匹配结果，或输入 000001 查看状态未确认示例。请勿使用顾客的取餐码。",
+  "@uiMerchantVerificationSampleCodes": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationQrPreview": "预览扫码",
+  "@uiMerchantVerificationQrPreview": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSixDigits": "6 位数字",
+  "@uiMerchantVerificationSixDigits": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationCheck": "检查代码",
+  "@uiMerchantVerificationCheck": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationRetry": "重新检查",
+  "@uiMerchantVerificationRetry": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationMatch": "代码匹配 · 订单 #DEMO-VER-1042",
+  "@uiMerchantVerificationMatch": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationKeepCold": "冷藏处理示例",
+  "@uiMerchantVerificationKeepCold": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationStoreNote": "这是店铺备注示例，不是食品安全指南。",
+  "@uiMerchantVerificationStoreNote": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSimulateOnly": "仅供模拟，不会修改订单。",
+  "@uiMerchantVerificationSimulateOnly": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationConfirm": "模拟交付",
+  "@uiMerchantVerificationConfirm": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationOtherCode": "检查其他代码",
+  "@uiMerchantVerificationOtherCode": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationFoodCheck": "示例餐品及数量相符。",
+  "@uiMerchantVerificationFoodCheck": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationPaymentCheck": "已收到示例付款。",
+  "@uiMerchantVerificationPaymentCheck": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationVerificationCode": "核验码",
+  "@uiMerchantVerificationVerificationCode": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationWindowLabel": "取餐时段",
+  "@uiMerchantVerificationWindowLabel": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationWindow": "18:00 至 19:00（印尼西部时间）",
+  "@uiMerchantVerificationWindow": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationAtStore": "到店付款",
+  "@uiMerchantVerificationAtStore": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUnpaid": "30,000 印尼盾 · 未付款",
+  "@uiMerchantVerificationUnpaid": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationBuyer": "Nadia（示例）",
+  "@uiMerchantVerificationBuyer": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationItem": "2 份 · 奶油可颂",
+  "@uiMerchantVerificationItem": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationReady": "可取餐（示例）",
+  "@uiMerchantVerificationReady": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSuccess": "取餐模拟成功",
+  "@uiMerchantVerificationSuccess": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSuccessBody": "在模拟中，Nadia 已收到 2 份餐品。",
+  "@uiMerchantVerificationSuccessBody": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationNoTransaction": "这仅为剩余食品交付流程示例，未记录任何交易。",
+  "@uiMerchantVerificationNoTransaction": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationReturn": "返回队列",
+  "@uiMerchantVerificationReturn": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationViewDetails": "查看详情",
+  "@uiMerchantVerificationViewDetails": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationProduct": "奶油可颂",
+  "@uiMerchantVerificationProduct": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationPacks": "2 份",
+  "@uiMerchantVerificationPacks": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationConfirmationTime": "示例确认时间",
+  "@uiMerchantVerificationConfirmationTime": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationConfirmationDate": "12 月 14 日 · 18:42（印尼西部时间）",
+  "@uiMerchantVerificationConfirmationDate": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUsed": "示例订单已取餐",
+  "@uiMerchantVerificationUsed": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUsedHelp": "此示例码在本次模拟中已使用。",
+  "@uiMerchantVerificationUsedHelp": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationViewOrderDetails": "查看订单详情",
+  "@uiMerchantVerificationViewOrderDetails": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUncertain": "取餐状态未确认",
+  "@uiMerchantVerificationUncertain": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUncertainHelp": "这是连接中断的示例。请先检查状态再重试。",
+  "@uiMerchantVerificationUncertainHelp": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationPending": "等待示例状态检查",
+  "@uiMerchantVerificationPending": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationDuplicateGuard": "请勿重复交付同一订单。",
+  "@uiMerchantVerificationDuplicateGuard": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationStatusUnavailable": "离线演示无法检查状态。",
+  "@uiMerchantVerificationStatusUnavailable": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationCheckStatus": "检查状态",
+  "@uiMerchantVerificationCheckStatus": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationSupportUnavailable": "离线演示未连接店铺支持。",
+  "@uiMerchantVerificationSupportUnavailable": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationStoreSupport": "店铺支持",
+  "@uiMerchantVerificationStoreSupport": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationCorrection": "请再次检查示例码的六位数字。",
+  "@uiMerchantVerificationCorrection": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationManualFallback": "不使用相机输入取餐码",
+  "@uiMerchantVerificationManualFallback": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationAlreadyUsed": "此示例码无法再次使用。",
+  "@uiMerchantVerificationAlreadyUsed": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "uiMerchantVerificationUnpaidStatus": "未付款（示例）",
+  "@uiMerchantVerificationUnpaidStatus": {
+    "description": "Offline merchant pickup verification sample label."
+  },
+  "merchantDemoCashier": "由示例收银员记录",
   "merchantIngredientsTitle": "配料与过敏原",
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."

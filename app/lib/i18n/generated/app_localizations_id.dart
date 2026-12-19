@@ -2529,6 +2529,314 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum memilih ilustrasi contoh';
 
   @override
+  String get merchantCopyTitle => 'Draf Salinan';
+
+  @override
+  String get merchantCopyUnpublished => 'Belum diterbitkan';
+
+  @override
+  String get merchantCopyNotice =>
+      'Pratinjau toko. Ini salinan contoh, bukan stok atau penawaran nyata.';
+
+  @override
+  String get merchantCopyBanner => 'Berhasil disalin ke draf contoh';
+
+  @override
+  String get merchantCopyClosedSample => 'Penawaran lama · contoh';
+
+  @override
+  String get merchantCopyEntry => 'Tawarkan lagi';
+
+  @override
+  String get merchantCopyProductName => 'Nama produk';
+
+  @override
+  String get merchantCopySampleName => 'Croissant isi krim';
+
+  @override
+  String get merchantCopyNormalPrice => 'Harga normal contoh';
+
+  @override
+  String get merchantCopyDiscountPrice => 'Harga surplus contoh';
+
+  @override
+  String get merchantCopyDiscount => 'Diskon 50%';
+
+  @override
+  String get merchantCopyBatch => 'Lengkapi data batch baru';
+
+  @override
+  String get merchantCopyQuantity => 'Jumlah paket contoh';
+
+  @override
+  String get merchantCopyPrepared => 'Dibuat / dimasak pada';
+
+  @override
+  String get merchantCopyLimit => 'Batas konsumsi dari toko (contoh)';
+
+  @override
+  String get merchantCopyPickup => 'Jadwal pengambilan contoh · WIB';
+
+  @override
+  String get merchantCopyPreparedDate => 'Tanggal dibuat';
+
+  @override
+  String get merchantCopyPreparedTime => 'Jam dibuat';
+
+  @override
+  String get merchantCopyLimitDate => 'Tanggal batas contoh';
+
+  @override
+  String get merchantCopyLimitTime => 'Jam batas contoh';
+
+  @override
+  String get merchantCopyPickupStart => 'Jam mulai pengambilan';
+
+  @override
+  String get merchantCopyPickupEnd => 'Jam selesai pengambilan';
+
+  @override
+  String get merchantCopyStart => 'Mulai';
+
+  @override
+  String get merchantCopyEnd => 'Selesai';
+
+  @override
+  String get merchantCopyChooseDate => 'Pilih tanggal';
+
+  @override
+  String get merchantCopyChooseTime => 'Pilih jam';
+
+  @override
+  String get merchantCopyFresh =>
+      'Hanya nama dan harga contoh yang disalin. Pengambilan mengikuti tanggal dibuat.';
+
+  @override
+  String get merchantCopySave => 'Simpan Draf Terlebih Dahulu';
+
+  @override
+  String get merchantCopySaved =>
+      'Draf contoh tersimpan untuk sesi pratinjau ini.';
+
+  @override
+  String get merchantCopyIncomplete =>
+      'Isi jumlah paket positif serta tanggal dan jam batch contoh.';
+
+  @override
+  String get merchantCopyLimitOrder =>
+      'Batas contoh harus setelah waktu dibuat.';
+
+  @override
+  String get merchantCopyPickupOrder =>
+      'Jam selesai contoh harus setelah jam mulai.';
+
+  @override
+  String get merchantCopyPickupBounds =>
+      'Pengambilan dimulai saat atau setelah waktu dibuat dan harus selesai sebelum batas contoh.';
+
+  @override
+  String get merchantCopyUnavailable =>
+      'Penawaran tidak diterbitkan. Tombol ini hanya pratinjau.';
+
+  @override
+  String get merchantCopyCheck => 'Periksa draf contoh';
+
+  @override
+  String get uiMerchantVerificationAction => 'Cek kode';
+
+  @override
+  String get uiMerchantVerificationEnterTitle => 'Cek kode pengambilan';
+
+  @override
+  String get uiMerchantVerificationTitle => 'Verifikasi Pengambilan';
+
+  @override
+  String get uiMerchantVerificationStatus => 'Status pengambilan';
+
+  @override
+  String get uiMerchantVerificationDisclaimer =>
+      'Pratinjau offline · hanya pesanan dan kode contoh';
+
+  @override
+  String get uiMerchantVerificationHandoffIntro =>
+      'Verifikasi contoh sebelum makanan diserahkan';
+
+  @override
+  String get uiMerchantVerificationMismatch =>
+      'Kode tidak ditemukan dalam contoh toko ini.';
+
+  @override
+  String get uiMerchantVerificationLength => 'Masukkan 6 digit kode contoh.';
+
+  @override
+  String get uiMerchantVerificationCameraTitle =>
+      'Kamera tidak tersedia dalam demo';
+
+  @override
+  String get uiMerchantVerificationCameraHelp =>
+      'Tidak ada akses kamera. Gunakan kode contoh secara manual.';
+
+  @override
+  String get uiMerchantVerificationEnterInstruction =>
+      'Masukkan kode pengambilan contoh.';
+
+  @override
+  String get uiMerchantVerificationSampleCodes =>
+      'Coba 000000 untuk kode cocok atau 000001 untuk status belum pasti. Jangan gunakan kode pelanggan.';
+
+  @override
+  String get uiMerchantVerificationQrPreview => 'Pratinjau pindai QR';
+
+  @override
+  String get uiMerchantVerificationSixDigits => '6 digit';
+
+  @override
+  String get uiMerchantVerificationCheck => 'Periksa kode';
+
+  @override
+  String get uiMerchantVerificationRetry => 'Periksa lagi';
+
+  @override
+  String get uiMerchantVerificationMatch =>
+      'Kode cocok · Pesanan #DEMO-VER-1042';
+
+  @override
+  String get uiMerchantVerificationKeepCold => 'Contoh penanganan dingin';
+
+  @override
+  String get uiMerchantVerificationStoreNote =>
+      'Ini contoh catatan toko, bukan panduan keamanan pangan.';
+
+  @override
+  String get uiMerchantVerificationSimulateOnly =>
+      'Simulasi saja. Tidak mengubah pesanan.';
+
+  @override
+  String get uiMerchantVerificationConfirm => 'Simulasikan penyerahan';
+
+  @override
+  String get uiMerchantVerificationOtherCode => 'Periksa kode lain';
+
+  @override
+  String get uiMerchantVerificationFoodCheck =>
+      'Jumlah dan makanan contoh sudah sesuai.';
+
+  @override
+  String get uiMerchantVerificationPaymentCheck =>
+      'Pembayaran contoh sudah diterima.';
+
+  @override
+  String get uiMerchantVerificationVerificationCode => 'Kode verifikasi';
+
+  @override
+  String get uiMerchantVerificationWindowLabel => 'Jadwal ambil';
+
+  @override
+  String get uiMerchantVerificationWindow => '18.00 – 19.00 WIB';
+
+  @override
+  String get uiMerchantVerificationAtStore => 'Pembayaran di toko';
+
+  @override
+  String get uiMerchantVerificationUnpaid => 'Rp30.000 · belum dibayar';
+
+  @override
+  String get uiMerchantVerificationBuyer => 'Nadia (contoh)';
+
+  @override
+  String get uiMerchantVerificationItem => '2 paket · Croissant isi krim';
+
+  @override
+  String get uiMerchantVerificationReady => 'Siap diambil (contoh)';
+
+  @override
+  String get uiMerchantVerificationSuccess => 'Simulasi pengambilan berhasil';
+
+  @override
+  String get uiMerchantVerificationSuccessBody =>
+      '2 paket diterima Nadia dalam simulasi.';
+
+  @override
+  String get uiMerchantVerificationNoTransaction =>
+      'Ini hanya contoh alur penyerahan makanan surplus. Tidak ada transaksi yang tercatat.';
+
+  @override
+  String get uiMerchantVerificationReturn => 'Kembali ke antrean';
+
+  @override
+  String get uiMerchantVerificationViewDetails => 'Lihat rincian';
+
+  @override
+  String get uiMerchantVerificationProduct => 'Croissant isi krim';
+
+  @override
+  String get uiMerchantVerificationPacks => '2 paket';
+
+  @override
+  String get uiMerchantVerificationConfirmationTime =>
+      'Waktu konfirmasi contoh';
+
+  @override
+  String get uiMerchantVerificationConfirmationDate => '14 Des · 18.42 WIB';
+
+  @override
+  String get uiMerchantVerificationUsed => 'Pesanan contoh sudah diambil';
+
+  @override
+  String get uiMerchantVerificationUsedHelp =>
+      'Kode contoh ini sudah dipakai dalam simulasi ini.';
+
+  @override
+  String get uiMerchantVerificationViewOrderDetails => 'Lihat rincian pesanan';
+
+  @override
+  String get uiMerchantVerificationUncertain => 'Status belum terpastikan';
+
+  @override
+  String get uiMerchantVerificationUncertainHelp =>
+      'Contoh ketika koneksi terputus. Periksa status sebelum mencoba lagi.';
+
+  @override
+  String get uiMerchantVerificationPending =>
+      'Menunggu pemeriksaan status contoh';
+
+  @override
+  String get uiMerchantVerificationDuplicateGuard =>
+      'Jangan serahkan pesanan yang sama dua kali.';
+
+  @override
+  String get uiMerchantVerificationStatusUnavailable =>
+      'Pemeriksaan status tidak tersedia dalam demo offline.';
+
+  @override
+  String get uiMerchantVerificationCheckStatus => 'Periksa status';
+
+  @override
+  String get uiMerchantVerificationSupportUnavailable =>
+      'Bantuan toko tidak terhubung dalam demo offline.';
+
+  @override
+  String get uiMerchantVerificationStoreSupport => 'Bantuan toko';
+
+  @override
+  String get uiMerchantVerificationCorrection =>
+      'Periksa kembali keenam digit kode contoh.';
+
+  @override
+  String get uiMerchantVerificationManualFallback =>
+      'Masukkan kode tanpa kamera';
+
+  @override
+  String get uiMerchantVerificationAlreadyUsed =>
+      'Kode contoh ini tidak dapat digunakan kembali.';
+
+  @override
+  String get uiMerchantVerificationUnpaidStatus => 'Belum dibayar (contoh)';
+
+  @override
+  String get merchantDemoCashier => 'Dicatat oleh kasir contoh';
+
+  @override
   String get merchantIngredientsTitle => 'Bahan & Alergen';
 
   @override

@@ -6,11 +6,14 @@ import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
 import 'package:pangankita/features/merchants/nearby_map_page.dart';
@@ -82,6 +85,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   /// This value is not persisted across application restarts.
   final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
   final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
+  final _merchantCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
   Locale _locale = const Locale('id');
 
   @override
@@ -111,6 +115,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     _cart.dispose();
     _selectedArea.dispose();
     _merchantOfferDraft.dispose();
+    _merchantCopyDraft.dispose();
     super.dispose();
   }
 
@@ -161,9 +166,25 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   Map<String, WidgetBuilder> get _merchantRoutes => {
     AppRoutes.nearbyStores: (context) => const NearbyStoresPage(),
     AppRoutes.nearbyMap: (context) => const NearbyMapPage(),
-    AppRoutes.merchantSurplusPreview: (context) =>
-        SurplusPage(offerDraft: _merchantOfferDraft),
+    AppRoutes.merchantSurplusPreview: (context) => SurplusPage(
+      offerDraft: _merchantOfferDraft,
+      copyDraft: _merchantCopyDraft,
+    ),
+    AppRoutes.merchantOfferCopyDraftPreview: (context) {
+      final owner = ModalRoute.of(context)?.settings.arguments;
+      return MerchantOfferCopyDraftPage(
+        session: identical(owner, _merchantCopyDraft)
+            ? _merchantCopyDraft
+            : null,
+      );
+    },
+    AppRoutes.merchantPickupVerificationPreview: (context) =>
+        const MerchantPickupVerificationPage(),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
+    ..._merchantEditorRoutes,
+  };
+
+  Map<String, WidgetBuilder> get _merchantEditorRoutes => {
     AppRoutes.merchantOfferEditorPreview: (context) {
       final entry = ModalRoute.of(context)?.settings.arguments;
       if (entry is MerchantOfferEditorEntry &&
