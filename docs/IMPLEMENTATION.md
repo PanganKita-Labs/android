@@ -192,6 +192,14 @@ This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
+- **Cek kode** in the merchant Orders preview opens
+  `/merchant/pickup-verification-preview`. Only two synthetic codes,
+  `000000` and `000001`, demonstrate a match and an uncertain result.
+  Both example checks are required before simulating handoff. Reusing
+  the sample in the same visit illustrates the already-used result.
+  The verification fixture `#DEMO-VER-1042` is distinct from queue orders.
+  Returning to Orders leaves its typed example queue unchanged. No
+  camera, real codes, orders, payments, stock or service are accessed.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

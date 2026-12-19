@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
@@ -14,7 +15,7 @@ const _amber = Color(0xFFD38A24);
 const _cardRadius = BorderRadius.all(Radius.circular(18));
 const _imageRadius = BorderRadius.all(Radius.circular(12));
 const _imageSize = 78.0;
-const _scanButtonWidth = 116.0;
+const _checkCodeButtonWidth = 116.0;
 const _sortRadius = BorderRadius.all(Radius.circular(30));
 const _tabWrapScale = 1.25;
 const _tabBorderHeight = 3.0;
@@ -93,14 +94,14 @@ class _OrdersHeader extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: _scanButtonWidth,
+            width: _checkCodeButtonWidth,
             child: OutlinedButton.icon(
-              onPressed: () => DemoNotice.show(
+              onPressed: () => Navigator.pushNamed<void>(
                 context,
-                'Scan QR belum tersedia; tidak ada kode pickup sungguhan.',
-              ),
-              icon: const Icon(Icons.qr_code_scanner),
-              label: const I18nText('Scan QR'),
+                AppRoutes.merchantPickupVerificationPreview,
+              ).ignore(),
+              icon: const Icon(Icons.pin_outlined),
+              label: const I18nText('Cek kode'),
             ),
           ),
         ],
