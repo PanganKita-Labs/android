@@ -58,10 +58,11 @@ class _SurplusPageState extends State<SurplusPage> {
   int _tab = 0;
   _Preview? _preview;
 
-  void _storeUnavailable() => DemoNotice.show(
+  void _openStoreSetup() => Navigator.pushNamed<void>(
     context,
-    'Profil toko belum tersedia dalam pratinjau ini.',
-  );
+    AppRoutes.merchantStoreSetupPreview,
+    arguments: _session,
+  ).ignore();
 
   void _openOfferEditor() => Navigator.pushNamed<void>(
     context,
@@ -117,7 +118,7 @@ class _SurplusPageState extends State<SurplusPage> {
         simulating: _preview != null,
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
         onBack: _handleBack,
-        onStore: _storeUnavailable,
+        onStore: _openStoreSetup,
         onPreview: _openPreview,
       ),
       body: SafeArea(

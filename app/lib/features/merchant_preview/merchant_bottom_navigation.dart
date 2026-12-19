@@ -45,8 +45,18 @@ class MerchantBottomNavigation extends StatelessWidget {
   AppLocalizations _labels(BuildContext context) =>
       context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
+  static const _storeDestination = 3;
+
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
+    if (index == _storeDestination) {
+      Navigator.pushNamed<void>(
+        context,
+        AppRoutes.merchantStoreSetupPreview,
+        arguments: session,
+      ).ignore();
+      return;
+    }
     if (index == 0 || index == 1) {
       Navigator.pushReplacementNamed(
         context,

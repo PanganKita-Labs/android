@@ -109,6 +109,9 @@ abstract final class AppRoutes {
   static const merchantOfferManagementPreview =
       '/merchant/offer-management-preview';
 
+  /// Session-only merchant setup preview. No store account is updated.
+  static const merchantStoreSetupPreview = '/merchant/store-setup-preview';
+
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';
 
