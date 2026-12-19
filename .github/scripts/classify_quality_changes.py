@@ -21,6 +21,10 @@ CONTROL = frozenset(
         ".github/workflows/quality.yml",
         ".github/scripts/classify_quality_changes.py",
         ".github/scripts/test_classify_quality_changes.py",
+        ".github/scripts/flutter_test_shards.py",
+        ".github/scripts/test_flutter_test_shards.py",
+        ".github/scripts/merge_flutter_coverage.py",
+        ".github/scripts/test_merge_flutter_coverage.py",
     )
 )
 APP_CONFIG = frozenset(

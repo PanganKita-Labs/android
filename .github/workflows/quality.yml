@@ -10,7 +10,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: quality-${{ github.workflow }}-${{ github.ref }}
+  # PR updates cover the whole diff. A later docs-only push to main must
+  # never cancel checks for the preceding code change.
+  group: quality-${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -43,9 +45,9 @@ jobs:
             .github/scripts
             app/tool
 
-      - name: Exercise CI change-classification matrix
+      - name: Test Quality job selection, test sharding and coverage
         working-directory: .
-        run: python3 -m unittest discover -s .github/scripts -p 'test_classify_quality_changes.py' -v
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
       - name: Validate maintained Python syntax
         working-directory: .
@@ -215,11 +217,14 @@ jobs:
       - name: Validate Dart API documentation
         run: dart doc --dry-run .
 
-
-  tests:
+  test_shards:
     needs: changes
     if: ${{ needs.changes.outputs.tests == 'true' }}
-    name: Flutter tests (coverage)
+    name: Flutter test shard ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -245,7 +250,56 @@ jobs:
         run: python3 ../.github/scripts/fetch_satoshi.py
 
       - name: Run tests with coverage
-        run: flutter test --no-pub --coverage
+        run: python3 ../.github/scripts/flutter_test_shards.py --shard ${{ matrix.shard }} ${{ strategy.job-total }}
+
+      - name: Save coverage and observed suite paths
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-coverage-${{ matrix.shard }}
+          path: |
+            app/coverage/flutter-coverage-${{ matrix.shard }}/lcov.info
+            app/coverage/flutter-coverage-${{ matrix.shard }}/suites.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  tests:
+    name: Flutter tests (coverage)
+    needs: [changes, test_shards]
+    if: ${{ !cancelled() && needs.changes.outputs.tests == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all test shards to pass
+        working-directory: .
+        env:
+          SHARDS_RESULT: ${{ needs.test_shards.result }}
+        run: test "$SHARDS_RESULT" = success
+
+      - name: Checkout test inventory and verification scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts
+            app/test
+
+      - name: Collect shard reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: flutter-coverage-*
+          path: ${{ runner.temp }}/shards
+
+      - name: Verify every suite ran exactly once and merge line coverage
+        run: python3 ../.github/scripts/flutter_test_shards.py --combine "$RUNNER_TEMP/shards"
+
+      - name: Save combined coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-lcov
+          path: app/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
 
   quality:
     name: Quality gate
@@ -257,6 +311,7 @@ jobs:
       - dcl
       - complexity
       - documentation
+      - test_shards
       - tests
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -276,6 +331,7 @@ jobs:
           DOCUMENTATION_EXPECTED: ${{ needs.changes.outputs.documentation }}
           DOCUMENTATION_RESULT: ${{ needs.documentation.result }}
           TESTS_EXPECTED: ${{ needs.changes.outputs.tests }}
+          SHARDS_RESULT: ${{ needs.test_shards.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
         run: |
           failed=0
@@ -289,6 +345,7 @@ jobs:
             "dcl:$DCL_EXPECTED:$DCL_RESULT" \
             "complexity:$COMPLEXITY_EXPECTED:$COMPLEXITY_RESULT" \
             "documentation:$DOCUMENTATION_EXPECTED:$DOCUMENTATION_RESULT" \
+            "test_shards:$TESTS_EXPECTED:$SHARDS_RESULT" \
             "tests:$TESTS_EXPECTED:$TESTS_RESULT"; do
             IFS=: read -r name expected result <<< "$entry"
             echo "$name: expected=$expected actual=$result"

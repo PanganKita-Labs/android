@@ -19,6 +19,13 @@ class QualityClassifierTests(unittest.TestCase):
     def test_only_markdown_skips_heavy_quality_jobs(self):
         self.assertEqual(selected("README.md", "app/lib/AGENTS.md"), set())
 
+    @patch("classify_quality_changes.diff_paths")
+    def test_docs_only_pr_and_main_push_skip_all_heavy_checks(self, diff):
+        diff.return_value = ["README.md", "docs/APP_WALKTHROUGH.md", "docs/screenshots/home.png"]
+        for event in ("pull_request", "push"):
+            with self.subTest(event=event):
+                self.assertEqual(decide(event, "base", "head"), dict.fromkeys(JOBS, False))
+
     def test_dart_implementation_runs_every_job(self):
         self.assertEqual(selected("app/lib/features/discovery/home_page.dart"), ALL)
 
@@ -55,6 +62,10 @@ class QualityClassifierTests(unittest.TestCase):
             ".github/workflows/quality.yml",
             ".github/scripts/classify_quality_changes.py",
             ".github/scripts/test_classify_quality_changes.py",
+            ".github/scripts/flutter_test_shards.py",
+            ".github/scripts/test_flutter_test_shards.py",
+            ".github/scripts/merge_flutter_coverage.py",
+            ".github/scripts/test_merge_flutter_coverage.py",
         ):
             with self.subTest(path=path):
                 self.assertEqual(selected(path), ALL)
