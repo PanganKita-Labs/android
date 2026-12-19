@@ -56,7 +56,11 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-          cache-dependency-path: app/android/**/*.gradle*
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle.properties
+            app/android/gradle/wrapper/gradle-wrapper.properties
+            app/pubspec.lock
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -72,7 +76,10 @@ jobs:
         run: python3 ../.github/scripts/fetch_satoshi.py
 
       - name: Build debug APK
-        run: flutter build apk --debug
+        env:
+          # setup-java restores Gradle's local cache across clean checkouts.
+          GRADLE_OPTS: -Dorg.gradle.caching=true
+        run: flutter build apk --debug --no-pub
 
       - name: Upload internal debug APK
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

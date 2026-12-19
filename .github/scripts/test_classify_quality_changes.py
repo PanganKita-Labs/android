@@ -2,6 +2,7 @@
 
 import subprocess
 import unittest
+from io import StringIO
 from unittest.mock import patch
 
 from classify_quality_changes import ALL, JOBS, classify_paths, decide
@@ -77,6 +78,18 @@ class QualityClassifierTests(unittest.TestCase):
         self.assertEqual(selected("../outside.txt"), ALL)
         self.assertEqual(selected("app\\lib\\main.dart"), ALL)
         self.assertEqual(selected(*[f"README-{i}.md" for i in range(301)]), ALL)
+
+    def test_line_breaks_in_paths_run_every_job(self):
+        for path in ("app/lib/a\nfile.dart", "app/test/a\rfile.dart"):
+            with self.subTest(path=path):
+                self.assertEqual(selected(path), ALL)
+
+    def test_changed_path_diagnostic_stays_on_one_line(self):
+        path = "app/lib/a\r\n::warning::file.dart"
+        with patch("classify_quality_changes.diff_paths", return_value=[path]):
+            with patch("sys.stdout", new_callable=StringIO) as log:
+                decide("pull_request", "base", "head")
+        self.assertEqual(log.getvalue().splitlines()[1:], [f"  {path!r}"])
 
     def test_multiple_domains_use_union(self):
         self.assertEqual(
