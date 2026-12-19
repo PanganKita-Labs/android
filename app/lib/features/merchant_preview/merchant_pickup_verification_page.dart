@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_mode_header.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -9,6 +10,7 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 part 'pickup_header.dart';
 part 'pickup_matched.dart';
 part 'pickup_complete.dart';
+part 'merchant_pickup_used.dart';
 
 const double _pageGutter = PanganKitaSpacing.md;
 const double _sectionSpacing = PanganKitaSpacing.lg;
@@ -22,6 +24,11 @@ const _uncertainCode = '000001';
 const _shownMatchingCode = '000 000';
 const _previewPrice = 'Rp30.000';
 const _demoNotice = 'Pratinjau offline · hanya pesanan dan kode contoh';
+
+extension _PickupLocale on BuildContext {
+  AppLocalizations get pickupStrings =>
+      i18n ?? lookupAppLocalizations(const Locale('id'));
+}
 
 enum _PickupView { entry, camera, matched, complete, used, uncertain }
 
@@ -93,7 +100,13 @@ class _MerchantPickupVerificationPageState
     _show(_PickupView.entry);
   }
 
+  void _retryCamera() {
+    _code.clear();
+    _show(_PickupView.camera);
+  }
+
   void _confirm() {
+    if (_sampleUsed || _view != _PickupView.matched) return;
     _sampleUsed = true;
     _show(_PickupView.complete);
   }
@@ -107,7 +120,9 @@ class _MerchantPickupVerificationPageState
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const I18nText('Rincian pesanan contoh'),
-        content: const SingleChildScrollView(child: _CompletionSummary()),
+        content: SingleChildScrollView(
+          child: _CompletionSummary(duplicate: _view == _PickupView.used),
+        ),
         actions: [
           TextButton(
             onPressed: () {
@@ -126,9 +141,8 @@ class _MerchantPickupVerificationPageState
   }
 
   String get _heading => switch (_view) {
-    _PickupView.entry ||
-    _PickupView.camera ||
-    _PickupView.used => 'Cek kode pengambilan',
+    _PickupView.entry || _PickupView.camera => 'Cek kode pengambilan',
+    _PickupView.used => context.pickupStrings.merchantCheckTitle,
     _PickupView.matched => 'Verifikasi Pengambilan',
     _PickupView.complete || _PickupView.uncertain => 'Status pengambilan',
   };
@@ -137,7 +151,7 @@ class _MerchantPickupVerificationPageState
   Widget build(BuildContext context) => _VerificationLayout(
     scroll: _scroll,
     heading: _heading,
-    matched: _view == _PickupView.matched,
+    view: _view,
     content: switch (_view) {
       _PickupView.entry || _PickupView.camera => _PickupCodeEntry(
         form: _CodeInput(
@@ -159,8 +173,10 @@ class _MerchantPickupVerificationPageState
         onReturn: _returnToOrders,
         onDetails: _showSummary,
       ),
-      _PickupView.used => _PickupUsed(
+      _PickupView.used => _MerchantPickupUsed(
+        controller: _code,
         onChangeCode: _changeCode,
+        onScan: _retryCamera,
         onDetails: _showSummary,
       ),
       _PickupView.uncertain => const _PickupUncertain(),
@@ -172,13 +188,13 @@ class _VerificationLayout extends StatelessWidget {
   const new({
     required this.scroll,
     required this.heading,
-    required this.matched,
+    required this.view,
     required this.content,
   });
 
   final ScrollController scroll;
   final String heading;
-  final bool matched;
+  final _PickupView view;
   final Widget content;
 
   @override
@@ -189,7 +205,11 @@ class _VerificationLayout extends StatelessWidget {
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.only(bottom: _sectionSpacing),
         children: [
-          _PickupHeader(title: heading, matched: matched),
+          if (view == _PickupView.used) ...[
+            MerchantModeHeader(title: heading),
+            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+          ] else
+            _PickupHeader(title: heading, matched: view == _PickupView.matched),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: _pageGutter),
             child: content,

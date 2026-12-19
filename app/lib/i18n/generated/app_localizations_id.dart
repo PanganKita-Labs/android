@@ -1735,7 +1735,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantOfferMerchant => 'Toko Roti Sore · Medan';
 
   @override
-  String get merchantOfferStep => 'Langkah 1 dari 3 · Detail penawaran';
+  String get merchantOfferStep => 'Langkah 1 dari 4 · Detail penawaran';
 
   @override
   String get merchantOfferChangePhoto => 'Ubah foto';
@@ -2306,7 +2306,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingTitle => 'Waktu & penyimpanan';
 
   @override
-  String get merchantTimingStep => 'Langkah 2 dari 3 · Waktu & penyimpanan';
+  String get merchantTimingStep => 'Langkah 2 dari 4 · Waktu & penyimpanan';
 
   @override
   String get merchantTimingNotice =>
@@ -3202,7 +3202,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantIngredientsTitle => 'Bahan & Alergen';
 
   @override
-  String get merchantIngredientsStep => 'Langkah 3 dari 3 · Bahan & alergen';
+  String get merchantIngredientsStep => 'Langkah 3 dari 4 · Bahan & alergen';
 
   @override
   String get merchantIngredientsNotice =>
@@ -3298,4 +3298,73 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get merchantIngredientsCrossHint =>
       'Potensi paparan alergen tanpa sengaja';
+
+  @override
+  String get merchantUsedTitle => 'Kode sudah digunakan';
+
+  @override
+  String get merchantUsedBody =>
+      'Pesanan contoh ini sudah diambil pukul 18.42 WIB oleh Nadia.';
+
+  @override
+  String get merchantUsedStatus => 'Sudah diambil · 18.42 WIB';
+
+  @override
+  String get merchantUsedClear => 'Bersihkan';
+
+  @override
+  String get merchantUsedScan => 'Pindai QR';
+
+  @override
+  String get merchantCheckTitle => 'Cek Kode';
+
+  @override
+  String get merchantModeLabel => 'Mode Toko';
+
+  @override
+  String get merchantFinalStep => 'Langkah 4 dari 4 · Tinjau Penawaran';
+
+  @override
+  String get merchantFinalPreview => 'Pratinjau Kartu Pelanggan';
+
+  @override
+  String get merchantFinalDetails => 'Detail & Stok';
+
+  @override
+  String get merchantFinalTiming => 'Waktu Ambil & Penyimpanan';
+
+  @override
+  String get merchantFinalSave => 'Simpan Draf';
+
+  @override
+  String get merchantFinalPublish => 'Terbitkan Penawaran';
+
+  @override
+  String get merchantFinalUnavailable =>
+      'Pratinjau toko · Penerbitan belum tersedia.';
+
+  @override
+  String get merchantFinalEdit => 'Edit';
+
+  @override
+  String get merchantFinalPickup => 'Ambil sendiri';
+
+  @override
+  String get merchantFinalPrice => 'Harga surplus';
+
+  @override
+  String get merchantFinalNormal => 'Normal';
+
+  @override
+  String get merchantFinalStock => 'Jumlah stok';
+
+  @override
+  String merchantFinalPackages(int count) {
+    return '$count paket';
+  }
+
+  @override
+  String merchantFinalRemaining(int count) {
+    return 'Sisa $count paket';
+  }
 }

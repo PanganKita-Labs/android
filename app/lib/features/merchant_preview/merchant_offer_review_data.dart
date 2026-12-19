@@ -27,3 +27,41 @@ MerchantOfferReviewData? merchantOfferReviewData(Object? argument) {
   }
   return argument;
 }
+
+/// Only the complete offer path opens Step 4. The editor also supports a
+/// partial, read-only draft preview without implying completion.
+class MerchantFinalReview {
+  /// Wraps the validated review snapshot for the final step.
+  const new(this.offer);
+
+  /// Values to present, never a reference to the draft owner.
+  final MerchantOfferReviewData offer;
+
+  /// Rejects incomplete inputs even when the route is opened directly.
+  MerchantOfferReviewData? get validated {
+    final answers = offer.ingredients;
+    if (offer.timing == null ||
+        offer.timing?.issue != null ||
+        answers == null) {
+      return null;
+    }
+    if (!answers.reviewed ||
+        answers.ingredients.trim().isEmpty ||
+        answers.allergens == null) {
+      return null;
+    }
+    return merchantOfferReviewData(offer);
+  }
+}
+
+/// Outcomes available from the local final review. Back has no result.
+enum MerchantReviewAction {
+  /// Return to Step 1, retaining unsaved values.
+  details,
+
+  /// Return to Step 2, retaining ingredient answers.
+  timing,
+
+  /// Save all inputs to the existing session draft.
+  save,
+}

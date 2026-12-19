@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_progress.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -36,7 +39,12 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
   late final MerchantOfferDraft? _previous = widget.entry?.startFresh == true
       ? null
       : widget.entry?.owner.value;
-  late final MerchantOfferTimingDraft? _priorTiming = _previous?.timing;
+  late final MerchantOfferTimingDraft? _priorTiming =
+      widget.entry?.resume?.timing ?? _previous?.timing;
+  late MerchantOfferIngredientsDraft? _pending = switch (widget.entry) {
+    null => null,
+    final entry => revisedIngredients(entry.resume, entry.details),
+  };
   late DateTime? _preparedDay = _priorTiming?.preparedDay;
   late TimeOfDay? _preparedTime = _priorTiming?.preparedTime;
   late DateTime? _limitDay = _priorTiming?.limitDay;
@@ -51,7 +59,9 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
   var _hasSaved = false;
   bool get _startingFresh => widget.entry?.startFresh == true && !_hasSaved;
   late bool _saved =
-      _priorTiming != null && _previous?.details == widget.entry?.details;
+      widget.entry?.resume == null &&
+      _priorTiming != null &&
+      _previous?.details == widget.entry?.details;
 
   MerchantOfferTimingDraft get _current => MerchantOfferTimingDraft(
     preparedDay: _preparedDay,
@@ -114,13 +124,16 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     entry.owner.value = (
       details: entry.details,
       timing: _current,
-      ingredients: _startingFresh
-          ? null
-          : matchingIngredients(entry.owner.value, entry.details),
+      ingredients:
+          _pending ??
+          (_startingFresh
+              ? null
+              : matchingIngredients(entry.owner.value, entry.details)),
       savedAt: DateTime.now(),
     );
     setState(() {
       _hasSaved = true;
+      _pending = null;
       _saved = true;
     });
   }
@@ -157,14 +170,38 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
       owner: entry.owner,
       details: entry.details,
       timing: current,
+      resume: _pending,
       startFresh: _startingFresh,
     );
-    await Navigator.pushNamed<void>(
+    final edit = await Navigator.pushNamed<Object?>(
       context,
       AppRoutes.merchantOfferIngredientsPreview,
       arguments: args,
     );
-    if (!mounted || identical(entry.owner.value, previous)) return;
+    if (!mounted) return;
+    final saved = !identical(entry.owner.value, previous);
+    if (edit
+        is ({
+          MerchantReviewAction action,
+          MerchantOfferIngredientsDraft answers,
+        })) {
+      if (edit.action == MerchantReviewAction.details) {
+        Navigator.pop(context, (
+          details: entry.details,
+          timing: current,
+          ingredients: edit.answers,
+        ));
+        return;
+      }
+      setState(() {
+        _pending = edit.answers;
+        if (saved) _hasSaved = true;
+        _saved = false;
+      });
+      return;
+    }
+    if (!saved) return;
+    _pending = null;
     setState(() {
       _hasSaved = true;
       _saved = identical(entry.owner.value?.timing, current);

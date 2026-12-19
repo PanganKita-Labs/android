@@ -5,6 +5,8 @@ import 'package:pangankita/features/merchant_preview/merchant_allergen_icon.dart
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_form_values.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_progress.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
@@ -33,11 +35,20 @@ class MerchantOfferIngredientsPage extends StatefulWidget {
 
 class _MerchantOfferIngredientsPageState
     extends State<MerchantOfferIngredientsPage> {
-  late final MerchantOfferIngredientsDraft? _previous = switch (widget.entry) {
-    (startFresh: false, :final owner, :final details, timing: _) =>
-      matchingIngredients(owner.value, details),
-    _ => null,
-  };
+  late final MerchantOfferIngredientsDraft? _previous = _initialAnswers(
+    widget.entry,
+  );
+
+  MerchantOfferIngredientsDraft? _initialAnswers(
+    MerchantOfferIngredientsEntry? entry,
+  ) {
+    if (entry == null) return null;
+    return entry.resume ??
+        (entry.startFresh
+            ? null
+            : matchingIngredients(entry.owner.value, entry.details));
+  }
+
   late final _ingredients = TextEditingController(text: _previous?.ingredients);
   late final _specialNotes = TextEditingController(
     text: _previous?.specialNotes,
@@ -45,7 +56,7 @@ class _MerchantOfferIngredientsPageState
   late Set<MerchantOfferAllergen>? _allergens = _previous?.allergens;
   late MerchantOfferCrossContact? _crossContact = _previous?.crossContact;
   late bool _reviewed = _previous?.reviewed ?? false;
-  late bool _saved = _previous != null;
+  late bool _saved = widget.entry?.resume == null && _previous != null;
   String? _feedback;
 
   @override
@@ -153,11 +164,21 @@ class _MerchantOfferIngredientsPageState
       setState(() => _feedback = copy.merchantIngredientsNextUnavailable);
       return;
     }
-    Navigator.pushNamed<void>(
+    _openReview(snapshot).ignore();
+  }
+
+  Future<void> _openReview(MerchantOfferReviewData snapshot) async {
+    final action = await Navigator.pushNamed<Object?>(
       context,
       AppRoutes.merchantOfferReviewPreview,
-      arguments: snapshot,
-    ).ignore();
+      arguments: MerchantFinalReview(snapshot),
+    );
+    if (!mounted || action is! MerchantReviewAction) return;
+    if (action == MerchantReviewAction.save) {
+      _save();
+      return;
+    }
+    Navigator.pop(context, (action: action, answers: _current));
   }
 
   String? _reviewFeedback(AppLocalizations copy) {

@@ -1725,7 +1725,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOfferMerchant => 'Toko Roti Sore in Medan';
 
   @override
-  String get merchantOfferStep => 'Step 1 of 3 · Offer details';
+  String get merchantOfferStep => 'Step 1 of 4 · Offer details';
 
   @override
   String get merchantOfferChangePhoto => 'Change photo';
@@ -2295,7 +2295,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantTimingTitle => 'Timing & storage';
 
   @override
-  String get merchantTimingStep => 'Step 2 of 3 · Timing & storage';
+  String get merchantTimingStep => 'Step 2 of 4 · Timing & storage';
 
   @override
   String get merchantTimingNotice =>
@@ -3193,7 +3193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantIngredientsTitle => 'Ingredients & Allergens';
 
   @override
-  String get merchantIngredientsStep => 'Step 3 of 3 · Ingredients & allergens';
+  String get merchantIngredientsStep => 'Step 3 of 4 · Ingredients & allergens';
 
   @override
   String get merchantIngredientsNotice =>
@@ -3288,4 +3288,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get merchantIngredientsCrossHint =>
       'Possible unintended allergen exposure';
+
+  @override
+  String get merchantUsedTitle => 'Code already used';
+
+  @override
+  String get merchantUsedBody =>
+      'Nadia collected this sample order at 18:42 WIB.';
+
+  @override
+  String get merchantUsedStatus => 'Collected · 18:42 WIB';
+
+  @override
+  String get merchantUsedClear => 'Clear';
+
+  @override
+  String get merchantUsedScan => 'Scan QR';
+
+  @override
+  String get merchantCheckTitle => 'Check Code';
+
+  @override
+  String get merchantModeLabel => 'Store mode';
+
+  @override
+  String get merchantFinalStep => 'Step 4 of 4 · Review offer';
+
+  @override
+  String get merchantFinalPreview => 'Customer card preview';
+
+  @override
+  String get merchantFinalDetails => 'Details & stock';
+
+  @override
+  String get merchantFinalTiming => 'Pickup & storage';
+
+  @override
+  String get merchantFinalSave => 'Save draft';
+
+  @override
+  String get merchantFinalPublish => 'Publish offer';
+
+  @override
+  String get merchantFinalUnavailable =>
+      'Store preview · Publishing is unavailable.';
+
+  @override
+  String get merchantFinalEdit => 'Change';
+
+  @override
+  String get merchantFinalPickup => 'Pickup';
+
+  @override
+  String get merchantFinalPrice => 'Surplus';
+
+  @override
+  String get merchantFinalNormal => 'Regular';
+
+  @override
+  String get merchantFinalStock => 'Stock';
+
+  @override
+  String merchantFinalPackages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packs',
+      one: '1 pack',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String merchantFinalRemaining(int count) {
+    return '$count left';
+  }
 }

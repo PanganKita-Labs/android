@@ -1,7 +1,5 @@
 # PanganKita screenshot catalog
 
-**92 unique captures** grouped by user-facing flow.
-
 The 30 emulator images are 1080 × 2338 pixels. Flutter widget captures use
 the app theme and bundled fonts. The seven consumer navigation images use
 390 × 814 logical pixels rendered at 2×. Other standard widget captures
@@ -22,17 +20,17 @@ Keep those design references outside the repository unless explicitly approved.
 
 ## Browse by flow
 
-- [Home page](#home-page) (1)
-- [Welcome and account recovery](#welcome-and-account-recovery) (2)
-- [Search and filters](#search-and-filters) (3)
-- [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (44)
-- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
-- [Messaging previews](#messaging-previews) (2)
-- [Notifications](#notifications) (1)
-- [Profile, settings and support](#profile-settings-and-support) (6)
-- [Location selection](#location-selection) (1)
+- [Home page](#home-page)
+- [Welcome and account recovery](#welcome-and-account-recovery)
+- [Search and filters](#search-and-filters)
+- [Product details](#product-details)
+- [Merchants and stores](#merchants-and-stores)
+- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews)
+- [Order previews, pickup and review](#order-previews-pickup-and-review)
+- [Messaging previews](#messaging-previews)
+- [Notifications](#notifications)
+- [Profile, settings and support](#profile-settings-and-support)
+- [Location selection](#location-selection)
 
 ## Screenshot inventory
 
@@ -77,11 +75,12 @@ Keep those design references outside the repository unless explicitly approved.
 - [Pickup payment details at 1.6× text](merchants/merchant-pickup-verification-large-text.png)
 - [Pickup correction hint](merchants/merchant-pickup-verification-mismatch.png)
 - [Uncertain sample pickup status](merchants/merchant-pickup-verification-uncertain.png)
-- [Sample code already used](merchants/merchant-pickup-verification-used.png)
+- [Used-code warning and sample pickup details](merchants/merchant-pickup-verification-used.png)
+- [Used-code warning at 1.6× text](merchants/merchant-pickup-verification-used-large-text.png)
 - [Pickup verification at standard text size](merchants/merchant-pickup-verification.png)
-- [merchant-offer-review-actions.png](merchants/merchant-offer-review-actions.png)
-- [merchant-offer-review-large-text.png](merchants/merchant-offer-review-large-text.png)
-- [merchant-offer-review-widget-render.png](merchants/merchant-offer-review-widget-render.png)
+- [Step 1 draft preview controls](merchants/merchant-offer-review-actions.png)
+- [Step 1 draft preview at 1.6× text](merchants/merchant-offer-review-large-text.png)
+- [Step 1 read-only draft preview](merchants/merchant-offer-review-widget-render.png)
 - [merchant-offer-management-active.png](merchants/merchant-offer-management-active.png)
 - [merchant-offer-management-confirmation.png](merchants/merchant-offer-management-confirmation.png)
 - [merchant-offer-management-large-text.png](merchants/merchant-offer-management-large-text.png)
@@ -100,7 +99,8 @@ Keep those design references outside the repository unless explicitly approved.
 - [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 - [Ingredients and allergens, standard text](merchants/merchant-offer-ingredients-normal.png)
 - [Cross-contact choices and clear action](merchants/merchant-offer-ingredients-declaration.png)
-- [Current ingredients in the read-only review](merchants/merchant-offer-ingredients-review.png)
+- [Step 4 final offer review](merchants/merchant-offer-ingredients-review.png)
+- [Step 4 final offer review at 1.6× text](merchants/merchant-offer-ingredients-review-large-text.png)
 - [Ingredient declaration at 1.6x text, scrolled](merchants/merchant-offer-ingredients-large-text.png)
 - [merchant-offer-timing.png](merchants/merchant-offer-timing.png)
 - [merchant-offer-timing-validation.png](merchants/merchant-offer-timing-validation.png)
