@@ -1549,4 +1549,753 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
+
+  @override
+  String get uiMerchantPreviewLink => 'Lihat pratinjau untuk toko';
+
+  @override
+  String get uiManageSurplus => 'Kelola surplus';
+
+  @override
+  String get uiAddFood => 'Tambah makanan';
+
+  @override
+  String get uiDemoStoreMedan => 'Toko Roti Sore · Medan';
+
+  @override
+  String get uiMerchantDemoStock => 'Pratinjau toko · data dan stok contoh';
+
+  @override
+  String get uiDemoDate => 'Senin, 14 Desember 2026';
+
+  @override
+  String get uiEightPackagesToday => 'Total 8 paket tersedia hari ini';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3 pesanan perlu disiapkan · contoh';
+
+  @override
+  String get uiNearestDeadline => 'Batas terdekat 19.00 WIB';
+
+  @override
+  String get uiView => 'Lihat';
+
+  @override
+  String get uiEightPackagesExpire =>
+      '8 paket surplus berakhir pukul 20.00 WIB';
+
+  @override
+  String get uiEditOffer => 'Edit penawaran';
+
+  @override
+  String get uiSaveFiftyPercent => 'Hemat 50%';
+
+  @override
+  String get uiPickupTimeDemo => 'Ambil 18.00–20.00 WIB';
+
+  @override
+  String get uiBackToCustomerHome => 'Kembali ke Home pembeli';
+
+  @override
+  String get uiDemoStore => 'Toko contoh';
+
+  @override
+  String get uiDemoOfferOptions => 'Opsi penawaran contoh';
+
+  @override
+  String get merchantSurplusNav => 'Surplus';
+
+  @override
+  String get merchantSurplusResultsNav => 'Hasil';
+
+  @override
+  String get merchantSurplusActiveTab => 'Aktif (2)';
+
+  @override
+  String get merchantSurplusDraftTab => 'Draf (1)';
+
+  @override
+  String get merchantSurplusClosedTab => 'Ditutup';
+
+  @override
+  String get merchantSurplusDraftEmpty => '1 draf contoh · belum dapat diedit';
+
+  @override
+  String get merchantSurplusClosedEmpty =>
+      'Belum ada penawaran ditutup dalam contoh ini';
+
+  @override
+  String get merchantSurplusUnavailableNav =>
+      'Halaman toko ini belum tersedia.';
+
+  @override
+  String get merchantSurplusCroissant => 'Croissant isi krim';
+
+  @override
+  String get merchantSurplusChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String merchantSurplusStock(int available, int reserved) {
+    return '$available tersedia · $reserved dipesan';
+  }
+
+  @override
+  String get uiMerchantOrdersTitle => 'Pesanan toko';
+
+  @override
+  String get uiMerchantScanQr => 'Scan QR';
+
+  @override
+  String get uiMerchantOrdersDemo =>
+      'Pratinjau toko · semua pesanan adalah contoh';
+
+  @override
+  String get uiMerchantOrdersSort => 'Urutkan: Batas pengambilan terdekat';
+
+  @override
+  String get uiMerchantReadyAction => 'Tandai siap diambil';
+
+  @override
+  String get uiMerchantSampleBuyer => 'Pesanan contoh · pembeli contoh';
+
+  @override
+  String get uiMerchantChatTooltip => 'Chat pesanan contoh';
+
+  @override
+  String get merchantOrdersPreparingTab => 'Disiapkan';
+
+  @override
+  String get merchantOrdersReadyTab => 'Siap Diambil';
+
+  @override
+  String get merchantOrdersCompletedTab => 'Selesai';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label, $count pesanan contoh';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty =>
+      'Belum ada pesanan siap diambil dalam contoh ini.';
+
+  @override
+  String get merchantOrdersCompletedEmpty =>
+      'Belum ada pesanan selesai dalam contoh ini.';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '$count pesanan perlu disiapkan · contoh';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return 'Batas terdekat $time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return 'Batas pengambilan: Sebelum $time WIB';
+  }
+
+  @override
+  String get merchantOrdersCroissant => 'Croissant isi krim';
+
+  @override
+  String get merchantOrdersChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · Pembeli contoh $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$quantity × $product';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · Bayar di toko (contoh)';
+  }
+
+  @override
+  String get merchantOrdersColdNote => 'Contoh catatan: serahkan tetap dingin';
+
+  @override
+  String get merchantOfferTitle => 'Tambah makanan';
+
+  @override
+  String get merchantOfferPreview => 'Pratinjau toko · data contoh';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantOfferStep => 'Langkah 1 dari 3 · Detail penawaran';
+
+  @override
+  String get merchantOfferChangePhoto => 'Ubah foto';
+
+  @override
+  String get merchantOfferPhotoHelp => 'Pilih foto contoh untuk pratinjau ini.';
+
+  @override
+  String get merchantOfferCroissant => 'Croissant isi krim';
+
+  @override
+  String get merchantOfferChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String get merchantOfferSampleContents => '1 croissant';
+
+  @override
+  String get merchantOfferFoodName => 'Nama makanan';
+
+  @override
+  String get merchantOfferCategory => 'Kategori';
+
+  @override
+  String get merchantOfferBakery => 'Roti & kue';
+
+  @override
+  String get merchantOfferRice => 'Aneka nasi';
+
+  @override
+  String get merchantOfferSnacks => 'Camilan';
+
+  @override
+  String get merchantOfferOriginalPrice => 'Harga awal';
+
+  @override
+  String get merchantOfferSurplusPrice => 'Harga surplus';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return 'Hemat $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => 'Paket yang tersedia';
+
+  @override
+  String get merchantOfferPackagesHelp =>
+      'Hanya jumlah yang belum dipesan (contoh).';
+
+  @override
+  String get merchantOfferAddPack => 'Tambah satu paket';
+
+  @override
+  String get merchantOfferRemovePack => 'Kurangi satu paket';
+
+  @override
+  String get merchantOfferContents => 'Isi per paket';
+
+  @override
+  String get merchantOfferContentsHint => 'Misal: 1 croissant, 2 roti, dll.';
+
+  @override
+  String get merchantOfferSaveDraft => 'Simpan draf';
+
+  @override
+  String get merchantOfferSaveUnavailable =>
+      'Draf tidak bisa disimpan dari halaman ini.';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return 'Draf tersimpan untuk sesi ini · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly =>
+      'Draf hanya berlaku dalam sesi pratinjau.';
+
+  @override
+  String get merchantOfferNext => 'Lanjut ke waktu & penyimpanan';
+
+  @override
+  String get merchantOfferNextUnavailable =>
+      'Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.';
+
+  @override
+  String get merchantOfferRequired => 'Wajib diisi.';
+
+  @override
+  String get merchantOfferPriceError =>
+      'Masukkan harga rupiah bulat di atas nol.';
+
+  @override
+  String get merchantOfferDiscountError =>
+      'Harga surplus harus di bawah harga awal.';
+
+  @override
+  String get uiOrderReportStatusEntry => 'Lihat contoh status laporan';
+
+  @override
+  String get uiOrderReportStatusTitle => 'Status laporan';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · Pesanan #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer =>
+      'Pratinjau offline · bukan laporan nyata';
+
+  @override
+  String get uiOrderReportStatusPhoto => 'Lampiran contoh';
+
+  @override
+  String get uiOrderReportStatusReviewed => 'Sedang ditinjau';
+
+  @override
+  String get uiOrderReportStatusReviewedHint =>
+      'Contoh saat laporan diterima dan sedang diproses.';
+
+  @override
+  String get uiOrderReportStatusRequest => 'Permintaan contoh';
+
+  @override
+  String get uiOrderReportStatusRefund => 'Pengembalian dana · Rp30.000';
+
+  @override
+  String get uiOrderReportStatusPending => 'Belum diputuskan';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 lampiran contoh';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => 'Ada informasi tambahan?';
+
+  @override
+  String get uiOrderReportStatusNoUpload =>
+      'Informasi dan foto tidak dapat dikirim dalam pratinjau offline.';
+
+  @override
+  String get uiOrderReportStatusAddInfo => 'Tambahkan informasi';
+
+  @override
+  String get uiOrderReportStatusNoSupport =>
+      'Bantuan langsung tidak terhubung dalam pratinjau offline.';
+
+  @override
+  String get uiOrderReportStatusContact => 'Hubungi bantuan';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer =>
+      'Hanya ilustrasi. Tidak ada foto yang diunggah.';
+
+  @override
+  String get uiOrderReportStatusReceived => 'Laporan diterima';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '14 Des · 19.32 WIB';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => 'Bukti sedang diperiksa';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '14 Des · 19.40 WIB';
+
+  @override
+  String get uiOrderReportStatusReviewNote =>
+      'Dalam contoh ini, rincian diperiksa bersama toko.';
+
+  @override
+  String get uiOrderReportStatusDecision => 'Keputusan laporan';
+
+  @override
+  String get uiOrderReportStatusDecisionNote =>
+      'Belum ada keputusan dalam contoh ini.';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => 'Lihat';
+
+  @override
+  String get reportStatusPreviewOptions => 'Opsi pratinjau status laporan';
+
+  @override
+  String get reportStatusNeedsInfo => 'Perlu informasi tambahan';
+
+  @override
+  String get reportStatusClosed => 'Laporan selesai';
+
+  @override
+  String get reportStatusClosedSample => 'Laporan selesai · contoh';
+
+  @override
+  String get reportStatusPhotoNeeded => 'Foto kemasan diperlukan';
+
+  @override
+  String get reportStatusPhotoRequest =>
+      'Dalam contoh ini, toko meminta foto label atau kemasan produk.';
+
+  @override
+  String get reportStatusReplyHint =>
+      'Tidak punya fotonya? Balasan tanpa foto juga dicontohkan.';
+
+  @override
+  String get reportStatusSampleRequest => 'Permintaan contoh';
+
+  @override
+  String get reportStatusReplyWithoutPhoto => 'Balas tanpa foto';
+
+  @override
+  String get reportStatusSampleReceivedAt => 'Waktu contoh · 19.32 WIB';
+
+  @override
+  String get reportStatusInfoRequested => 'Permintaan informasi';
+
+  @override
+  String get reportStatusSampleRequestedAt => 'Waktu contoh · 20.05 WIB';
+
+  @override
+  String get reportStatusRefundOutcome => 'Pengembalian dana diterima';
+
+  @override
+  String get reportStatusSampleConfirmation => 'Konfirmasi pelanggan · contoh';
+
+  @override
+  String get reportStatusAmount => 'Jumlah';
+
+  @override
+  String get reportStatusSampleAmount => 'Rp30.000 · contoh';
+
+  @override
+  String get reportStatusMethod => 'Metode';
+
+  @override
+  String get reportStatusSampleMethod =>
+      'Dikembalikan langsung oleh toko · contoh';
+
+  @override
+  String get reportStatusConfirmed => 'Dikonfirmasi';
+
+  @override
+  String get reportStatusSampleDoneAt => 'Waktu contoh · 20.20 WIB';
+
+  @override
+  String get reportStatusStoreApproved => 'Disetujui toko';
+
+  @override
+  String get reportStatusSampleApprovalAt => 'Waktu contoh · 18.00 WIB';
+
+  @override
+  String get reportStatusReceiptConfirmed => 'Penerimaan dikonfirmasi';
+
+  @override
+  String get reportStatusNoRefund =>
+      'Ini hanya contoh. Tidak ada dana yang dikembalikan.';
+
+  @override
+  String get reportStatusBackToOrder => 'Kembali ke pesanan';
+
+  @override
+  String get reportStatusStillAnIssue => 'Masih ada masalah?';
+
+  @override
+  String get uiFoodInformationTitle => 'Informasi makanan';
+
+  @override
+  String get uiFoodInformationOpen => 'Lihat informasi makanan';
+
+  @override
+  String get uiFoodInformationSubtitle =>
+      'Detail bahan, penyimpanan & penanganan';
+
+  @override
+  String get uiFoodInformationPrepared => 'Dibuat';
+
+  @override
+  String get uiFoodInformationExamplePickup => 'Jadwal pengambilan contoh';
+
+  @override
+  String get uiFoodInformationOffline =>
+      'Pratinjau offline · data toko tidak terhubung';
+
+  @override
+  String get uiFoodInformationAsk => 'Tanyakan ke toko (contoh)';
+
+  @override
+  String get uiFoodInformationUseBy => 'Batas konsumsi dari toko';
+
+  @override
+  String get uiFoodInformationNoLimit =>
+      'Pratinjau ini tidak memuat batas konsumsi dari toko.';
+
+  @override
+  String get uiFoodInformationStorage => 'Penyimpanan & penanganan';
+
+  @override
+  String get uiFoodInformationAtStore => 'Di toko';
+
+  @override
+  String get uiFoodInformationAfterPickup => 'Setelah diambil';
+
+  @override
+  String get uiFoodInformationIngredients => 'Bahan & Alergen';
+
+  @override
+  String get uiFoodInformationMainIngredients => 'Bahan utama';
+
+  @override
+  String get uiFoodInformationAllergenUnknown =>
+      'Alergen dan kontak silang belum diketahui';
+
+  @override
+  String get uiFoodInformationNoAssumption =>
+      'Tidak ada data bukan berarti bebas alergen.';
+
+  @override
+  String get orderReportLink => 'Laporkan masalah (contoh)';
+
+  @override
+  String get orderReportTitle => 'Laporkan masalah';
+
+  @override
+  String get orderReportSampleOrder => 'Pesanan contoh';
+
+  @override
+  String orderReportSampleReference(String reference) {
+    return 'Pesanan contoh · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return '$quantity × $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit =>
+      'Maksimal satu ilustrasi contoh. Tidak ada file yang diunggah.';
+
+  @override
+  String get orderReportOffline =>
+      'Pratinjau offline. Isian tidak dikirim atau disimpan.';
+
+  @override
+  String get orderReportIssue => 'Jenis masalah';
+
+  @override
+  String get orderReportQuality => 'Kualitas makanan';
+
+  @override
+  String get orderReportPickup => 'Masalah pengambilan';
+
+  @override
+  String get orderReportChooseIssue => 'Pilih jenis masalah.';
+
+  @override
+  String get orderReportDetails => 'Ceritakan masalahnya';
+
+  @override
+  String orderReportMinimum(int count) {
+    return 'Tulis detail masalah minimal $count karakter.';
+  }
+
+  @override
+  String get orderReportPhoto => 'Foto pendukung (opsional)';
+
+  @override
+  String get orderReportSamplePhoto => 'Ilustrasi contoh';
+
+  @override
+  String get orderReportAddPhoto => 'Tambah foto contoh';
+
+  @override
+  String get orderReportRemovePhoto => 'Hapus foto contoh';
+
+  @override
+  String get orderReportResolution => 'Solusi yang diharapkan';
+
+  @override
+  String get orderReportReplacement => 'Penggantian makanan';
+
+  @override
+  String get orderReportRefund => 'Pengembalian dana';
+
+  @override
+  String get orderReportChooseResolution => 'Pilih solusi yang diharapkan.';
+
+  @override
+  String get orderReportResolutionNote =>
+      'Tidak ada permintaan penggantian atau pengembalian dana yang diproses.';
+
+  @override
+  String get orderReportCheck => 'Periksa isian contoh';
+
+  @override
+  String get orderReportChecked =>
+      'Isian contoh sudah lengkap. Tidak ada laporan yang dikirim.';
+
+  @override
+  String get orderReportDemoOptions => 'Opsi simulasi laporan';
+
+  @override
+  String get orderReportDemoNormal => 'Formulir biasa';
+
+  @override
+  String get orderReportDemoSendOption => 'Simulasi pengiriman laporan';
+
+  @override
+  String get orderReportDemoPhotoOption => 'Simulasi unggah foto gagal';
+
+  @override
+  String get orderReportDemoStart => 'Simulasikan pengiriman';
+
+  @override
+  String get orderReportDemoSending => 'Simulasi mengirim…';
+
+  @override
+  String get orderReportDemoProgressHint =>
+      'Tunggu sebentar. Simulasi ini tidak menghasilkan nomor laporan.';
+
+  @override
+  String get orderReportDemoSendFailed => 'Laporan belum terkirim · simulasi';
+
+  @override
+  String get orderReportDemoFailureRetains =>
+      'Isian masih ada selama halaman ini terbuka.';
+
+  @override
+  String get orderReportDemoRetryHint =>
+      'Coba ulang simulasi tanpa mengirim data.';
+
+  @override
+  String get orderReportDemoRetrySend => 'Simulasikan kirim ulang';
+
+  @override
+  String get orderReportDemoKeepDraft => 'Simpan draf di sesi ini';
+
+  @override
+  String get orderReportDemoDraftKept =>
+      'Isian tetap di formulir ini sampai halaman ditutup.';
+
+  @override
+  String get orderReportDemoPhotoFailed => 'Foto gagal diunggah · simulasi';
+
+  @override
+  String get orderReportDemoRetryPhoto => 'Coba lagi';
+
+  @override
+  String get orderReportDemoNoPhotoHint =>
+      'Tidak ada file yang diakses. Simulasi dapat dilanjutkan tanpa foto.';
+
+  @override
+  String get orderReportDemoSendWithoutPhoto => 'Simulasikan kirim tanpa foto';
+
+  @override
+  String get orderReportDemoPhotoReady =>
+      'Ilustrasi siap dalam simulasi. Tidak ada foto yang diunggah.';
+
+  @override
+  String get orderReportDemoRemovePhoto => 'Hapus';
+
+  @override
+  String get orderReportDemoOffline =>
+      'Simulasi offline. Isian hanya ada selama halaman terbuka.';
+
+  @override
+  String get foodPreviewMenu => 'Contoh informasi makanan';
+
+  @override
+  String get foodPreviewMissing => 'Produk ini · data belum tersedia';
+
+  @override
+  String get foodPreviewLoaded => 'Contoh lengkap';
+
+  @override
+  String get foodPreviewLoading => 'Contoh memuat';
+
+  @override
+  String get foodPreviewOffline => 'Contoh offline';
+
+  @override
+  String get foodPreviewDemo => 'Simulasi · bukan data produk ini';
+
+  @override
+  String get foodPreviewFetching => 'Memuat informasi makanan…';
+
+  @override
+  String get foodPreviewCached => 'Sedang offline · Salinan contoh 17.40 WIB';
+
+  @override
+  String get foodPreviewSaved => 'Informasi tersimpan';
+
+  @override
+  String get foodPreviewRetry => 'Coba sambungkan lagi';
+
+  @override
+  String get foodPreviewStale => 'Perubahan belum dapat diperiksa.';
+
+  @override
+  String get foodPreviewUpdated =>
+      'Contoh dari toko · Diperbarui 14 Des, 17.40 WIB';
+
+  @override
+  String get foodPreviewLimit => '14 Des · 21.00 WIB';
+
+  @override
+  String get foodPreviewCondition =>
+      'Jika tetap didinginkan sesuai petunjuk toko.';
+
+  @override
+  String get foodPreviewMade => '14 Des · 14.00 WIB';
+
+  @override
+  String get foodPreviewWindow => '14 Des · 18.00–20.00 WIB';
+
+  @override
+  String get foodPreviewChilled => 'Didinginkan (0–4°C)';
+
+  @override
+  String get foodPreviewCarry =>
+      'Bawa dengan tas berpendingin, segera simpan di kulkas.';
+
+  @override
+  String get foodPreviewCream => 'Isian krim susu perlu tetap dingin.';
+
+  @override
+  String get foodPreviewIngredients =>
+      'Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.';
+
+  @override
+  String get foodPreviewAllergens => 'Mengandung alergen: Gandum, Susu, Telur.';
+
+  @override
+  String get foodPreviewContact => 'Kontak silang belum diinformasikan.';
+
+  @override
+  String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get foodDemoBakery => 'Toko Roti Sore';
+
+  @override
+  String get foodDemoCity => 'Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Mengandung alergen';
+
+  @override
+  String get foodDemoWheat => 'Gandum';
+
+  @override
+  String get foodDemoMilk => 'Susu';
+
+  @override
+  String get foodDemoEggs => 'Telur';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Bahan';
+
+  @override
+  String get foodDemoAllergensHeading => 'Alergen';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Informasi akan tampil setelah data diterima.';
+
+  @override
+  String get foodDemoHandling => 'Penanganan khusus';
 }

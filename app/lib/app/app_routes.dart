@@ -35,6 +35,9 @@ abstract final class AppRoutes {
   /// The caller must use an ID registered by the root application.
   static String product(String id) => '/products/$id';
 
+  /// Read-only food information for a known product example [id].
+  static String foodInformation(String id) => '${product(id)}/food-information';
+
   /// Session-only shopping preview.
   static const cart = '/cart';
 
@@ -48,6 +51,13 @@ abstract final class AppRoutes {
   /// Example order detail. Expects a DemoFood route argument;
   /// other arguments display an unavailable-example fallback.
   static const orderDetail = '/orders/detail';
+
+  /// Fixed customer report-status demonstration, unrelated to live orders.
+  static const orderReportStatusPreview = '/orders/report-status-preview';
+
+  /// Customer report form preview for a DemoFood argument.
+  /// No report or requested resolution is submitted.
+  static const orderReportPreview = '/orders/report-preview';
 
   /// Display-only chat list; no messages are exchanged.
   static const chat = '/chat';
@@ -78,6 +88,15 @@ abstract final class AppRoutes {
 
   /// Local food examples.
   static const home = '/home';
+
+  /// Illustrative merchant surplus dashboard; no inventory is connected.
+  static const merchantSurplusPreview = '/merchant/surplus-preview';
+
+  /// Merchant offer details preview. No listing is published or persisted.
+  static const merchantOfferEditorPreview = '/merchant/offer-editor-preview';
+
+  /// Illustrative merchant order queue; no orders or pickup codes exist.
+  static const merchantOrdersPreview = '/merchant/orders-preview';
 
   /// Display-only profile example; no account data is loaded.
   static const profile = '/profile';

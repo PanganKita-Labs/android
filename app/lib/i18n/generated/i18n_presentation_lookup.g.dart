@@ -56,6 +56,84 @@ final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
 String translateI18nPresentation(AppLocalizations? strings, String value) {
   if (strings == null) return value;
   final literal = switch (value) {
+    "Lihat pratinjau untuk toko" => strings.uiMerchantPreviewLink,
+    "Kelola surplus" => strings.uiManageSurplus,
+    "Tambah makanan" => strings.uiAddFood,
+    "Toko Roti Sore · Medan" => strings.uiDemoStoreMedan,
+    "Pratinjau toko · data dan stok contoh" => strings.uiMerchantDemoStock,
+    "Senin, 14 Desember 2026" => strings.uiDemoDate,
+    "Total 8 paket tersedia hari ini" => strings.uiEightPackagesToday,
+    "3 pesanan perlu disiapkan · contoh" => strings.uiThreeOrdersToPrepare,
+    "Batas terdekat 19.00 WIB" => strings.uiNearestDeadline,
+    "Lihat" => strings.uiView,
+    "8 paket surplus berakhir pukul 20.00 WIB" => strings.uiEightPackagesExpire,
+    "Edit penawaran" => strings.uiEditOffer,
+    "Hemat 50%" => strings.uiSaveFiftyPercent,
+    "Ambil 18.00–20.00 WIB" => strings.uiPickupTimeDemo,
+    "Kembali ke Home pembeli" => strings.uiBackToCustomerHome,
+    "Toko contoh" => strings.uiDemoStore,
+    "Opsi penawaran contoh" => strings.uiDemoOfferOptions,
+    "Pesanan toko" => strings.uiMerchantOrdersTitle,
+    "Scan QR" => strings.uiMerchantScanQr,
+    "Pratinjau toko · semua pesanan adalah contoh" =>
+      strings.uiMerchantOrdersDemo,
+    "Urutkan: Batas pengambilan terdekat" => strings.uiMerchantOrdersSort,
+    "Tandai siap diambil" => strings.uiMerchantReadyAction,
+    "Pesanan contoh · pembeli contoh" => strings.uiMerchantSampleBuyer,
+    "Chat pesanan contoh" => strings.uiMerchantChatTooltip,
+    "Lihat contoh status laporan" => strings.uiOrderReportStatusEntry,
+    "Status laporan" => strings.uiOrderReportStatusTitle,
+    "#LP-DEMO-0241 · Pesanan #PK-DEMO-1042" =>
+      strings.uiOrderReportStatusIdentifiers,
+    "Pratinjau offline · bukan laporan nyata" =>
+      strings.uiOrderReportStatusDisclaimer,
+    "Lampiran contoh" => strings.uiOrderReportStatusPhoto,
+    "Sedang ditinjau" => strings.uiOrderReportStatusReviewed,
+    "Contoh saat laporan diterima dan sedang diproses." =>
+      strings.uiOrderReportStatusReviewedHint,
+    "Permintaan contoh" => strings.uiOrderReportStatusRequest,
+    "Pengembalian dana · Rp30.000" => strings.uiOrderReportStatusRefund,
+    "Belum diputuskan" => strings.uiOrderReportStatusPending,
+    "1 lampiran contoh" => strings.uiOrderReportStatusSampleAttachment,
+    "Ada informasi tambahan?" => strings.uiOrderReportStatusMoreInfo,
+    "Informasi dan foto tidak dapat dikirim dalam pratinjau offline." =>
+      strings.uiOrderReportStatusNoUpload,
+    "Tambahkan informasi" => strings.uiOrderReportStatusAddInfo,
+    "Bantuan langsung tidak terhubung dalam pratinjau offline." =>
+      strings.uiOrderReportStatusNoSupport,
+    "Hubungi bantuan" => strings.uiOrderReportStatusContact,
+    "Hanya ilustrasi. Tidak ada foto yang diunggah." =>
+      strings.uiOrderReportStatusPhotoDisclaimer,
+    "Laporan diterima" => strings.uiOrderReportStatusReceived,
+    "14 Des · 19.32 WIB" => strings.uiOrderReportStatusReceivedTime,
+    "Bukti sedang diperiksa" => strings.uiOrderReportStatusEvidenceReview,
+    "14 Des · 19.40 WIB" => strings.uiOrderReportStatusReviewTime,
+    "Dalam contoh ini, rincian diperiksa bersama toko." =>
+      strings.uiOrderReportStatusReviewNote,
+    "Keputusan laporan" => strings.uiOrderReportStatusDecision,
+    "Belum ada keputusan dalam contoh ini." =>
+      strings.uiOrderReportStatusDecisionNote,
+    "Informasi makanan" => strings.uiFoodInformationTitle,
+    "Lihat informasi makanan" => strings.uiFoodInformationOpen,
+    "Detail bahan, penyimpanan & penanganan" =>
+      strings.uiFoodInformationSubtitle,
+    "Dibuat" => strings.uiFoodInformationPrepared,
+    "Jadwal pengambilan contoh" => strings.uiFoodInformationExamplePickup,
+    "Pratinjau offline · data toko tidak terhubung" =>
+      strings.uiFoodInformationOffline,
+    "Tanyakan ke toko (contoh)" => strings.uiFoodInformationAsk,
+    "Batas konsumsi dari toko" => strings.uiFoodInformationUseBy,
+    "Pratinjau ini tidak memuat batas konsumsi dari toko." =>
+      strings.uiFoodInformationNoLimit,
+    "Penyimpanan & penanganan" => strings.uiFoodInformationStorage,
+    "Di toko" => strings.uiFoodInformationAtStore,
+    "Setelah diambil" => strings.uiFoodInformationAfterPickup,
+    "Bahan & Alergen" => strings.uiFoodInformationIngredients,
+    "Bahan utama" => strings.uiFoodInformationMainIngredients,
+    "Alergen dan kontak silang belum diketahui" =>
+      strings.uiFoodInformationAllergenUnknown,
+    "Tidak ada data bukan berarti bebas alergen." =>
+      strings.uiFoodInformationNoAssumption,
     "Contoh pesanan tidak tersedia." => strings.uiExampleOrderUnavailable,
     "Contoh chat toko tidak tersedia." =>
       strings.uiExampleMerchantChatUnavailable,

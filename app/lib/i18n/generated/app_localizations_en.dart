@@ -1541,4 +1541,750 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTryAnotherSearchTerm => 'Try another search term.';
+
+  @override
+  String get uiMerchantPreviewLink => 'View merchant preview';
+
+  @override
+  String get uiManageSurplus => 'Manage surplus';
+
+  @override
+  String get uiAddFood => 'Add food';
+
+  @override
+  String get uiDemoStoreMedan => 'Toko Roti Sore in Medan';
+
+  @override
+  String get uiMerchantDemoStock => 'Merchant preview · sample data and stock';
+
+  @override
+  String get uiDemoDate => 'Monday, 14 December 2026';
+
+  @override
+  String get uiEightPackagesToday => '8 packages available today';
+
+  @override
+  String get uiThreeOrdersToPrepare => '3 orders to prepare · sample';
+
+  @override
+  String get uiNearestDeadline => 'Nearest deadline 19:00 WIB';
+
+  @override
+  String get uiView => 'View';
+
+  @override
+  String get uiEightPackagesExpire => '8 surplus packages expire at 20:00 WIB';
+
+  @override
+  String get uiEditOffer => 'Edit offer';
+
+  @override
+  String get uiSaveFiftyPercent => 'Save 50%';
+
+  @override
+  String get uiPickupTimeDemo => 'Pick up 18:00–20:00 WIB';
+
+  @override
+  String get uiBackToCustomerHome => 'Back to customer home';
+
+  @override
+  String get uiDemoStore => 'Sample store';
+
+  @override
+  String get uiDemoOfferOptions => 'Sample offer options';
+
+  @override
+  String get merchantSurplusNav => 'Offers';
+
+  @override
+  String get merchantSurplusResultsNav => 'Results';
+
+  @override
+  String get merchantSurplusActiveTab => 'Active (2)';
+
+  @override
+  String get merchantSurplusDraftTab => 'Drafts (1)';
+
+  @override
+  String get merchantSurplusClosedTab => 'Closed';
+
+  @override
+  String get merchantSurplusDraftEmpty =>
+      '1 sample draft · editing unavailable';
+
+  @override
+  String get merchantSurplusClosedEmpty => 'No closed offers in this preview';
+
+  @override
+  String get merchantSurplusUnavailableNav =>
+      'This merchant page is unavailable.';
+
+  @override
+  String get merchantSurplusCroissant => 'Cream-filled croissant';
+
+  @override
+  String get merchantSurplusChocolateBread => 'Chocolate-filled bread';
+
+  @override
+  String merchantSurplusStock(int available, int reserved) {
+    return '$available available · $reserved reserved';
+  }
+
+  @override
+  String get uiMerchantOrdersTitle => 'Store orders';
+
+  @override
+  String get uiMerchantScanQr => 'Scan QR code';
+
+  @override
+  String get uiMerchantOrdersDemo => 'Store preview · all orders are samples';
+
+  @override
+  String get uiMerchantOrdersSort => 'Sort: Earliest pickup deadline';
+
+  @override
+  String get uiMerchantReadyAction => 'Mark ready for pickup';
+
+  @override
+  String get uiMerchantSampleBuyer => 'Sample order · sample buyer';
+
+  @override
+  String get uiMerchantChatTooltip => 'Chat about sample order';
+
+  @override
+  String get merchantOrdersPreparingTab => 'Preparing';
+
+  @override
+  String get merchantOrdersReadyTab => 'Ready';
+
+  @override
+  String get merchantOrdersCompletedTab => 'Completed';
+
+  @override
+  String merchantOrdersTabCount(String label, int count) {
+    return '$label, $count sample orders';
+  }
+
+  @override
+  String get merchantOrdersReadyEmpty =>
+      'No orders are ready for pickup in this preview.';
+
+  @override
+  String get merchantOrdersCompletedEmpty =>
+      'No completed orders in this preview.';
+
+  @override
+  String merchantOrdersQueueAlert(int count) {
+    return '$count orders to prepare · example';
+  }
+
+  @override
+  String merchantOrdersEarliest(String time) {
+    return 'Earliest deadline: $time WIB';
+  }
+
+  @override
+  String merchantOrdersDeadline(String time) {
+    return 'Pickup deadline: Before $time WIB';
+  }
+
+  @override
+  String get merchantOrdersCroissant => 'Cream-filled croissant';
+
+  @override
+  String get merchantOrdersChocolateBread => 'Chocolate-filled bread';
+
+  @override
+  String merchantOrdersBuyer(String reference, String buyer) {
+    return '$reference · Sample buyer $buyer';
+  }
+
+  @override
+  String merchantOrdersProduct(int quantity, String product) {
+    return '$product × $quantity';
+  }
+
+  @override
+  String merchantOrdersPayment(String amount) {
+    return '$amount · Pay at store (example)';
+  }
+
+  @override
+  String get merchantOrdersColdNote => 'Example note: hand over chilled';
+
+  @override
+  String get merchantOfferTitle => 'Add food';
+
+  @override
+  String get merchantOfferPreview => 'Merchant preview · sample data';
+
+  @override
+  String get merchantOfferMerchant => 'Toko Roti Sore in Medan';
+
+  @override
+  String get merchantOfferStep => 'Step 1 of 3 · Offer details';
+
+  @override
+  String get merchantOfferChangePhoto => 'Change photo';
+
+  @override
+  String get merchantOfferPhotoHelp =>
+      'Select a sample photo for this preview.';
+
+  @override
+  String get merchantOfferCroissant => 'Cream-filled croissant';
+
+  @override
+  String get merchantOfferChocolateBread => 'Chocolate-filled bun';
+
+  @override
+  String get merchantOfferSampleContents => '1 cream-filled croissant';
+
+  @override
+  String get merchantOfferFoodName => 'Food name';
+
+  @override
+  String get merchantOfferCategory => 'Category';
+
+  @override
+  String get merchantOfferBakery => 'Bread & pastries';
+
+  @override
+  String get merchantOfferRice => 'Rice dishes';
+
+  @override
+  String get merchantOfferSnacks => 'Snacks';
+
+  @override
+  String get merchantOfferOriginalPrice => 'Original price';
+
+  @override
+  String get merchantOfferSurplusPrice => 'Surplus price';
+
+  @override
+  String merchantOfferSavings(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get merchantOfferPackages => 'Available packs';
+
+  @override
+  String get merchantOfferPackagesHelp => 'Unreserved packs only (example).';
+
+  @override
+  String get merchantOfferAddPack => 'Add one pack';
+
+  @override
+  String get merchantOfferRemovePack => 'Remove one pack';
+
+  @override
+  String get merchantOfferContents => 'Contents per pack';
+
+  @override
+  String get merchantOfferContentsHint => 'Example: 1 croissant, 2 buns, etc.';
+
+  @override
+  String get merchantOfferSaveDraft => 'Save draft';
+
+  @override
+  String get merchantOfferSaveUnavailable =>
+      'Saving is not available from this entry.';
+
+  @override
+  String merchantOfferSaved(String time) {
+    return 'Draft saved for this session · $time';
+  }
+
+  @override
+  String get merchantOfferLocalOnly =>
+      'Drafts are kept only in the preview session.';
+
+  @override
+  String get merchantOfferNext => 'Continue to timing & storage';
+
+  @override
+  String get merchantOfferNextUnavailable =>
+      'Timing and storage are not available yet. No offer was published.';
+
+  @override
+  String get merchantOfferRequired => 'Required.';
+
+  @override
+  String get merchantOfferPriceError => 'Enter a positive whole-rupiah price.';
+
+  @override
+  String get merchantOfferDiscountError =>
+      'Surplus price must be below the original price.';
+
+  @override
+  String get uiOrderReportStatusEntry => 'View sample report status';
+
+  @override
+  String get uiOrderReportStatusTitle => 'Report status';
+
+  @override
+  String get uiOrderReportStatusIdentifiers =>
+      '#LP-DEMO-0241 · Order #PK-DEMO-1042';
+
+  @override
+  String get uiOrderReportStatusDisclaimer =>
+      'Offline preview · not a real report';
+
+  @override
+  String get uiOrderReportStatusPhoto => 'Sample attachment';
+
+  @override
+  String get uiOrderReportStatusReviewed => 'Under review';
+
+  @override
+  String get uiOrderReportStatusReviewedHint =>
+      'Example of a report received and being processed.';
+
+  @override
+  String get uiOrderReportStatusRequest => 'Sample request';
+
+  @override
+  String get uiOrderReportStatusRefund => 'Refund request · Rp30,000';
+
+  @override
+  String get uiOrderReportStatusPending => 'Decision pending';
+
+  @override
+  String get uiOrderReportStatusSampleAttachment => '1 sample attachment';
+
+  @override
+  String get uiOrderReportStatusMoreInfo => 'Have more information?';
+
+  @override
+  String get uiOrderReportStatusNoUpload =>
+      'Details and photos cannot be sent in the offline preview.';
+
+  @override
+  String get uiOrderReportStatusAddInfo => 'Add information';
+
+  @override
+  String get uiOrderReportStatusNoSupport =>
+      'Live support is not connected in the offline preview.';
+
+  @override
+  String get uiOrderReportStatusContact => 'Contact support';
+
+  @override
+  String get uiOrderReportStatusPhotoDisclaimer =>
+      'Illustration only. No photo was uploaded.';
+
+  @override
+  String get uiOrderReportStatusReceived => 'Report received';
+
+  @override
+  String get uiOrderReportStatusReceivedTime => '14 Dec · 19:32 WIB';
+
+  @override
+  String get uiOrderReportStatusEvidenceReview => 'Evidence under review';
+
+  @override
+  String get uiOrderReportStatusReviewTime => '14 Dec · 19:40 WIB';
+
+  @override
+  String get uiOrderReportStatusReviewNote =>
+      'In this example, the details are reviewed with the store.';
+
+  @override
+  String get uiOrderReportStatusDecision => 'Report decision';
+
+  @override
+  String get uiOrderReportStatusDecisionNote =>
+      'There is no decision in this example yet.';
+
+  @override
+  String get uiOrderReportStatusViewPhoto => 'View';
+
+  @override
+  String get reportStatusPreviewOptions => 'Report status preview options';
+
+  @override
+  String get reportStatusNeedsInfo => 'More information needed';
+
+  @override
+  String get reportStatusClosed => 'Report closed';
+
+  @override
+  String get reportStatusClosedSample => 'Report closed · example';
+
+  @override
+  String get reportStatusPhotoNeeded => 'Packaging photo requested';
+
+  @override
+  String get reportStatusPhotoRequest =>
+      'In this example, the store asks for a photo of the product label or packaging.';
+
+  @override
+  String get reportStatusReplyHint =>
+      'No photo? You can also preview replying without a photo.';
+
+  @override
+  String get reportStatusSampleRequest => 'Example request';
+
+  @override
+  String get reportStatusReplyWithoutPhoto => 'Reply without a photo';
+
+  @override
+  String get reportStatusSampleReceivedAt => 'Example time · 19:32 WIB';
+
+  @override
+  String get reportStatusInfoRequested => 'Information requested';
+
+  @override
+  String get reportStatusSampleRequestedAt => 'Example time · 20:05 WIB';
+
+  @override
+  String get reportStatusRefundOutcome => 'Refund received';
+
+  @override
+  String get reportStatusSampleConfirmation =>
+      'Customer confirmation · example';
+
+  @override
+  String get reportStatusAmount => 'Amount';
+
+  @override
+  String get reportStatusSampleAmount => 'Rp30,000 · example';
+
+  @override
+  String get reportStatusMethod => 'Method';
+
+  @override
+  String get reportStatusSampleMethod =>
+      'Returned directly by the store · example';
+
+  @override
+  String get reportStatusConfirmed => 'Confirmed';
+
+  @override
+  String get reportStatusSampleDoneAt => 'Example time · 20:20 WIB';
+
+  @override
+  String get reportStatusStoreApproved => 'Approved by the store';
+
+  @override
+  String get reportStatusSampleApprovalAt => 'Example time · 18:00 WIB';
+
+  @override
+  String get reportStatusReceiptConfirmed => 'Receipt confirmed';
+
+  @override
+  String get reportStatusNoRefund =>
+      'This is only an example. No money was refunded.';
+
+  @override
+  String get reportStatusBackToOrder => 'Back to order';
+
+  @override
+  String get reportStatusStillAnIssue => 'Still having an issue?';
+
+  @override
+  String get uiFoodInformationTitle => 'Food information';
+
+  @override
+  String get uiFoodInformationOpen => 'View food information';
+
+  @override
+  String get uiFoodInformationSubtitle =>
+      'Ingredients, storage and handling details';
+
+  @override
+  String get uiFoodInformationPrepared => 'Prepared';
+
+  @override
+  String get uiFoodInformationExamplePickup => 'Sample pickup time';
+
+  @override
+  String get uiFoodInformationOffline =>
+      'Offline preview · no store data connection';
+
+  @override
+  String get uiFoodInformationAsk => 'Ask the store (preview)';
+
+  @override
+  String get uiFoodInformationUseBy => 'Store-provided consumption limit';
+
+  @override
+  String get uiFoodInformationNoLimit =>
+      'No store-provided consumption limit in this preview.';
+
+  @override
+  String get uiFoodInformationStorage => 'Storage and handling';
+
+  @override
+  String get uiFoodInformationAtStore => 'At the store';
+
+  @override
+  String get uiFoodInformationAfterPickup => 'After pickup';
+
+  @override
+  String get uiFoodInformationIngredients => 'Ingredients and allergens';
+
+  @override
+  String get uiFoodInformationMainIngredients => 'Main ingredients';
+
+  @override
+  String get uiFoodInformationAllergenUnknown =>
+      'Allergens and cross-contact are unknown';
+
+  @override
+  String get uiFoodInformationNoAssumption =>
+      'Missing information does not mean allergen-free.';
+
+  @override
+  String get orderReportLink => 'Report a problem (preview)';
+
+  @override
+  String get orderReportTitle => 'Report a problem';
+
+  @override
+  String get orderReportSampleOrder => 'Sample order';
+
+  @override
+  String orderReportSampleReference(String reference) {
+    return 'Sample order · $reference';
+  }
+
+  @override
+  String orderReportQuantityTitle(int quantity, String title) {
+    return 'Quantity $quantity · $title';
+  }
+
+  @override
+  String get orderReportAttachmentLimit =>
+      'One sample illustration at most. No file is uploaded.';
+
+  @override
+  String get orderReportOffline =>
+      'Offline preview. Entries are not sent or saved.';
+
+  @override
+  String get orderReportIssue => 'Problem type';
+
+  @override
+  String get orderReportQuality => 'Food quality';
+
+  @override
+  String get orderReportPickup => 'Pickup problem';
+
+  @override
+  String get orderReportChooseIssue => 'Choose a problem type.';
+
+  @override
+  String get orderReportDetails => 'Describe the problem';
+
+  @override
+  String orderReportMinimum(int count) {
+    return 'Describe the problem in at least $count characters.';
+  }
+
+  @override
+  String get orderReportPhoto => 'Supporting photo (optional)';
+
+  @override
+  String get orderReportSamplePhoto => 'Sample illustration';
+
+  @override
+  String get orderReportAddPhoto => 'Add a sample photo';
+
+  @override
+  String get orderReportRemovePhoto => 'Remove the sample photo';
+
+  @override
+  String get orderReportResolution => 'Preferred resolution';
+
+  @override
+  String get orderReportReplacement => 'Meal replacement';
+
+  @override
+  String get orderReportRefund => 'Refund';
+
+  @override
+  String get orderReportChooseResolution => 'Choose a preferred resolution.';
+
+  @override
+  String get orderReportResolutionNote =>
+      'No replacement or refund request is processed.';
+
+  @override
+  String get orderReportCheck => 'Check demo inputs';
+
+  @override
+  String get orderReportChecked =>
+      'The demo form is complete. No report was sent.';
+
+  @override
+  String get orderReportDemoOptions => 'Report simulation options';
+
+  @override
+  String get orderReportDemoNormal => 'Standard form';
+
+  @override
+  String get orderReportDemoSendOption => 'Simulate report submission';
+
+  @override
+  String get orderReportDemoPhotoOption => 'Simulate a photo upload failure';
+
+  @override
+  String get orderReportDemoStart => 'Simulate sending';
+
+  @override
+  String get orderReportDemoSending => 'Simulating submission…';
+
+  @override
+  String get orderReportDemoProgressHint =>
+      'One moment. This simulation does not create a report number.';
+
+  @override
+  String get orderReportDemoSendFailed => 'Report not sent · simulation';
+
+  @override
+  String get orderReportDemoFailureRetains =>
+      'Your entries remain while this page is open.';
+
+  @override
+  String get orderReportDemoRetryHint =>
+      'Retry the simulation without sending data.';
+
+  @override
+  String get orderReportDemoRetrySend => 'Simulate sending again';
+
+  @override
+  String get orderReportDemoKeepDraft => 'Keep draft in this session';
+
+  @override
+  String get orderReportDemoDraftKept =>
+      'Your entries stay in this form until the page closes.';
+
+  @override
+  String get orderReportDemoPhotoFailed => 'Photo upload failed · simulation';
+
+  @override
+  String get orderReportDemoRetryPhoto => 'Try again';
+
+  @override
+  String get orderReportDemoNoPhotoHint =>
+      'No files were accessed. You can continue the simulation without a photo.';
+
+  @override
+  String get orderReportDemoSendWithoutPhoto =>
+      'Simulate sending without a photo';
+
+  @override
+  String get orderReportDemoPhotoReady =>
+      'The illustration is ready for the simulation. No photo was uploaded.';
+
+  @override
+  String get orderReportDemoRemovePhoto => 'Remove';
+
+  @override
+  String get orderReportDemoOffline =>
+      'Offline simulation. Entries stay only while this page is open.';
+
+  @override
+  String get foodPreviewMenu => 'Food information examples';
+
+  @override
+  String get foodPreviewMissing => 'This product · details unavailable';
+
+  @override
+  String get foodPreviewLoaded => 'Populated example';
+
+  @override
+  String get foodPreviewLoading => 'Loading example';
+
+  @override
+  String get foodPreviewOffline => 'Offline example';
+
+  @override
+  String get foodPreviewDemo => 'Demo · separate sample product';
+
+  @override
+  String get foodPreviewFetching => 'Loading food information…';
+
+  @override
+  String get foodPreviewCached => 'Offline · sample copy at 17:40 WIB';
+
+  @override
+  String get foodPreviewSaved => 'Saved information';
+
+  @override
+  String get foodPreviewRetry => 'Try reconnecting';
+
+  @override
+  String get foodPreviewStale => 'Updates cannot be checked.';
+
+  @override
+  String get foodPreviewUpdated => 'Sample store update · 14 Dec, 17:40 WIB';
+
+  @override
+  String get foodPreviewLimit => '14 Dec · 21:00 WIB';
+
+  @override
+  String get foodPreviewCondition =>
+      'If kept chilled as directed by the sample store.';
+
+  @override
+  String get foodPreviewMade => '14 Dec · 14:00 WIB';
+
+  @override
+  String get foodPreviewWindow => '14 Dec · 18:00–20:00 WIB';
+
+  @override
+  String get foodPreviewChilled => 'Chilled (0–4°C)';
+
+  @override
+  String get foodPreviewCarry => 'Use a cooler bag and refrigerate promptly.';
+
+  @override
+  String get foodPreviewCream => 'Keep the milk cream filling chilled.';
+
+  @override
+  String get foodPreviewIngredients =>
+      'Wheat flour, milk, eggs, butter, sugar, yeast, milk cream.';
+
+  @override
+  String get foodPreviewAllergens => 'Contains wheat, milk and eggs.';
+
+  @override
+  String get foodPreviewContact => 'Cross-contact information unavailable.';
+
+  @override
+  String get foodPreviewAsk => 'Separate example. This store is offline.';
+
+  @override
+  String get foodDemoBakery => 'Toko Roti Sore bakery';
+
+  @override
+  String get foodDemoCity => 'In Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Contains allergens';
+
+  @override
+  String get foodDemoWheat => 'Wheat';
+
+  @override
+  String get foodDemoMilk => 'Milk';
+
+  @override
+  String get foodDemoEggs => 'Eggs';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Ingredients';
+
+  @override
+  String get foodDemoAllergensHeading => 'Allergens';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Details will appear when loading finishes.';
+
+  @override
+  String get foodDemoHandling => 'Special handling';
 }

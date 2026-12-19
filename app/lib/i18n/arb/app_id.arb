@@ -1921,5 +1921,674 @@
   "uiTryAnotherSearchTerm": "Coba kata kunci lain.",
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
-  }
+  },
+  "uiMerchantPreviewLink": "Lihat pratinjau untuk toko",
+  "@uiMerchantPreviewLink": {
+    "description": "Merchant preview label."
+  },
+  "uiManageSurplus": "Kelola surplus",
+  "@uiManageSurplus": {
+    "description": "Merchant preview label."
+  },
+  "uiAddFood": "Tambah makanan",
+  "@uiAddFood": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStoreMedan": "Toko Roti Sore · Medan",
+  "@uiDemoStoreMedan": {
+    "description": "Merchant preview label."
+  },
+  "uiMerchantDemoStock": "Pratinjau toko · data dan stok contoh",
+  "@uiMerchantDemoStock": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoDate": "Senin, 14 Desember 2026",
+  "@uiDemoDate": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesToday": "Total 8 paket tersedia hari ini",
+  "@uiEightPackagesToday": {
+    "description": "Merchant preview label."
+  },
+  "uiThreeOrdersToPrepare": "3 pesanan perlu disiapkan · contoh",
+  "@uiThreeOrdersToPrepare": {
+    "description": "Merchant preview label."
+  },
+  "uiNearestDeadline": "Batas terdekat 19.00 WIB",
+  "@uiNearestDeadline": {
+    "description": "Merchant preview label."
+  },
+  "uiView": "Lihat",
+  "@uiView": {
+    "description": "Merchant preview label."
+  },
+  "uiEightPackagesExpire": "8 paket surplus berakhir pukul 20.00 WIB",
+  "@uiEightPackagesExpire": {
+    "description": "Merchant preview label."
+  },
+  "uiEditOffer": "Edit penawaran",
+  "@uiEditOffer": {
+    "description": "Merchant preview label."
+  },
+  "uiSaveFiftyPercent": "Hemat 50%",
+  "@uiSaveFiftyPercent": {
+    "description": "Merchant preview label."
+  },
+  "uiPickupTimeDemo": "Ambil 18.00–20.00 WIB",
+  "@uiPickupTimeDemo": {
+    "description": "Merchant preview label."
+  },
+  "uiBackToCustomerHome": "Kembali ke Home pembeli",
+  "@uiBackToCustomerHome": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoStore": "Toko contoh",
+  "@uiDemoStore": {
+    "description": "Merchant preview label."
+  },
+  "uiDemoOfferOptions": "Opsi penawaran contoh",
+  "@uiDemoOfferOptions": {
+    "description": "Merchant preview label."
+  },
+  "merchantSurplusNav": "Surplus",
+  "@merchantSurplusNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusResultsNav": "Hasil",
+  "@merchantSurplusResultsNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusActiveTab": "Aktif (2)",
+  "@merchantSurplusActiveTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftTab": "Draf (1)",
+  "@merchantSurplusDraftTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedTab": "Ditutup",
+  "@merchantSurplusClosedTab": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusDraftEmpty": "1 draf contoh · belum dapat diedit",
+  "@merchantSurplusDraftEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusClosedEmpty": "Belum ada penawaran ditutup dalam contoh ini",
+  "@merchantSurplusClosedEmpty": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusUnavailableNav": "Halaman toko ini belum tersedia.",
+  "@merchantSurplusUnavailableNav": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusCroissant": "Croissant isi krim",
+  "@merchantSurplusCroissant": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusChocolateBread": "Roti isi cokelat",
+  "@merchantSurplusChocolateBread": {
+    "description": "Localized text for the merchant Surplus fixture, not live data."
+  },
+  "merchantSurplusStock": "{available} tersedia · {reserved} dipesan",
+  "@merchantSurplusStock": {
+    "description": "Localized text for the merchant Surplus fixture, not live data.",
+    "placeholders": {
+      "available": {
+        "type": "int",
+        "example": "3"
+      },
+      "reserved": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "uiMerchantOrdersTitle": "Pesanan toko",
+  "@uiMerchantOrdersTitle": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantScanQr": "Scan QR",
+  "@uiMerchantScanQr": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersDemo": "Pratinjau toko · semua pesanan adalah contoh",
+  "@uiMerchantOrdersDemo": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantOrdersSort": "Urutkan: Batas pengambilan terdekat",
+  "@uiMerchantOrdersSort": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantReadyAction": "Tandai siap diambil",
+  "@uiMerchantReadyAction": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantSampleBuyer": "Pesanan contoh · pembeli contoh",
+  "@uiMerchantSampleBuyer": {
+    "description": "Merchant orders preview label."
+  },
+  "uiMerchantChatTooltip": "Chat pesanan contoh",
+  "@uiMerchantChatTooltip": {
+    "description": "Merchant orders preview label."
+  },
+  "merchantOrdersPreparingTab": "Disiapkan",
+  "@merchantOrdersPreparingTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersReadyTab": "Siap Diambil",
+  "@merchantOrdersReadyTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedTab": "Selesai",
+  "@merchantOrdersCompletedTab": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersTabCount": "{label}, {count} pesanan contoh",
+  "@merchantOrdersTabCount": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Preparing"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersReadyEmpty": "Belum ada pesanan siap diambil dalam contoh ini.",
+  "@merchantOrdersReadyEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersCompletedEmpty": "Belum ada pesanan selesai dalam contoh ini.",
+  "@merchantOrdersCompletedEmpty": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersQueueAlert": "{count} pesanan perlu disiapkan · contoh",
+  "@merchantOrdersQueueAlert": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "merchantOrdersEarliest": "Batas terdekat {time} WIB",
+  "@merchantOrdersEarliest": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersDeadline": "Batas pengambilan: Sebelum {time} WIB",
+  "@merchantOrdersDeadline": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "19.00"
+      }
+    }
+  },
+  "merchantOrdersCroissant": "Croissant isi krim",
+  "@merchantOrdersCroissant": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersChocolateBread": "Roti isi cokelat",
+  "@merchantOrdersChocolateBread": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOrdersBuyer": "{reference} · Pembeli contoh {buyer}",
+  "@merchantOrdersBuyer": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "DEMO-1042"
+      },
+      "buyer": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "merchantOrdersProduct": "{quantity} × {product}",
+  "@merchantOrdersProduct": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "product": {
+        "type": "String",
+        "example": "Croissant"
+      }
+    }
+  },
+  "merchantOrdersPayment": "{amount} · Bayar di toko (contoh)",
+  "@merchantOrdersPayment": {
+    "description": "Text for the local merchant order queue, not real transactions.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "Rp30.000"
+      }
+    }
+  },
+  "merchantOrdersColdNote": "Contoh catatan: serahkan tetap dingin",
+  "@merchantOrdersColdNote": {
+    "description": "Text for the local merchant order queue, not real transactions."
+  },
+  "merchantOfferTitle": "Tambah makanan",
+  "merchantOfferPreview": "Pratinjau toko · data contoh",
+  "merchantOfferMerchant": "Toko Roti Sore · Medan",
+  "merchantOfferStep": "Langkah 1 dari 3 · Detail penawaran",
+  "merchantOfferChangePhoto": "Ubah foto",
+  "merchantOfferPhotoHelp": "Pilih foto contoh untuk pratinjau ini.",
+  "merchantOfferCroissant": "Croissant isi krim",
+  "merchantOfferChocolateBread": "Roti isi cokelat",
+  "merchantOfferSampleContents": "1 croissant",
+  "merchantOfferFoodName": "Nama makanan",
+  "merchantOfferCategory": "Kategori",
+  "merchantOfferBakery": "Roti & kue",
+  "merchantOfferRice": "Aneka nasi",
+  "merchantOfferSnacks": "Camilan",
+  "merchantOfferOriginalPrice": "Harga awal",
+  "merchantOfferSurplusPrice": "Harga surplus",
+  "merchantOfferSavings": "Hemat {percent}%",
+  "merchantOfferPackages": "Paket yang tersedia",
+  "merchantOfferPackagesHelp": "Hanya jumlah yang belum dipesan (contoh).",
+  "merchantOfferAddPack": "Tambah satu paket",
+  "merchantOfferRemovePack": "Kurangi satu paket",
+  "merchantOfferContents": "Isi per paket",
+  "merchantOfferContentsHint": "Misal: 1 croissant, 2 roti, dll.",
+  "merchantOfferSaveDraft": "Simpan draf",
+  "merchantOfferSaveUnavailable": "Draf tidak bisa disimpan dari halaman ini.",
+  "merchantOfferSaved": "Draf tersimpan untuk sesi ini · {time}",
+  "merchantOfferLocalOnly": "Draf hanya berlaku dalam sesi pratinjau.",
+  "merchantOfferNext": "Lanjut ke waktu & penyimpanan",
+  "merchantOfferNextUnavailable": "Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.",
+  "merchantOfferRequired": "Wajib diisi.",
+  "merchantOfferPriceError": "Masukkan harga rupiah bulat di atas nol.",
+  "merchantOfferDiscountError": "Harga surplus harus di bawah harga awal.",
+  "@merchantOfferSavings": {
+    "description": "Merchant offer editor preview: Savings.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@merchantOfferSaved": {
+    "description": "Merchant offer editor preview: Saved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiOrderReportStatusEntry": "Lihat contoh status laporan",
+  "@uiOrderReportStatusEntry": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusTitle": "Status laporan",
+  "@uiOrderReportStatusTitle": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusIdentifiers": "#LP-DEMO-0241 · Pesanan #PK-DEMO-1042",
+  "@uiOrderReportStatusIdentifiers": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDisclaimer": "Pratinjau offline · bukan laporan nyata",
+  "@uiOrderReportStatusDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhoto": "Lampiran contoh",
+  "@uiOrderReportStatusPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewed": "Sedang ditinjau",
+  "@uiOrderReportStatusReviewed": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewedHint": "Contoh saat laporan diterima dan sedang diproses.",
+  "@uiOrderReportStatusReviewedHint": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRequest": "Permintaan contoh",
+  "@uiOrderReportStatusRequest": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusRefund": "Pengembalian dana · Rp30.000",
+  "@uiOrderReportStatusRefund": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPending": "Belum diputuskan",
+  "@uiOrderReportStatusPending": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusSampleAttachment": "1 lampiran contoh",
+  "@uiOrderReportStatusSampleAttachment": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusMoreInfo": "Ada informasi tambahan?",
+  "@uiOrderReportStatusMoreInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoUpload": "Informasi dan foto tidak dapat dikirim dalam pratinjau offline.",
+  "@uiOrderReportStatusNoUpload": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusAddInfo": "Tambahkan informasi",
+  "@uiOrderReportStatusAddInfo": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusNoSupport": "Bantuan langsung tidak terhubung dalam pratinjau offline.",
+  "@uiOrderReportStatusNoSupport": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusContact": "Hubungi bantuan",
+  "@uiOrderReportStatusContact": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusPhotoDisclaimer": "Hanya ilustrasi. Tidak ada foto yang diunggah.",
+  "@uiOrderReportStatusPhotoDisclaimer": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceived": "Laporan diterima",
+  "@uiOrderReportStatusReceived": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReceivedTime": "14 Des · 19.32 WIB",
+  "@uiOrderReportStatusReceivedTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusEvidenceReview": "Bukti sedang diperiksa",
+  "@uiOrderReportStatusEvidenceReview": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewTime": "14 Des · 19.40 WIB",
+  "@uiOrderReportStatusReviewTime": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusReviewNote": "Dalam contoh ini, rincian diperiksa bersama toko.",
+  "@uiOrderReportStatusReviewNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecision": "Keputusan laporan",
+  "@uiOrderReportStatusDecision": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusDecisionNote": "Belum ada keputusan dalam contoh ini.",
+  "@uiOrderReportStatusDecisionNote": {
+    "description": "Customer report status preview label."
+  },
+  "uiOrderReportStatusViewPhoto": "Lihat",
+  "@uiOrderReportStatusViewPhoto": {
+    "description": "Customer report status preview label."
+  },
+  "reportStatusPreviewOptions": "Opsi pratinjau status laporan",
+  "reportStatusNeedsInfo": "Perlu informasi tambahan",
+  "reportStatusClosed": "Laporan selesai",
+  "reportStatusClosedSample": "Laporan selesai · contoh",
+  "reportStatusPhotoNeeded": "Foto kemasan diperlukan",
+  "reportStatusPhotoRequest": "Dalam contoh ini, toko meminta foto label atau kemasan produk.",
+  "reportStatusReplyHint": "Tidak punya fotonya? Balasan tanpa foto juga dicontohkan.",
+  "reportStatusSampleRequest": "Permintaan contoh",
+  "reportStatusReplyWithoutPhoto": "Balas tanpa foto",
+  "reportStatusSampleReceivedAt": "Waktu contoh · 19.32 WIB",
+  "reportStatusInfoRequested": "Permintaan informasi",
+  "reportStatusSampleRequestedAt": "Waktu contoh · 20.05 WIB",
+  "reportStatusRefundOutcome": "Pengembalian dana diterima",
+  "reportStatusSampleConfirmation": "Konfirmasi pelanggan · contoh",
+  "reportStatusAmount": "Jumlah",
+  "reportStatusSampleAmount": "Rp30.000 · contoh",
+  "reportStatusMethod": "Metode",
+  "reportStatusSampleMethod": "Dikembalikan langsung oleh toko · contoh",
+  "reportStatusConfirmed": "Dikonfirmasi",
+  "reportStatusSampleDoneAt": "Waktu contoh · 20.20 WIB",
+  "reportStatusStoreApproved": "Disetujui toko",
+  "reportStatusSampleApprovalAt": "Waktu contoh · 18.00 WIB",
+  "reportStatusReceiptConfirmed": "Penerimaan dikonfirmasi",
+  "reportStatusNoRefund": "Ini hanya contoh. Tidak ada dana yang dikembalikan.",
+  "reportStatusBackToOrder": "Kembali ke pesanan",
+  "reportStatusStillAnIssue": "Masih ada masalah?",
+  "uiFoodInformationTitle": "Informasi makanan",
+  "@uiFoodInformationTitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOpen": "Lihat informasi makanan",
+  "@uiFoodInformationOpen": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationSubtitle": "Detail bahan, penyimpanan & penanganan",
+  "@uiFoodInformationSubtitle": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationPrepared": "Dibuat",
+  "@uiFoodInformationPrepared": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationExamplePickup": "Jadwal pengambilan contoh",
+  "@uiFoodInformationExamplePickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationOffline": "Pratinjau offline · data toko tidak terhubung",
+  "@uiFoodInformationOffline": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAsk": "Tanyakan ke toko (contoh)",
+  "@uiFoodInformationAsk": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationUseBy": "Batas konsumsi dari toko",
+  "@uiFoodInformationUseBy": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoLimit": "Pratinjau ini tidak memuat batas konsumsi dari toko.",
+  "@uiFoodInformationNoLimit": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationStorage": "Penyimpanan & penanganan",
+  "@uiFoodInformationStorage": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAtStore": "Di toko",
+  "@uiFoodInformationAtStore": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAfterPickup": "Setelah diambil",
+  "@uiFoodInformationAfterPickup": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationIngredients": "Bahan & Alergen",
+  "@uiFoodInformationIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationMainIngredients": "Bahan utama",
+  "@uiFoodInformationMainIngredients": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationAllergenUnknown": "Alergen dan kontak silang belum diketahui",
+  "@uiFoodInformationAllergenUnknown": {
+    "description": "Customer food information preview label."
+  },
+  "uiFoodInformationNoAssumption": "Tidak ada data bukan berarti bebas alergen.",
+  "@uiFoodInformationNoAssumption": {
+    "description": "Customer food information preview label."
+  },
+  "orderReportLink": "Laporkan masalah (contoh)",
+  "@orderReportLink": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportTitle": "Laporkan masalah",
+  "@orderReportTitle": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleOrder": "Pesanan contoh",
+  "@orderReportSampleOrder": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSampleReference": "Pesanan contoh · {reference}",
+  "@orderReportSampleReference": {
+    "description": "Clearly fictional reference of the active order fixture.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportQuantityTitle": "{quantity} × {title}",
+  "@orderReportQuantityTitle": {
+    "description": "Product title and the quantity displayed on the active order fixture.",
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReportAttachmentLimit": "Maksimal satu ilustrasi contoh. Tidak ada file yang diunggah.",
+  "@orderReportAttachmentLimit": {
+    "description": "Limit and local-only behavior on the normal report example attachment."
+  },
+  "orderReportOffline": "Pratinjau offline. Isian tidak dikirim atau disimpan.",
+  "@orderReportOffline": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportIssue": "Jenis masalah",
+  "@orderReportIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportQuality": "Kualitas makanan",
+  "@orderReportQuality": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportPickup": "Masalah pengambilan",
+  "@orderReportPickup": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseIssue": "Pilih jenis masalah.",
+  "@orderReportChooseIssue": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDetails": "Ceritakan masalahnya",
+  "@orderReportDetails": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportMinimum": "Tulis detail masalah minimal {count} karakter.",
+  "@orderReportMinimum": {
+    "description": "Customer problem-report preview text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReportPhoto": "Foto pendukung (opsional)",
+  "@orderReportPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportSamplePhoto": "Ilustrasi contoh",
+  "@orderReportSamplePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportAddPhoto": "Tambah foto contoh",
+  "@orderReportAddPhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRemovePhoto": "Hapus foto contoh",
+  "@orderReportRemovePhoto": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolution": "Solusi yang diharapkan",
+  "@orderReportResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportReplacement": "Penggantian makanan",
+  "@orderReportReplacement": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportRefund": "Pengembalian dana",
+  "@orderReportRefund": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChooseResolution": "Pilih solusi yang diharapkan.",
+  "@orderReportChooseResolution": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportResolutionNote": "Tidak ada permintaan penggantian atau pengembalian dana yang diproses.",
+  "@orderReportResolutionNote": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportCheck": "Periksa isian contoh",
+  "@orderReportCheck": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportChecked": "Isian contoh sudah lengkap. Tidak ada laporan yang dikirim.",
+  "@orderReportChecked": {
+    "description": "Customer problem-report preview text."
+  },
+  "orderReportDemoOptions": "Opsi simulasi laporan",
+  "orderReportDemoNormal": "Formulir biasa",
+  "orderReportDemoSendOption": "Simulasi pengiriman laporan",
+  "orderReportDemoPhotoOption": "Simulasi unggah foto gagal",
+  "orderReportDemoStart": "Simulasikan pengiriman",
+  "orderReportDemoSending": "Simulasi mengirim…",
+  "orderReportDemoProgressHint": "Tunggu sebentar. Simulasi ini tidak menghasilkan nomor laporan.",
+  "orderReportDemoSendFailed": "Laporan belum terkirim · simulasi",
+  "orderReportDemoFailureRetains": "Isian masih ada selama halaman ini terbuka.",
+  "orderReportDemoRetryHint": "Coba ulang simulasi tanpa mengirim data.",
+  "orderReportDemoRetrySend": "Simulasikan kirim ulang",
+  "orderReportDemoKeepDraft": "Simpan draf di sesi ini",
+  "orderReportDemoDraftKept": "Isian tetap di formulir ini sampai halaman ditutup.",
+  "orderReportDemoPhotoFailed": "Foto gagal diunggah · simulasi",
+  "orderReportDemoRetryPhoto": "Coba lagi",
+  "orderReportDemoNoPhotoHint": "Tidak ada file yang diakses. Simulasi dapat dilanjutkan tanpa foto.",
+  "orderReportDemoSendWithoutPhoto": "Simulasikan kirim tanpa foto",
+  "orderReportDemoPhotoReady": "Ilustrasi siap dalam simulasi. Tidak ada foto yang diunggah.",
+  "orderReportDemoRemovePhoto": "Hapus",
+  "orderReportDemoOffline": "Simulasi offline. Isian hanya ada selama halaman terbuka.",
+  "foodPreviewMenu": "Contoh informasi makanan",
+  "foodPreviewMissing": "Produk ini · data belum tersedia",
+  "foodPreviewLoaded": "Contoh lengkap",
+  "foodPreviewLoading": "Contoh memuat",
+  "foodPreviewOffline": "Contoh offline",
+  "foodPreviewDemo": "Simulasi · bukan data produk ini",
+  "foodPreviewFetching": "Memuat informasi makanan…",
+  "foodPreviewCached": "Sedang offline · Salinan contoh 17.40 WIB",
+  "foodPreviewSaved": "Informasi tersimpan",
+  "foodPreviewRetry": "Coba sambungkan lagi",
+  "foodPreviewStale": "Perubahan belum dapat diperiksa.",
+  "foodPreviewUpdated": "Contoh dari toko · Diperbarui 14 Des, 17.40 WIB",
+  "foodPreviewLimit": "14 Des · 21.00 WIB",
+  "foodPreviewCondition": "Jika tetap didinginkan sesuai petunjuk toko.",
+  "foodPreviewMade": "14 Des · 14.00 WIB",
+  "foodPreviewWindow": "14 Des · 18.00–20.00 WIB",
+  "foodPreviewChilled": "Didinginkan (0–4°C)",
+  "foodPreviewCarry": "Bawa dengan tas berpendingin, segera simpan di kulkas.",
+  "foodPreviewCream": "Isian krim susu perlu tetap dingin.",
+  "foodPreviewIngredients": "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.",
+  "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
+  "foodPreviewContact": "Kontak silang belum diinformasikan.",
+  "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "foodDemoBakery": "Toko Roti Sore",
+  "foodDemoCity": "Medan",
+  "foodDemoAllergyHeading": "Mengandung alergen",
+  "foodDemoWheat": "Gandum",
+  "foodDemoMilk": "Susu",
+  "foodDemoEggs": "Telur",
+  "foodDemoIngredientsHeading": "Bahan",
+  "foodDemoAllergensHeading": "Alergen",
+  "foodDemoLoadingHint": "Informasi akan tampil setelah data diterima.",
+  "foodDemoHandling": "Penanganan khusus"
 }

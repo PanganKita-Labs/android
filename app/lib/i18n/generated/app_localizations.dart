@@ -2855,6 +2855,1362 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another search term.'**
   String get uiTryAnotherSearchTerm;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View merchant preview'**
+  String get uiMerchantPreviewLink;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage surplus'**
+  String get uiManageSurplus;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get uiAddFood;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get uiDemoStoreMedan;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview · sample data and stock'**
+  String get uiMerchantDemoStock;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday, 14 December 2026'**
+  String get uiDemoDate;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'8 packages available today'**
+  String get uiEightPackagesToday;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'3 orders to prepare · sample'**
+  String get uiThreeOrdersToPrepare;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest deadline 19:00 WIB'**
+  String get uiNearestDeadline;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get uiView;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'8 surplus packages expire at 20:00 WIB'**
+  String get uiEightPackagesExpire;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit offer'**
+  String get uiEditOffer;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Save 50%'**
+  String get uiSaveFiftyPercent;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up 18:00–20:00 WIB'**
+  String get uiPickupTimeDemo;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to customer home'**
+  String get uiBackToCustomerHome;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store'**
+  String get uiDemoStore;
+
+  /// Merchant preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer options'**
+  String get uiDemoOfferOptions;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get merchantSurplusNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get merchantSurplusResultsNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (2)'**
+  String get merchantSurplusActiveTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts (1)'**
+  String get merchantSurplusDraftTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get merchantSurplusClosedTab;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'1 sample draft · editing unavailable'**
+  String get merchantSurplusDraftEmpty;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed offers in this preview'**
+  String get merchantSurplusClosedEmpty;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'This merchant page is unavailable.'**
+  String get merchantSurplusUnavailableNav;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantSurplusCroissant;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bread'**
+  String get merchantSurplusChocolateBread;
+
+  /// Localized text for the merchant Surplus fixture, not live data.
+  ///
+  /// In en, this message translates to:
+  /// **'{available} available · {reserved} reserved'**
+  String merchantSurplusStock(int available, int reserved);
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store orders'**
+  String get uiMerchantOrdersTitle;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get uiMerchantScanQr;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store preview · all orders are samples'**
+  String get uiMerchantOrdersDemo;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Earliest pickup deadline'**
+  String get uiMerchantOrdersSort;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready for pickup'**
+  String get uiMerchantReadyAction;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order · sample buyer'**
+  String get uiMerchantSampleBuyer;
+
+  /// Merchant orders preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat about sample order'**
+  String get uiMerchantChatTooltip;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get merchantOrdersPreparingTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get merchantOrdersReadyTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get merchantOrdersCompletedTab;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count} sample orders'**
+  String merchantOrdersTabCount(String label, int count);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders are ready for pickup in this preview.'**
+  String get merchantOrdersReadyEmpty;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed orders in this preview.'**
+  String get merchantOrdersCompletedEmpty;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} orders to prepare · example'**
+  String merchantOrdersQueueAlert(int count);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest deadline: {time} WIB'**
+  String merchantOrdersEarliest(String time);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup deadline: Before {time} WIB'**
+  String merchantOrdersDeadline(String time);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantOrdersCroissant;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bread'**
+  String get merchantOrdersChocolateBread;
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · Sample buyer {buyer}'**
+  String merchantOrdersBuyer(String reference, String buyer);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} × {quantity}'**
+  String merchantOrdersProduct(int quantity, String product);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · Pay at store (example)'**
+  String merchantOrdersPayment(String amount);
+
+  /// Text for the local merchant order queue, not real transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Example note: hand over chilled'**
+  String get merchantOrdersColdNote;
+
+  /// Merchant offer editor preview: Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get merchantOfferTitle;
+
+  /// Merchant offer editor preview: Preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant preview · sample data'**
+  String get merchantOfferPreview;
+
+  /// Merchant offer editor preview: Merchant.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get merchantOfferMerchant;
+
+  /// Merchant offer editor preview: Step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3 · Offer details'**
+  String get merchantOfferStep;
+
+  /// Merchant offer editor preview: ChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get merchantOfferChangePhoto;
+
+  /// Merchant offer editor preview: PhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a sample photo for this preview.'**
+  String get merchantOfferPhotoHelp;
+
+  /// Merchant offer editor preview: Croissant.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream-filled croissant'**
+  String get merchantOfferCroissant;
+
+  /// Merchant offer editor preview: ChocolateBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate-filled bun'**
+  String get merchantOfferChocolateBread;
+
+  /// Merchant offer editor preview: SampleContents.
+  ///
+  /// In en, this message translates to:
+  /// **'1 cream-filled croissant'**
+  String get merchantOfferSampleContents;
+
+  /// Merchant offer editor preview: FoodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Food name'**
+  String get merchantOfferFoodName;
+
+  /// Merchant offer editor preview: Category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get merchantOfferCategory;
+
+  /// Merchant offer editor preview: Bakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread & pastries'**
+  String get merchantOfferBakery;
+
+  /// Merchant offer editor preview: Rice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice dishes'**
+  String get merchantOfferRice;
+
+  /// Merchant offer editor preview: Snacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get merchantOfferSnacks;
+
+  /// Merchant offer editor preview: OriginalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Original price'**
+  String get merchantOfferOriginalPrice;
+
+  /// Merchant offer editor preview: SurplusPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus price'**
+  String get merchantOfferSurplusPrice;
+
+  /// Merchant offer editor preview: Savings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String merchantOfferSavings(int percent);
+
+  /// Merchant offer editor preview: Packages.
+  ///
+  /// In en, this message translates to:
+  /// **'Available packs'**
+  String get merchantOfferPackages;
+
+  /// Merchant offer editor preview: PackagesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreserved packs only (example).'**
+  String get merchantOfferPackagesHelp;
+
+  /// Merchant offer editor preview: AddPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one pack'**
+  String get merchantOfferAddPack;
+
+  /// Merchant offer editor preview: RemovePack.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one pack'**
+  String get merchantOfferRemovePack;
+
+  /// Merchant offer editor preview: Contents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents per pack'**
+  String get merchantOfferContents;
+
+  /// Merchant offer editor preview: ContentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: 1 croissant, 2 buns, etc.'**
+  String get merchantOfferContentsHint;
+
+  /// Merchant offer editor preview: SaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get merchantOfferSaveDraft;
+
+  /// Draft saving is unavailable outside the normal merchant preview entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving is not available from this entry.'**
+  String get merchantOfferSaveUnavailable;
+
+  /// Merchant offer editor preview: Saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved for this session · {time}'**
+  String merchantOfferSaved(String time);
+
+  /// Merchant offer editor preview: LocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts are kept only in the preview session.'**
+  String get merchantOfferLocalOnly;
+
+  /// Merchant offer editor preview: Next.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to timing & storage'**
+  String get merchantOfferNext;
+
+  /// Merchant offer editor preview: NextUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing and storage are not available yet. No offer was published.'**
+  String get merchantOfferNextUnavailable;
+
+  /// Merchant offer editor preview: Required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required.'**
+  String get merchantOfferRequired;
+
+  /// Merchant offer editor preview: PriceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole-rupiah price.'**
+  String get merchantOfferPriceError;
+
+  /// Merchant offer editor preview: DiscountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus price must be below the original price.'**
+  String get merchantOfferDiscountError;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View sample report status'**
+  String get uiOrderReportStatusEntry;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report status'**
+  String get uiOrderReportStatusTitle;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'#LP-DEMO-0241 · Order #PK-DEMO-1042'**
+  String get uiOrderReportStatusIdentifiers;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview · not a real report'**
+  String get uiOrderReportStatusDisclaimer;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample attachment'**
+  String get uiOrderReportStatusPhoto;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get uiOrderReportStatusReviewed;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of a report received and being processed.'**
+  String get uiOrderReportStatusReviewedHint;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample request'**
+  String get uiOrderReportStatusRequest;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund request · Rp30,000'**
+  String get uiOrderReportStatusRefund;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision pending'**
+  String get uiOrderReportStatusPending;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'1 sample attachment'**
+  String get uiOrderReportStatusSampleAttachment;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Have more information?'**
+  String get uiOrderReportStatusMoreInfo;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and photos cannot be sent in the offline preview.'**
+  String get uiOrderReportStatusNoUpload;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add information'**
+  String get uiOrderReportStatusAddInfo;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Live support is not connected in the offline preview.'**
+  String get uiOrderReportStatusNoSupport;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get uiOrderReportStatusContact;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustration only. No photo was uploaded.'**
+  String get uiOrderReportStatusPhotoDisclaimer;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report received'**
+  String get uiOrderReportStatusReceived;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:32 WIB'**
+  String get uiOrderReportStatusReceivedTime;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence under review'**
+  String get uiOrderReportStatusEvidenceReview;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:40 WIB'**
+  String get uiOrderReportStatusReviewTime;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'In this example, the details are reviewed with the store.'**
+  String get uiOrderReportStatusReviewNote;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Report decision'**
+  String get uiOrderReportStatusDecision;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no decision in this example yet.'**
+  String get uiOrderReportStatusDecisionNote;
+
+  /// Customer report status preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get uiOrderReportStatusViewPhoto;
+
+  /// No description provided for @reportStatusPreviewOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Report status preview options'**
+  String get reportStatusPreviewOptions;
+
+  /// No description provided for @reportStatusNeedsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'More information needed'**
+  String get reportStatusNeedsInfo;
+
+  /// No description provided for @reportStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report closed'**
+  String get reportStatusClosed;
+
+  /// No description provided for @reportStatusClosedSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Report closed · example'**
+  String get reportStatusClosedSample;
+
+  /// No description provided for @reportStatusPhotoNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaging photo requested'**
+  String get reportStatusPhotoNeeded;
+
+  /// No description provided for @reportStatusPhotoRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'In this example, the store asks for a photo of the product label or packaging.'**
+  String get reportStatusPhotoRequest;
+
+  /// No description provided for @reportStatusReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo? You can also preview replying without a photo.'**
+  String get reportStatusReplyHint;
+
+  /// No description provided for @reportStatusSampleRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Example request'**
+  String get reportStatusSampleRequest;
+
+  /// No description provided for @reportStatusReplyWithoutPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply without a photo'**
+  String get reportStatusReplyWithoutPhoto;
+
+  /// No description provided for @reportStatusSampleReceivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Example time · 19:32 WIB'**
+  String get reportStatusSampleReceivedAt;
+
+  /// No description provided for @reportStatusInfoRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Information requested'**
+  String get reportStatusInfoRequested;
+
+  /// No description provided for @reportStatusSampleRequestedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Example time · 20:05 WIB'**
+  String get reportStatusSampleRequestedAt;
+
+  /// No description provided for @reportStatusRefundOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund received'**
+  String get reportStatusRefundOutcome;
+
+  /// No description provided for @reportStatusSampleConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer confirmation · example'**
+  String get reportStatusSampleConfirmation;
+
+  /// No description provided for @reportStatusAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get reportStatusAmount;
+
+  /// No description provided for @reportStatusSampleAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Rp30,000 · example'**
+  String get reportStatusSampleAmount;
+
+  /// No description provided for @reportStatusMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get reportStatusMethod;
+
+  /// No description provided for @reportStatusSampleMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned directly by the store · example'**
+  String get reportStatusSampleMethod;
+
+  /// No description provided for @reportStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get reportStatusConfirmed;
+
+  /// No description provided for @reportStatusSampleDoneAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Example time · 20:20 WIB'**
+  String get reportStatusSampleDoneAt;
+
+  /// No description provided for @reportStatusStoreApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by the store'**
+  String get reportStatusStoreApproved;
+
+  /// No description provided for @reportStatusSampleApprovalAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Example time · 18:00 WIB'**
+  String get reportStatusSampleApprovalAt;
+
+  /// No description provided for @reportStatusReceiptConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt confirmed'**
+  String get reportStatusReceiptConfirmed;
+
+  /// No description provided for @reportStatusNoRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'This is only an example. No money was refunded.'**
+  String get reportStatusNoRefund;
+
+  /// No description provided for @reportStatusBackToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to order'**
+  String get reportStatusBackToOrder;
+
+  /// No description provided for @reportStatusStillAnIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Still having an issue?'**
+  String get reportStatusStillAnIssue;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Food information'**
+  String get uiFoodInformationTitle;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View food information'**
+  String get uiFoodInformationOpen;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients, storage and handling details'**
+  String get uiFoodInformationSubtitle;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get uiFoodInformationPrepared;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pickup time'**
+  String get uiFoodInformationExamplePickup;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview · no store data connection'**
+  String get uiFoodInformationOffline;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the store (preview)'**
+  String get uiFoodInformationAsk;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store-provided consumption limit'**
+  String get uiFoodInformationUseBy;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No store-provided consumption limit in this preview.'**
+  String get uiFoodInformationNoLimit;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage and handling'**
+  String get uiFoodInformationStorage;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'At the store'**
+  String get uiFoodInformationAtStore;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'After pickup'**
+  String get uiFoodInformationAfterPickup;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and allergens'**
+  String get uiFoodInformationIngredients;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Main ingredients'**
+  String get uiFoodInformationMainIngredients;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens and cross-contact are unknown'**
+  String get uiFoodInformationAllergenUnknown;
+
+  /// Customer food information preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing information does not mean allergen-free.'**
+  String get uiFoodInformationNoAssumption;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem (preview)'**
+  String get orderReportLink;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get orderReportTitle;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order'**
+  String get orderReportSampleOrder;
+
+  /// Clearly fictional reference of the active order fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample order · {reference}'**
+  String orderReportSampleReference(String reference);
+
+  /// Product title and the quantity displayed on the active order fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {quantity} · {title}'**
+  String orderReportQuantityTitle(int quantity, String title);
+
+  /// Limit and local-only behavior on the normal report example attachment.
+  ///
+  /// In en, this message translates to:
+  /// **'One sample illustration at most. No file is uploaded.'**
+  String get orderReportAttachmentLimit;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline preview. Entries are not sent or saved.'**
+  String get orderReportOffline;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem type'**
+  String get orderReportIssue;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Food quality'**
+  String get orderReportQuality;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup problem'**
+  String get orderReportPickup;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a problem type.'**
+  String get orderReportChooseIssue;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get orderReportDetails;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem in at least {count} characters.'**
+  String orderReportMinimum(int count);
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting photo (optional)'**
+  String get orderReportPhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample illustration'**
+  String get orderReportSamplePhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sample photo'**
+  String get orderReportAddPhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sample photo'**
+  String get orderReportRemovePhoto;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred resolution'**
+  String get orderReportResolution;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal replacement'**
+  String get orderReportReplacement;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get orderReportRefund;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a preferred resolution.'**
+  String get orderReportChooseResolution;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement or refund request is processed.'**
+  String get orderReportResolutionNote;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'Check demo inputs'**
+  String get orderReportCheck;
+
+  /// Customer problem-report preview text.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo form is complete. No report was sent.'**
+  String get orderReportChecked;
+
+  /// No description provided for @orderReportDemoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Report simulation options'**
+  String get orderReportDemoOptions;
+
+  /// No description provided for @orderReportDemoNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard form'**
+  String get orderReportDemoNormal;
+
+  /// No description provided for @orderReportDemoSendOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate report submission'**
+  String get orderReportDemoSendOption;
+
+  /// No description provided for @orderReportDemoPhotoOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate a photo upload failure'**
+  String get orderReportDemoPhotoOption;
+
+  /// No description provided for @orderReportDemoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate sending'**
+  String get orderReportDemoStart;
+
+  /// No description provided for @orderReportDemoSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulating submission…'**
+  String get orderReportDemoSending;
+
+  /// No description provided for @orderReportDemoProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment. This simulation does not create a report number.'**
+  String get orderReportDemoProgressHint;
+
+  /// No description provided for @orderReportDemoSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report not sent · simulation'**
+  String get orderReportDemoSendFailed;
+
+  /// No description provided for @orderReportDemoFailureRetains.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries remain while this page is open.'**
+  String get orderReportDemoFailureRetains;
+
+  /// No description provided for @orderReportDemoRetryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry the simulation without sending data.'**
+  String get orderReportDemoRetryHint;
+
+  /// No description provided for @orderReportDemoRetrySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate sending again'**
+  String get orderReportDemoRetrySend;
+
+  /// No description provided for @orderReportDemoKeepDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep draft in this session'**
+  String get orderReportDemoKeepDraft;
+
+  /// No description provided for @orderReportDemoDraftKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries stay in this form until the page closes.'**
+  String get orderReportDemoDraftKept;
+
+  /// No description provided for @orderReportDemoPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo upload failed · simulation'**
+  String get orderReportDemoPhotoFailed;
+
+  /// No description provided for @orderReportDemoRetryPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get orderReportDemoRetryPhoto;
+
+  /// No description provided for @orderReportDemoNoPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No files were accessed. You can continue the simulation without a photo.'**
+  String get orderReportDemoNoPhotoHint;
+
+  /// No description provided for @orderReportDemoSendWithoutPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate sending without a photo'**
+  String get orderReportDemoSendWithoutPhoto;
+
+  /// No description provided for @orderReportDemoPhotoReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The illustration is ready for the simulation. No photo was uploaded.'**
+  String get orderReportDemoPhotoReady;
+
+  /// No description provided for @orderReportDemoRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get orderReportDemoRemovePhoto;
+
+  /// No description provided for @orderReportDemoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline simulation. Entries stay only while this page is open.'**
+  String get orderReportDemoOffline;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Food information examples'**
+  String get foodPreviewMenu;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'This product · details unavailable'**
+  String get foodPreviewMissing;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Populated example'**
+  String get foodPreviewLoaded;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading example'**
+  String get foodPreviewLoading;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline example'**
+  String get foodPreviewOffline;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo · separate sample product'**
+  String get foodPreviewDemo;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading food information…'**
+  String get foodPreviewFetching;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · sample copy at 17:40 WIB'**
+  String get foodPreviewCached;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved information'**
+  String get foodPreviewSaved;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Try reconnecting'**
+  String get foodPreviewRetry;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates cannot be checked.'**
+  String get foodPreviewStale;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store update · 14 Dec, 17:40 WIB'**
+  String get foodPreviewUpdated;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 21:00 WIB'**
+  String get foodPreviewLimit;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'If kept chilled as directed by the sample store.'**
+  String get foodPreviewCondition;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 14:00 WIB'**
+  String get foodPreviewMade;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 18:00–20:00 WIB'**
+  String get foodPreviewWindow;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Chilled (0–4°C)'**
+  String get foodPreviewChilled;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a cooler bag and refrigerate promptly.'**
+  String get foodPreviewCarry;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the milk cream filling chilled.'**
+  String get foodPreviewCream;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, milk, eggs, butter, sugar, yeast, milk cream.'**
+  String get foodPreviewIngredients;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains wheat, milk and eggs.'**
+  String get foodPreviewAllergens;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-contact information unavailable.'**
+  String get foodPreviewContact;
+
+  /// Food information demo only. Fictional bakery example from the supplied UI reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate example. This store is offline.'**
+  String get foodPreviewAsk;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore bakery'**
+  String get foodDemoBakery;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'In Medan'**
+  String get foodDemoCity;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains allergens'**
+  String get foodDemoAllergyHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get foodDemoWheat;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get foodDemoMilk;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get foodDemoEggs;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get foodDemoIngredientsHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get foodDemoAllergensHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Details will appear when loading finishes.'**
+  String get foodDemoLoadingHint;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Special handling'**
+  String get foodDemoHandling;
 }
 
 class _AppLocalizationsDelegate
