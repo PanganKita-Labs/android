@@ -3183,7 +3183,7 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: Step.
   ///
   /// In en, this message translates to:
-  /// **'Step 1 of 3 · Offer details'**
+  /// **'Step 1 of 4 · Offer details'**
   String get merchantOfferStep;
 
   /// Merchant offer editor preview: ChangePhoto.
@@ -4227,7 +4227,7 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Step 2 of 3 · Timing & storage'**
+  /// **'Step 2 of 4 · Timing & storage'**
   String get merchantTimingStep;
 
   /// Merchant time and storage demo form text.
@@ -6009,7 +6009,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Step 3 of 3 · Ingredients & allergens'**
+  /// **'Step 3 of 4 · Ingredients & allergens'**
   String get merchantIngredientsStep;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6179,6 +6179,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Possible unintended allergen exposure'**
   String get merchantIngredientsCrossHint;
+
+  /// No description provided for @merchantUsedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Code already used'**
+  String get merchantUsedTitle;
+
+  /// No description provided for @merchantUsedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadia collected this sample order at 18:42 WIB.'**
+  String get merchantUsedBody;
+
+  /// No description provided for @merchantUsedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected · 18:42 WIB'**
+  String get merchantUsedStatus;
+
+  /// No description provided for @merchantUsedClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get merchantUsedClear;
+
+  /// No description provided for @merchantUsedScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get merchantUsedScan;
+
+  /// No description provided for @merchantCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Code'**
+  String get merchantCheckTitle;
+
+  /// No description provided for @merchantModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Store mode'**
+  String get merchantModeLabel;
+
+  /// No description provided for @merchantFinalStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 4 of 4 · Review offer'**
+  String get merchantFinalStep;
+
+  /// No description provided for @merchantFinalPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer card preview'**
+  String get merchantFinalPreview;
+
+  /// No description provided for @merchantFinalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details & stock'**
+  String get merchantFinalDetails;
+
+  /// No description provided for @merchantFinalTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup & storage'**
+  String get merchantFinalTiming;
+
+  /// No description provided for @merchantFinalSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get merchantFinalSave;
+
+  /// No description provided for @merchantFinalPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish offer'**
+  String get merchantFinalPublish;
+
+  /// No description provided for @merchantFinalUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Store preview · Publishing is unavailable.'**
+  String get merchantFinalUnavailable;
+
+  /// No description provided for @merchantFinalEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get merchantFinalEdit;
+
+  /// No description provided for @merchantFinalPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get merchantFinalPickup;
+
+  /// No description provided for @merchantFinalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus'**
+  String get merchantFinalPrice;
+
+  /// No description provided for @merchantFinalNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get merchantFinalNormal;
+
+  /// No description provided for @merchantFinalStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get merchantFinalStock;
+
+  /// Sample package quantity in final offer review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 pack} other{{count} packs}}'**
+  String merchantFinalPackages(int count);
+
+  /// Sample package quantity in final offer review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String merchantFinalRemaining(int count);
 }
 
 class _AppLocalizationsDelegate

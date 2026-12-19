@@ -38,7 +38,9 @@ class _PickupComplete extends StatelessWidget {
 }
 
 class _CompletionSummary extends StatelessWidget {
-  const new();
+  const new({this.duplicate = false});
+
+  final bool duplicate;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -64,53 +66,12 @@ class _CompletionSummary extends StatelessWidget {
         label: 'Waktu konfirmasi contoh',
         value: '14 Des · 18.42 WIB',
       ),
-    ],
-  );
-}
-
-class _PickupUsed extends StatelessWidget {
-  const new({required this.onChangeCode, required this.onDetails});
-
-  final VoidCallback onChangeCode;
-  final VoidCallback onDetails;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const _PickupCard(
-        child: _DetailLine(
-          icon: Icons.pin_outlined,
-          label: 'Kode verifikasi',
-          value: _shownMatchingCode,
-        ),
-      ),
-      const SizedBox(height: _pageGutter),
-      const _StatusHero(
-        icon: Icons.history,
-        title: 'Pesanan contoh sudah diambil',
-        subtitle: 'Kode contoh ini sudah dipakai dalam simulasi ini.',
-        positive: true,
-      ),
-      const SizedBox(height: _pageGutter),
-      const _SampleOrderCard(view: _PickupView.used),
-      const SizedBox(height: _itemSpacing),
-      const _UsedReceipt(),
-      const SizedBox(height: _itemSpacing),
-      const _PickupNotice(
-        icon: Icons.info_outline,
-        child: I18nText('Kode contoh ini tidak dapat digunakan kembali.'),
-      ),
-      const SizedBox(height: _sectionSpacing),
-      FilledButton(
-        onPressed: onChangeCode,
-        child: const I18nText('Periksa kode lain'),
-      ),
-      const SizedBox(height: _itemSpacing),
-      OutlinedButton(
-        onPressed: onDetails,
-        child: const I18nText('Lihat rincian pesanan'),
-      ),
+      if (duplicate) ...[
+        const Divider(color: PanganKitaColors.borderNeutral),
+        Text(context.pickupStrings.merchantDemoCashier),
+        const SizedBox(height: _itemSpacing),
+        const I18nText('Kode contoh ini tidak dapat digunakan kembali.'),
+      ],
     ],
   );
 }
@@ -160,39 +121,5 @@ class _PickupUncertain extends StatelessWidget {
         child: const I18nText('Bantuan toko'),
       ),
     ],
-  );
-}
-
-class _UsedReceipt extends StatelessWidget {
-  const new();
-  @override
-  Widget build(BuildContext context) => _PickupCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: _itemSpacing,
-      children: [
-        const _DetailLine(
-          icon: Icons.calendar_today_outlined,
-          label: 'Waktu konfirmasi contoh',
-          value: '14 Des · 18.42 WIB',
-        ),
-        Row(
-          children: [
-            const Icon(
-              Icons.person_outline,
-              size: _detailIconSize,
-              color: _green,
-            ),
-            const SizedBox(width: _itemSpacing),
-            Expanded(
-              child: Text(
-                (context.i18n ?? lookupAppLocalizations(const Locale('id')))
-                    .merchantDemoCashier,
-              ),
-            ),
-          ],
-        ),
-      ],
-    ),
   );
 }

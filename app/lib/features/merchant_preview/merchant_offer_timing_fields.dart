@@ -121,6 +121,7 @@ class _DatedMoment extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TimingHeading(label),
+        const SizedBox(height: _gap),
         _TimingPair(
           first: _Picker(
             field: dateField,
@@ -157,6 +158,7 @@ class _PickupFields extends StatelessWidget {
       children: [
         _TimingHeading(copy.merchantTimingPickup),
         _Note(copy.merchantTimingSameDay),
+        const SizedBox(height: _gap),
         _TimingPair(
           first: _TimeField(
             field: _TimingField.pickupStart,
@@ -258,12 +260,11 @@ class _StorageFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TimingHeading(copy.merchantTimingStorage),
+        const SizedBox(height: _gap + PanganKitaSpacing.xs),
         DropdownButtonFormField<MerchantOfferStorageExample>(
           initialValue: choice,
           isExpanded: true,
-          decoration: InputDecoration(
-            labelText: copy.merchantTimingStorageSelect,
-          ),
+          hint: Text(copy.merchantTimingStorageSelect),
           onChanged: onStorage,
           items: [
             for (final value in MerchantOfferStorageExample.values)
@@ -273,7 +274,7 @@ class _StorageFields extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: _gutter),
+        const SizedBox(height: PanganKitaSpacing.lg),
         _TimingNotes(
           storeNote: storeNote,
           customerNote: customerNote,
@@ -334,17 +335,20 @@ class _TimingNotes extends StatelessWidget {
       children: [
         TextFormField(
           controller: storeNote,
+          minLines: 1,
+          maxLines: _noteMaxLines,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: copy.merchantTimingStoreNote,
             floatingLabelBehavior: noteLabel,
           ),
           onChanged: onNote,
         ),
-        const SizedBox(height: _gutter),
+        const SizedBox(height: PanganKitaSpacing.lg),
         _TimingHeading(copy.merchantTimingExampleInstructions),
         const SizedBox(height: _gap),
         _TimingExamples(onAdd: _addExample),
-        const SizedBox(height: _gap),
+        const SizedBox(height: PanganKitaSpacing.lg),
         TextFormField(
           controller: customerNote,
           decoration: InputDecoration(
@@ -499,8 +503,6 @@ class _StageMeter extends StatelessWidget {
   const new(this.label);
 
   final String label;
-  static const _stages = 3;
-  static const _complete = 2;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -508,30 +510,7 @@ class _StageMeter extends StatelessWidget {
     children: [
       _TimingHeading(label),
       const SizedBox(height: _gap),
-      ExcludeSemantics(
-        child: Row(
-          children: [
-            for (var index = 0; index < _stages; index++) ...[
-              if (index > 0) const SizedBox(width: PanganKitaSpacing.xs),
-              Expanded(
-                child: SizedBox(
-                  height: PanganKitaSpacing.xs,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: index < _complete
-                          ? _green
-                          : PanganKitaColors.borderNeutral,
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(PanganKitaRadii.control),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
+      const MerchantOfferProgress(MerchantOfferStep.timing),
     ],
   );
 }

@@ -48,9 +48,6 @@ class _MerchantOfferIngredientsFields extends StatelessWidget {
 class _IngredientStage extends StatelessWidget {
   const new(this.label);
 
-  static const _segments = 3;
-  static const _barHeight = 4.0;
-
   final String label;
 
   @override
@@ -59,25 +56,7 @@ class _IngredientStage extends StatelessWidget {
     children: [
       _IngredientSubtext(label),
       const SizedBox(height: _gap),
-      ExcludeSemantics(
-        child: Row(
-          spacing: PanganKitaSpacing.xs,
-          children: [
-            for (var index = 0; index < _segments; index++)
-              const Expanded(
-                child: SizedBox(
-                  height: _barHeight,
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      color: _green,
-                      shape: StadiumBorder(),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+      const MerchantOfferProgress(MerchantOfferStep.ingredients),
     ],
   );
 }

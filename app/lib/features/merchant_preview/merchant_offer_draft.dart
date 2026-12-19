@@ -31,18 +31,37 @@ MerchantOfferIngredientsDraft? matchingIngredients(
 ) {
   if (saved == null) return null;
   final previous = saved.details;
-  if (previous.name.trim() != details.name.trim() ||
-      previous.category != details.category ||
-      previous.contents.trim() != details.contents.trim()) {
-    return null;
-  }
-  return saved.ingredients;
+  return _sameOfferFood(previous, details) ? saved.ingredients : null;
 }
+
+bool _sameOfferFood(
+  MerchantOfferDetails previous,
+  MerchantOfferDetails current,
+) =>
+    previous.name.trim() == current.name.trim() &&
+    previous.category == current.category &&
+    previous.contents.trim() == current.contents.trim();
+
+/// Unsaved form values carried back only when editing from final review.
+typedef MerchantOfferRevision = ({
+  MerchantOfferDetails details,
+  MerchantOfferTimingDraft timing,
+  MerchantOfferIngredientsDraft ingredients,
+});
+
+/// Timing survives a food change but its previous declaration cannot follow it.
+MerchantOfferIngredientsDraft? revisedIngredients(
+  MerchantOfferRevision? revision,
+  MerchantOfferDetails details,
+) => revision != null && _sameOfferFood(revision.details, details)
+    ? revision.ingredients
+    : null;
 
 /// Carries current details without saving them until the timing step is saved.
 typedef MerchantOfferTimingEntry = ({
   ValueNotifier<MerchantOfferDraft?> owner,
   MerchantOfferDetails details,
+  MerchantOfferRevision? resume,
   bool startFresh,
 });
 
@@ -57,5 +76,6 @@ typedef MerchantOfferIngredientsEntry = ({
   ValueNotifier<MerchantOfferDraft?> owner,
   MerchantOfferDetails details,
   MerchantOfferTimingDraft timing,
+  MerchantOfferIngredientsDraft? resume,
   bool startFresh,
 });

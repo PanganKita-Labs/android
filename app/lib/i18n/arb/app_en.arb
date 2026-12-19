@@ -2199,7 +2199,7 @@
   "@merchantOfferMerchant": {
     "description": "Merchant offer editor preview: Merchant."
   },
-  "merchantOfferStep": "Step 1 of 3 · Offer details",
+  "merchantOfferStep": "Step 1 of 4 · Offer details",
   "@merchantOfferStep": {
     "description": "Merchant offer editor preview: Step."
   },
@@ -2785,7 +2785,7 @@
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStep": "Step 2 of 3 · Timing & storage",
+  "merchantTimingStep": "Step 2 of 4 · Timing & storage",
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
@@ -3974,7 +3974,7 @@
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsStep": "Step 3 of 3 · Ingredients & allergens",
+  "merchantIngredientsStep": "Step 3 of 4 · Ingredients & allergens",
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4083,5 +4083,42 @@
     "description": "Merchant ingredients and allergens demo form text."
   },
   "merchantIngredientsClear": "Clear selection",
-  "merchantIngredientsCrossHint": "Possible unintended allergen exposure"
+  "merchantIngredientsCrossHint": "Possible unintended allergen exposure",
+  "merchantUsedTitle": "Code already used",
+  "merchantUsedBody": "Nadia collected this sample order at 18:42 WIB.",
+  "merchantUsedStatus": "Collected · 18:42 WIB",
+  "merchantUsedClear": "Clear",
+  "merchantUsedScan": "Scan QR",
+  "merchantCheckTitle": "Check Code",
+  "merchantModeLabel": "Store mode",
+  "merchantFinalStep": "Step 4 of 4 · Review offer",
+  "merchantFinalPreview": "Customer card preview",
+  "merchantFinalDetails": "Details & stock",
+  "merchantFinalTiming": "Pickup & storage",
+  "merchantFinalSave": "Save draft",
+  "merchantFinalPublish": "Publish offer",
+  "merchantFinalUnavailable": "Store preview · Publishing is unavailable.",
+  "merchantFinalEdit": "Change",
+  "merchantFinalPickup": "Pickup",
+  "merchantFinalPrice": "Surplus",
+  "merchantFinalNormal": "Regular",
+  "merchantFinalStock": "Stock",
+  "merchantFinalPackages": "{count, plural, one{1 pack} other{{count} packs}}",
+  "@merchantFinalPackages": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantFinalRemaining": "{count} left",
+  "@merchantFinalRemaining": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

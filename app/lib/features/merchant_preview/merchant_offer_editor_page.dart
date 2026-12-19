@@ -3,6 +3,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_form_values.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_progress.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -17,7 +18,6 @@ const double _tinyGap = PanganKitaSpacing.xs;
 const _footerGap = 6.0;
 const _samplePackages = 3;
 const _minimumPackages = 1;
-const _stepCount = 3;
 const _invalidFieldAlignment = .25;
 const _largeTextScale = 1.25;
 const _photoWidth = 84.0;
@@ -71,7 +71,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
   int _packages = _samplePackages;
   bool? _alternatePhoto = false;
   DateTime? _savedAt;
-
+  MerchantOfferRevision? _pending;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -153,13 +153,14 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     final savedAt = DateTime.now();
     draft.value = (
       details: _details,
-      timing: _startingFresh ? null : draft.value?.timing,
-      ingredients: _startingFresh
-          ? null
-          : matchingIngredients(draft.value, _details),
+      timing: _pending?.timing ?? (_startingFresh ? null : draft.value?.timing),
+      ingredients:
+          revisedIngredients(_pending, _details) ??
+          (_startingFresh ? null : matchingIngredients(draft.value, _details)),
       savedAt: savedAt,
     );
     setState(() {
+      _pending = null;
       _savedAt = savedAt;
       _hasSaved = true;
     });
@@ -170,7 +171,14 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     final form = _form.currentState;
     if (form == null) return false;
     final invalid = form.validateGranularly();
-    if (invalid.isEmpty) return true;
+    if (invalid.isEmpty) {
+      if (_alternatePhoto != null) return true;
+      DemoNotice.show(
+        context,
+        context.editorStrings.merchantEmptyEditorMissingArtwork,
+      );
+      return false;
+    }
     await WidgetsBinding.instance.endOfFrame;
     final field = invalid.first;
     if (mounted && field.mounted) {
@@ -194,8 +202,12 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     final snapshot = offerReviewSnapshot(
       context.editorStrings,
       details,
-      timing: saved?.details == details ? saved?.timing : null,
-      ingredients: matchingIngredients(saved, details),
+      timing:
+          _pending?.timing ??
+          (saved?.details == details ? saved?.timing : null),
+      ingredients:
+          revisedIngredients(_pending, details) ??
+          matchingIngredients(saved, details),
     );
     if (snapshot == null) {
       DemoNotice.show(
@@ -221,13 +233,29 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       return;
     }
     final previous = owner.value;
-    final args = (owner: owner, details: _details, startFresh: _startingFresh);
-    await Navigator.pushNamed<void>(
+    final args = (
+      owner: owner,
+      details: _details,
+      resume: _pending,
+      startFresh: _startingFresh,
+    );
+    final revision = await Navigator.pushNamed<Object?>(
       context,
       AppRoutes.merchantOfferTimingPreview,
       arguments: args,
     );
-    if (!mounted || identical(owner.value, previous)) return;
+    if (!mounted) return;
+    final saved = !identical(owner.value, previous);
+    if (revision is MerchantOfferRevision) {
+      setState(() {
+        _pending = revision;
+        if (saved) _hasSaved = true;
+        _savedAt = null;
+      });
+      return;
+    }
+    if (!saved) return;
+    _pending = null;
     setState(() {
       _savedAt = owner.value?.savedAt;
       _hasSaved = true;
@@ -458,25 +486,7 @@ class _EditorProgress extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium?.copyWith(color: _ink),
         ),
         const SizedBox(height: 6),
-        ExcludeSemantics(
-          child: Row(
-            spacing: _tinyGap,
-            children: [
-              for (var step = 0; step < _stepCount; step++)
-                Expanded(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: step == 0
-                          ? _green
-                          : PanganKitaColors.borderNeutral,
-                      borderRadius: _radius,
-                    ),
-                    child: const SizedBox(height: 7),
-                  ),
-                ),
-            ],
-          ),
-        ),
+        const MerchantOfferProgress(MerchantOfferStep.details),
       ],
     );
   }
