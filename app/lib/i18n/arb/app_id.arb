@@ -2581,6 +2581,16 @@
   "foodPreviewAllergens": "Mengandung alergen: Gandum, Susu, Telur.",
   "foodPreviewContact": "Kontak silang belum diinformasikan.",
   "foodPreviewAsk": "Contoh terpisah. Toko ini tidak terhubung.",
+  "foodDemoBakery": "Toko Roti Sore",
+  "foodDemoCity": "Medan",
+  "foodDemoAllergyHeading": "Mengandung alergen",
+  "foodDemoWheat": "Gandum",
+  "foodDemoMilk": "Susu",
+  "foodDemoEggs": "Telur",
+  "foodDemoIngredientsHeading": "Bahan",
+  "foodDemoAllergensHeading": "Alergen",
+  "foodDemoLoadingHint": "Informasi akan tampil setelah data diterima.",
+  "foodDemoHandling": "Penanganan khusus",
   "merchantTimingTitle": "Waktu & penyimpanan",
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
@@ -2589,7 +2599,7 @@
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingNotice": "Pratinjau toko. Isian ini contoh, bukan petunjuk keamanan pangan.",
+  "merchantTimingNotice": "Pratinjau toko, bukan panduan keamanan pangan. Simpan draf menyimpan detail penawaran dan waktu untuk sesi ini.",
   "@merchantTimingNotice": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2629,11 +2639,11 @@
   "@merchantTimingSameDay": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickupStart": "Mulai pengambilan",
+  "merchantTimingPickupStart": "Mulai",
   "@merchantTimingPickupStart": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickupEnd": "Selesai pengambilan",
+  "merchantTimingPickupEnd": "Selesai",
   "@merchantTimingPickupEnd": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2665,7 +2675,7 @@
   "@merchantTimingStoreNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingAfterPickup": "Setelah diambil",
+  "merchantTimingAfterPickup": "Tambah petunjuk sendiri (opsional)",
   "@merchantTimingAfterPickup": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2673,7 +2683,7 @@
   "@merchantTimingCustomerNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSaved": "Draf waktu tersimpan untuk sesi pratinjau ini.",
+  "merchantTimingSaved": "Detail dan waktu draf tersimpan untuk sesi pratinjau ini.",
   "@merchantTimingSaved": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2697,11 +2707,11 @@
   "@merchantTimingPickupError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingBoundsError": "Jadwal contoh tidak boleh sebelum dibuat atau melewati batas contoh.",
+  "merchantTimingBoundsError": "Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.",
   "@merchantTimingBoundsError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingEndAfterLimit": "Selesai pengambilan melewati batas waktu contoh dari toko.",
+  "merchantTimingEndAfterLimit": "Pengambilan harus selesai sebelum batas contoh dari toko.",
   "merchantTimingUseSuggestedEnd": "Gunakan {time} WIB (saran)",
   "@merchantTimingEndAfterLimit": {
     "description": "Inline error when pickup end exceeds the seller-entered example limit."
@@ -2714,5 +2724,8 @@
         "example": "20.00"
       }
     }
-  }
+  },
+  "merchantTimingExampleInstructions": "Contoh teks petunjuk, bukan panduan keamanan pangan",
+  "merchantTimingExampleRefrigerate": "Segera simpan di kulkas",
+  "merchantTimingExampleConsume": "Konsumsi segera"
 }

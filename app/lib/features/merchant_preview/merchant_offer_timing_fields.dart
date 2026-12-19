@@ -167,10 +167,10 @@ class _PickupFields extends StatelessWidget {
             field: _TimingField.pickupEnd,
             time: current.pickupEnd,
             onPick: onPick,
-            isInvalid: current.pickupEndAfterLimit,
+            isInvalid: current.pickupEndNotBeforeLimit,
           ),
         ),
-        if (current.pickupEndAfterLimit) ...[
+        if (current.pickupEndNotBeforeLimit) ...[
           const SizedBox(height: _gap),
           _PickupEndFeedback(
             suggestion: current.pickupEndSuggestion,
@@ -309,6 +309,20 @@ class _TimingNotes extends StatelessWidget {
   static const _noteMinLines = 2;
   static const _noteMaxLines = 4;
 
+  void _addExample(String example) {
+    final lines = customerNote.text.split('\n');
+    if (lines.contains(example)) return;
+    final text = [
+      if (customerNote.text.trim().isNotEmpty) customerNote.text.trimRight(),
+      example,
+    ].join('\n');
+    customerNote.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    onNote(text);
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = _copy(context);
@@ -327,6 +341,10 @@ class _TimingNotes extends StatelessWidget {
           onChanged: onNote,
         ),
         const SizedBox(height: _gutter),
+        _TimingHeading(copy.merchantTimingExampleInstructions),
+        const SizedBox(height: _gap),
+        _TimingExamples(onAdd: _addExample),
+        const SizedBox(height: _gap),
         TextFormField(
           controller: customerNote,
           decoration: InputDecoration(
@@ -340,6 +358,32 @@ class _TimingNotes extends StatelessWidget {
           textInputAction: TextInputAction.done,
           onChanged: onNote,
         ),
+      ],
+    );
+  }
+}
+
+class _TimingExamples extends StatelessWidget {
+  const new({required this.onAdd});
+
+  final ValueChanged<String> onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = _copy(context);
+    return Wrap(
+      spacing: _gap,
+      runSpacing: PanganKitaSpacing.xs,
+      children: [
+        for (final example in [
+          copy.merchantTimingExampleRefrigerate,
+          copy.merchantTimingExampleConsume,
+        ])
+          ActionChip(
+            avatar: const Icon(Icons.add, color: _green),
+            label: Text(example),
+            onPressed: () => onAdd(example),
+          ),
       ],
     );
   }
@@ -362,13 +406,22 @@ class _TimeField extends StatelessWidget {
   Widget build(BuildContext context) {
     final selection = time;
 
-    return _Picker(
+    final picker = _Picker(
       field: field,
       icon: Icons.schedule_outlined,
       value: selection == null ? null : _timeText(context, selection),
       onPick: onPick,
       isInvalid: isInvalid,
     );
+    if (selection == null) return picker;
+    return switch (field) {
+      _TimingField.pickupStart || _TimingField.pickupEnd => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: PanganKitaSpacing.xs,
+        children: [Text(field.label(_copy(context))), picker],
+      ),
+      _ => picker,
+    };
   }
 }
 

@@ -2581,6 +2581,16 @@
   "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
   "foodPreviewContact": "暂无交叉接触信息。",
   "foodPreviewAsk": "此为独立示例，商家未连接。",
+  "foodDemoBakery": "晚间面包店",
+  "foodDemoCity": "棉兰",
+  "foodDemoAllergyHeading": "含有过敏原",
+  "foodDemoWheat": "小麦",
+  "foodDemoMilk": "牛奶",
+  "foodDemoEggs": "鸡蛋",
+  "foodDemoIngredientsHeading": "配料",
+  "foodDemoAllergensHeading": "过敏原",
+  "foodDemoLoadingHint": "加载完成后将显示详细信息。",
+  "foodDemoHandling": "特殊处理",
   "merchantTimingTitle": "时间与储存",
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
@@ -2589,7 +2599,7 @@
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingNotice": "商家预览。填写内容仅为示例，并非食品安全指引。",
+  "merchantTimingNotice": "商家预览，不构成食品安全指引。保存草稿会在本次预览中同时保留优惠详情和时间。",
   "@merchantTimingNotice": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2629,11 +2639,11 @@
   "@merchantTimingSameDay": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickupStart": "取餐开始时间",
+  "merchantTimingPickupStart": "开始",
   "@merchantTimingPickupStart": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickupEnd": "取餐结束时间",
+  "merchantTimingPickupEnd": "结束",
   "@merchantTimingPickupEnd": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2665,7 +2675,7 @@
   "@merchantTimingStoreNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingAfterPickup": "取餐后",
+  "merchantTimingAfterPickup": "添加自定义提示（可选）",
   "@merchantTimingAfterPickup": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2673,7 +2683,7 @@
   "@merchantTimingCustomerNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSaved": "时间草稿已保存在当前预览会话中。",
+  "merchantTimingSaved": "优惠详情和时间已保存到本次预览的草稿。",
   "@merchantTimingSaved": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2697,11 +2707,11 @@
   "@merchantTimingPickupError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingBoundsError": "示例取餐不能早于制作时间或晚于示例截止时间。",
+  "merchantTimingBoundsError": "示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。",
   "@merchantTimingBoundsError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingEndAfterLimit": "取餐结束时间超过店家填写的示例截止时间。",
+  "merchantTimingEndAfterLimit": "自取必须在商家填写的示例截止时间之前结束。",
   "merchantTimingUseSuggestedEnd": "使用 {time} WIB（建议）",
   "@merchantTimingEndAfterLimit": {
     "description": "Inline error when pickup end exceeds the seller-entered example limit."
@@ -2714,5 +2724,8 @@
         "example": "20.00"
       }
     }
-  }
+  },
+  "merchantTimingExampleInstructions": "提示文案示例，不构成食品安全指引",
+  "merchantTimingExampleRefrigerate": "请尽快冷藏",
+  "merchantTimingExampleConsume": "请尽快食用"
 }

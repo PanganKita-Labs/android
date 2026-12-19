@@ -2269,6 +2269,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
 
   @override
+  String get foodDemoBakery => 'Toko Roti Sore';
+
+  @override
+  String get foodDemoCity => 'Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Mengandung alergen';
+
+  @override
+  String get foodDemoWheat => 'Gandum';
+
+  @override
+  String get foodDemoMilk => 'Susu';
+
+  @override
+  String get foodDemoEggs => 'Telur';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Bahan';
+
+  @override
+  String get foodDemoAllergensHeading => 'Alergen';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Informasi akan tampil setelah data diterima.';
+
+  @override
+  String get foodDemoHandling => 'Penanganan khusus';
+
+  @override
   String get merchantTimingTitle => 'Waktu & penyimpanan';
 
   @override
@@ -2276,7 +2307,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantTimingNotice =>
-      'Pratinjau toko. Isian ini contoh, bukan petunjuk keamanan pangan.';
+      'Pratinjau toko, bukan panduan keamanan pangan. Simpan draf menyimpan detail penawaran dan waktu untuk sesi ini.';
 
   @override
   String get merchantTimingPrepared => 'Dibuat / dimasak pada';
@@ -2307,10 +2338,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingSameDay => 'Pengambilan contoh pada tanggal dibuat.';
 
   @override
-  String get merchantTimingPickupStart => 'Mulai pengambilan';
+  String get merchantTimingPickupStart => 'Mulai';
 
   @override
-  String get merchantTimingPickupEnd => 'Selesai pengambilan';
+  String get merchantTimingPickupEnd => 'Selesai';
 
   @override
   String get merchantTimingStorage => 'Penyimpanan sejak dibuat';
@@ -2334,7 +2365,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingStoreNote => 'Petunjuk toko (opsional)';
 
   @override
-  String get merchantTimingAfterPickup => 'Setelah diambil';
+  String get merchantTimingAfterPickup => 'Tambah petunjuk sendiri (opsional)';
 
   @override
   String get merchantTimingCustomerNote =>
@@ -2342,7 +2373,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantTimingSaved =>
-      'Draf waktu tersimpan untuk sesi pratinjau ini.';
+      'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
 
   @override
   String get merchantTimingNext => 'Lanjut ke bahan & alergen';
@@ -2365,14 +2396,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantTimingBoundsError =>
-      'Jadwal contoh tidak boleh sebelum dibuat atau melewati batas contoh.';
+      'Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.';
 
   @override
   String get merchantTimingEndAfterLimit =>
-      'Selesai pengambilan melewati batas waktu contoh dari toko.';
+      'Pengambilan harus selesai sebelum batas contoh dari toko.';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
     return 'Gunakan $time WIB (saran)';
   }
+
+  @override
+  String get merchantTimingExampleInstructions =>
+      'Contoh teks petunjuk, bukan panduan keamanan pangan';
+
+  @override
+  String get merchantTimingExampleRefrigerate => 'Segera simpan di kulkas';
+
+  @override
+  String get merchantTimingExampleConsume => 'Konsumsi segera';
 }

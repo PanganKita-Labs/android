@@ -121,6 +121,31 @@ void main() {
     }
   });
 
+  testWidgets('large text puts the photo button below the sample image', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 740);
+    addTearDown(tester.view.reset);
+    await _pumpForm(tester, scale: 1.6);
+    final add = find.widgetWithText(OutlinedButton, _addAttachment);
+    await _tap(tester, add);
+    await _show(tester, add);
+    final remove = find.byTooltip('Hapus foto contoh');
+    expect(
+      tester.getTopLeft(add).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(remove).dy),
+    );
+    expect(
+      tester.getSize(find.text(_addAttachment)).height,
+      lessThanOrEqualTo(40),
+    );
+    expect(tester.getSize(add).height, greaterThanOrEqualTo(48));
+    await _tap(tester, remove);
+    expect(tester.widget<OutlinedButton>(add).onPressed, isNotNull);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the selected fixture supplies the normal order context', (
     tester,
   ) async {
@@ -252,6 +277,7 @@ void main() {
       await _startSimulation(tester, _send);
 
       final progress = find.widgetWithText(FilledButton, _sending);
+      expect(find.text('1 lampiran contoh'), findsOneWidget);
       expect(tester.widget<FilledButton>(progress).onPressed, isNull);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.text(_exampleInput), findsOneWidget);

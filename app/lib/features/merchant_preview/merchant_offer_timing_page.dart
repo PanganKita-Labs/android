@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -19,11 +20,11 @@ const _dateYearWindow = 2;
 
 /// The second step of the merchant's offline offer demonstration.
 class MerchantOfferTimingPage extends StatefulWidget {
-  /// Uses the [draft] owned by the merchant application session, when present.
-  const new({this.draft, super.key});
+  /// Uses the merchant session's [entry], if opened from its Editor.
+  const new({this.entry, super.key});
 
-  /// Optional in-memory draft; saving never writes to the device or server.
-  final ValueNotifier<MerchantOfferTimingDraft?>? draft;
+  /// Inputs to the same in-memory draft; no device or server writes.
+  final MerchantOfferTimingEntry? entry;
 
   @override
   State<MerchantOfferTimingPage> createState() =>
@@ -31,20 +32,21 @@ class MerchantOfferTimingPage extends StatefulWidget {
 }
 
 class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
-  late DateTime? _preparedDay = widget.draft?.value?.preparedDay;
-  late TimeOfDay? _preparedTime = widget.draft?.value?.preparedTime;
-  late DateTime? _limitDay = widget.draft?.value?.limitDay;
-  late TimeOfDay? _limitTime = widget.draft?.value?.limitTime;
-  late TimeOfDay? _pickupStart = widget.draft?.value?.pickupStart;
-  late TimeOfDay? _pickupEnd = widget.draft?.value?.pickupEnd;
-  late MerchantOfferStorageExample? _storage = widget.draft?.value?.storage;
-  late final _storeNote = TextEditingController(
-    text: widget.draft?.value?.storeNote,
-  );
+  late final MerchantOfferDraft? _previous = widget.entry?.owner.value;
+  late final MerchantOfferTimingDraft? _priorTiming = _previous?.timing;
+  late DateTime? _preparedDay = _priorTiming?.preparedDay;
+  late TimeOfDay? _preparedTime = _priorTiming?.preparedTime;
+  late DateTime? _limitDay = _priorTiming?.limitDay;
+  late TimeOfDay? _limitTime = _priorTiming?.limitTime;
+  late TimeOfDay? _pickupStart = _priorTiming?.pickupStart;
+  late TimeOfDay? _pickupEnd = _priorTiming?.pickupEnd;
+  late MerchantOfferStorageExample? _storage = _priorTiming?.storage;
+  late final _storeNote = TextEditingController(text: _priorTiming?.storeNote);
   late final _customerNote = TextEditingController(
-    text: widget.draft?.value?.customerNote,
+    text: _priorTiming?.customerNote,
   );
-  late bool _saved = widget.draft?.value != null;
+  late bool _saved =
+      _priorTiming != null && _previous?.details == widget.entry?.details;
 
   MerchantOfferTimingDraft get _current => MerchantOfferTimingDraft(
     preparedDay: _preparedDay,
@@ -99,12 +101,16 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
 
   void _save() {
     FocusScope.of(context).unfocus();
-    final draft = widget.draft;
-    if (draft == null) {
+    final entry = widget.entry;
+    if (entry == null) {
       DemoNotice.show(context, _copy(context).merchantOfferSaveUnavailable);
       return;
     }
-    draft.value = _current;
+    entry.owner.value = (
+      details: entry.details,
+      timing: _current,
+      savedAt: DateTime.now(),
+    );
     setState(() => _saved = true);
   }
 

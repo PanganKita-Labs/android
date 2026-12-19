@@ -4152,6 +4152,66 @@ abstract class AppLocalizations {
   /// **'Separate example. This store is offline.'**
   String get foodPreviewAsk;
 
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore bakery'**
+  String get foodDemoBakery;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'In Medan'**
+  String get foodDemoCity;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains allergens'**
+  String get foodDemoAllergyHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get foodDemoWheat;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get foodDemoMilk;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get foodDemoEggs;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get foodDemoIngredientsHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get foodDemoAllergensHeading;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Details will appear when loading finishes.'**
+  String get foodDemoLoadingHint;
+
+  /// Label in the separate fictional bakery information example.
+  ///
+  /// In en, this message translates to:
+  /// **'Special handling'**
+  String get foodDemoHandling;
+
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
@@ -4167,7 +4227,7 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Store preview. These entries are examples, not food-safety guidance.'**
+  /// **'Store preview, not food-safety guidance. Save draft keeps the offer details and timing together for this session.'**
   String get merchantTimingNotice;
 
   /// Merchant time and storage demo form text.
@@ -4227,13 +4287,13 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Pickup starts'**
+  /// **'Start'**
   String get merchantTimingPickupStart;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Pickup ends'**
+  /// **'End'**
   String get merchantTimingPickupEnd;
 
   /// Merchant time and storage demo form text.
@@ -4281,7 +4341,7 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'After pickup'**
+  /// **'Add your own instructions (optional)'**
   String get merchantTimingAfterPickup;
 
   /// Merchant time and storage demo form text.
@@ -4293,7 +4353,7 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Timing draft saved for this preview session.'**
+  /// **'Offer details and timing saved for this preview session.'**
   String get merchantTimingSaved;
 
   /// Merchant time and storage demo form text.
@@ -4329,13 +4389,13 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example pickup must not start before preparation or end after the example limit.'**
+  /// **'Example pickup cannot start before preparation and must end before the store’s example limit.'**
   String get merchantTimingBoundsError;
 
-  /// Inline error when pickup end exceeds the seller-entered example limit.
+  /// Inline error when pickup ends at or after the entered example limit.
   ///
   /// In en, this message translates to:
-  /// **'Pickup ends after the store\'s example deadline.'**
+  /// **'Pickup must end before the store’s example limit.'**
   String get merchantTimingEndAfterLimit;
 
   /// Applies an earlier example pickup end on explicit tap, not food guidance.
@@ -4343,6 +4403,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use {time} WIB (suggested)'**
   String merchantTimingUseSuggestedEnd(String time);
+
+  /// Demo-only post-pickup note text, never checked or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample text only · not food-safety guidance'**
+  String get merchantTimingExampleInstructions;
+
+  /// Demo-only post-pickup note text, never checked or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Refrigerate promptly'**
+  String get merchantTimingExampleRefrigerate;
+
+  /// Demo-only post-pickup note text, never checked or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume promptly'**
+  String get merchantTimingExampleConsume;
 }
 
 class _AppLocalizationsDelegate

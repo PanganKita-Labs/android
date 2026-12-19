@@ -192,11 +192,12 @@ This integration builds on @Serthonss's contributions in PRs #75–80.
 The [walkthrough](APP_WALKTHROUGH.md#merchant-and-customer-previews) lists
 entry points and the [catalog](screenshots/README.md) includes narrow screens.
 
-- **Waktu & penyimpanan** is reachable after valid Editor details. The
-  app owns the timing snapshot for the same preview session; direct
-  entries without that owner cannot save. The optional suggested pickup
-  end only fixes arithmetic against seller-entered example values,
-  changes only after an explicit tap, and never recommends food safety.
+- **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
+  does not save. Explicitly saving the second step retains both current details
+  and timing as one session snapshot; a direct entry without the owner cannot
+  save. Pickup must end strictly before the seller-entered example limit. The
+  optional suggestion requires an explicit tap and only checks schedule
+  arithmetic. The note chips are sample text, not food-safety instructions.
   Bahan & alergen is not connected, and no listing is published.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed

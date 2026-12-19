@@ -5,8 +5,9 @@
 The original 37 emulator images are 1080 × 2338 pixels. The 21 additional
 merchant, food information and report captures use Flutter widget tests with
 the app theme and bundled fonts. Standard captures are 390 × 844 pixels.
-Files ending in `-large-text.png` show 320 × 740 pixels at 1.6× text scale
-and can show a scrolled view.
+For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
+text scaling. It then expands the height to show the entire page in one image.
+On a phone, scroll to reach the lower controls.
 
 Screenshots captured from the Flutter demonstration are grouped by user-facing flow.
 They document the appearance of example screens, **not** live merchant data,
@@ -69,10 +70,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [surplus-id.png](merchants/surplus-id.png)
 - [surplus-id-large-text.png](merchants/surplus-id-large-text.png)
 - [offer-editor.png](merchants/offer-editor.png)
+- [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 - [merchant-offer-timing.png](merchants/merchant-offer-timing.png)
 - [merchant-offer-timing-validation.png](merchants/merchant-offer-timing-validation.png)
 - [merchant-offer-timing-large-text.png](merchants/merchant-offer-timing-large-text.png)
-- [offer-editor-large-text.png](merchants/offer-editor-large-text.png)
 
 ### Cart, checkout and payment previews
 

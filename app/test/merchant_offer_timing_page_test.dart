@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
@@ -13,7 +14,7 @@ import 'helpers/font_test_utils.dart';
 const _entry = 'Lanjut ke waktu & penyimpanan';
 const _next = 'Lanjut ke bahan & alergen';
 const _save = 'Simpan draf';
-const _saved = 'Draf waktu tersimpan untuk sesi pratinjau ini.';
+const _saved = 'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
 const _storeNote = 'Petunjuk toko (opsional)';
 
 void main() {
@@ -40,17 +41,32 @@ void main() {
     );
   });
 
+  test('pickup must end strictly before the limit, by even one minute', () {
+    final before = _example(end: const TimeOfDay(hour: 20, minute: 59));
+    final equal = _example(end: const TimeOfDay(hour: 21, minute: 0));
+    final after = _example(end: const TimeOfDay(hour: 21, minute: 1));
+    expect(before.issue, isNull);
+    expect(before.pickupEndNotBeforeLimit, isFalse);
+    for (final entry in [equal, after]) {
+      expect(entry.issue, MerchantOfferTimingIssue.pickupBounds);
+      expect(entry.pickupEndNotBeforeLimit, isTrue);
+      expect(entry.pickupEndSuggestion, const TimeOfDay(hour: 20, minute: 0));
+    }
+  });
+
   test(
     'suggests only a strictly earlier valid pickup end for the same day',
     () {
       const late = TimeOfDay(hour: 22, minute: 0);
       const twenty = TimeOfDay(hour: 20, minute: 0);
       final invalid = _example(end: late);
-      expect(invalid.pickupEndAfterLimit, isTrue);
+      expect(invalid.pickupEndNotBeforeLimit, isTrue);
       expect(invalid.pickupEndSuggestion, twenty);
       expect(invalid.pickupEnd, late);
       expect(_example().pickupEndSuggestion, isNull);
-      expect(_example(end: const TimeOfDay(hour: 21, minute: 0)).issue, isNull);
+      final equal = _example(end: const TimeOfDay(hour: 21, minute: 0));
+      expect(equal.pickupEndSuggestion, twenty);
+      expect(equal.pickupEnd, const TimeOfDay(hour: 21, minute: 0));
       expect(
         _example(
           end: late,
@@ -103,7 +119,7 @@ void main() {
       );
 
       for (final timing in [noPreparationTime, noPickupStart]) {
-        expect(timing.pickupEndAfterLimit, isTrue);
+        expect(timing.pickupEndNotBeforeLimit, isTrue);
         expect(timing.pickupEndSuggestion, isNull);
       }
     },
@@ -118,8 +134,10 @@ void main() {
       tester,
     ) async {
       _viewport(tester, 320);
-      final original = _example(end: const TimeOfDay(hour: 22, minute: 0));
-      final draft = ValueNotifier<MerchantOfferTimingDraft?>(original);
+      final original = _example(
+        end: TimeOfDay(hour: locale.languageCode == 'id' ? 21 : 22, minute: 0),
+      );
+      final draft = _draft(original);
       addTearDown(draft.dispose);
       await _pumpTiming(tester, draft: draft, locale: locale, scale: 1.6);
       final page = tester.element(find.byType(MerchantOfferTimingPage));
@@ -131,6 +149,10 @@ void main() {
       );
       final actionText = labels.merchantTimingUseSuggestedEnd(suggestedText);
       final action = find.widgetWithText(FilledButton, actionText);
+      await _show(tester, find.text(labels.merchantTimingPickupStart));
+      expect(find.text(labels.merchantTimingPickupStart), findsOneWidget);
+      await _show(tester, find.text(labels.merchantTimingPickupEnd));
+      expect(find.text(labels.merchantTimingPickupEnd), findsOneWidget);
       await _show(tester, find.text(labels.merchantTimingEndAfterLimit));
       expect(find.text(labels.merchantTimingEndAfterLimit), findsOneWidget);
       await _show(tester, action);
@@ -140,16 +162,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(labels.merchantTimingEndAfterLimit), findsNothing);
       expect(action, findsNothing);
+      final replaced = find.byTooltip(labels.merchantTimingPickupEnd);
+      if (replaced.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          replaced,
+          -100,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await _show(tester, replaced);
       expect(
-        find.descendant(
-          of: find.byTooltip(labels.merchantTimingPickupEnd),
-          matching: find.text(suggestedText),
-        ),
+        find.descendant(of: replaced, matching: find.text(suggestedText)),
         findsOneWidget,
       );
-      expect(draft.value, same(original));
+      expect(draft.value?.timing, same(original));
       await _tapText(tester, labels.merchantOfferSaveDraft);
-      final saved = draft.value!;
+      final saved = draft.value!.timing!;
       expect(saved.issue, isNull);
       expect(saved.pickupEnd, const TimeOfDay(hour: 20, minute: 0));
       expect(saved.pickupStart, original.pickupStart);
@@ -164,10 +192,36 @@ void main() {
     });
   }
 
+  testWidgets('example instruction chips are optional and save only on tap', (
+    tester,
+  ) async {
+    _viewport(tester, 320);
+    final draft = _draft(_example());
+    addTearDown(draft.dispose);
+    await _pumpTiming(tester, draft: draft, scale: 1.6);
+    final labels = lookupAppLocalizations(const Locale('id'));
+    final sample = labels.merchantTimingExampleRefrigerate;
+    final control = find.widgetWithText(ActionChip, sample);
+    await _show(tester, control);
+    expect(find.text(labels.merchantTimingExampleInstructions), findsOneWidget);
+    for (var tap = 0; tap < 2; tap++) {
+      await tester.tap(control);
+      await tester.pumpAndSettle();
+    }
+    expect(control.hitTestable(), findsOneWidget);
+    expect(draft.value?.timing?.customerNote, 'Catatan pembeli contoh');
+    await _tapText(tester, _save);
+    expect(
+      draft.value?.timing?.customerNote,
+      'Catatan pembeli contoh\n$sample',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shows the error without a suggestion if no earlier time fits', (
     tester,
   ) async {
-    final draft = ValueNotifier<MerchantOfferTimingDraft?>(
+    final draft = _draft(
       _example(
         end: const TimeOfDay(hour: 22, minute: 0),
         start: const TimeOfDay(hour: 20, minute: 59),
@@ -181,7 +235,7 @@ void main() {
     expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
   });
 
-  testWidgets('real Editor opens timing and keeps only session-local saves', (
+  testWidgets('Step 2 explicitly saves the edited Step 1 and note together', (
     tester,
   ) async {
     _viewport(tester, 390);
@@ -198,12 +252,21 @@ void main() {
     await _tapText(tester, 'Tambah makanan');
     final title = find.byType(TextFormField).first;
     await _show(tester, title);
-    await tester.enterText(title, 'Nama penawaran contoh');
+    await tester.enterText(title, 'Nama lama contoh');
     await _tapText(tester, _save);
     expect(
       find.textContaining('Draf tersimpan untuk sesi ini'),
       findsOneWidget,
     );
+    await _show(tester, title);
+    await tester.enterText(title, 'Perubahan dibatalkan');
+    await _tapText(tester, _entry);
+    await _backFrom(tester, MerchantOfferTimingPage);
+    await _backFrom(tester, MerchantOfferEditorPage);
+    await _tapText(tester, 'Tambah makanan');
+    expect(find.text('Nama lama contoh'), findsOneWidget);
+    await _show(tester, title);
+    await tester.enterText(title, 'Nama penawaran contoh');
     await _tapText(tester, _entry);
     final timing = find.byType(MerchantOfferTimingPage);
     expect(timing, findsOneWidget);
@@ -240,7 +303,7 @@ void main() {
       'unowned timing route cannot save (wrong owner: $hasWrongOwner)',
       (tester) async {
         _viewport(tester, 390);
-        final rogue = ValueNotifier<MerchantOfferTimingDraft?>(_example());
+        final rogue = _draft(_example());
         final original = rogue.value;
         addTearDown(rogue.dispose);
         await tester.pumpWidget(const PanganKitaApp());
@@ -250,12 +313,14 @@ void main() {
             .state<NavigatorState>(find.byType(Navigator))
             .pushNamed<void>(
               AppRoutes.merchantOfferTimingPreview,
-              arguments: hasWrongOwner ? rogue : null,
+              arguments: hasWrongOwner
+                  ? (owner: rogue, details: _details)
+                  : null,
             )
             .ignore();
         await tester.pumpAndSettle();
         final page = find.byType(MerchantOfferTimingPage);
-        expect(tester.widget<MerchantOfferTimingPage>(page).draft, isNull);
+        expect(tester.widget<MerchantOfferTimingPage>(page).entry, isNull);
         final note = find.byType(TextFormField).first;
         await _show(tester, note);
         await tester.enterText(note, 'Tidak ada pemilik draf');
@@ -286,7 +351,7 @@ void main() {
   testWidgets('valid example stays on Step 2 without publishing', (
     tester,
   ) async {
-    final data = ValueNotifier<MerchantOfferTimingDraft?>(_example());
+    final data = _draft(_example());
     addTearDown(data.dispose);
     await _pumpTiming(tester, draft: data);
     await _tapText(tester, _next);
@@ -372,6 +437,19 @@ void main() {
   }
 }
 
+const MerchantOfferDetails _details = (
+  name: 'Offer example',
+  category: 0,
+  originalPrice: '30000',
+  surplusPrice: '15000',
+  packages: 1,
+  contents: 'Sample',
+  alternatePhoto: false,
+);
+
+ValueNotifier<MerchantOfferDraft?> _draft(MerchantOfferTimingDraft value) =>
+    ValueNotifier((details: _details, timing: value, savedAt: DateTime(2026)));
+
 MerchantOfferTimingDraft _example({
   TimeOfDay limit = const TimeOfDay(hour: 21, minute: 0),
   TimeOfDay end = const TimeOfDay(hour: 20, minute: 0),
@@ -398,7 +476,7 @@ void _viewport(WidgetTester tester, double width) {
 
 Future<void> _pumpTiming(
   WidgetTester tester, {
-  ValueNotifier<MerchantOfferTimingDraft?>? draft,
+  ValueNotifier<MerchantOfferDraft?>? draft,
   Locale locale = const Locale('id'),
   double scale = 1,
 }) => tester.pumpWidget(
@@ -412,7 +490,9 @@ Future<void> _pumpTiming(
           .copyWith(textScaler: TextScaler.linear(scale)),
       child: child ?? const SizedBox.shrink(),
     ),
-    home: MerchantOfferTimingPage(draft: draft),
+    home: MerchantOfferTimingPage(
+      entry: draft == null ? null : (owner: draft, details: _details),
+    ),
   ),
 );
 

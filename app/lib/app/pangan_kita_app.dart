@@ -8,7 +8,6 @@ import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
@@ -82,9 +81,6 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   /// This value is not persisted across application restarts.
   final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
   final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
-  final _merchantOfferTimingDraft = ValueNotifier<MerchantOfferTimingDraft?>(
-    null,
-  );
   Locale _locale = const Locale('id');
 
   @override
@@ -114,7 +110,6 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     _cart.dispose();
     _selectedArea.dispose();
     _merchantOfferDraft.dispose();
-    _merchantOfferTimingDraft.dispose();
     super.dispose();
   }
 
@@ -169,18 +164,20 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
         SurplusPage(offerDraft: _merchantOfferDraft),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
     AppRoutes.merchantOfferEditorPreview: (context) {
-      final owner = ModalRoute.of(context)?.settings.arguments;
-      final canEdit = identical(owner, _merchantOfferDraft);
+      final draft = ModalRoute.of(context)?.settings.arguments;
       return MerchantOfferEditorPage(
-        draft: canEdit ? _merchantOfferDraft : null,
-        timingDraft: canEdit ? _merchantOfferTimingDraft : null,
+        draft: identical(draft, _merchantOfferDraft)
+            ? _merchantOfferDraft
+            : null,
       );
     },
     AppRoutes.merchantOfferTimingPreview: (context) {
-      final owner = ModalRoute.of(context)?.settings.arguments;
+      final entry = ModalRoute.of(context)?.settings.arguments;
       return MerchantOfferTimingPage(
-        draft: identical(owner, _merchantOfferTimingDraft)
-            ? _merchantOfferTimingDraft
+        entry:
+            entry is MerchantOfferTimingEntry &&
+                identical(entry.owner, _merchantOfferDraft)
+            ? entry
             : null,
       );
     },

@@ -42,11 +42,11 @@ class MerchantOfferTimingDraft {
   /// Optional, unsent example note after pickup.
   final String customerNote;
 
-  /// Whether pickup ends after the seller-entered limit for this example.
-  bool get pickupEndAfterLimit {
+  /// Whether pickup ends at or after the seller-entered limit for this example.
+  bool get pickupEndNotBeforeLimit {
     final end = _onDay(preparedDay, pickupEnd);
     final limit = _onDay(limitDay, limitTime);
-    return end != null && limit != null && end.isAfter(limit);
+    return end != null && limit != null && !end.isBefore(limit);
   }
 
   /// Suggests an earlier pickup end without changing any seller input.
@@ -56,7 +56,7 @@ class MerchantOfferTimingDraft {
   /// No suggestion is given when changing the end alone cannot fix the
   /// preview window. This is schedule arithmetic, not food guidance.
   TimeOfDay? get pickupEndSuggestion {
-    if (!pickupEndAfterLimit) return null;
+    if (!pickupEndNotBeforeLimit) return null;
     final moments = (
       prepared: _onDay(preparedDay, preparedTime),
       start: _onDay(preparedDay, pickupStart),
@@ -95,7 +95,7 @@ class MerchantOfferTimingDraft {
         when storage != null) {
       if (!limit.isAfter(prepared)) return MerchantOfferTimingIssue.limitOrder;
       if (!end.isAfter(start)) return MerchantOfferTimingIssue.pickupOrder;
-      if (start.isBefore(prepared) || end.isAfter(limit)) {
+      if (start.isBefore(prepared) || !end.isBefore(limit)) {
         return MerchantOfferTimingIssue.pickupBounds;
       }
       return null;

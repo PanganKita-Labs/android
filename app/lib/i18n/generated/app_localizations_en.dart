@@ -2258,6 +2258,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodPreviewAsk => 'Separate example. This store is offline.';
 
   @override
+  String get foodDemoBakery => 'Toko Roti Sore bakery';
+
+  @override
+  String get foodDemoCity => 'In Medan';
+
+  @override
+  String get foodDemoAllergyHeading => 'Contains allergens';
+
+  @override
+  String get foodDemoWheat => 'Wheat';
+
+  @override
+  String get foodDemoMilk => 'Milk';
+
+  @override
+  String get foodDemoEggs => 'Eggs';
+
+  @override
+  String get foodDemoIngredientsHeading => 'Ingredients';
+
+  @override
+  String get foodDemoAllergensHeading => 'Allergens';
+
+  @override
+  String get foodDemoLoadingHint =>
+      'Details will appear when loading finishes.';
+
+  @override
+  String get foodDemoHandling => 'Special handling';
+
+  @override
   String get merchantTimingTitle => 'Timing & storage';
 
   @override
@@ -2265,7 +2296,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantTimingNotice =>
-      'Store preview. These entries are examples, not food-safety guidance.';
+      'Store preview, not food-safety guidance. Save draft keeps the offer details and timing together for this session.';
 
   @override
   String get merchantTimingPrepared => 'Preparation date and time';
@@ -2297,10 +2328,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Example pickup is on the preparation date.';
 
   @override
-  String get merchantTimingPickupStart => 'Pickup starts';
+  String get merchantTimingPickupStart => 'Start';
 
   @override
-  String get merchantTimingPickupEnd => 'Pickup ends';
+  String get merchantTimingPickupEnd => 'End';
 
   @override
   String get merchantTimingStorage => 'Storage since preparation';
@@ -2324,7 +2355,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantTimingStoreNote => 'Store notes (optional)';
 
   @override
-  String get merchantTimingAfterPickup => 'After pickup';
+  String get merchantTimingAfterPickup =>
+      'Add your own instructions (optional)';
 
   @override
   String get merchantTimingCustomerNote =>
@@ -2332,7 +2364,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantTimingSaved =>
-      'Timing draft saved for this preview session.';
+      'Offer details and timing saved for this preview session.';
 
   @override
   String get merchantTimingNext => 'Continue to ingredients & allergens';
@@ -2354,14 +2386,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantTimingBoundsError =>
-      'Example pickup must not start before preparation or end after the example limit.';
+      'Example pickup cannot start before preparation and must end before the store’s example limit.';
 
   @override
   String get merchantTimingEndAfterLimit =>
-      'Pickup ends after the store\'s example deadline.';
+      'Pickup must end before the store’s example limit.';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
     return 'Use $time WIB (suggested)';
   }
+
+  @override
+  String get merchantTimingExampleInstructions =>
+      'Sample text only · not food-safety guidance';
+
+  @override
+  String get merchantTimingExampleRefrigerate => 'Refrigerate promptly';
+
+  @override
+  String get merchantTimingExampleConsume => 'Consume promptly';
 }
