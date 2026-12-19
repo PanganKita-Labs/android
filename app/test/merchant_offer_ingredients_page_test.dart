@@ -67,7 +67,7 @@ void main() {
         ModalRoute.of(tester.element(page))?.settings.name,
         AppRoutes.merchantOfferIngredientsPreview,
       );
-      expect(find.text('Langkah 3 dari 3 · Bahan & alergen'), findsOneWidget);
+      expect(find.text('Langkah 3 dari 4 · Bahan & alergen'), findsOneWidget);
       expect(owner.value, same(seeded));
       final main = find.byType(TextFormField).first;
       await _show(tester, main);
@@ -139,6 +139,7 @@ void main() {
             owner: foreign,
             details: _sampleDetails,
             timing: _validTiming(),
+            resume: null,
             startFresh: false,
           ),
         )
@@ -337,7 +338,7 @@ void main() {
     expect(find.text('Susu, Telur'), findsOneWidget);
     expect(find.text('Susu dan telur'), findsOneWidget);
     expect(owner.value, same(before));
-    await _tap(tester, find.text('Kembali ke draf'));
+    await _back(tester);
     expect(find.byType(MerchantOfferIngredientsPage), findsOneWidget);
     await _show(tester, find.text('Susu dan telur'));
     expect(owner.value, same(before));
@@ -389,12 +390,11 @@ void main() {
   if (captureDir != null) {
     testWidgets('render actual Step 3 route at normal text', (tester) async {
       _viewport(tester, 390);
-      await _openCaptureRoute(tester);
+      await _openCaptureRoute(tester, captures: captureDir);
       await _capture(tester, captureDir, 'normal');
       await _tap(tester, find.text(_next));
-      await _show(tester, find.text('Gandum, Susu, Telur'));
       await _capture(tester, captureDir, 'review');
-      await _tap(tester, find.text('Kembali ke draf'));
+      await _back(tester);
       await _tap(
         tester,
         find.byType(DropdownButtonFormField<MerchantOfferCrossContact>),
@@ -407,11 +407,15 @@ void main() {
       tester.view.physicalSize = const Size(320, 740);
       tester.platformDispatcher.textScaleFactorTestValue = 1.6;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await _openCaptureRoute(tester);
+      await _openCaptureRoute(tester, captures: captureDir, large: true);
       await _show(tester, find.text(_confirmed));
       await _choosePossible(tester);
       await _show(tester, find.text(_confirmed));
       await _capture(tester, captureDir, 'large-text');
+      await _tap(tester, find.text(_confirmed));
+      await _tap(tester, find.text(_next));
+      await _show(tester, find.text('Gandum, Susu, Telur'));
+      await _capture(tester, captureDir, 'review-large-text');
     });
   }
 
@@ -441,14 +445,18 @@ const MerchantOfferDetails _sampleDetails = (
   alternatePhoto: false,
 );
 
-MerchantOfferTimingDraft _validTiming() => MerchantOfferTimingDraft(
+MerchantOfferTimingDraft _validTiming({
+  bool invalidEnd = false,
+  String note = '',
+}) => MerchantOfferTimingDraft(
   preparedDay: DateTime(2026, 12, 14),
   preparedTime: const TimeOfDay(hour: 14, minute: 0),
   limitDay: DateTime(2026, 12, 14),
   limitTime: const TimeOfDay(hour: 21, minute: 0),
   pickupStart: const TimeOfDay(hour: 18, minute: 0),
-  pickupEnd: const TimeOfDay(hour: 20, minute: 0),
+  pickupEnd: TimeOfDay(hour: invalidEnd ? 22 : 20, minute: 0),
   storage: MerchantOfferStorageExample.chilled,
+  storeNote: note,
 );
 
 void _viewport(WidgetTester tester, double width) {
@@ -482,13 +490,18 @@ Future<void> _pumpIngredients(
               owner: draft,
               details: _sampleDetails,
               timing: _validTiming(),
+              resume: null,
               startFresh: startFresh,
             ),
     ),
   ),
 );
 
-Future<void> _openCaptureRoute(WidgetTester tester) async {
+Future<void> _openCaptureRoute(
+  WidgetTester tester, {
+  String? captures,
+  bool large = false,
+}) async {
   await tester.runAsync(() async {
     await loadBrandFonts();
     final loader = FontLoader('MaterialIcons')
@@ -507,10 +520,16 @@ Future<void> _openCaptureRoute(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await _tap(tester, find.text('Lihat pratinjau untuk toko'));
   await _tap(tester, find.text('Tambah makanan'));
+  if (captures != null) {
+    await _capture(tester, captures, large ? 'editor-large-text' : 'editor');
+  }
   await _tap(tester, find.text(_entry));
   final entry = tester
       .widget<MerchantOfferTimingPage>(find.byType(MerchantOfferTimingPage))
       .entry!;
+  if (captures != null) {
+    await _captureStorage(tester, entry, captures, large: large);
+  }
   entry.owner.value = (
     details: entry.details,
     timing: _validTiming(),
@@ -531,6 +550,45 @@ Future<void> _openCaptureRoute(WidgetTester tester) async {
   await _tap(tester, find.text(_entry));
   await _tap(tester, find.text(_timingNext));
   expect(find.byType(MerchantOfferIngredientsPage), findsOneWidget);
+}
+
+Future<void> _captureStorage(
+  WidgetTester tester,
+  MerchantOfferTimingEntry entry,
+  String dir, {
+  required bool large,
+}) async {
+  for (final invalid in [false, true]) {
+    entry.owner.value = (
+      details: entry.details,
+      timing: _validTiming(
+        invalidEnd: invalid,
+        note: 'Catatan toko contoh untuk pratinjau.',
+      ),
+      ingredients: null,
+      savedAt: DateTime(2026, 12, 14),
+    );
+    await _back(tester);
+    await _tap(tester, find.text(_entry));
+    if (invalid) {
+      if (large) {
+        await _show(tester, find.text('Selesai'));
+      }
+      await _capture(
+        tester,
+        dir,
+        large ? 'timing-large-text' : 'timing-validation',
+      );
+    } else {
+      if (!large) await _capture(tester, dir, 'timing');
+      await _show(tester, find.text('Penyimpanan sejak dibuat'));
+      await _capture(
+        tester,
+        dir,
+        large ? 'storage-large-text' : 'timing-instructions',
+      );
+    }
+  }
 }
 
 Future<void> _capture(WidgetTester tester, String dir, String suffix) async {

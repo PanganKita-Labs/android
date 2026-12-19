@@ -331,7 +331,12 @@ void main() {
             .pushNamed<void>(
               AppRoutes.merchantOfferTimingPreview,
               arguments: hasWrongOwner
-                  ? (owner: rogue, details: _details, startFresh: false)
+                  ? (
+                      owner: rogue,
+                      details: _details,
+                      resume: null,
+                      startFresh: false,
+                    )
                   : null,
             )
             .ignore();
@@ -409,6 +414,63 @@ void main() {
     await tester.tap(clock);
     await tester.pumpAndSettle();
     expect(find.byType(TimePickerDialog), findsOneWidget);
+  });
+
+  for (final (width, scale) in [(390.0, 1.0), (320.0, 1.6)]) {
+    testWidgets('storage labels stay clear at $width / $scale×', (
+      tester,
+    ) async {
+      _viewport(tester, width);
+      final draft = _draft(_example());
+      addTearDown(draft.dispose);
+      await _pumpTiming(tester, draft: draft, scale: scale);
+      final copy = lookupAppLocalizations(const Locale('id'));
+      final heading = find.text(copy.merchantTimingStorage);
+      final field = find.byType(
+        DropdownButtonFormField<MerchantOfferStorageExample>,
+      );
+      final note = find.widgetWithText(TextFormField, _storeNote);
+      final examples = find.text(copy.merchantTimingExampleInstructions);
+      await _show(tester, heading);
+      expect(
+        tester.getRect(field).top - tester.getRect(heading).bottom,
+        greaterThanOrEqualTo(12),
+      );
+      expect(find.text(copy.merchantTimingStorageSelect), findsNothing);
+      expect(
+        find.text(copy.merchantTimingChilled).hitTestable(),
+        findsOneWidget,
+      );
+      await _show(tester, note);
+      expect(
+        tester.getRect(note).top - tester.getRect(field).bottom,
+        greaterThanOrEqualTo(24),
+      );
+      expect(
+        tester.getRect(examples).top - tester.getRect(note).bottom,
+        greaterThanOrEqualTo(24),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('storage still prompts for a condition before selection', (
+    tester,
+  ) async {
+    _viewport(tester, 390);
+    await _pumpTiming(tester);
+    final prompt = find.text('Pilih kondisi contoh');
+    await _show(tester, prompt);
+    final field = find.byType(
+      DropdownButtonFormField<MerchantOfferStorageExample>,
+    );
+    expect(field.hitTestable(), findsOneWidget);
+    expect(tester.getRect(field).contains(tester.getCenter(prompt)), isTrue);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Dingin (contoh)');
+    expect(prompt, findsNothing);
+    expect(find.text('Dingin (contoh)').hitTestable(), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
@@ -535,7 +597,12 @@ Future<void> _pumpTiming(
     home: MerchantOfferTimingPage(
       entry: draft == null
           ? null
-          : (owner: draft, details: _details, startFresh: startFresh),
+          : (
+              owner: draft,
+              details: _details,
+              resume: null,
+              startFresh: startFresh,
+            ),
     ),
   ),
 );

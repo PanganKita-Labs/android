@@ -2218,7 +2218,7 @@
   "merchantOfferTitle": "添加食品",
   "merchantOfferPreview": "商家预览 · 示例数据",
   "merchantOfferMerchant": "Toko Roti Sore · 棉兰",
-  "merchantOfferStep": "第 1 步，共 3 步 · 优惠详情",
+  "merchantOfferStep": "第 1 步，共 4 步 · 优惠详情",
   "merchantOfferChangePhoto": "更换照片",
   "merchantOfferPhotoHelp": "为预览选择示例照片。",
   "merchantOfferCroissant": "奶油夹心可颂",
@@ -2624,7 +2624,7 @@
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStep": "第 2 步（共 3 步）· 时间与储存",
+  "merchantTimingStep": "第 2 步（共 4 步）· 时间与储存",
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
@@ -3613,7 +3613,7 @@
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsStep": "第 3 步（共 3 步）· 配料与过敏原",
+  "merchantIngredientsStep": "第 3 步（共 4 步）· 配料与过敏原",
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3722,5 +3722,42 @@
     "description": "Merchant ingredients and allergens demo form text."
   },
   "merchantIngredientsClear": "清除选择",
-  "merchantIngredientsCrossHint": "可能意外接触过敏原"
+  "merchantIngredientsCrossHint": "可能意外接触过敏原",
+  "merchantUsedTitle": "取餐码已使用",
+  "merchantUsedBody": "Nadia 已于西印尼时间 18:42 领取此示例订单。",
+  "merchantUsedStatus": "已领取 · 西印尼时间 18:42",
+  "merchantUsedClear": "清除",
+  "merchantUsedScan": "扫描二维码",
+  "merchantCheckTitle": "检查取餐码",
+  "merchantModeLabel": "商家模式",
+  "merchantFinalStep": "第 4 步（共 4 步）· 查看优惠",
+  "merchantFinalPreview": "顾客卡片预览",
+  "merchantFinalDetails": "详情与库存",
+  "merchantFinalTiming": "取餐时间与储存",
+  "merchantFinalSave": "保存草稿",
+  "merchantFinalPublish": "发布优惠",
+  "merchantFinalUnavailable": "商家预览 · 暂不支持发布。",
+  "merchantFinalEdit": "编辑",
+  "merchantFinalPickup": "自提",
+  "merchantFinalPrice": "优惠价",
+  "merchantFinalNormal": "原价",
+  "merchantFinalStock": "库存",
+  "merchantFinalPackages": "{count} 份",
+  "@merchantFinalPackages": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantFinalRemaining": "剩余 {count} 份",
+  "@merchantFinalRemaining": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

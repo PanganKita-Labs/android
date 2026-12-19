@@ -215,11 +215,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   };
 
   Map<String, WidgetBuilder> get _merchantEditorRoutes => {
-    AppRoutes.merchantOfferReviewPreview: (context) => MerchantOfferReviewPage(
-      offer: merchantOfferReviewData(
-        ModalRoute.of(context)?.settings.arguments,
-      ),
-    ),
+    AppRoutes.merchantOfferReviewPreview: _reviewRoute,
     AppRoutes.merchantOfferEditorPreview: (context) {
       final entry = ModalRoute.of(context)?.settings.arguments;
       if (entry is MerchantOfferEditorEntry &&
@@ -247,6 +243,14 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     },
     AppRoutes.merchantOfferIngredientsPreview: _ingredientsRoute,
   };
+
+  Widget _reviewRoute(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is MerchantFinalReview) {
+      return MerchantOfferReviewPage(offer: args.validated, finalStep: true);
+    }
+    return MerchantOfferReviewPage(offer: merchantOfferReviewData(args));
+  }
 
   Widget _ingredientsRoute(BuildContext context) {
     final entry = ModalRoute.of(context)?.settings.arguments;

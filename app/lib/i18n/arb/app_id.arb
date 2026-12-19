@@ -2218,7 +2218,7 @@
   "merchantOfferTitle": "Tambah makanan",
   "merchantOfferPreview": "Pratinjau toko · data contoh",
   "merchantOfferMerchant": "Toko Roti Sore · Medan",
-  "merchantOfferStep": "Langkah 1 dari 3 · Detail penawaran",
+  "merchantOfferStep": "Langkah 1 dari 4 · Detail penawaran",
   "merchantOfferChangePhoto": "Ubah foto",
   "merchantOfferPhotoHelp": "Pilih foto contoh untuk pratinjau ini.",
   "merchantOfferCroissant": "Croissant isi krim",
@@ -2624,7 +2624,7 @@
   "@merchantTimingTitle": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStep": "Langkah 2 dari 3 · Waktu & penyimpanan",
+  "merchantTimingStep": "Langkah 2 dari 4 · Waktu & penyimpanan",
   "@merchantTimingStep": {
     "description": "Merchant time and storage demo form text."
   },
@@ -3613,7 +3613,7 @@
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsStep": "Langkah 3 dari 3 · Bahan & alergen",
+  "merchantIngredientsStep": "Langkah 3 dari 4 · Bahan & alergen",
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3722,5 +3722,42 @@
     "description": "Merchant ingredients and allergens demo form text."
   },
   "merchantIngredientsClear": "Kosongkan pilihan",
-  "merchantIngredientsCrossHint": "Potensi paparan alergen tanpa sengaja"
+  "merchantIngredientsCrossHint": "Potensi paparan alergen tanpa sengaja",
+  "merchantUsedTitle": "Kode sudah digunakan",
+  "merchantUsedBody": "Pesanan contoh ini sudah diambil pukul 18.42 WIB oleh Nadia.",
+  "merchantUsedStatus": "Sudah diambil · 18.42 WIB",
+  "merchantUsedClear": "Bersihkan",
+  "merchantUsedScan": "Pindai QR",
+  "merchantCheckTitle": "Cek Kode",
+  "merchantModeLabel": "Mode Toko",
+  "merchantFinalStep": "Langkah 4 dari 4 · Tinjau Penawaran",
+  "merchantFinalPreview": "Pratinjau Kartu Pelanggan",
+  "merchantFinalDetails": "Detail & Stok",
+  "merchantFinalTiming": "Waktu Ambil & Penyimpanan",
+  "merchantFinalSave": "Simpan Draf",
+  "merchantFinalPublish": "Terbitkan Penawaran",
+  "merchantFinalUnavailable": "Pratinjau toko · Penerbitan belum tersedia.",
+  "merchantFinalEdit": "Edit",
+  "merchantFinalPickup": "Ambil sendiri",
+  "merchantFinalPrice": "Harga surplus",
+  "merchantFinalNormal": "Normal",
+  "merchantFinalStock": "Jumlah stok",
+  "merchantFinalPackages": "{count} paket",
+  "@merchantFinalPackages": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantFinalRemaining": "Sisa {count} paket",
+  "@merchantFinalRemaining": {
+    "description": "Sample package quantity in final offer review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
