@@ -2267,4 +2267,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => 'Contoh terpisah. Toko ini tidak terhubung.';
+
+  @override
+  String get merchantReviewTitle => 'Tinjau Penawaran';
+
+  @override
+  String get merchantReviewSubtitle => 'Periksa kembali detail draf penawaran.';
+
+  @override
+  String get merchantReviewDraft => 'Draf · Belum terlihat oleh pembeli';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '$count paket dalam draf';
+  }
+
+  @override
+  String get merchantReviewDetails => 'Detail penawaran';
+
+  @override
+  String get merchantReviewPickup => 'Pengambilan';
+
+  @override
+  String get merchantReviewPreparation => 'Waktu pembuatan';
+
+  @override
+  String get merchantReviewConsumeBy => 'Batas konsumsi dari toko';
+
+  @override
+  String get merchantReviewStorage => 'Penyimpanan';
+
+  @override
+  String get merchantReviewAllergens => 'Bahan & alergen';
+
+  @override
+  String get merchantReviewMissing => 'Belum terhubung di pratinjau ini.';
+
+  @override
+  String get merchantReviewPreviewNote =>
+      'Waktu, penyimpanan, bahan, dan alergen belum terhubung di pratinjau ini. Draf tidak disimpan dari halaman ini dan tidak diterbitkan.';
+
+  @override
+  String get merchantReviewBack => 'Kembali ke draf';
+
+  @override
+  String get merchantReviewUnavailable =>
+      'Buka pratinjau ini dari Editor Penawaran.';
+
+  @override
+  String get merchantReviewOpen => 'Tinjau draf contoh';
 }

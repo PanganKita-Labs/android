@@ -2153,6 +2153,53 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get merchantReviewTitle => '查看优惠';
+
+  @override
+  String get merchantReviewSubtitle => '请再次检查优惠草稿的详细信息。';
+
+  @override
+  String get merchantReviewDraft => '草稿 · 买家不可见';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '草稿中有 $count 份';
+  }
+
+  @override
+  String get merchantReviewDetails => '优惠详情';
+
+  @override
+  String get merchantReviewPickup => '取餐';
+
+  @override
+  String get merchantReviewPreparation => '制作时间';
+
+  @override
+  String get merchantReviewConsumeBy => '商家标注的食用期限';
+
+  @override
+  String get merchantReviewStorage => '储存';
+
+  @override
+  String get merchantReviewAllergens => '配料和过敏原';
+
+  @override
+  String get merchantReviewMissing => '此预览尚未接入。';
+
+  @override
+  String get merchantReviewPreviewNote => '本预览尚未接入时间、储存、配料或过敏原信息。此页面不会保存或发布草稿。';
+
+  @override
+  String get merchantReviewBack => '返回草稿';
+
+  @override
+  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+
+  @override
+  String get merchantReviewOpen => '查看示例草稿';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4303,4 +4350,51 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get foodPreviewAsk => '此为独立示例，商家未连接。';
+
+  @override
+  String get merchantReviewTitle => '查看优惠';
+
+  @override
+  String get merchantReviewSubtitle => '请再次检查优惠草稿的详细信息。';
+
+  @override
+  String get merchantReviewDraft => '草稿 · 买家不可见';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '草稿中有 $count 份';
+  }
+
+  @override
+  String get merchantReviewDetails => '优惠详情';
+
+  @override
+  String get merchantReviewPickup => '取餐';
+
+  @override
+  String get merchantReviewPreparation => '制作时间';
+
+  @override
+  String get merchantReviewConsumeBy => '商家标注的食用期限';
+
+  @override
+  String get merchantReviewStorage => '储存';
+
+  @override
+  String get merchantReviewAllergens => '配料和过敏原';
+
+  @override
+  String get merchantReviewMissing => '此预览尚未接入。';
+
+  @override
+  String get merchantReviewPreviewNote => '本预览尚未接入时间、储存、配料或过敏原信息。此页面不会保存或发布草稿。';
+
+  @override
+  String get merchantReviewBack => '返回草稿';
+
+  @override
+  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+
+  @override
+  String get merchantReviewOpen => '查看示例草稿';
 }

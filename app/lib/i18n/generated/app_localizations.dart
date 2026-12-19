@@ -4151,6 +4151,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Separate example. This store is offline.'**
   String get foodPreviewAsk;
+
+  /// Merchant offer review preview: Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review offer'**
+  String get merchantReviewTitle;
+
+  /// Merchant offer review preview: Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-check the offer details in this draft.'**
+  String get merchantReviewSubtitle;
+
+  /// Merchant offer review preview: Draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · Not visible to customers'**
+  String get merchantReviewDraft;
+
+  /// Merchant offer review preview: Packages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 pack in this draft} other{{count} packs in this draft}}'**
+  String merchantReviewPackages(int count);
+
+  /// Merchant offer review preview: Details.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer details'**
+  String get merchantReviewDetails;
+
+  /// Merchant offer review preview: Pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get merchantReviewPickup;
+
+  /// Merchant offer review preview: Preparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation time'**
+  String get merchantReviewPreparation;
+
+  /// Merchant offer review preview: ConsumeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Store-provided consume-by time'**
+  String get merchantReviewConsumeBy;
+
+  /// Merchant offer review preview: Storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get merchantReviewStorage;
+
+  /// Merchant offer review preview: Allergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients & allergens'**
+  String get merchantReviewAllergens;
+
+  /// Merchant offer review preview: Missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected in this preview.'**
+  String get merchantReviewMissing;
+
+  /// Merchant offer review preview: PreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing, storage, ingredients, and allergens are not connected to this preview. This page does not save or publish the draft.'**
+  String get merchantReviewPreviewNote;
+
+  /// Merchant offer review preview: Back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to draft'**
+  String get merchantReviewBack;
+
+  /// Merchant offer review preview: Unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this preview from the offer editor.'**
+  String get merchantReviewUnavailable;
+
+  /// Open a read-only preview of the current merchant Editor form.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sample draft'**
+  String get merchantReviewOpen;
 }
 
 class _AppLocalizationsDelegate

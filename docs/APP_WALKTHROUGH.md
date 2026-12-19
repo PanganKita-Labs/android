@@ -46,6 +46,10 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 | [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
 | [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
 
+### Review a sample merchant draft
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The review has no timing, storage, ingredients, allergen confirmation, or publication action.
+
 ## Onboarding & recovery
 
 ### Welcome

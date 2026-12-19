@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -135,22 +136,50 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     setState(() => _savedAt = savedAt);
   }
 
-  Future<void> _continue() async {
+  Future<bool> _validateDetails() async {
     FocusScope.of(context).unfocus();
-    final invalid = _form.currentState?.validateGranularly() ?? {};
-    if (invalid.isEmpty) {
-      DemoNotice.show(
-        context,
-        context.editorStrings.merchantOfferNextUnavailable,
-      );
-      return;
-    }
+    final form = _form.currentState;
+    if (form == null) return false;
+    final invalid = form.validateGranularly();
+    if (invalid.isEmpty) return true;
     await WidgetsBinding.instance.endOfFrame;
-    if (!mounted || !invalid.first.mounted) return;
-    await Scrollable.ensureVisible(
-      invalid.first.context,
-      alignment: _invalidFieldAlignment,
+    final field = invalid.first;
+    if (mounted && field.mounted) {
+      await Scrollable.ensureVisible(
+        field.context,
+        alignment: _invalidFieldAlignment,
+      );
+    }
+    return false;
+  }
+
+  Future<void> _continue() async {
+    if (!await _validateDetails() || !mounted) return;
+    DemoNotice.show(
+      context,
+      context.editorStrings.merchantOfferNextUnavailable,
     );
+  }
+
+  Future<void> _review() async {
+    if (!await _validateDetails() || !mounted) return;
+    final original = _positiveRupiah(_original.text);
+    final surplus = _positiveRupiah(_surplus.text);
+    if (original == null || surplus == null) return;
+    Navigator.of(context)
+        .pushNamed<void>(
+          AppRoutes.merchantOfferReviewPreview,
+          arguments: (
+            name: _name.text.trim(),
+            category: _categoryLabels(context.editorStrings)[_category],
+            contents: _contents.text.trim(),
+            originalPrice: original,
+            surplusPrice: surplus,
+            packages: _packages,
+            alternatePhoto: _alternatePhoto,
+          ),
+        )
+        .ignore();
   }
 
   Future<void> _changePhoto() async {
@@ -188,10 +217,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       onChanged: _formChanged,
       sections: [
         const _EditorProgress(),
-        _EditorPhoto(
-          alternate: _alternatePhoto,
-          onChange: () => _changePhoto().ignore(),
-        ),
+        _EditorPhoto(alternate: _alternatePhoto, onChange: _changePhoto),
         _RequiredOfferInput(
           label: strings.merchantOfferFoodName,
           controller: _name,
@@ -209,6 +235,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
           controller: _contents,
           helper: strings.merchantOfferContentsHint,
         ),
+        if (widget.draft != null)
+          _ReviewDraftButton(onPressed: () => _review().ignore()),
       ],
     );
     return Scaffold(
@@ -229,6 +257,21 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
             ),
     );
   }
+}
+
+class _ReviewDraftButton extends StatelessWidget {
+  const new({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    child: Text(
+      context.editorStrings.merchantReviewOpen,
+      textAlign: TextAlign.center,
+    ),
+  );
 }
 
 class _EditorForm extends StatelessWidget {
@@ -394,7 +437,7 @@ class _EditorPhoto extends StatelessWidget {
   const new({required this.alternate, required this.onChange});
 
   final bool alternate;
-  final VoidCallback onChange;
+  final Future<void> Function() onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -420,7 +463,7 @@ class _EditorPhoto extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               OutlinedButton.icon(
-                onPressed: onChange,
+                onPressed: () => onChange().ignore(),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, _controlSize),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -463,6 +506,12 @@ class _SamplePhotoDialog extends StatelessWidget {
   }
 }
 
+List<String> _categoryLabels(AppLocalizations strings) => [
+  strings.merchantOfferBakery,
+  strings.merchantOfferRice,
+  strings.merchantOfferSnacks,
+];
+
 class _OfferCategory extends StatelessWidget {
   const new({required this.value, required this.onChanged});
 
@@ -472,11 +521,7 @@ class _OfferCategory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.editorStrings;
-    final labels = [
-      strings.merchantOfferBakery,
-      strings.merchantOfferRice,
-      strings.merchantOfferSnacks,
-    ];
+    final labels = _categoryLabels(strings);
     return _LabeledField(
       label: strings.merchantOfferCategory,
       child: DropdownButtonFormField<int>(

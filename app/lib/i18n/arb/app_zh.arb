@@ -2580,5 +2580,27 @@
   "foodPreviewIngredients": "小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。",
   "foodPreviewAllergens": "过敏原含小麦、牛奶和鸡蛋。",
   "foodPreviewContact": "暂无交叉接触信息。",
-  "foodPreviewAsk": "此为独立示例，商家未连接。"
+  "foodPreviewAsk": "此为独立示例，商家未连接。",
+  "merchantReviewTitle": "查看优惠",
+  "merchantReviewSubtitle": "请再次检查优惠草稿的详细信息。",
+  "merchantReviewDraft": "草稿 · 买家不可见",
+  "merchantReviewPackages": "草稿中有 {count} 份",
+  "@merchantReviewPackages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "优惠详情",
+  "merchantReviewPickup": "取餐",
+  "merchantReviewPreparation": "制作时间",
+  "merchantReviewConsumeBy": "商家标注的食用期限",
+  "merchantReviewStorage": "储存",
+  "merchantReviewAllergens": "配料和过敏原",
+  "merchantReviewMissing": "此预览尚未接入。",
+  "merchantReviewPreviewNote": "本预览尚未接入时间、储存、配料或过敏原信息。此页面不会保存或发布草稿。",
+  "merchantReviewBack": "返回草稿",
+  "merchantReviewUnavailable": "请从优惠编辑器打开此预览。",
+  "merchantReviewOpen": "查看示例草稿"
 }
