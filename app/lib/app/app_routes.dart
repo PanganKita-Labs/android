@@ -183,3 +183,12 @@ enum OrdersTab {
   /// Show canceled-order examples.
   canceled,
 }
+
+/// Distinguishes tab navigation from the ordinary nearby-store drill-down.
+enum NearbyOrigin {
+  /// The map replaces the previous bottom destination.
+  bottomNavigation,
+
+  /// The list sits above the map tab and can return to its selection.
+  mapTab,
+}

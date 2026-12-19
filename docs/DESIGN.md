@@ -45,7 +45,7 @@ or permission to change the official brand assets.
 | Current prices and emphasized savings or discounts (e.g., Rp32.000, 60%) | Geist Semibold/Bold | Price and prominent numeric emphasis |
 | Primary CTAs (e.g., Pesan Sekarang, Checkout, Bayar, Tambah ke Keranjang) | Geist Semibold/Bold | Action emphasis; only show supported actions |
 | Action links (e.g., Lihat Semua) | Geist Semibold/Bold | Navigation or actionable emphasis |
-| Bottom-navigation labels (e.g., Beranda, Pesanan, Chat, Notifikasi) | Geist Semibold/Bold | Primary navigation, where these destinations exist |
+| Bottom-navigation labels (e.g., Beranda, Pesanan, Chat, Peta) | Geist Semibold/Bold | Primary navigation, where these destinations exist |
 | Merchant name, rating, review count, address, and location metadata | Satoshi Regular/Medium | Supporting metadata |
 | Search placeholder, text-field contents, form labels, helper text, and OTP input | Satoshi Regular/Medium | Readability in form controls |
 | Category-chip labels (e.g., Semua, Aneka Nasi) | Satoshi Regular/Medium | Control labels rather than headings |

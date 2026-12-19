@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
-import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
@@ -102,7 +101,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
     );
     return Scaffold(
       body: SafeArea(
-        bottom: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(23, 24, 23, 32),
           children: [
@@ -131,7 +129,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
           ],
         ),
       ),
-      bottomNavigationBar: const AppBottomNavigation(selectedIndex: 3),
     );
   }
 }
@@ -207,13 +204,25 @@ class _NotificationsHeader extends StatelessWidget {
     children: [
       Row(
         children: [
+          if (Navigator.canPop(context)) const BackButton(),
           Expanded(
-            child: I18nText(
-              'Notifikasi',
-              style: Theme.of(context).textTheme.displayLarge
-                  ?.copyWith(color: _ink),
+            child: Semantics(
+              header: true,
+              child: I18nText(
+                'Notifikasi',
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(color: _ink),
+              ),
             ),
           ),
+        ],
+      ),
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: PanganKitaSpacing.sm,
+        children: [
+          const I18nText('Kabar terbaru untukmu.'),
           TextButton.icon(
             onPressed: onMarkRead,
             icon: const Icon(Icons.done_all),
@@ -221,7 +230,6 @@ class _NotificationsHeader extends StatelessWidget {
           ),
         ],
       ),
-      const I18nText('Kabar terbaru untukmu.'),
     ],
   );
 }

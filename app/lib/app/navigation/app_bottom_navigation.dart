@@ -8,16 +8,18 @@ import 'package:pangankita/shared/reference_icon.dart';
 const _navigationHeight = 54.0;
 const _navigationFontSize = 12.0;
 const _navigationLineHeight = 1.2;
-const _notificationsIndex = 3;
 
-/// App-wide navigation for Home, Orders, Chat, and Notifications.
+/// App-wide navigation for Home, Orders, Chat, and the store map.
 ///
 /// Switching destinations replaces the current named route rather
 /// than pushing another screen onto the navigation stack.
 class AppBottomNavigation extends StatelessWidget {
   /// Configures the selected tab: Home (0), Orders (1), Chat (2), or
-  /// Notifications (3). The widget does not own tab persistence.
+  /// Map (3). The widget does not own tab persistence.
   const new({required this.selectedIndex, super.key});
+
+  /// Index for the nearby map opened as a primary destination.
+  static const mapIndex = 3;
 
   /// Active destination index.
   final int selectedIndex;
@@ -34,10 +36,11 @@ class AppBottomNavigation extends StatelessWidget {
         Navigator.pushReplacementNamed(context, AppRoutes.orders).ignore();
       case 2:
         Navigator.pushReplacementNamed(context, AppRoutes.chat).ignore();
-      case _notificationsIndex:
+      case mapIndex:
         Navigator.pushReplacementNamed(
           context,
-          AppRoutes.notifications,
+          AppRoutes.nearbyMap,
+          arguments: NearbyOrigin.bottomNavigation,
         ).ignore();
       default:
         DemoNotice.unavailable(context);
@@ -80,8 +83,13 @@ class AppBottomNavigation extends StatelessWidget {
           label: i18n?.navChat ?? 'Chat',
         ),
         NavigationDestination(
-          icon: const ReferenceIcon('bell'),
-          label: i18n?.navNotifications ?? 'Notifikasi',
+          icon: const Icon(Icons.map_outlined, size: 23),
+          selectedIcon: const Icon(
+            Icons.map,
+            size: 23,
+            color: PanganKitaColors.highlightGreen,
+          ),
+          label: i18n?.navMap ?? 'Peta',
         ),
       ],
     );

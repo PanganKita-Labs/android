@@ -19,6 +19,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navChat => '聊天';
 
   @override
+  String get navMap => '地图';
+
+  @override
   String get navNotifications => '通知';
 
   @override
@@ -3108,6 +3111,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get navChat => '聊天';
+
+  @override
+  String get navMap => '地图';
 
   @override
   String get navNotifications => '通知';

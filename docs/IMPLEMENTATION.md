@@ -63,7 +63,10 @@ Unavailable integrations show feedback rather than performing remote actions.
 The Home merchant banner opens `/stores/nearby`, a searchable display-only list
 of four example merchants. Proximity, ratings, discounts, map, and opening hours
 are not live data; unsupported actions show unavailable feedback.
-The list's Lihat Peta action opens `/stores/map`, an illustrative map with
+The fourth consumer tab, **Peta**, opens `/stores/map`. **Lihat daftar**
+opens the nearby store list and **Lihat Peta** returns to the same tab.
+From the list opened via Home, **Lihat Peta** opens a separate map page.
+The map is an illustration with
 selectable example merchant pins and a link to the existing store detail. Pin
 positions are fixed artwork, not device coordinates or live distance data.
 The merchant sheet also opens `/stores/<id>/directions`, an illustrative route
@@ -90,7 +93,7 @@ Both Pusat Bantuan entries open `/profile/support`, a display-only example of
 the support conversation panel. The product photo, order status, messages, and
 timestamps are illustrative. Suggested prompts fill only the local text field;
 send and attachment actions do not contact customer service or save a conversation.
-The Notifications bottom tab opens `/notifications`, a filterable, explicitly
+The bell in the Home header opens `/notifications`, a filterable, explicitly
 labeled visual preview. Its read markers change only in local widget state;
 there is no push delivery, persisted notification, or actual order event.
 Submitting Home search opens `/search`, which filters local example foods.

@@ -77,7 +77,7 @@ void main() {
         'Beranda',
         'Pesanan',
         'Chat',
-        'Notifikasi',
+        'Peta',
       ]) {
         expect(
           _styleOf(tester, find.text(label).first).fontFamily,

@@ -17,7 +17,8 @@ Home --> Search --> Product --> Cart --> Checkout --> Payment previews
   +--> Orders --> Details / Pickup preview --> Review preview
   |
   +--> Chat --> Merchant chat
-  +--> Notifications
+  +--> Peta --> Nearby merchant list
+  +--> Header bell --> Notifications
   +--> Profile --> Edit / Favorites / Settings / Support / Location
 ```
 
@@ -169,7 +170,7 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 <img src="screenshots/merchants/nearby-stores-preview.png" alt="PanganKita Flutter demo: Nearby merchant list" width="270" />
 
-**How to reach it:** From the Home merchant-discovery section, select the link to see nearby stores.
+**How to reach it:** Tap **Lihat daftar** on the **Peta** tab or open nearby stores from Home.
 
 **What happens when you interact:** Search example merchants, select a store card to view its details, or press **Lihat Peta**.
 
@@ -180,7 +181,7 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 <img src="screenshots/merchants/nearby-map-preview.png" alt="PanganKita Flutter demo: Illustrative merchant map" width="270" />
 
-**How to reach it:** Choose **Lihat Peta** from nearby stores.
+**How to reach it:** Tap **Peta**, the fourth bottom tab, or choose **Lihat Peta** from nearby stores.
 
 **What happens when you interact:** Select a sample map marker to inspect a merchant; from the detail sheet choose **Lihat Toko** or **Petunjuk Arah**.
 
@@ -440,11 +441,11 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 
 <img src="screenshots/notifications/notifications-widget-render.png" alt="PanganKita Flutter demo: Notifications" width="270" />
 
-**How to reach it:** Select **Notifikasi** from bottom navigation or tap the Home bell icon.
+**How to reach it:** Tap the **Notifikasi** bell in the Home header.
 
 **What happens when you interact:** Filter example notices, open a card or change its read state locally.
 
-**Important limitation:** There is no push delivery or persisted notification history. Both navigation paths lead to this same view.
+**Important limitation:** There is no push delivery or persisted notification history.
 
 
 [Back to screen index](#screen-index)

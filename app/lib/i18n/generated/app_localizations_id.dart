@@ -19,6 +19,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get navChat => 'Chat';
 
   @override
+  String get navMap => 'Peta';
+
+  @override
   String get navNotifications => 'Notifikasi';
 
   @override
