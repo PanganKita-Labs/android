@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_form_values.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
@@ -23,7 +24,6 @@ const _photoWidth = 84.0;
 const _controlSize = 48.0;
 const _quantityWidth = 88.0;
 const _inlinePricesWidth = 340.0;
-const _rupiahDigits = 12;
 const _percentScale = 100;
 const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
 const _fieldOutline = Color(0xFF82888B);
@@ -34,7 +34,6 @@ const _editorInput = InputDecoration(
     borderSide: BorderSide(color: _fieldOutline),
   ),
 );
-final _rupiahPattern = RegExp(r'^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$');
 
 extension _EditorLocale on BuildContext {
   AppLocalizations get editorStrings =>
@@ -113,8 +112,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
   }
 
   int? get _savings {
-    final original = _positiveRupiah(_original.text);
-    final surplus = _positiveRupiah(_surplus.text);
+    final original = positiveOfferPrice(_original.text);
+    final surplus = positiveOfferPrice(_surplus.text);
     if (original == null || surplus == null || surplus >= original) {
       return null;
     }
@@ -122,9 +121,9 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
   }
 
   String? _validateSurplus(String? value) {
-    final surplus = _positiveRupiah(value);
+    final surplus = positiveOfferPrice(value);
     if (surplus == null) return context.editorStrings.merchantOfferPriceError;
-    final original = _positiveRupiah(_original.text);
+    final original = positiveOfferPrice(_original.text);
     if (original != null && surplus >= original) {
       return context.editorStrings.merchantOfferDiscountError;
     }
@@ -155,7 +154,9 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     draft.value = (
       details: _details,
       timing: _startingFresh ? null : draft.value?.timing,
-      ingredients: _startingFresh ? null : draft.value?.ingredients,
+      ingredients: _startingFresh
+          ? null
+          : matchingIngredients(draft.value, _details),
       savedAt: savedAt,
     );
     setState(() {
@@ -164,19 +165,50 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     });
   }
 
-  Future<void> _continue() async {
+  Future<bool> _validateDetails() async {
     FocusScope.of(context).unfocus();
-    final invalid = _form.currentState?.validateGranularly() ?? {};
-    if (invalid.isEmpty) {
-      await _openTiming();
+    final form = _form.currentState;
+    if (form == null) return false;
+    final invalid = form.validateGranularly();
+    if (invalid.isEmpty) return true;
+    await WidgetsBinding.instance.endOfFrame;
+    final field = invalid.first;
+    if (mounted && field.mounted) {
+      await Scrollable.ensureVisible(
+        field.context,
+        alignment: _invalidFieldAlignment,
+      );
+    }
+    return false;
+  }
+
+  Future<void> _continue() async {
+    if (!await _validateDetails() || !mounted) return;
+    await _openTiming();
+  }
+
+  Future<void> _review() async {
+    if (!await _validateDetails() || !mounted) return;
+    final saved = _startingFresh ? null : widget.draft?.value;
+    final details = _details;
+    final snapshot = offerReviewSnapshot(
+      context.editorStrings,
+      details,
+      timing: saved?.details == details ? saved?.timing : null,
+      ingredients: matchingIngredients(saved, details),
+    );
+    if (snapshot == null) {
+      DemoNotice.show(
+        context,
+        context.editorStrings.merchantEmptyEditorMissingArtwork,
+      );
       return;
     }
-    await WidgetsBinding.instance.endOfFrame;
-    if (!mounted || !invalid.first.mounted) return;
-    await Scrollable.ensureVisible(
-      invalid.first.context,
-      alignment: _invalidFieldAlignment,
-    );
+    Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferReviewPreview,
+      arguments: snapshot,
+    ).ignore();
   }
 
   Future<void> _openTiming() async {
@@ -229,6 +261,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
 
   void _formChanged() => setState(() => _savedAt = null);
 
+  void _pickPhoto() => _changePhoto().ignore();
+
   @override
   Widget build(BuildContext context) {
     final strings = context.editorStrings;
@@ -238,10 +272,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       sections: [
         const _EditorProgress(),
         if (_startingFresh) const _FreshOfferNote(),
-        _EditorPhoto(
-          alternate: _alternatePhoto,
-          onChange: () => _changePhoto().ignore(),
-        ),
+        _EditorPhoto(alternate: _alternatePhoto, onChange: _pickPhoto),
         _RequiredOfferInput(
           label: strings.merchantOfferFoodName,
           controller: _name,
@@ -259,6 +290,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
           controller: _contents,
           helper: strings.merchantOfferContentsHint,
         ),
+        if (widget.draft != null)
+          _ReviewDraftButton(onPressed: () => _review().ignore()),
       ],
     );
     return Scaffold(
@@ -279,6 +312,21 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
             ),
     );
   }
+}
+
+class _ReviewDraftButton extends StatelessWidget {
+  const new({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    child: Text(
+      context.editorStrings.merchantReviewOpen,
+      textAlign: TextAlign.center,
+    ),
+  );
 }
 
 class _EditorForm extends StatelessWidget {
@@ -333,15 +381,6 @@ class _RequiredOfferInput extends StatelessWidget {
           : null,
     ),
   );
-}
-
-int? _positiveRupiah(String? text) {
-  final value = text?.trim() ?? '';
-  if (!_rupiahPattern.hasMatch(value)) return null;
-  final digits = value.replaceAll('.', '');
-  if (digits.length > _rupiahDigits) return null;
-  final amount = int.parse(digits);
-  return amount > 0 ? amount : null;
 }
 
 class _EditorHeader extends StatelessWidget {
@@ -557,11 +596,7 @@ class _OfferCategory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.editorStrings;
-    final labels = [
-      strings.merchantOfferBakery,
-      strings.merchantOfferRice,
-      strings.merchantOfferSnacks,
-    ];
+    final labels = offerCategoryLabels(strings);
     return _LabeledField(
       label: strings.merchantOfferCategory,
       child: DropdownButtonFormField<int>(
@@ -606,7 +641,7 @@ class _EditorPrices extends StatelessWidget {
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
         decoration: _editorInput.copyWith(prefixText: 'Rp'),
-        validator: (value) => _positiveRupiah(value) == null
+        validator: (value) => positiveOfferPrice(value) == null
             ? strings.merchantOfferPriceError
             : null,
       ),

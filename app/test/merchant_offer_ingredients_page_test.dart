@@ -8,17 +8,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_allergen_icon.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 import 'helpers/font_test_utils.dart';
 
-const _ingredients = 'Tulis bahan utama contoh';
 const _next = 'Tinjau penawaran';
 const _save = 'Simpan draf';
 const _none = 'Tidak ada yang dicantumkan pada contoh';
@@ -68,7 +69,7 @@ void main() {
       );
       expect(find.text('Langkah 3 dari 3 · Bahan & alergen'), findsOneWidget);
       expect(owner.value, same(seeded));
-      final main = find.widgetWithText(TextFormField, _ingredients);
+      final main = find.byType(TextFormField).first;
       await _show(tester, main);
       await tester.enterText(main, 'Perubahan dibatalkan');
       await _back(tester);
@@ -199,7 +200,7 @@ void main() {
         findsOneWidget,
       );
 
-      final main = find.widgetWithText(TextFormField, _ingredients);
+      final main = find.byType(TextFormField).first;
       await _show(tester, main);
       await tester.enterText(main, 'Contoh saja');
       await _tap(tester, button);
@@ -220,9 +221,7 @@ void main() {
       await _tap(tester, check);
       await _tap(tester, button);
       expect(
-        find.text(
-          'Tinjau penawaran belum tersambung. Penawaran tidak diterbitkan.',
-        ),
+        find.text('Tinjau penawaran tidak tersedia dari halaman ini.'),
         findsOneWidget,
       );
       expect(find.byType(MerchantOfferIngredientsPage), findsOneWidget);
@@ -266,7 +265,7 @@ void main() {
         _viewport(tester, width);
         addTearDown(tester.view.resetViewInsets);
         await _pumpIngredients(tester, scale: 1.6);
-        final main = find.widgetWithText(TextFormField, _ingredients);
+        final main = find.byType(TextFormField).first;
         await _tap(tester, main);
         tester.view.viewInsets = const FakeViewPadding(bottom: 280);
         await tester.pumpAndSettle();
@@ -298,13 +297,108 @@ void main() {
     );
   }
 
+  testWidgets('reviews current unsaved ingredients and returns to Step 3', (
+    tester,
+  ) async {
+    _viewport(tester, 390);
+    await _openCaptureRoute(tester);
+    final page = tester.widget<MerchantOfferIngredientsPage>(
+      find.byType(MerchantOfferIngredientsPage),
+    );
+    expect(find.text(_confirmed).hitTestable(), findsOneWidget);
+    final chips = find.byType(FilterChip);
+    expect(chips, findsNWidgets(6));
+    expect(find.byType(MerchantAllergenIcon), findsNWidgets(6));
+    for (var i = 0; i < 6; i++) {
+      expect(tester.getSize(chips.at(i)).height, greaterThanOrEqualTo(48));
+    }
+    expect(
+      tester.getTopLeft(chips.at(0)).dy,
+      tester.getTopLeft(chips.at(2)).dy,
+    );
+    expect(
+      tester.getTopLeft(chips.at(3)).dy,
+      tester.getTopLeft(chips.at(5)).dy,
+    );
+    final owner = page.entry!.owner;
+    final before = owner.value;
+    final input = find.byType(TextFormField).first;
+    await _show(tester, input);
+    await tester.enterText(input, 'Susu dan telur');
+    await _tap(tester, find.widgetWithText(FilterChip, 'Gandum'));
+    await _tap(tester, find.text(_confirmed));
+    await _tap(tester, find.text(_next));
+    final review = tester.widget<MerchantOfferReviewPage>(
+      find.byType(MerchantOfferReviewPage),
+    );
+    expect(review.offer?.timing, same(page.entry!.timing));
+    expect(review.offer?.ingredients?.ingredients, 'Susu dan telur');
+    await _show(tester, find.text('Susu, Telur'));
+    expect(find.text('Susu, Telur'), findsOneWidget);
+    expect(find.text('Susu dan telur'), findsOneWidget);
+    expect(owner.value, same(before));
+    await _tap(tester, find.text('Kembali ke draf'));
+    expect(find.byType(MerchantOfferIngredientsPage), findsOneWidget);
+    await _show(tester, find.text('Susu dan telur'));
+    expect(owner.value, same(before));
+  });
+
+  testWidgets('large cross-contact answers wrap and clear back to unanswered', (
+    tester,
+  ) async {
+    _viewport(tester, 320);
+    tester.view.physicalSize = const Size(320, 740);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _openCaptureRoute(tester);
+    final owner = tester
+        .widget<MerchantOfferIngredientsPage>(
+          find.byType(MerchantOfferIngredientsPage),
+        )
+        .entry!
+        .owner;
+    await _choosePossible(tester);
+    final text = tester.renderObject<RenderParagraph>(
+      find.text('Mungkin terjadi (contoh)'),
+    );
+    expect(
+      text.size.height,
+      greaterThanOrEqualTo(text.getMaxIntrinsicHeight(text.size.width) - 1),
+    );
+    await _tap(tester, find.text(_save));
+    expect(
+      owner.value?.ingredients?.crossContact,
+      MerchantOfferCrossContact.possible,
+    );
+    await _tap(tester, find.text(_confirmed));
+    await _tap(
+      tester,
+      find.byType(DropdownButtonFormField<MerchantOfferCrossContact>),
+    );
+    await _tap(tester, find.text('Kosongkan pilihan').last);
+    await _tap(tester, find.text(_save));
+    expect(owner.value?.ingredients?.crossContact, isNull);
+    expect(owner.value?.ingredients?.reviewed, isFalse);
+    await _back(tester);
+    await _tap(tester, find.text(_timingNext));
+    await _show(tester, find.text(_cross));
+    expect(find.text('Kosongkan pilihan'), findsNothing);
+  });
+
   final captureDir = Platform.environment['PK_INGREDIENTS_CAPTURE_DIR'];
   if (captureDir != null) {
     testWidgets('render actual Step 3 route at normal text', (tester) async {
       _viewport(tester, 390);
       await _openCaptureRoute(tester);
       await _capture(tester, captureDir, 'normal');
-      await _show(tester, find.text(_confirmed));
+      await _tap(tester, find.text(_next));
+      await _show(tester, find.text('Gandum, Susu, Telur'));
+      await _capture(tester, captureDir, 'review');
+      await _tap(tester, find.text('Kembali ke draf'));
+      await _tap(
+        tester,
+        find.byType(DropdownButtonFormField<MerchantOfferCrossContact>),
+      );
       await _capture(tester, captureDir, 'declaration');
     });
 
@@ -314,6 +408,8 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 1.6;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _openCaptureRoute(tester);
+      await _show(tester, find.text(_confirmed));
+      await _choosePossible(tester);
       await _show(tester, find.text(_confirmed));
       await _capture(tester, captureDir, 'large-text');
     });
@@ -471,4 +567,12 @@ Future<void> _show(WidgetTester tester, Finder target) async {
   }
   await tester.ensureVisible(target);
   await tester.pumpAndSettle();
+}
+
+Future<void> _choosePossible(WidgetTester tester) async {
+  await _tap(
+    tester,
+    find.byType(DropdownButtonFormField<MerchantOfferCrossContact>),
+  );
+  await _tap(tester, find.text('Mungkin terjadi (contoh)').last);
 }

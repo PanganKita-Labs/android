@@ -2837,6 +2837,365 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantDemoCashier => 'Dicatat oleh kasir contoh';
 
   @override
+  String get merchantReviewTitle => 'Tinjau Penawaran';
+
+  @override
+  String get merchantReviewSubtitle => 'Periksa kembali detail draf penawaran.';
+
+  @override
+  String get merchantReviewDraft => 'Draf · Belum terlihat oleh pembeli';
+
+  @override
+  String merchantReviewPackages(int count) {
+    return '$count paket dalam draf';
+  }
+
+  @override
+  String get merchantReviewDetails => 'Detail penawaran';
+
+  @override
+  String get merchantReviewPickup => 'Pengambilan';
+
+  @override
+  String get merchantReviewPreparation => 'Waktu pembuatan';
+
+  @override
+  String get merchantReviewConsumeBy => 'Batas konsumsi dari toko';
+
+  @override
+  String get merchantReviewStorage => 'Penyimpanan';
+
+  @override
+  String get merchantReviewAllergens => 'Bahan & alergen';
+
+  @override
+  String get merchantReviewMissing => 'Belum tersedia';
+
+  @override
+  String get merchantReviewPreviewNote =>
+      'Hanya pratinjau. Ubah draf di editor. Penerbitan belum tersedia.';
+
+  @override
+  String get merchantReviewBack => 'Kembali ke draf';
+
+  @override
+  String get merchantReviewUnavailable =>
+      'Buka pratinjau ini dari Editor Penawaran.';
+
+  @override
+  String get merchantReviewOpen => 'Tinjau draf contoh';
+
+  @override
+  String get merchantReviewPublish => 'Terbitkan penawaran';
+
+  @override
+  String get merchantReviewChecked =>
+      'Saya sudah memeriksa harga, stok, dan informasi makanan.';
+
+  @override
+  String get merchantManageTitle => 'Kelola penawaran';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantManageDemo => 'Simulasi toko · data dan stok contoh';
+
+  @override
+  String get merchantManageActive => 'Aktif (contoh)';
+
+  @override
+  String get merchantManagePaused => 'Dijeda (contoh)';
+
+  @override
+  String get merchantManageActiveTitle => 'Penawaran contoh aktif';
+
+  @override
+  String get merchantManagePausedTitle => 'Penawaran contoh dijeda';
+
+  @override
+  String get merchantManageActiveDescription =>
+      'Penawaran hanya terlihat di pratinjau.';
+
+  @override
+  String get merchantManagePausedDescription =>
+      'Pesanan baru dihentikan sementara.';
+
+  @override
+  String get merchantManageDismiss => 'Tutup pemberitahuan';
+
+  @override
+  String get merchantManageAvailable => 'Tersedia';
+
+  @override
+  String get merchantManageReserved => 'Dipesan';
+
+  @override
+  String get merchantManageSampleStats =>
+      'Jumlah contoh · stok tidak dapat diubah di sini';
+
+  @override
+  String get merchantManageDetails => 'Rincian penawaran contoh';
+
+  @override
+  String get merchantManagePickup =>
+      'Jadwal pengambilan contoh · 18.00–20.00 WIB';
+
+  @override
+  String get merchantManageConsume =>
+      'Batas konsumsi tidak ditetapkan dalam simulasi.';
+
+  @override
+  String get merchantManageStorage => 'Penyimpanan belum tersedia.';
+
+  @override
+  String get merchantManagePause => 'Jeda penawaran contoh';
+
+  @override
+  String get merchantManageResume => 'Aktifkan kembali contoh';
+
+  @override
+  String get merchantManagePauseQuestion => 'Jeda penawaran contoh?';
+
+  @override
+  String get merchantManagePauseExplanation =>
+      'Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.';
+
+  @override
+  String get merchantManageCancel => 'Batal (tetap aktif)';
+
+  @override
+  String get merchantManageBack => 'Kembali ke surplus';
+
+  @override
+  String get merchantManageUnavailable => 'Contoh penawaran tidak tersedia.';
+
+  @override
+  String merchantManagePauseOrders(int count) {
+    return '$count paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.';
+  }
+
+  @override
+  String get merchantManagePauseSchedule =>
+      'Pengambilan tetap berakhir pukul 20.00 WIB.';
+
+  @override
+  String get merchantManageCollected => 'Diambil';
+
+  @override
+  String get merchantManageEdit => 'Ubah penawaran';
+
+  @override
+  String get merchantManageEditHint =>
+      'Penawaran contoh ini tidak dapat diubah.';
+
+  @override
+  String get merchantManageOrdersHint =>
+      'Pesanan contoh belum terhubung ke penawaran ini.';
+
+  @override
+  String get merchantManageHandling => 'Petunjuk penanganan belum tersedia.';
+
+  @override
+  String merchantManageOrders(int count) {
+    return 'Lihat daftar pesanan ($count)';
+  }
+
+  @override
+  String get merchantManageMixed => 'Aktif 1 · Dijeda 1';
+
+  @override
+  String get merchantManagePausedStock => '5 paket aktif · 3 paket dijeda';
+
+  @override
+  String get merchantSetupTitle => 'Siapkan toko';
+
+  @override
+  String get merchantSetupSave => 'Simpan';
+
+  @override
+  String get merchantSetupIntro =>
+      'Pratinjau persiapan toko. Tidak ada perubahan pada akun toko.';
+
+  @override
+  String get merchantSetupStoreName => 'Toko Roti Sore';
+
+  @override
+  String get merchantSetupRegion => 'Medan, Sumatera Utara · contoh';
+
+  @override
+  String merchantSetupProgress(int completed) {
+    return 'Langkah $completed dari 3 selesai';
+  }
+
+  @override
+  String get merchantSetupProfile => 'Profil toko';
+
+  @override
+  String get merchantSetupProfileHelp => 'Nama dan kontak hanya contoh';
+
+  @override
+  String get merchantSetupPickupLocation => 'Lokasi pengambilan';
+
+  @override
+  String get merchantSetupPickupLocationHelp => 'Medan · lokasi contoh';
+
+  @override
+  String get merchantSetupHours => 'Jam pengambilan';
+
+  @override
+  String get merchantSetupStart => 'Mulai';
+
+  @override
+  String get merchantSetupEnd => 'Selesai';
+
+  @override
+  String get merchantSetupZone => 'Zona waktu contoh: WIB (UTC+7).';
+
+  @override
+  String get merchantSetupDirections => 'Petunjuk untuk pelanggan';
+
+  @override
+  String get merchantSetupExampleDirections =>
+      'Ambil di kasir. Sebutkan kode pesanan.';
+
+  @override
+  String get merchantSetupLocalOnly =>
+      'Jam ini hanya disimpan selama pratinjau toko terbuka.';
+
+  @override
+  String get merchantSetupRangeError =>
+      'Jam selesai harus setelah jam mulai pada hari yang sama.';
+
+  @override
+  String get merchantSetupSaved =>
+      'Persiapan disimpan untuk sesi pratinjau ini.';
+
+  @override
+  String get merchantSetupSaveContinue => 'Simpan dan lanjutkan';
+
+  @override
+  String get merchantSetupLater => 'Lanjut nanti';
+
+  @override
+  String get merchantSetupSaveUnavailable =>
+      'Buka persiapan dari pratinjau toko untuk menyimpan contoh.';
+
+  @override
+  String get merchantSetupEditHelp =>
+      'Profil dan lokasi hanya contoh. Anda dapat mengubah jam pengambilan dan petunjuk untuk pelanggan.';
+
+  @override
+  String get merchantResultsTitle => 'Hasil toko';
+
+  @override
+  String get merchantResultsStore => 'Toko Roti Sore · Medan';
+
+  @override
+  String get merchantResultsStoreButton => 'Toko contoh';
+
+  @override
+  String get merchantResultsStoreUnavailable =>
+      'Profil toko belum tersedia dalam pratinjau ini.';
+
+  @override
+  String get merchantResultsDay => 'Hari';
+
+  @override
+  String get merchantResultsWeek => 'Minggu';
+
+  @override
+  String get merchantResultsMonth => 'Bulan';
+
+  @override
+  String get merchantResultsCustom => 'Kustom';
+
+  @override
+  String get merchantResultsPeriodExample => 'Periode contoh · pilih rentang';
+
+  @override
+  String get merchantResultsRevenue => 'Total pendapatan';
+
+  @override
+  String get merchantResultsPackages => 'Paket terjual';
+
+  @override
+  String get merchantResultsSaved => 'Diselamatkan';
+
+  @override
+  String get merchantResultsUnavailable => 'Belum ada data';
+
+  @override
+  String get merchantResultsEmptyTitle =>
+      'Belum ada pengambilan pada periode ini';
+
+  @override
+  String get merchantResultsEmptyDescription =>
+      'Hasil akan tampil setelah data pengambilan tersedia.';
+
+  @override
+  String get merchantResultsViewOrders => 'Lihat pesanan aktif';
+
+  @override
+  String get merchantResultsChangePeriod => 'Ubah periode';
+
+  @override
+  String get merchantResultsDemoNotice =>
+      'Pratinjau toko: belum ada data transaksi atau dampak yang terukur.';
+
+  @override
+  String get merchantResultsWeekDemo =>
+      'Data simulasi. Ini bukan hasil toko yang nyata.';
+
+  @override
+  String get merchantResultsWeekAchievements => 'Capaian periode contoh';
+
+  @override
+  String get merchantResultsWeekPicked => 'paket surplus diambil';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '$collected dari $offered paket contoh ditawarkan';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '$count paket contoh belum tercatat diambil';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => 'Tinjau penawaran';
+
+  @override
+  String get merchantResultsWeekDaily => 'Pengambilan per hari (contoh)';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day: $count pengambilan contoh';
+  }
+
+  @override
+  String get merchantResultsWeekValue => 'Nilai pengambilan contoh';
+
+  @override
+  String get merchantResultsWeekRate => 'Tingkat pengambilan';
+
+  @override
+  String get merchantResultsWeekCarbon => 'Dampak karbon';
+
+  @override
+  String get merchantResultsWeekNotCalculated => 'Belum dihitung';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation =>
+      'Belum ada data berat atau metode perhitungan terverifikasi.';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
   String get merchantIngredientsTitle => 'Bahan & Alergen';
 
   @override
@@ -2844,7 +3203,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantIngredientsNotice =>
-      'Pratinjau toko. Isian ini hanya contoh, bukan informasi makanan yang diverifikasi.';
+      'Pratinjau toko · Data contoh belum diverifikasi';
 
   @override
   String get merchantIngredientsMain => 'Bahan utama';
@@ -2863,7 +3222,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantIngredientsAllergenHint =>
-      'Pilih alergen yang ingin dicantumkan pada contoh.';
+      'Pilih semua alergen pada contoh ini (wajib).';
 
   @override
   String get merchantIngredientsWheat => 'Gandum';
@@ -2901,7 +3260,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantIngredientsAllergenCaution =>
-      'Pilihan kosong atau tidak dicantumkan bukan jaminan bebas alergen.';
+      'Isian kosong bukan jaminan bebas alergen.';
 
   @override
   String get merchantIngredientsConfirmed =>
@@ -2928,5 +3287,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantIngredientsNextUnavailable =>
-      'Tinjau penawaran belum tersambung. Penawaran tidak diterbitkan.';
+      'Tinjau penawaran tidak tersedia dari halaman ini.';
+
+  @override
+  String get merchantIngredientsClear => 'Kosongkan pilihan';
+
+  @override
+  String get merchantIngredientsCrossHint =>
+      'Potensi paparan alergen tanpa sengaja';
 }

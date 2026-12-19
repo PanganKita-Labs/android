@@ -2828,6 +2828,365 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantDemoCashier => 'Recorded by the sample cashier';
 
   @override
+  String get merchantReviewTitle => 'Review offer';
+
+  @override
+  String get merchantReviewSubtitle =>
+      'Double-check the offer details in this draft.';
+
+  @override
+  String get merchantReviewDraft => 'Draft · Not visible to customers';
+
+  @override
+  String merchantReviewPackages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packs in this draft',
+      one: '1 pack in this draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get merchantReviewDetails => 'Offer details';
+
+  @override
+  String get merchantReviewPickup => 'Pickup';
+
+  @override
+  String get merchantReviewPreparation => 'Preparation time';
+
+  @override
+  String get merchantReviewConsumeBy => 'Store-provided consume-by time';
+
+  @override
+  String get merchantReviewStorage => 'Storage';
+
+  @override
+  String get merchantReviewAllergens => 'Ingredients & allergens';
+
+  @override
+  String get merchantReviewMissing => 'Unavailable';
+
+  @override
+  String get merchantReviewPreviewNote =>
+      'Preview only. Edit the draft in the editor. Publishing is unavailable.';
+
+  @override
+  String get merchantReviewBack => 'Back to draft';
+
+  @override
+  String get merchantReviewUnavailable =>
+      'Open this preview from the offer editor.';
+
+  @override
+  String get merchantReviewOpen => 'Review sample draft';
+
+  @override
+  String get merchantReviewPublish => 'Publish offer';
+
+  @override
+  String get merchantReviewChecked =>
+      'I checked the price, stock and food information.';
+
+  @override
+  String get merchantManageTitle => 'Manage offer';
+
+  @override
+  String get merchantManageMerchant => 'Toko Roti Sore · Medan (sample)';
+
+  @override
+  String get merchantManageDemo => 'Store simulation · sample data and stock';
+
+  @override
+  String get merchantManageActive => 'Active (sample)';
+
+  @override
+  String get merchantManagePaused => 'Paused (sample)';
+
+  @override
+  String get merchantManageActiveTitle => 'Sample offer active';
+
+  @override
+  String get merchantManagePausedTitle => 'Sample offer paused';
+
+  @override
+  String get merchantManageActiveDescription => 'Visible only in this preview.';
+
+  @override
+  String get merchantManagePausedDescription => 'New orders are paused.';
+
+  @override
+  String get merchantManageDismiss => 'Dismiss notice';
+
+  @override
+  String get merchantManageAvailable => 'Available';
+
+  @override
+  String get merchantManageReserved => 'Reserved';
+
+  @override
+  String get merchantManageSampleStats =>
+      'Sample counts · stock cannot be changed here';
+
+  @override
+  String get merchantManageDetails => 'Sample offer details';
+
+  @override
+  String get merchantManagePickup => 'Sample pickup window · 18:00–20:00 WIB';
+
+  @override
+  String get merchantManageConsume =>
+      'No consumption deadline is set in this simulation.';
+
+  @override
+  String get merchantManageStorage => 'Storage unavailable.';
+
+  @override
+  String get merchantManagePause => 'Pause sample offer';
+
+  @override
+  String get merchantManageResume => 'Resume sample offer';
+
+  @override
+  String get merchantManagePauseQuestion => 'Pause the sample offer?';
+
+  @override
+  String get merchantManagePauseExplanation =>
+      'This preview pauses only the sample offer. No real orders or stock change.';
+
+  @override
+  String get merchantManageCancel => 'Cancel (keep active)';
+
+  @override
+  String get merchantManageBack => 'Back to surplus';
+
+  @override
+  String get merchantManageUnavailable => 'Offer example unavailable.';
+
+  @override
+  String merchantManagePauseOrders(int count) {
+    return '$count packages reserved. Existing sample orders remain unchanged.';
+  }
+
+  @override
+  String get merchantManagePauseSchedule => 'Pickup still ends at 20:00 WIB.';
+
+  @override
+  String get merchantManageCollected => 'Collected';
+
+  @override
+  String get merchantManageEdit => 'Edit offer';
+
+  @override
+  String get merchantManageEditHint => 'This sample offer cannot be edited.';
+
+  @override
+  String get merchantManageOrdersHint =>
+      'Sample orders are not linked to this offer.';
+
+  @override
+  String get merchantManageHandling => 'Handling instructions unavailable.';
+
+  @override
+  String merchantManageOrders(int count) {
+    return 'View orders ($count)';
+  }
+
+  @override
+  String get merchantManageMixed => '1 active · 1 paused';
+
+  @override
+  String get merchantManagePausedStock => '5 active packages · 3 paused';
+
+  @override
+  String get merchantSetupTitle => 'Set up shop';
+
+  @override
+  String get merchantSetupSave => 'Save';
+
+  @override
+  String get merchantSetupIntro =>
+      'Store setup preview. This does not change a shop account.';
+
+  @override
+  String get merchantSetupStoreName => 'Roti Sore Bakery';
+
+  @override
+  String get merchantSetupRegion => 'Medan, North Sumatra · example';
+
+  @override
+  String merchantSetupProgress(int completed) {
+    return '$completed of 3 steps complete';
+  }
+
+  @override
+  String get merchantSetupProfile => 'Shop profile';
+
+  @override
+  String get merchantSetupProfileHelp => 'Name and contact are examples only';
+
+  @override
+  String get merchantSetupPickupLocation => 'Pickup location';
+
+  @override
+  String get merchantSetupPickupLocationHelp => 'Medan · sample location';
+
+  @override
+  String get merchantSetupHours => 'Pickup hours';
+
+  @override
+  String get merchantSetupStart => 'Start';
+
+  @override
+  String get merchantSetupEnd => 'End';
+
+  @override
+  String get merchantSetupZone => 'Sample time zone: WIB (UTC+7).';
+
+  @override
+  String get merchantSetupDirections => 'Instructions for customers';
+
+  @override
+  String get merchantSetupExampleDirections =>
+      'Collect at the cashier. Give your order code.';
+
+  @override
+  String get merchantSetupLocalOnly =>
+      'These hours are kept only while the shop preview is open.';
+
+  @override
+  String get merchantSetupRangeError =>
+      'End time must be after start time on the same day.';
+
+  @override
+  String get merchantSetupSaved => 'Setup saved for this preview session.';
+
+  @override
+  String get merchantSetupSaveContinue => 'Save and continue';
+
+  @override
+  String get merchantSetupLater => 'Continue later';
+
+  @override
+  String get merchantSetupSaveUnavailable =>
+      'Open this setup from the store preview to save an example.';
+
+  @override
+  String get merchantSetupEditHelp =>
+      'Profile and location are examples. You can edit pickup hours and customer instructions.';
+
+  @override
+  String get merchantResultsTitle => 'Store results';
+
+  @override
+  String get merchantResultsStore => 'Toko Roti Sore in Medan';
+
+  @override
+  String get merchantResultsStoreButton => 'Sample store';
+
+  @override
+  String get merchantResultsStoreUnavailable =>
+      'Store profile is unavailable in this preview.';
+
+  @override
+  String get merchantResultsDay => 'Day';
+
+  @override
+  String get merchantResultsWeek => 'Week';
+
+  @override
+  String get merchantResultsMonth => 'Month';
+
+  @override
+  String get merchantResultsCustom => 'Custom';
+
+  @override
+  String get merchantResultsPeriodExample => 'Sample period · choose range';
+
+  @override
+  String get merchantResultsRevenue => 'Total revenue';
+
+  @override
+  String get merchantResultsPackages => 'Packages sold';
+
+  @override
+  String get merchantResultsSaved => 'Saved';
+
+  @override
+  String get merchantResultsUnavailable => 'No data yet';
+
+  @override
+  String get merchantResultsEmptyTitle => 'No pickups in this period yet';
+
+  @override
+  String get merchantResultsEmptyDescription =>
+      'Results will appear when pickup data is available.';
+
+  @override
+  String get merchantResultsViewOrders => 'View active orders';
+
+  @override
+  String get merchantResultsChangePeriod => 'Change period';
+
+  @override
+  String get merchantResultsDemoNotice =>
+      'Store preview: no measured transaction or impact data is available.';
+
+  @override
+  String get merchantResultsWeekDemo =>
+      'Simulation data. These are not real store results.';
+
+  @override
+  String get merchantResultsWeekAchievements => 'Example results this period';
+
+  @override
+  String get merchantResultsWeekPicked => 'surplus packages picked up';
+
+  @override
+  String merchantResultsWeekOffered(String collected, String offered) {
+    return '$collected of $offered example packages offered';
+  }
+
+  @override
+  String merchantResultsWeekNotPicked(String count) {
+    return '$count example packages not marked picked up';
+  }
+
+  @override
+  String get merchantResultsWeekReviewOffers => 'Review offers';
+
+  @override
+  String get merchantResultsWeekDaily => 'Example pickups by day';
+
+  @override
+  String merchantResultsWeekDayValue(String day, String count) {
+    return '$day: $count example pickups';
+  }
+
+  @override
+  String get merchantResultsWeekValue => 'Example pickup value';
+
+  @override
+  String get merchantResultsWeekRate => 'Pickup rate';
+
+  @override
+  String get merchantResultsWeekCarbon => 'Carbon impact';
+
+  @override
+  String get merchantResultsWeekNotCalculated => 'Not calculated';
+
+  @override
+  String get merchantResultsWeekCarbonExplanation =>
+      'No verified weight data or calculation method.';
+
+  @override
+  String merchantResultsWeekRange(String start, String end) {
+    return '$start through $end';
+  }
+
+  @override
   String get merchantIngredientsTitle => 'Ingredients & Allergens';
 
   @override
@@ -2835,7 +3194,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantIngredientsNotice =>
-      'Merchant preview. These sample entries are not verified food information.';
+      'Merchant preview · Unverified sample entries';
 
   @override
   String get merchantIngredientsMain => 'Main ingredients';
@@ -2854,7 +3213,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantIngredientsAllergenHint =>
-      'Select which allergens to list in the example.';
+      'Select all allergens in this example (required).';
 
   @override
   String get merchantIngredientsWheat => 'Wheat';
@@ -2891,7 +3250,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantIngredientsAllergenCaution =>
-      'Leaving this blank or listing none does not mean allergen-free.';
+      'A blank selection does not mean allergen-free.';
 
   @override
   String get merchantIngredientsConfirmed =>
@@ -2918,5 +3277,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantIngredientsNextUnavailable =>
-      'Offer review is not connected yet. No offer was published.';
+      'Offer review is unavailable from this page.';
+
+  @override
+  String get merchantIngredientsClear => 'Clear selection';
+
+  @override
+  String get merchantIngredientsCrossHint =>
+      'Possible unintended allergen exposure';
 }

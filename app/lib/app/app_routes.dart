@@ -92,6 +92,9 @@ abstract final class AppRoutes {
   /// Illustrative merchant surplus dashboard; no inventory is connected.
   static const merchantSurplusPreview = '/merchant/surplus-preview';
 
+  /// Read-only in-session review of the current merchant Editor form.
+  static const merchantOfferReviewPreview = '/merchant/offer-review-preview';
+
   /// Merchant offer details preview. No listing is published or persisted.
   static const merchantOfferEditorPreview = '/merchant/offer-editor-preview';
 
@@ -105,6 +108,16 @@ abstract final class AppRoutes {
   /// Ingredients preview in the existing in-memory merchant offer flow.
   static const merchantOfferIngredientsPreview =
       '/merchant/offer-ingredients-preview';
+
+  /// Illustrative management detail for the Surplus croissant example.
+  static const merchantOfferManagementPreview =
+      '/merchant/offer-management-preview';
+
+  /// Session-only merchant setup preview. No store account is updated.
+  static const merchantStoreSetupPreview = '/merchant/store-setup-preview';
+
+  /// Empty and illustrative weekly merchant results, never measured values.
+  static const merchantResultsPreview = '/merchant/results-preview';
 
   /// Illustrative merchant order queue; no orders or pickup codes exist.
   static const merchantOrdersPreview = '/merchant/orders-preview';

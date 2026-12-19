@@ -213,19 +213,38 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
   that visit. The example order is separate from the queue. Camera access,
   payments, handoff, status checks, and support are not connected to services.
 
+
+- **Tinjau Penawaran** opens from the current merchant Editor form and shows its validated name, category, prices, sample package count, package contents, and current synthetic illustration. A matching saved draft also supplies timing, storage and ingredient details. Step 3 opens the same review with its current inputs. Returning keeps unsaved edits in the open form. Review never saves or publishes an offer.
+
+
+- **Kelola Penawaran** opens from the existing croissant example menu on the Surplus **Aktif** tab. Prices and the available and reserved counts are the same fixture shown in Surplus, not the merchant order queue. Confirmation pauses the selected sample across merchant tabs. Cancel and back preserve the previous state. Leaving the merchant preview resets it. The screen cannot edit stock, verify safety or availability, change orders, or publish or share an offer.
+
+
+- From Surplus or Pesanan, open **Toko** to edit example pickup hours and instructions.
+  A valid same-day interval can be kept only while the merchant preview stays
+  open. The store name and location are fixed examples; nothing is persisted
+  or written to an account, inventory, or server. The offer draft is separate.
+
+
+- **Hasil** shows unavailable metrics by default and for local custom date ranges. **Minggu** opens a
+  labeled example of counts, daily bars and illustrative pickup value.
+  Nothing is derived from actual pickups, orders, inventory or payments,
+  and no carbon value is calculated.
+
 - **Waktu & penyimpanan** uses the Editor's app-owned offer draft. Opening it
   does not save. Explicitly saving the second step retains both current details
   and timing as one session snapshot; a direct entry without the owner cannot
   save. Pickup must end strictly before the seller-entered example limit. The
   optional suggestion requires an explicit tap and only checks schedule
   arithmetic. The note chips are sample text, not food-safety instructions.
-  Valid Timing continues to **Bahan & alergen** without changing the saved
+  A valid schedule opens **Bahan & alergen** without changing the saved
   draft. Step 3 saves details, timing and ingredients together only after
   **Simpan draf**. No listing is published.
 - The ingredients form distinguishes unanswered allergen selections from an
-  explicit sample declaration. Neither asserts absence or safety. Contact
-  status remains unanswered until explicitly selected, and the review action
-  explains that the next step is not connected.
+  explicit sample declaration. Neither asserts absence or safety. The optional
+  cross-contact answer can be cleared. Changing the food name, category or package contents
+  clears the prior ingredient answers and confirmation for that food. Backing
+  out before an explicit save leaves the saved draft intact.
 - The merchant Surplus and Orders tabs replace each other in the route stack.
   Both read the same two synthetic preparation orders. The ready and completed
   tabs are empty. The application owns one in-memory offer draft. Saving the

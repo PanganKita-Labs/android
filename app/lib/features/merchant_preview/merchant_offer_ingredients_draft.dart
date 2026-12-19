@@ -1,3 +1,5 @@
+import 'package:pangankita/i18n/i18n.dart';
+
 /// The merchant's unverified, in-memory ingredient example.
 class MerchantOfferIngredientsDraft {
   /// Records only explicit example answers; nothing is sent or certified.
@@ -45,6 +47,19 @@ enum MerchantOfferAllergen {
   /// Seafood entered for the example.
   seafood,
 }
+
+/// Uses the same localized allergen name on the form and in the offer review.
+String merchantAllergenLabel(
+  AppLocalizations copy,
+  MerchantOfferAllergen item,
+) => switch (item) {
+  MerchantOfferAllergen.wheat => copy.merchantIngredientsWheat,
+  MerchantOfferAllergen.milk => copy.merchantIngredientsMilk,
+  MerchantOfferAllergen.egg => copy.merchantIngredientsEgg,
+  MerchantOfferAllergen.peanut => copy.merchantIngredientsPeanut,
+  MerchantOfferAllergen.soy => copy.merchantIngredientsSoy,
+  MerchantOfferAllergen.seafood => copy.merchantIngredientsSeafood,
+};
 
 /// Illustrative cross-contact declarations, not absence or safety findings.
 enum MerchantOfferCrossContact {

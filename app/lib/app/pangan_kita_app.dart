@@ -11,9 +11,15 @@ import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft_p
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_management_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
+import 'package:pangankita/features/merchant_preview/merchant_results_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_store_setup_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus_page.dart';
 import 'package:pangankita/features/merchants/directions_page.dart';
 import 'package:pangankita/features/merchants/nearby_map_page.dart';
@@ -180,11 +186,31 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     },
     AppRoutes.merchantPickupVerificationPreview: (context) =>
         const MerchantPickupVerificationPage(),
+    AppRoutes.merchantOfferManagementPreview: (context) {
+      final args = ModalRoute.settingsOf(context)?.arguments;
+      final entry = args is MerchantManagementEntry ? args : null;
+      return MerchantOfferManagementPage(
+        example: entry?.example,
+        session: entry?.session,
+      );
+    },
+    AppRoutes.merchantStoreSetupPreview: (context) {
+      final session = ModalRoute.settingsOf(context)?.arguments;
+      return MerchantStoreSetupPage(
+        session: session is MerchantPreviewSession ? session : null,
+      );
+    },
+    AppRoutes.merchantResultsPreview: (context) => const MerchantResultsPage(),
     AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
     ..._merchantEditorRoutes,
   };
 
   Map<String, WidgetBuilder> get _merchantEditorRoutes => {
+    AppRoutes.merchantOfferReviewPreview: (context) => MerchantOfferReviewPage(
+      offer: merchantOfferReviewData(
+        ModalRoute.of(context)?.settings.arguments,
+      ),
+    ),
     AppRoutes.merchantOfferEditorPreview: (context) {
       final entry = ModalRoute.of(context)?.settings.arguments;
       if (entry is MerchantOfferEditorEntry &&

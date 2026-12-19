@@ -3214,6 +3214,279 @@
     "description": "Offline merchant pickup verification sample label."
   },
   "merchantDemoCashier": "Dicatat oleh kasir contoh",
+  "merchantReviewTitle": "Tinjau Penawaran",
+  "merchantReviewSubtitle": "Periksa kembali detail draf penawaran.",
+  "merchantReviewDraft": "Draf · Belum terlihat oleh pembeli",
+  "merchantReviewPackages": "{count} paket dalam draf",
+  "@merchantReviewPackages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "Detail penawaran",
+  "merchantReviewPickup": "Pengambilan",
+  "merchantReviewPreparation": "Waktu pembuatan",
+  "merchantReviewConsumeBy": "Batas konsumsi dari toko",
+  "merchantReviewStorage": "Penyimpanan",
+  "merchantReviewAllergens": "Bahan & alergen",
+  "merchantReviewMissing": "Belum tersedia",
+  "merchantReviewPreviewNote": "Hanya pratinjau. Ubah draf di editor. Penerbitan belum tersedia.",
+  "merchantReviewBack": "Kembali ke draf",
+  "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
+  "merchantReviewOpen": "Tinjau draf contoh",
+  "merchantReviewPublish": "Terbitkan penawaran",
+  "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan.",
+  "merchantManageTitle": "Kelola penawaran",
+  "merchantManageMerchant": "Toko Roti Sore · Medan",
+  "merchantManageDemo": "Simulasi toko · data dan stok contoh",
+  "merchantManageActive": "Aktif (contoh)",
+  "merchantManagePaused": "Dijeda (contoh)",
+  "merchantManageActiveTitle": "Penawaran contoh aktif",
+  "merchantManagePausedTitle": "Penawaran contoh dijeda",
+  "merchantManageActiveDescription": "Penawaran hanya terlihat di pratinjau.",
+  "merchantManagePausedDescription": "Pesanan baru dihentikan sementara.",
+  "merchantManageDismiss": "Tutup pemberitahuan",
+  "merchantManageAvailable": "Tersedia",
+  "merchantManageReserved": "Dipesan",
+  "merchantManageSampleStats": "Jumlah contoh · stok tidak dapat diubah di sini",
+  "merchantManageDetails": "Rincian penawaran contoh",
+  "merchantManagePickup": "Jadwal pengambilan contoh · 18.00–20.00 WIB",
+  "merchantManageConsume": "Batas konsumsi tidak ditetapkan dalam simulasi.",
+  "merchantManageStorage": "Penyimpanan belum tersedia.",
+  "merchantManagePause": "Jeda penawaran contoh",
+  "merchantManageResume": "Aktifkan kembali contoh",
+  "merchantManagePauseQuestion": "Jeda penawaran contoh?",
+  "merchantManagePauseExplanation": "Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.",
+  "merchantManageCancel": "Batal (tetap aktif)",
+  "merchantManageBack": "Kembali ke surplus",
+  "merchantManageUnavailable": "Contoh penawaran tidak tersedia.",
+  "merchantManagePauseOrders": "{count} paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.",
+  "@merchantManagePauseOrders": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManagePauseSchedule": "Pengambilan tetap berakhir pukul 20.00 WIB.",
+  "@merchantManagePauseSchedule": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  },
+  "merchantManageCollected": "Diambil",
+  "merchantManageEdit": "Ubah penawaran",
+  "merchantManageEditHint": "Penawaran contoh ini tidak dapat diubah.",
+  "merchantManageOrdersHint": "Pesanan contoh belum terhubung ke penawaran ini.",
+  "merchantManageHandling": "Petunjuk penanganan belum tersedia.",
+  "merchantManageOrders": "Lihat daftar pesanan ({count})",
+  "@merchantManageOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManageMixed": "Aktif 1 · Dijeda 1",
+  "merchantManagePausedStock": "5 paket aktif · 3 paket dijeda",
+  "merchantSetupTitle": "Siapkan toko",
+  "merchantSetupSave": "Simpan",
+  "merchantSetupIntro": "Pratinjau persiapan toko. Tidak ada perubahan pada akun toko.",
+  "merchantSetupStoreName": "Toko Roti Sore",
+  "merchantSetupRegion": "Medan, Sumatera Utara · contoh",
+  "merchantSetupProgress": "Langkah {completed} dari 3 selesai",
+  "@merchantSetupProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantSetupProfile": "Profil toko",
+  "merchantSetupProfileHelp": "Nama dan kontak hanya contoh",
+  "merchantSetupPickupLocation": "Lokasi pengambilan",
+  "merchantSetupPickupLocationHelp": "Medan · lokasi contoh",
+  "merchantSetupHours": "Jam pengambilan",
+  "merchantSetupStart": "Mulai",
+  "merchantSetupEnd": "Selesai",
+  "merchantSetupZone": "Zona waktu contoh: WIB (UTC+7).",
+  "merchantSetupDirections": "Petunjuk untuk pelanggan",
+  "merchantSetupExampleDirections": "Ambil di kasir. Sebutkan kode pesanan.",
+  "merchantSetupLocalOnly": "Jam ini hanya disimpan selama pratinjau toko terbuka.",
+  "merchantSetupRangeError": "Jam selesai harus setelah jam mulai pada hari yang sama.",
+  "merchantSetupSaved": "Persiapan disimpan untuk sesi pratinjau ini.",
+  "merchantSetupSaveContinue": "Simpan dan lanjutkan",
+  "merchantSetupLater": "Lanjut nanti",
+  "merchantSetupSaveUnavailable": "Buka persiapan dari pratinjau toko untuk menyimpan contoh.",
+  "@merchantSetupSaveUnavailable": {
+    "description": "Message when the local store setup is opened without its session draft."
+  },
+  "merchantSetupEditHelp": "Profil dan lokasi hanya contoh. Anda dapat mengubah jam pengambilan dan petunjuk untuk pelanggan.",
+  "merchantResultsTitle": "Hasil toko",
+  "@merchantResultsTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStore": "Toko Roti Sore · Medan",
+  "@merchantResultsStore": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreButton": "Toko contoh",
+  "@merchantResultsStoreButton": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreUnavailable": "Profil toko belum tersedia dalam pratinjau ini.",
+  "@merchantResultsStoreUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDay": "Hari",
+  "@merchantResultsDay": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeek": "Minggu",
+  "@merchantResultsWeek": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsMonth": "Bulan",
+  "@merchantResultsMonth": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsCustom": "Kustom",
+  "@merchantResultsCustom": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPeriodExample": "Periode contoh · pilih rentang",
+  "@merchantResultsPeriodExample": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsRevenue": "Total pendapatan",
+  "@merchantResultsRevenue": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPackages": "Paket terjual",
+  "@merchantResultsPackages": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsSaved": "Diselamatkan",
+  "@merchantResultsSaved": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsUnavailable": "Belum ada data",
+  "@merchantResultsUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyTitle": "Belum ada pengambilan pada periode ini",
+  "@merchantResultsEmptyTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyDescription": "Hasil akan tampil setelah data pengambilan tersedia.",
+  "@merchantResultsEmptyDescription": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsViewOrders": "Lihat pesanan aktif",
+  "@merchantResultsViewOrders": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsChangePeriod": "Ubah periode",
+  "@merchantResultsChangePeriod": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDemoNotice": "Pratinjau toko: belum ada data transaksi atau dampak yang terukur.",
+  "@merchantResultsDemoNotice": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeekDemo": "Data simulasi. Ini bukan hasil toko yang nyata.",
+  "@merchantResultsWeekDemo": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekAchievements": "Capaian periode contoh",
+  "@merchantResultsWeekAchievements": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekPicked": "paket surplus diambil",
+  "@merchantResultsWeekPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekOffered": "{collected} dari {offered} paket contoh ditawarkan",
+  "@merchantResultsWeekOffered": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "collected": {
+        "type": "String",
+        "example": "86"
+      },
+      "offered": {
+        "type": "String",
+        "example": "112"
+      }
+    }
+  },
+  "merchantResultsWeekNotPicked": "{count} paket contoh belum tercatat diambil",
+  "@merchantResultsWeekNotPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekReviewOffers": "Tinjau penawaran",
+  "@merchantResultsWeekReviewOffers": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDaily": "Pengambilan per hari (contoh)",
+  "@merchantResultsWeekDaily": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDayValue": "{day}: {count} pengambilan contoh",
+  "@merchantResultsWeekDayValue": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      },
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekValue": "Nilai pengambilan contoh",
+  "@merchantResultsWeekValue": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRate": "Tingkat pengambilan",
+  "@merchantResultsWeekRate": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbon": "Dampak karbon",
+  "@merchantResultsWeekCarbon": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekNotCalculated": "Belum dihitung",
+  "@merchantResultsWeekNotCalculated": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbonExplanation": "Belum ada data berat atau metode perhitungan terverifikasi.",
+  "@merchantResultsWeekCarbonExplanation": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRange": "{start}–{end}",
+  "@merchantResultsWeekRange": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Dec 7"
+      },
+      "end": {
+        "type": "String",
+        "example": "Dec 13, 2026"
+      }
+    }
+  },
   "merchantIngredientsTitle": "Bahan & Alergen",
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
@@ -3222,7 +3495,7 @@
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNotice": "Pratinjau toko. Isian ini hanya contoh, bukan informasi makanan yang diverifikasi.",
+  "merchantIngredientsNotice": "Pratinjau toko · Data contoh belum diverifikasi",
   "@merchantIngredientsNotice": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3246,7 +3519,7 @@
   "@merchantIngredientsAllergens": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenHint": "Pilih alergen yang ingin dicantumkan pada contoh.",
+  "merchantIngredientsAllergenHint": "Pilih semua alergen pada contoh ini (wajib).",
   "@merchantIngredientsAllergenHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3294,7 +3567,7 @@
   "@merchantIngredientsCrossPossible": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenCaution": "Pilihan kosong atau tidak dicantumkan bukan jaminan bebas alergen.",
+  "merchantIngredientsAllergenCaution": "Isian kosong bukan jaminan bebas alergen.",
   "@merchantIngredientsAllergenCaution": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3322,8 +3595,10 @@
   "@merchantIngredientsReviewRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNextUnavailable": "Tinjau penawaran belum tersambung. Penawaran tidak diterbitkan.",
+  "merchantIngredientsNextUnavailable": "Tinjau penawaran tidak tersedia dari halaman ini.",
   "@merchantIngredientsNextUnavailable": {
     "description": "Merchant ingredients and allergens demo form text."
-  }
+  },
+  "merchantIngredientsClear": "Kosongkan pilihan",
+  "merchantIngredientsCrossHint": "Potensi paparan alergen tanpa sengaja"
 }

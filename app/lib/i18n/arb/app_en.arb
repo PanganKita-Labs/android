@@ -3427,6 +3427,455 @@
     "description": "Offline merchant pickup verification sample label."
   },
   "merchantDemoCashier": "Recorded by the sample cashier",
+  "merchantReviewTitle": "Review offer",
+  "@merchantReviewTitle": {
+    "description": "Merchant offer review preview: Title."
+  },
+  "merchantReviewSubtitle": "Double-check the offer details in this draft.",
+  "@merchantReviewSubtitle": {
+    "description": "Merchant offer review preview: Subtitle."
+  },
+  "merchantReviewDraft": "Draft · Not visible to customers",
+  "@merchantReviewDraft": {
+    "description": "Merchant offer review preview: Draft."
+  },
+  "merchantReviewPackages": "{count, plural, one{1 pack in this draft} other{{count} packs in this draft}}",
+  "@merchantReviewPackages": {
+    "description": "Merchant offer review preview: Packages.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantReviewDetails": "Offer details",
+  "@merchantReviewDetails": {
+    "description": "Merchant offer review preview: Details."
+  },
+  "merchantReviewPickup": "Pickup",
+  "@merchantReviewPickup": {
+    "description": "Merchant offer review preview: Pickup."
+  },
+  "merchantReviewPreparation": "Preparation time",
+  "@merchantReviewPreparation": {
+    "description": "Merchant offer review preview: Preparation."
+  },
+  "merchantReviewConsumeBy": "Store-provided consume-by time",
+  "@merchantReviewConsumeBy": {
+    "description": "Merchant offer review preview: ConsumeBy."
+  },
+  "merchantReviewStorage": "Storage",
+  "@merchantReviewStorage": {
+    "description": "Merchant offer review preview: Storage."
+  },
+  "merchantReviewAllergens": "Ingredients & allergens",
+  "@merchantReviewAllergens": {
+    "description": "Merchant offer review preview: Allergens."
+  },
+  "merchantReviewMissing": "Unavailable",
+  "@merchantReviewMissing": {
+    "description": "Merchant offer review preview: Missing."
+  },
+  "merchantReviewPreviewNote": "Preview only. Edit the draft in the editor. Publishing is unavailable.",
+  "@merchantReviewPreviewNote": {
+    "description": "Merchant offer review preview: PreviewNote."
+  },
+  "merchantReviewBack": "Back to draft",
+  "@merchantReviewBack": {
+    "description": "Merchant offer review preview: Back."
+  },
+  "merchantReviewUnavailable": "Open this preview from the offer editor.",
+  "@merchantReviewUnavailable": {
+    "description": "Merchant offer review preview: Unavailable."
+  },
+  "merchantReviewOpen": "Review sample draft",
+  "@merchantReviewOpen": {
+    "description": "Open a read-only preview of the current merchant Editor form."
+  },
+  "merchantReviewPublish": "Publish offer",
+  "merchantReviewChecked": "I checked the price, stock and food information.",
+  "merchantManageTitle": "Manage offer",
+  "@merchantManageTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageMerchant": "Toko Roti Sore · Medan (sample)",
+  "@merchantManageMerchant": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDemo": "Store simulation · sample data and stock",
+  "@merchantManageDemo": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActive": "Active (sample)",
+  "@merchantManageActive": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePaused": "Paused (sample)",
+  "@merchantManagePaused": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActiveTitle": "Sample offer active",
+  "@merchantManageActiveTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePausedTitle": "Sample offer paused",
+  "@merchantManagePausedTitle": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageActiveDescription": "Visible only in this preview.",
+  "@merchantManageActiveDescription": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePausedDescription": "New orders are paused.",
+  "@merchantManagePausedDescription": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDismiss": "Dismiss notice",
+  "@merchantManageDismiss": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageAvailable": "Available",
+  "@merchantManageAvailable": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageReserved": "Reserved",
+  "@merchantManageReserved": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageSampleStats": "Sample counts · stock cannot be changed here",
+  "@merchantManageSampleStats": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageDetails": "Sample offer details",
+  "@merchantManageDetails": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePickup": "Sample pickup window · 18:00–20:00 WIB",
+  "@merchantManagePickup": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageConsume": "No consumption deadline is set in this simulation.",
+  "@merchantManageConsume": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageStorage": "Storage unavailable.",
+  "@merchantManageStorage": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePause": "Pause sample offer",
+  "@merchantManagePause": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageResume": "Resume sample offer",
+  "@merchantManageResume": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseQuestion": "Pause the sample offer?",
+  "@merchantManagePauseQuestion": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseExplanation": "This preview pauses only the sample offer. No real orders or stock change.",
+  "@merchantManagePauseExplanation": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageCancel": "Cancel (keep active)",
+  "@merchantManageCancel": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageBack": "Back to surplus",
+  "@merchantManageBack": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManageUnavailable": "Offer example unavailable.",
+  "@merchantManageUnavailable": {
+    "description": "Localized label for the merchant offer management simulation."
+  },
+  "merchantManagePauseOrders": "{count} packages reserved. Existing sample orders remain unchanged.",
+  "@merchantManagePauseOrders": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManagePauseSchedule": "Pickup still ends at 20:00 WIB.",
+  "@merchantManagePauseSchedule": {
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+  },
+  "merchantManageCollected": "Collected",
+  "merchantManageEdit": "Edit offer",
+  "merchantManageEditHint": "This sample offer cannot be edited.",
+  "merchantManageOrdersHint": "Sample orders are not linked to this offer.",
+  "merchantManageHandling": "Handling instructions unavailable.",
+  "merchantManageOrders": "View orders ({count})",
+  "@merchantManageOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantManageMixed": "1 active · 1 paused",
+  "merchantManagePausedStock": "5 active packages · 3 paused",
+  "merchantSetupTitle": "Set up shop",
+  "@merchantSetupTitle": {
+    "description": "Merchant-only store setup preview: Title."
+  },
+  "merchantSetupSave": "Save",
+  "@merchantSetupSave": {
+    "description": "Merchant-only store setup preview: Save."
+  },
+  "merchantSetupIntro": "Store setup preview. This does not change a shop account.",
+  "@merchantSetupIntro": {
+    "description": "Merchant-only store setup preview: Intro."
+  },
+  "merchantSetupStoreName": "Roti Sore Bakery",
+  "@merchantSetupStoreName": {
+    "description": "Merchant-only store setup preview: StoreName."
+  },
+  "merchantSetupRegion": "Medan, North Sumatra · example",
+  "@merchantSetupRegion": {
+    "description": "Merchant-only store setup preview: Region."
+  },
+  "merchantSetupProgress": "{completed} of 3 steps complete",
+  "@merchantSetupProgress": {
+    "description": "Merchant-only store setup preview: Progress.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantSetupProfile": "Shop profile",
+  "@merchantSetupProfile": {
+    "description": "Merchant-only store setup preview: Profile."
+  },
+  "merchantSetupProfileHelp": "Name and contact are examples only",
+  "@merchantSetupProfileHelp": {
+    "description": "Merchant-only store setup preview: ProfileHelp."
+  },
+  "merchantSetupPickupLocation": "Pickup location",
+  "@merchantSetupPickupLocation": {
+    "description": "Merchant-only store setup preview: PickupLocation."
+  },
+  "merchantSetupPickupLocationHelp": "Medan · sample location",
+  "@merchantSetupPickupLocationHelp": {
+    "description": "Merchant-only store setup preview: PickupLocationHelp."
+  },
+  "merchantSetupHours": "Pickup hours",
+  "@merchantSetupHours": {
+    "description": "Merchant-only store setup preview: Hours."
+  },
+  "merchantSetupStart": "Start",
+  "@merchantSetupStart": {
+    "description": "Merchant-only store setup preview: Start."
+  },
+  "merchantSetupEnd": "End",
+  "@merchantSetupEnd": {
+    "description": "Merchant-only store setup preview: End."
+  },
+  "merchantSetupZone": "Sample time zone: WIB (UTC+7).",
+  "@merchantSetupZone": {
+    "description": "Merchant-only store setup preview: Zone."
+  },
+  "merchantSetupDirections": "Instructions for customers",
+  "@merchantSetupDirections": {
+    "description": "Merchant-only store setup preview: Directions."
+  },
+  "merchantSetupExampleDirections": "Collect at the cashier. Give your order code.",
+  "@merchantSetupExampleDirections": {
+    "description": "Merchant-only store setup preview: ExampleDirections."
+  },
+  "merchantSetupLocalOnly": "These hours are kept only while the shop preview is open.",
+  "@merchantSetupLocalOnly": {
+    "description": "Merchant-only store setup preview: LocalOnly."
+  },
+  "merchantSetupRangeError": "End time must be after start time on the same day.",
+  "@merchantSetupRangeError": {
+    "description": "Merchant-only store setup preview: RangeError."
+  },
+  "merchantSetupSaved": "Setup saved for this preview session.",
+  "@merchantSetupSaved": {
+    "description": "Merchant-only store setup preview: Saved."
+  },
+  "merchantSetupSaveContinue": "Save and continue",
+  "@merchantSetupSaveContinue": {
+    "description": "Merchant-only store setup preview: SaveContinue."
+  },
+  "merchantSetupLater": "Continue later",
+  "@merchantSetupLater": {
+    "description": "Merchant-only store setup preview: Later."
+  },
+  "merchantSetupSaveUnavailable": "Open this setup from the store preview to save an example.",
+  "@merchantSetupSaveUnavailable": {
+    "description": "Message when the local store setup is opened without its session draft."
+  },
+  "merchantSetupEditHelp": "Profile and location are examples. You can edit pickup hours and customer instructions.",
+  "merchantResultsTitle": "Store results",
+  "@merchantResultsTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStore": "Toko Roti Sore in Medan",
+  "@merchantResultsStore": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreButton": "Sample store",
+  "@merchantResultsStoreButton": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsStoreUnavailable": "Store profile is unavailable in this preview.",
+  "@merchantResultsStoreUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDay": "Day",
+  "@merchantResultsDay": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeek": "Week",
+  "@merchantResultsWeek": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsMonth": "Month",
+  "@merchantResultsMonth": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsCustom": "Custom",
+  "@merchantResultsCustom": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPeriodExample": "Sample period · choose range",
+  "@merchantResultsPeriodExample": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsRevenue": "Total revenue",
+  "@merchantResultsRevenue": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsPackages": "Packages sold",
+  "@merchantResultsPackages": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsSaved": "Saved",
+  "@merchantResultsSaved": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsUnavailable": "No data yet",
+  "@merchantResultsUnavailable": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyTitle": "No pickups in this period yet",
+  "@merchantResultsEmptyTitle": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsEmptyDescription": "Results will appear when pickup data is available.",
+  "@merchantResultsEmptyDescription": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsViewOrders": "View active orders",
+  "@merchantResultsViewOrders": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsChangePeriod": "Change period",
+  "@merchantResultsChangePeriod": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsDemoNotice": "Store preview: no measured transaction or impact data is available.",
+  "@merchantResultsDemoNotice": {
+    "description": "Merchant results preview label."
+  },
+  "merchantResultsWeekDemo": "Simulation data. These are not real store results.",
+  "@merchantResultsWeekDemo": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekAchievements": "Example results this period",
+  "@merchantResultsWeekAchievements": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekPicked": "surplus packages picked up",
+  "@merchantResultsWeekPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekOffered": "{collected} of {offered} example packages offered",
+  "@merchantResultsWeekOffered": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "collected": {
+        "type": "String",
+        "example": "86"
+      },
+      "offered": {
+        "type": "String",
+        "example": "112"
+      }
+    }
+  },
+  "merchantResultsWeekNotPicked": "{count} example packages not marked picked up",
+  "@merchantResultsWeekNotPicked": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekReviewOffers": "Review offers",
+  "@merchantResultsWeekReviewOffers": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDaily": "Example pickups by day",
+  "@merchantResultsWeekDaily": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekDayValue": "{day}: {count} example pickups",
+  "@merchantResultsWeekDayValue": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      },
+      "count": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "merchantResultsWeekValue": "Example pickup value",
+  "@merchantResultsWeekValue": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRate": "Pickup rate",
+  "@merchantResultsWeekRate": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbon": "Carbon impact",
+  "@merchantResultsWeekCarbon": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekNotCalculated": "Not calculated",
+  "@merchantResultsWeekNotCalculated": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekCarbonExplanation": "No verified weight data or calculation method.",
+  "@merchantResultsWeekCarbonExplanation": {
+    "description": "Merchant weekly result preview only, with synthetic data."
+  },
+  "merchantResultsWeekRange": "{start} through {end}",
+  "@merchantResultsWeekRange": {
+    "description": "Merchant weekly result preview only, with synthetic data.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Dec 7"
+      },
+      "end": {
+        "type": "String",
+        "example": "Dec 13, 2026"
+      }
+    }
+  },
   "merchantIngredientsTitle": "Ingredients & Allergens",
   "@merchantIngredientsTitle": {
     "description": "Merchant ingredients and allergens demo form text."
@@ -3435,7 +3884,7 @@
   "@merchantIngredientsStep": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNotice": "Merchant preview. These sample entries are not verified food information.",
+  "merchantIngredientsNotice": "Merchant preview · Unverified sample entries",
   "@merchantIngredientsNotice": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3459,7 +3908,7 @@
   "@merchantIngredientsAllergens": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenHint": "Select which allergens to list in the example.",
+  "merchantIngredientsAllergenHint": "Select all allergens in this example (required).",
   "@merchantIngredientsAllergenHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3507,7 +3956,7 @@
   "@merchantIngredientsCrossPossible": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenCaution": "Leaving this blank or listing none does not mean allergen-free.",
+  "merchantIngredientsAllergenCaution": "A blank selection does not mean allergen-free.",
   "@merchantIngredientsAllergenCaution": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3535,8 +3984,10 @@
   "@merchantIngredientsReviewRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNextUnavailable": "Offer review is not connected yet. No offer was published.",
+  "merchantIngredientsNextUnavailable": "Offer review is unavailable from this page.",
   "@merchantIngredientsNextUnavailable": {
     "description": "Merchant ingredients and allergens demo form text."
-  }
+  },
+  "merchantIngredientsClear": "Clear selection",
+  "merchantIngredientsCrossHint": "Possible unintended allergen exposure"
 }

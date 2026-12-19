@@ -352,18 +352,33 @@ void main() {
     );
   }
 
-  testWidgets(
-    'all example fields must be set before the unavailable next step',
-    (tester) async {
-      await _pumpTiming(tester);
-      await _tapText(tester, _next);
-      expect(
-        find.text('Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Penawaran tidak diterbitkan'), findsNothing);
-    },
-  );
+  testWidgets('all timing fields must be set before entering Step 3', (
+    tester,
+  ) async {
+    await _pumpTiming(tester);
+    await _tapText(tester, _next);
+    expect(
+      find.text('Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Penawaran tidak diterbitkan'), findsNothing);
+  });
+
+  testWidgets('valid timing with a detached owner reports Step 3 unavailable', (
+    tester,
+  ) async {
+    final data = _draft(_example());
+    addTearDown(data.dispose);
+    final prior = data.value;
+    await _pumpTiming(tester, draft: data);
+    await _pumpTiming(tester);
+    await _tapText(tester, _next);
+    expect(
+      find.text('Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.'),
+      findsOneWidget,
+    );
+    expect(data.value, same(prior));
+  });
 
   testWidgets('valid example opens Step 3 without saving on Continue', (
     tester,

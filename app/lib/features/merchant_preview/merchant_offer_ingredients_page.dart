@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_allergen_icon.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/merchant_offer_form_values.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
@@ -30,10 +33,11 @@ class MerchantOfferIngredientsPage extends StatefulWidget {
 
 class _MerchantOfferIngredientsPageState
     extends State<MerchantOfferIngredientsPage> {
-  late final MerchantOfferIngredientsDraft? _previous =
-      widget.entry?.startFresh == true
-      ? null
-      : widget.entry?.owner.value?.ingredients;
+  late final MerchantOfferIngredientsDraft? _previous = switch (widget.entry) {
+    (startFresh: false, :final owner, :final details, timing: _) =>
+      matchingIngredients(owner.value, details),
+    _ => null,
+  };
   late final _ingredients = TextEditingController(text: _previous?.ingredients);
   late final _specialNotes = TextEditingController(
     text: _previous?.specialNotes,
@@ -80,7 +84,12 @@ class _MerchantOfferIngredientsPageState
                 controlAffinity: ListTileControlAffinity.leading,
                 value: _reviewed,
                 onChanged: _confirm,
-                title: Text(_copy(context).merchantIngredientsConfirmed),
+                minTileHeight: kMinInteractiveDimension,
+                horizontalTitleGap: _gap,
+                title: Text(
+                  _copy(context).merchantIngredientsConfirmed,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
               ),
             ),
           ),
@@ -96,6 +105,14 @@ class _MerchantOfferIngredientsPageState
         : null,
   );
 
+  MerchantOfferIngredientsDraft get _current => MerchantOfferIngredientsDraft(
+    ingredients: _ingredients.text,
+    specialNotes: _specialNotes.text,
+    allergens: _allergens,
+    crossContact: _crossContact,
+    reviewed: _reviewed,
+  );
+
   void _save() {
     FocusScope.of(context).unfocus();
     final entry = widget.entry;
@@ -106,13 +123,7 @@ class _MerchantOfferIngredientsPageState
     entry.owner.value = (
       details: entry.details,
       timing: entry.timing,
-      ingredients: MerchantOfferIngredientsDraft(
-        ingredients: _ingredients.text,
-        specialNotes: _specialNotes.text,
-        allergens: _allergens,
-        crossContact: _crossContact,
-        reviewed: _reviewed,
-      ),
+      ingredients: _current,
       savedAt: DateTime.now(),
     );
     setState(() {
@@ -123,16 +134,39 @@ class _MerchantOfferIngredientsPageState
 
   void _review() {
     FocusScope.of(context).unfocus();
-    setState(() => _feedback = _reviewFeedback(_copy(context)));
+    final copy = _copy(context);
+    final error = _reviewFeedback(copy);
+    if (error != null) {
+      setState(() => _feedback = error);
+      return;
+    }
+    final entry = widget.entry;
+    final snapshot = entry == null
+        ? null
+        : offerReviewSnapshot(
+            copy,
+            entry.details,
+            timing: entry.timing,
+            ingredients: _current,
+          );
+    if (snapshot == null) {
+      setState(() => _feedback = copy.merchantIngredientsNextUnavailable);
+      return;
+    }
+    Navigator.pushNamed<void>(
+      context,
+      AppRoutes.merchantOfferReviewPreview,
+      arguments: snapshot,
+    ).ignore();
   }
 
-  String _reviewFeedback(AppLocalizations copy) {
+  String? _reviewFeedback(AppLocalizations copy) {
     if (_ingredients.text.trim().isEmpty) {
       return copy.merchantIngredientsRequired;
     }
     if (_allergens == null) return copy.merchantIngredientsAllergenRequired;
     if (!_reviewed) return copy.merchantIngredientsReviewRequired;
-    return copy.merchantIngredientsNextUnavailable;
+    return null;
   }
 
   void _toggleAllergen(MerchantOfferAllergen item, {required bool checked}) {
@@ -185,7 +219,10 @@ class _IngredientHeader extends StatelessWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: _gap),
+      padding: const EdgeInsets.symmetric(
+        horizontal: _gap,
+        vertical: PanganKitaSpacing.xs,
+      ),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final wide =
@@ -236,7 +273,11 @@ class _IngredientFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = _copy(context);
-    final status = feedback ?? (saved ? copy.merchantIngredientsSaved : null);
+    final status =
+        feedback ??
+        (saved
+            ? copy.merchantIngredientsSaved
+            : copy.merchantIngredientsNotice);
 
     return SafeArea(
       top: false,
@@ -249,19 +290,19 @@ class _IngredientFooter extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (status != null)
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  status,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: feedback == null
-                        ? _green
-                        : Theme.of(context).colorScheme.error,
-                  ),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                status,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: feedback == null
+                      ? _green
+                      : Theme.of(context).colorScheme.error,
                 ),
               ),
+            ),
+            const SizedBox(height: PanganKitaSpacing.xs),
             FilledButton(
               onPressed: onReview,
               child: Text(

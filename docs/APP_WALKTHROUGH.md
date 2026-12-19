@@ -44,13 +44,27 @@ Routes and buttons shown below are the **implemented prototype interactions**. S
 | [Offer editor](screenshots/merchants/offer-editor.png) | On Surplus, tap **Tambah makanan**. | Edit prices and quantities, tap **Simpan draf**, then reopen **Tambah makanan**. The next button opens [Waktu & penyimpanan](screenshots/merchants/merchant-offer-timing.png) after valid details. No offer is published. |
 | [Copy draft](screenshots/merchants/merchant-copy-draft-widget-render.png) | From **Kelola surplus**, select **Ditutup** then **Tawarkan lagi**. | Check the blank new example quantity and schedule, return to the same tab, and reopen any separately saved session copy. **Periksa draf contoh** never publishes an offer. |
 | [Pickup verification](screenshots/merchants/merchant-pickup-verification.png) | Open **Pesanan** in the store preview and tap **Cek kode**. | Try the labeled sample codes. Exactly six digits are required; pasted letters are not removed. Simulated handoff returns to the unchanged queue. |
+| [Store setup](screenshots/merchants/merchant-store-setup-preview.png) | Tap **Toko** from Surplus or Pesanan, or use the Surplus storefront action. | Edit example pickup hours and instructions. Save and reopen across tabs in the same merchant preview; no store account is changed. |
+| [Hasil toko](screenshots/merchants/merchant-results-empty.png) | Open **Hasil** from Surplus or Pesanan. | **Kustom** selects a local date range. The default and custom results are unavailable. **Minggu** shows a labeled example; **Tinjau penawaran** returns to Surplus. |
 | [Time and storage](screenshots/merchants/merchant-offer-timing-validation.png) | On the merchant Editor, tap **Lanjut ke waktu & penyimpanan**. | Pickup must end strictly before the store’s example limit. Choose the suggestion explicitly, then scroll to the [sample instruction chips](screenshots/merchants/merchant-offer-timing-instructions.png) to preview optional note text. **Simpan draf** keeps both steps in this preview session. Continue opens Step 3 without saving. |
-| [Ingredients and allergens](screenshots/merchants/merchant-offer-ingredients-normal.png) | From valid **Waktu & penyimpanan**, tap **Lanjut ke bahan & alergen**. | Enter sample ingredients and allergen information, then tap **Simpan draf** to keep all three steps in this preview session. **Tinjau penawaran** is not connected; nothing is published. |
+| [Ingredients and allergens](screenshots/merchants/merchant-offer-ingredients-normal.png) | From valid **Waktu & penyimpanan**, tap **Lanjut ke bahan & alergen**. | Enter sample ingredients and allergen information, then tap **Simpan draf** to keep all three steps in this preview session. **Tinjau penawaran** opens a [read-only review](screenshots/merchants/merchant-offer-ingredients-review.png) of the current entries without saving or publishing. |
 | [Food information](screenshots/products/food-unknown.png) | On a product, tap **Lihat informasi makanan**. | The menu shows a [separate example](screenshots/products/food-example.png), loading and offline states. The selected product has no verified allergen information. |
 | [Report form](screenshots/orders/report-form.png) | Open an active order, then **Detail Pesanan** and **Laporkan masalah (contoh)**. | Use the menu to simulate sending or photo failure. The draft lasts until you leave the form. |
 | [Report status](screenshots/orders/report-status.png) | Open **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. | The menu shows requests for information and a closed report. This is a fixed illustration independent of the form. |
 
 
+
+
+
+### Manage sample merchant offer
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko**, open the croissant example menu in **Aktif** and choose **Kelola penawaran**.
+
+**What happens when you interact:** **Jeda penawaran contoh** opens a confirmation sheet. **Batal (tetap aktif)** or system back keeps it active; confirm to show the paused preview, then use **Aktifkan kembali contoh** to resume. Reopening keeps the paused status across merchant tabs until you leave the merchant preview. No stock, orders or listing changes are made.
+
+### Review a sample merchant draft
+
+**How to reach it:** From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the Editor fields and scroll to **Tinjau draf contoh**. **Kembali ke draf** preserves the current form; only **Simpan draf** saves it for the app session. The preview shows saved timing and storage only for matching offer details. Missing values remain unavailable. Editing, confirmation and publication controls on the review are disabled.
 
 ### Simulate an empty Surplus list
 

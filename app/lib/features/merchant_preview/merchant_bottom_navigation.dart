@@ -4,17 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_destination_icon.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 
 /// Navigation for the available merchant-side preview pages.
 class MerchantBottomNavigation extends StatelessWidget {
   /// Marks [selectedIndex] as selected in the merchant preview.
-  const new({required this.selectedIndex, super.key});
+  const new({required this.selectedIndex, required this.session, super.key});
 
-  /// Zero selects Surplus; one selects Pesanan.
+  /// Surplus, Pesanan and Hasil use indices zero, one and two.
   final int selectedIndex;
+
+  /// Keeps local sample changes across merchant tabs.
+  final MerchantPreviewSession session;
 
   static const _labelSize = 14.0;
   static const _ink = Color(0xFF4F5C6C);
@@ -41,17 +44,31 @@ class MerchantBottomNavigation extends StatelessWidget {
   AppLocalizations _labels(BuildContext context) =>
       context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
+  static const _resultsDestination = 2;
+  static const _storeDestination = 3;
+
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
-    if (index == 0 || index == 1) {
-      Navigator.pushReplacementNamed(
+    if (index == _storeDestination) {
+      Navigator.pushNamed<void>(
         context,
-        index == 0
-            ? AppRoutes.merchantSurplusPreview
-            : AppRoutes.merchantOrdersPreview,
+        AppRoutes.merchantStoreSetupPreview,
+        arguments: session,
       ).ignore();
-    } else {
-      DemoNotice.show(context, _labels(context).merchantSurplusUnavailableNav);
+      return;
+    }
+    final route = switch (index) {
+      0 => AppRoutes.merchantSurplusPreview,
+      1 => AppRoutes.merchantOrdersPreview,
+      _resultsDestination => AppRoutes.merchantResultsPreview,
+      _ => null,
+    };
+    if (route != null) {
+      Navigator.pushReplacementNamed<void, void>(
+        context,
+        route,
+        arguments: session,
+      ).ignore();
     }
   }
 
@@ -75,7 +92,10 @@ class MerchantBottomNavigation extends StatelessWidget {
           onDestinationSelected: (index) => _selectDestination(context, index),
           destinations: [
             NavigationDestination(
-              icon: const MerchantSurplusIcon(selected: false),
+              icon: MerchantSurplusIcon(
+                selected: false,
+                neutral: selectedIndex == _resultsDestination,
+              ),
               selectedIcon: const MerchantSurplusIcon(selected: true),
               label: labels.merchantSurplusNav,
             ),
@@ -85,6 +105,7 @@ class MerchantBottomNavigation extends StatelessWidget {
             ),
             NavigationDestination(
               icon: MerchantDestinationIcon.chart(filled: orders),
+              selectedIcon: const MerchantDestinationIcon.chart(filled: true),
               label: labels.merchantSurplusResultsNav,
             ),
             NavigationDestination(

@@ -5178,6 +5178,642 @@ abstract class AppLocalizations {
   /// **'Recorded by the sample cashier'**
   String get merchantDemoCashier;
 
+  /// Merchant offer review preview: Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review offer'**
+  String get merchantReviewTitle;
+
+  /// Merchant offer review preview: Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-check the offer details in this draft.'**
+  String get merchantReviewSubtitle;
+
+  /// Merchant offer review preview: Draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · Not visible to customers'**
+  String get merchantReviewDraft;
+
+  /// Merchant offer review preview: Packages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 pack in this draft} other{{count} packs in this draft}}'**
+  String merchantReviewPackages(int count);
+
+  /// Merchant offer review preview: Details.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer details'**
+  String get merchantReviewDetails;
+
+  /// Merchant offer review preview: Pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get merchantReviewPickup;
+
+  /// Merchant offer review preview: Preparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation time'**
+  String get merchantReviewPreparation;
+
+  /// Merchant offer review preview: ConsumeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Store-provided consume-by time'**
+  String get merchantReviewConsumeBy;
+
+  /// Merchant offer review preview: Storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get merchantReviewStorage;
+
+  /// Merchant offer review preview: Allergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients & allergens'**
+  String get merchantReviewAllergens;
+
+  /// Merchant offer review preview: Missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get merchantReviewMissing;
+
+  /// Merchant offer review preview: PreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only. Edit the draft in the editor. Publishing is unavailable.'**
+  String get merchantReviewPreviewNote;
+
+  /// Merchant offer review preview: Back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to draft'**
+  String get merchantReviewBack;
+
+  /// Merchant offer review preview: Unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this preview from the offer editor.'**
+  String get merchantReviewUnavailable;
+
+  /// Open a read-only preview of the current merchant Editor form.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sample draft'**
+  String get merchantReviewOpen;
+
+  /// No description provided for @merchantReviewPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish offer'**
+  String get merchantReviewPublish;
+
+  /// No description provided for @merchantReviewChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'I checked the price, stock and food information.'**
+  String get merchantReviewChecked;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage offer'**
+  String get merchantManageTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore · Medan (sample)'**
+  String get merchantManageMerchant;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Store simulation · sample data and stock'**
+  String get merchantManageDemo;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (sample)'**
+  String get merchantManageActive;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused (sample)'**
+  String get merchantManagePaused;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer active'**
+  String get merchantManageActiveTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer paused'**
+  String get merchantManagePausedTitle;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible only in this preview.'**
+  String get merchantManageActiveDescription;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'New orders are paused.'**
+  String get merchantManagePausedDescription;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss notice'**
+  String get merchantManageDismiss;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get merchantManageAvailable;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get merchantManageReserved;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample counts · stock cannot be changed here'**
+  String get merchantManageSampleStats;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample offer details'**
+  String get merchantManageDetails;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample pickup window · 18:00–20:00 WIB'**
+  String get merchantManagePickup;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'No consumption deadline is set in this simulation.'**
+  String get merchantManageConsume;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage unavailable.'**
+  String get merchantManageStorage;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause sample offer'**
+  String get merchantManagePause;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume sample offer'**
+  String get merchantManageResume;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the sample offer?'**
+  String get merchantManagePauseQuestion;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'This preview pauses only the sample offer. No real orders or stock change.'**
+  String get merchantManagePauseExplanation;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel (keep active)'**
+  String get merchantManageCancel;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to surplus'**
+  String get merchantManageBack;
+
+  /// Localized label for the merchant offer management simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer example unavailable.'**
+  String get merchantManageUnavailable;
+
+  /// What stays unchanged when pausing an illustrative offer on the merchant preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} packages reserved. Existing sample orders remain unchanged.'**
+  String merchantManagePauseOrders(int count);
+
+  /// What stays unchanged when pausing an illustrative offer on the merchant preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup still ends at 20:00 WIB.'**
+  String get merchantManagePauseSchedule;
+
+  /// No description provided for @merchantManageCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get merchantManageCollected;
+
+  /// No description provided for @merchantManageEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit offer'**
+  String get merchantManageEdit;
+
+  /// No description provided for @merchantManageEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample offer cannot be edited.'**
+  String get merchantManageEditHint;
+
+  /// No description provided for @merchantManageOrdersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample orders are not linked to this offer.'**
+  String get merchantManageOrdersHint;
+
+  /// No description provided for @merchantManageHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'Handling instructions unavailable.'**
+  String get merchantManageHandling;
+
+  /// No description provided for @merchantManageOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders ({count})'**
+  String merchantManageOrders(int count);
+
+  /// No description provided for @merchantManageMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'1 active · 1 paused'**
+  String get merchantManageMixed;
+
+  /// No description provided for @merchantManagePausedStock.
+  ///
+  /// In en, this message translates to:
+  /// **'5 active packages · 3 paused'**
+  String get merchantManagePausedStock;
+
+  /// Merchant-only store setup preview: Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up shop'**
+  String get merchantSetupTitle;
+
+  /// Merchant-only store setup preview: Save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get merchantSetupSave;
+
+  /// Merchant-only store setup preview: Intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Store setup preview. This does not change a shop account.'**
+  String get merchantSetupIntro;
+
+  /// Merchant-only store setup preview: StoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Roti Sore Bakery'**
+  String get merchantSetupStoreName;
+
+  /// Merchant-only store setup preview: Region.
+  ///
+  /// In en, this message translates to:
+  /// **'Medan, North Sumatra · example'**
+  String get merchantSetupRegion;
+
+  /// Merchant-only store setup preview: Progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of 3 steps complete'**
+  String merchantSetupProgress(int completed);
+
+  /// Merchant-only store setup preview: Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop profile'**
+  String get merchantSetupProfile;
+
+  /// Merchant-only store setup preview: ProfileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and contact are examples only'**
+  String get merchantSetupProfileHelp;
+
+  /// Merchant-only store setup preview: PickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location'**
+  String get merchantSetupPickupLocation;
+
+  /// Merchant-only store setup preview: PickupLocationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Medan · sample location'**
+  String get merchantSetupPickupLocationHelp;
+
+  /// Merchant-only store setup preview: Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup hours'**
+  String get merchantSetupHours;
+
+  /// Merchant-only store setup preview: Start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get merchantSetupStart;
+
+  /// Merchant-only store setup preview: End.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get merchantSetupEnd;
+
+  /// Merchant-only store setup preview: Zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample time zone: WIB (UTC+7).'**
+  String get merchantSetupZone;
+
+  /// Merchant-only store setup preview: Directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions for customers'**
+  String get merchantSetupDirections;
+
+  /// Merchant-only store setup preview: ExampleDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect at the cashier. Give your order code.'**
+  String get merchantSetupExampleDirections;
+
+  /// Merchant-only store setup preview: LocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'These hours are kept only while the shop preview is open.'**
+  String get merchantSetupLocalOnly;
+
+  /// Merchant-only store setup preview: RangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time on the same day.'**
+  String get merchantSetupRangeError;
+
+  /// Merchant-only store setup preview: Saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup saved for this preview session.'**
+  String get merchantSetupSaved;
+
+  /// Merchant-only store setup preview: SaveContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get merchantSetupSaveContinue;
+
+  /// Merchant-only store setup preview: Later.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue later'**
+  String get merchantSetupLater;
+
+  /// Message when the local store setup is opened without its session draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this setup from the store preview to save an example.'**
+  String get merchantSetupSaveUnavailable;
+
+  /// No description provided for @merchantSetupEditHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile and location are examples. You can edit pickup hours and customer instructions.'**
+  String get merchantSetupEditHelp;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store results'**
+  String get merchantResultsTitle;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Toko Roti Sore in Medan'**
+  String get merchantResultsStore;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample store'**
+  String get merchantResultsStoreButton;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store profile is unavailable in this preview.'**
+  String get merchantResultsStoreUnavailable;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get merchantResultsDay;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get merchantResultsWeek;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get merchantResultsMonth;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get merchantResultsCustom;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample period · choose range'**
+  String get merchantResultsPeriodExample;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total revenue'**
+  String get merchantResultsRevenue;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages sold'**
+  String get merchantResultsPackages;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get merchantResultsSaved;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get merchantResultsUnavailable;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickups in this period yet'**
+  String get merchantResultsEmptyTitle;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Results will appear when pickup data is available.'**
+  String get merchantResultsEmptyDescription;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'View active orders'**
+  String get merchantResultsViewOrders;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Change period'**
+  String get merchantResultsChangePeriod;
+
+  /// Merchant results preview label.
+  ///
+  /// In en, this message translates to:
+  /// **'Store preview: no measured transaction or impact data is available.'**
+  String get merchantResultsDemoNotice;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation data. These are not real store results.'**
+  String get merchantResultsWeekDemo;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example results this period'**
+  String get merchantResultsWeekAchievements;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'surplus packages picked up'**
+  String get merchantResultsWeekPicked;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{collected} of {offered} example packages offered'**
+  String merchantResultsWeekOffered(String collected, String offered);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} example packages not marked picked up'**
+  String merchantResultsWeekNotPicked(String count);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Review offers'**
+  String get merchantResultsWeekReviewOffers;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example pickups by day'**
+  String get merchantResultsWeekDaily;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {count} example pickups'**
+  String merchantResultsWeekDayValue(String day, String count);
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example pickup value'**
+  String get merchantResultsWeekValue;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup rate'**
+  String get merchantResultsWeekRate;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon impact'**
+  String get merchantResultsWeekCarbon;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'Not calculated'**
+  String get merchantResultsWeekNotCalculated;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified weight data or calculation method.'**
+  String get merchantResultsWeekCarbonExplanation;
+
+  /// Merchant weekly result preview only, with synthetic data.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} through {end}'**
+  String merchantResultsWeekRange(String start, String end);
+
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
@@ -5193,7 +5829,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Merchant preview. These sample entries are not verified food information.'**
+  /// **'Merchant preview · Unverified sample entries'**
   String get merchantIngredientsNotice;
 
   /// Merchant ingredients and allergens demo form text.
@@ -5229,7 +5865,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Select which allergens to list in the example.'**
+  /// **'Select all allergens in this example (required).'**
   String get merchantIngredientsAllergenHint;
 
   /// Merchant ingredients and allergens demo form text.
@@ -5301,7 +5937,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Leaving this blank or listing none does not mean allergen-free.'**
+  /// **'A blank selection does not mean allergen-free.'**
   String get merchantIngredientsAllergenCaution;
 
   /// Merchant ingredients and allergens demo form text.
@@ -5343,8 +5979,20 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Offer review is not connected yet. No offer was published.'**
+  /// **'Offer review is unavailable from this page.'**
   String get merchantIngredientsNextUnavailable;
+
+  /// No description provided for @merchantIngredientsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get merchantIngredientsClear;
+
+  /// No description provided for @merchantIngredientsCrossHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible unintended allergen exposure'**
+  String get merchantIngredientsCrossHint;
 }
 
 class _AppLocalizationsDelegate

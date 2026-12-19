@@ -114,7 +114,9 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     entry.owner.value = (
       details: entry.details,
       timing: _current,
-      ingredients: _startingFresh ? null : entry.owner.value?.ingredients,
+      ingredients: _startingFresh
+          ? null
+          : matchingIngredients(entry.owner.value, entry.details),
       savedAt: DateTime.now(),
     );
     setState(() {
@@ -140,7 +142,7 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     }
     final entry = widget.entry;
     if (entry == null) {
-      DemoNotice.show(context, labels.merchantOfferNextUnavailable);
+      DemoNotice.show(context, labels.merchantTimingNextUnavailable);
       return;
     }
     _openIngredients(entry, current).ignore();

@@ -3,6 +3,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
@@ -33,6 +34,10 @@ class MerchantOrdersPage extends StatefulWidget {
 }
 
 class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
+  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
+    context,
+  );
+
   int _tab = 0;
 
   @override
@@ -73,7 +78,10 @@ class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
         ],
       ),
     ),
-    bottomNavigationBar: const MerchantBottomNavigation(selectedIndex: 1),
+    bottomNavigationBar: MerchantBottomNavigation(
+      session: _session,
+      selectedIndex: 1,
+    ),
   );
 }
 
