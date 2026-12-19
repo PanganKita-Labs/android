@@ -4659,7 +4659,7 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Previous offer · sample'**
+  /// **'Pickup window ended'**
   String get merchantCopyClosedSample;
 
   /// Merchant copied draft preview form text.
@@ -5273,6 +5273,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review sample draft'**
   String get merchantReviewOpen;
+
+  /// No description provided for @closedSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get closedSold;
+
+  /// No description provided for @closedZero.
+  ///
+  /// In en, this message translates to:
+  /// **'0 left'**
+  String get closedZero;
+
+  /// Illustrative merchant preview count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} store orders in preparation'**
+  String closedQueue(int count);
+
+  /// Illustrative merchant preview count.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders ({count})'**
+  String closedOrderLink(int count);
+
+  /// No description provided for @closedRepeatBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer bread again'**
+  String get closedRepeatBread;
+
+  /// No description provided for @closedEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended at 20:00 WIB · 3 packs unsold'**
+  String get closedEnd;
+
+  /// No description provided for @closedLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample consumption deadline from the store · 21:00 WIB'**
+  String get closedLimit;
+
+  /// No description provided for @closedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.'**
+  String get closedTip;
+
+  /// No description provided for @publishedEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview a published offer'**
+  String get publishedEntry;
+
+  /// No description provided for @publishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer published'**
+  String get publishedTitle;
+
+  /// No description provided for @publishedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation only · hidden from buyers'**
+  String get publishedNote;
+
+  /// No description provided for @publishedReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset preview'**
+  String get publishedReset;
+
+  /// No description provided for @publishedStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust remaining stock'**
+  String get publishedStock;
+
+  /// No description provided for @publishedLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease sample stock'**
+  String get publishedLess;
+
+  /// No description provided for @publishedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase sample stock'**
+  String get publishedMore;
+
+  /// No description provided for @publishedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with customers'**
+  String get publishedShare;
+
+  /// No description provided for @publishedShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Message preview · nothing was sent'**
+  String get publishedShareNote;
+
+  /// No description provided for @publishedBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview buyer view'**
+  String get publishedBuyer;
+
+  /// Illustrative merchant preview count.
+  ///
+  /// In en, this message translates to:
+  /// **'Available packs in preview · {count}'**
+  String publishedAvailable(int count);
 
   /// No description provided for @merchantReviewPublish.
   ///

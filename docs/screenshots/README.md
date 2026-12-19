@@ -1,7 +1,5 @@
 # PanganKita screenshot catalog
 
-**92 unique captures** grouped by user-facing flow.
-
 The 30 emulator images are 1080 × 2338 pixels. Flutter widget captures use
 the app theme and bundled fonts. The seven consumer navigation images use
 390 × 814 logical pixels rendered at 2×. Other standard widget captures
@@ -22,17 +20,17 @@ Keep those design references outside the repository unless explicitly approved.
 
 ## Browse by flow
 
-- [Home page](#home-page) (1)
-- [Welcome and account recovery](#welcome-and-account-recovery) (2)
-- [Search and filters](#search-and-filters) (3)
-- [Product details](#product-details) (6)
-- [Merchants and stores](#merchants-and-stores) (44)
-- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews) (6)
-- [Order previews, pickup and review](#order-previews-pickup-and-review) (20)
-- [Messaging previews](#messaging-previews) (2)
-- [Notifications](#notifications) (1)
-- [Profile, settings and support](#profile-settings-and-support) (6)
-- [Location selection](#location-selection) (1)
+- [Home page](#home-page)
+- [Welcome and account recovery](#welcome-and-account-recovery)
+- [Search and filters](#search-and-filters)
+- [Product details](#product-details)
+- [Merchants and stores](#merchants-and-stores)
+- [Cart, checkout and payment previews](#cart-checkout-and-payment-previews)
+- [Order previews, pickup and review](#order-previews-pickup-and-review)
+- [Messaging previews](#messaging-previews)
+- [Notifications](#notifications)
+- [Profile, settings and support](#profile-settings-and-support)
+- [Location selection](#location-selection)
 
 ## Screenshot inventory
 
@@ -83,6 +81,10 @@ Keep those design references outside the repository unless explicitly approved.
 - [merchant-offer-review-large-text.png](merchants/merchant-offer-review-large-text.png)
 - [merchant-offer-review-widget-render.png](merchants/merchant-offer-review-widget-render.png)
 - [merchant-offer-management-active.png](merchants/merchant-offer-management-active.png)
+- [Sold out and expired](merchants/surplus-closed-offers.png)
+- [Sold out and expired at 1.6× text](merchants/surplus-closed-offers-large-text.png)
+- [Published offer preview](merchants/merchant-offer-published.png)
+- [Published offer preview at 1.6× text](merchants/merchant-offer-published-large-text.png)
 - [merchant-offer-management-confirmation.png](merchants/merchant-offer-management-confirmation.png)
 - [merchant-offer-management-large-text.png](merchants/merchant-offer-management-large-text.png)
 - [merchant-offer-management-paused.png](merchants/merchant-offer-management-paused.png)

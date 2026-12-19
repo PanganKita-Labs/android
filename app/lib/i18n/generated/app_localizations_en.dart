@@ -2536,7 +2536,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopyBanner => 'Copied to the sample draft';
 
   @override
-  String get merchantCopyClosedSample => 'Previous offer · sample';
+  String get merchantCopyClosedSample => 'Pickup window ended';
 
   @override
   String get merchantCopyEntry => 'Offer again';
@@ -2885,6 +2885,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantReviewOpen => 'Review sample draft';
+
+  @override
+  String get closedSold => 'Sold out';
+
+  @override
+  String get closedZero => '0 left';
+
+  @override
+  String closedQueue(int count) {
+    return '$count store orders in preparation';
+  }
+
+  @override
+  String closedOrderLink(int count) {
+    return 'View orders ($count)';
+  }
+
+  @override
+  String get closedRepeatBread => 'Offer bread again';
+
+  @override
+  String get closedEnd => 'Ended at 20:00 WIB · 3 packs unsold';
+
+  @override
+  String get closedLimit =>
+      'Sample consumption deadline from the store · 21:00 WIB';
+
+  @override
+  String get closedTip =>
+      'The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.';
+
+  @override
+  String get publishedEntry => 'Preview a published offer';
+
+  @override
+  String get publishedTitle => 'Offer published';
+
+  @override
+  String get publishedNote => 'Simulation only · hidden from buyers';
+
+  @override
+  String get publishedReset => 'Reset preview';
+
+  @override
+  String get publishedStock => 'Adjust remaining stock';
+
+  @override
+  String get publishedLess => 'Decrease sample stock';
+
+  @override
+  String get publishedMore => 'Increase sample stock';
+
+  @override
+  String get publishedShare => 'Share with customers';
+
+  @override
+  String get publishedShareNote => 'Message preview · nothing was sent';
+
+  @override
+  String get publishedBuyer => 'Preview buyer view';
+
+  @override
+  String publishedAvailable(int count) {
+    return 'Available packs in preview · $count';
+  }
 
   @override
   String get merchantReviewPublish => 'Publish offer';

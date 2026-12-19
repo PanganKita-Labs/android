@@ -17,7 +17,14 @@ const _dateYearWindow = 2;
 /// A local copy of the closed merchant example; it cannot publish an offer.
 class MerchantOfferCopyDraftPage extends StatefulWidget {
   /// Uses the separate application-owned [session] draft when supplied.
-  const new({this.session, super.key});
+  const new({
+    this.session,
+    this.example = MerchantCopyExample.croissant,
+    super.key,
+  });
+
+  /// Product and price shown for the selected closed listing.
+  final MerchantCopyExample example;
 
   /// In-memory saved inputs only; no listing, stock, or server is changed.
   final ValueNotifier<MerchantOfferCopyDraft?>? session;
@@ -62,6 +69,7 @@ class _MerchantOfferCopyDraftPageState
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           Expanded(
             child: _MerchantOfferCopyDraftFields(
+              example: widget.example,
               introduction: _CopyIntroduction(
                 onDismiss: _showBanner ? _dismissBanner : null,
                 copiedFromExample: widget.session != null,

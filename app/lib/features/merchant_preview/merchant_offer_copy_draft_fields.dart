@@ -4,11 +4,13 @@ const _copyHelpStyle = TextStyle(fontSize: 12, color: _muted);
 
 class _MerchantOfferCopyDraftFields extends StatelessWidget {
   const new({
+    required this.example,
     required this.introduction,
     required this.batch,
     required this.actions,
   });
 
+  final MerchantCopyExample example;
   final _CopyIntroduction introduction;
   final _CopyBatchFields batch;
   final _CopyActions actions;
@@ -19,7 +21,7 @@ class _MerchantOfferCopyDraftFields extends StatelessWidget {
     children: [
       introduction,
       const SizedBox(height: PanganKitaSpacing.xs),
-      const _CopyDisplayAttributes(),
+      _CopyDisplayAttributes(example),
       const SizedBox(height: _gap),
       batch,
       const SizedBox(height: PanganKitaSpacing.xs),
@@ -86,7 +88,8 @@ class _CopyIntroduction extends StatelessWidget {
 }
 
 class _CopyDisplayAttributes extends StatelessWidget {
-  const new();
+  const new(this.example);
+  final MerchantCopyExample example;
 
   static const _photoSize = 66.0;
 
@@ -99,12 +102,19 @@ class _CopyDisplayAttributes extends StatelessWidget {
       children: [
         Row(
           children: [
-            const PreviewThumbnail(PreviewPhoto.croissant, size: _photoSize),
+            PreviewThumbnail(
+              example == MerchantCopyExample.bread
+                  ? PreviewPhoto.chocolate
+                  : PreviewPhoto.croissant,
+              size: _photoSize,
+            ),
             const SizedBox(width: _gap),
             Expanded(
               child: _CopyReadOnly(
                 heading: copy.merchantCopyProductName,
-                value: copy.merchantCopySampleName,
+                value: example == MerchantCopyExample.bread
+                    ? copy.merchantSurplusChocolateBread
+                    : copy.merchantCopySampleName,
               ),
             ),
           ],
@@ -113,11 +123,11 @@ class _CopyDisplayAttributes extends StatelessWidget {
         _CopyPair(
           first: _CopyReadOnly(
             heading: copy.merchantCopyNormalPrice,
-            value: formatRupiah(MerchantCopyExample.normalRupiah),
+            value: formatRupiah(example.normalRupiah),
           ),
           second: _CopyReadOnly(
             heading: copy.merchantCopyDiscountPrice,
-            value: formatRupiah(MerchantCopyExample.surplusRupiah),
+            value: formatRupiah(example.surplusRupiah),
             detail: copy.merchantCopyDiscount,
           ),
         ),

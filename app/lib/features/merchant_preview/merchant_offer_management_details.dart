@@ -48,7 +48,11 @@ class _OfferCounts extends StatelessWidget {
         padding: const EdgeInsets.all(PanganKitaSpacing.sm),
         child: Column(
           children: [
-            _OfferCounters(example: example),
+            _OfferCounters(
+              available: example.available,
+              reserved: example.reserved,
+              collected: example.collected,
+            ),
             const Divider(color: PanganKitaColors.borderNeutral),
             TextButton.icon(
               onPressed: () =>
@@ -68,9 +72,15 @@ class _OfferCounts extends StatelessWidget {
 }
 
 class _OfferCounters extends StatelessWidget {
-  const new({required this.example});
+  const new({
+    required this.available,
+    required this.reserved,
+    required this.collected,
+  });
 
-  final MerchantOfferExample example;
+  final int available;
+  final int reserved;
+  final int collected;
 
   @override
   Widget build(BuildContext context) {
@@ -81,17 +91,17 @@ class _OfferCounters extends StatelessWidget {
         _OfferCount(
           icon: const MerchantSurplusIcon(selected: false),
           label: labels.merchantManageAvailable,
-          count: example.available,
+          count: available,
         ),
         _OfferCount(
           icon: const Icon(Icons.shopping_bag_outlined),
           label: labels.merchantManageReserved,
-          count: example.reserved,
+          count: reserved,
         ),
         _OfferCount(
           icon: const Icon(Icons.verified_outlined),
           label: labels.merchantManageCollected,
-          count: example.collected,
+          count: collected,
         ),
       ],
     );
@@ -116,7 +126,13 @@ class _OfferCount extends StatelessWidget {
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        Text(count.toString(), style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          count.toString(),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: PanganKitaColors.brandPrimaryStrong,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ],
     ),
   );

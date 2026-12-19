@@ -2866,7 +2866,7 @@
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyClosedSample": "Penawaran lama · contoh",
+  "merchantCopyClosedSample": "Jadwal berakhir",
   "@merchantCopyClosedSample": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3237,6 +3237,49 @@
   "merchantReviewBack": "Kembali ke draf",
   "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
   "merchantReviewOpen": "Tinjau draf contoh",
+  "closedSold": "Stok habis",
+  "closedZero": "0 tersisa",
+  "closedQueue": "{count} pesanan toko sedang disiapkan",
+  "@closedQueue": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedOrderLink": "Lihat pesanan ({count})",
+  "@closedOrderLink": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedRepeatBread": "Tawarkan roti lagi",
+  "closedEnd": "Berakhir pukul 20.00 WIB · 3 paket tidak terjual",
+  "closedLimit": "Batas konsumsi dari toko (contoh) · 21.00 WIB",
+  "closedTip": "Berakhirnya jadwal hanya menutup penawaran. Periksa kembali kondisi makanan sebelum menawarkannya lagi.",
+  "publishedEntry": "Simulasi penawaran terbit",
+  "publishedTitle": "Penawaran diterbitkan",
+  "publishedNote": "Simulasi saja · tidak terlihat oleh pembeli",
+  "publishedReset": "Atur ulang simulasi",
+  "publishedStock": "Atur sisa stok",
+  "publishedLess": "Kurangi stok contoh",
+  "publishedMore": "Tambah stok contoh",
+  "publishedShare": "Bagikan ke pelanggan",
+  "publishedShareNote": "Pratinjau pesan · tidak ada yang dikirim",
+  "publishedBuyer": "Lihat tampilan pembeli",
+  "publishedAvailable": "{count} paket tersedia dalam simulasi",
+  "@publishedAvailable": {
+    "description": "Illustrative merchant preview count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "merchantReviewPublish": "Terbitkan penawaran",
   "merchantReviewChecked": "Saya sudah memeriksa harga, stok, dan informasi makanan.",
   "merchantManageTitle": "Kelola penawaran",
