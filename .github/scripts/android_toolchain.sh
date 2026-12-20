@@ -9,7 +9,8 @@ case "${1:?expected start or wait}" in
     ;;
   install)
     status=0
-    timeout 5m sdkmanager --install 'ndk;28.2.13676358' 'cmake;3.22.1' || status=$?
+    manager="${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager"
+    timeout 5m "$manager" --install 'ndk;28.2.13676358' 'cmake;3.22.1' || status=$?
     printf '%s\n' "$status" > "$state/status.tmp"
     mv "$state/status.tmp" "$state/status"
     ;;

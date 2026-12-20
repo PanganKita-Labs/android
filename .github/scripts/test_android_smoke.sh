@@ -96,12 +96,15 @@ done
 
 # Package preparation must join before Gradle, including on a failed install.
 toolchain="$(dirname "$runner")/android_toolchain.sh"
-cat > "$scratch/sdkmanager" <<'SH'
+export ANDROID_HOME="$scratch/sdk"
+manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+mkdir -p "$(dirname "$manager")"
+cat > "$manager" <<'SH'
 #!/usr/bin/env bash
 [[ "$*" == '--install ndk;28.2.13676358 cmake;3.22.1' ]] || exit 99
 exit "$SDK_STATUS"
 SH
-chmod +x "$scratch/sdkmanager"
+chmod +x "$manager"
 for result in 0 41; do
   export RUNNER_TEMP="$scratch/sdk-$result" SDK_STATUS="$result"
   mkdir "$RUNNER_TEMP"
