@@ -1,9 +1,9 @@
 # PanganKita screenshot catalog
 
-The 30 emulator images are 1080 × 2338 pixels. Flutter widget captures use
-the app theme and bundled fonts. The seven consumer navigation images use
-390 × 814 logical pixels rendered at 2×. Other standard widget captures
-use 390 × 844 pixels.
+Android emulator screenshots and Flutter widget captures use different insets.
+Standard widget captures use the app theme and bundled fonts at 390 logical
+pixels wide. The revised walkthrough screens use 390 × 844 logical pixels
+rendered at 3×. Some older screens use 390 × 814 at 2×.
 For `-large-text.png` captures, the test starts at 320 × 740 pixels with 1.6×
 text scaling. Some captures use an expanded height to show the entire page. Others show a scrolled viewport.
 On a phone, scroll to reach the lower controls.
@@ -41,6 +41,9 @@ Keep those design references outside the repository unless explicitly approved.
 ### Welcome and account recovery
 
 - [welcome-preview.png](onboarding/welcome-preview.png)
+- [Sign in](onboarding/sign-in-preview.png)
+- [Register](onboarding/register-preview.png)
+- [New password](onboarding/new-password-preview.png)
 - [recovery-preview.png](onboarding/recovery-preview.png)
 
 ### Search and filters

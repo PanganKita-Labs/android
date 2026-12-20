@@ -28,19 +28,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
     expect(
-      find.text('Pengaturan notifikasi hanya contoh dan tidak disimpan.'),
+      find.text('Pilihan diatur ulang saat halaman ini dibuka kembali.'),
       findsOneWidget,
     );
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).at(2)).value,
       isFalse,
     );
+    await tester.ensureVisible(find.text('Promo & penawaran'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Promo & penawaran'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).at(2)).value,
       isTrue,
     );
+    await tester.scrollUntilVisible(
+      find.byTooltip('Kembali ke Profil Saya'),
+      -150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Kembali ke Profil Saya'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Buka Pengaturan'));
@@ -66,11 +74,11 @@ void main() {
       ),
     );
     await tester.scrollUntilVisible(
-      find.text('Ubah Password'),
+      find.text('Pulihkan kata sandi'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Ubah Password'));
+    await tester.tap(find.text('Pulihkan kata sandi'));
     await tester.pumpAndSettle();
     expect(find.byType(RecoveryPage), findsOneWidget);
     Navigator.of(tester.element(find.byType(RecoveryPage))).pop();
@@ -79,7 +87,10 @@ void main() {
     await tester.tap(find.text('Syarat & Ketentuan'));
     await tester.pumpAndSettle();
     expect(find.byType(TermsPage), findsOneWidget);
-    expect(find.textContaining('belum menjadi perjanjian'), findsOneWidget);
+    expect(
+      find.textContaining('Dokumen resmi belum tersedia.'),
+      findsOneWidget,
+    );
     Navigator.of(tester.element(find.byType(TermsPage))).pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Kebijakan Privasi'));

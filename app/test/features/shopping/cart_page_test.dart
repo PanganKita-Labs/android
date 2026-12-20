@@ -60,13 +60,10 @@ void _registerCartBehaviorTests() {
     final navigator = tester.state<NavigatorState>(find.byType(Navigator))
       ..pushNamed<void>(AppRoutes.product(DemoFood.examples.first.id));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Tambah ke Keranjang (Demo)'),
-      200,
-    );
-    await tester.ensureVisible(find.text('Tambah ke Keranjang (Demo)'));
+    await tester.scrollUntilVisible(find.text('Tambah ke keranjang'), 200);
+    await tester.ensureVisible(find.text('Tambah ke keranjang'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Tambah ke Keranjang (Demo)'));
+    await tester.tap(find.text('Tambah ke keranjang'));
     await tester.pumpAndSettle();
     expect(find.byType(CartPage), findsOneWidget);
     navigator

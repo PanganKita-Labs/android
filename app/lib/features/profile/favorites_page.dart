@@ -11,8 +11,8 @@ const _foodIds = ['buns', 'garlic-bread', 'roti'];
 const _cornerRadius = 12.0;
 const _cardRadius = 16.0;
 const _tabIconSize = 19.0;
-const _foodImageWidth = 112.0;
-const _foodImageHeight = 128.0;
+const _foodImageWidth = 95.0;
+const _foodImageHeight = 108.0;
 const _merchantAvatarRadius = 11.0;
 const _storeImageRadius = 10.0;
 const _storeImageSize = 64.0;
@@ -225,12 +225,12 @@ class _FoodCard extends StatelessWidget {
       onTap: () =>
           Navigator.pushNamed(context, AppRoutes.product(food.id)).ignore(),
       child: Padding(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _FavoriteFoodPhoto(food: food),
-            const SizedBox(width: 12),
+            const SizedBox(width: 14),
             Expanded(
               child: _FavoriteFoodDetails(food: food, onRemove: onRemove),
             ),
@@ -367,7 +367,7 @@ class _StoreCard extends StatelessWidget {
     margin: EdgeInsets.zero,
     color: Colors.white,
     child: ListTile(
-      contentPadding: const EdgeInsets.all(10),
+      contentPadding: const EdgeInsets.all(12),
       leading: ClipRRect(
         borderRadius: const BorderRadius.all(
           Radius.circular(_storeImageRadius),

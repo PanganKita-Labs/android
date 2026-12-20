@@ -244,6 +244,57 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => 'Pesan sekarang';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return 'Penawaran $current dari $count. Lihat berikutnya';
+  }
+
+  @override
+  String get discoveryDetail => 'Detail makanan';
+
+  @override
+  String get discoveryUseBy => 'Batas konsumsi';
+
+  @override
+  String get discoveryBuns => '1 kotak · 5 buah · Produk contoh';
+
+  @override
+  String discoverySavings(String amount) {
+    return 'Hemat $amount per item';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return 'Hemat $amount per kotak';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return 'Ambil sendiri sebelum $time';
+  }
+
+  @override
+  String get discoveryUnknown => 'Bahan dan alergen belum diketahui';
+
+  @override
+  String get discoveryQuantity => 'Jumlah';
+
+  @override
+  String get discoveryExtras => 'Tambahan opsional';
+
+  @override
+  String get discoveryTotal => 'Total';
+
+  @override
+  String get discoveryCart => 'Tambah ke keranjang';
+
+  @override
+  String get discoveryLocal =>
+      'Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.';
+
+  @override
   String get uiSampleProduct => 'Produk contoh';
 
   @override
@@ -1452,6 +1503,89 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get uiPackOf52 => '(Isi 5 pcs)';
+
+  @override
+  String get introTitle => 'Lebih Hemat\ndengan Makanan\nSurplus';
+
+  @override
+  String get introBody =>
+      'Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.';
+
+  @override
+  String get authWelcome => 'Selamat datang kembali';
+
+  @override
+  String get authCreate => 'Buat akun baru';
+
+  @override
+  String get authReset => 'Buat kata sandi baru';
+
+  @override
+  String get authWelcomeHint => 'Mode demo. Gunakan data contoh untuk masuk.';
+
+  @override
+  String get authCreateHint =>
+      'Pendaftaran ini hanya simulasi. Gunakan data contoh.';
+
+  @override
+  String get authResetHint =>
+      'Gunakan kata sandi contoh. Perubahan ini tidak disimpan.';
+
+  @override
+  String get authPassword => 'Kata sandi';
+
+  @override
+  String get authNew => 'Kata sandi baru';
+
+  @override
+  String get authConfirm => 'Konfirmasi kata sandi';
+
+  @override
+  String get authMismatch => 'Konfirmasi kata sandi tidak cocok.';
+
+  @override
+  String get authRule => 'Minimal 8 karakter, termasuk huruf dan angka.';
+
+  @override
+  String get authFinish => 'Selesaikan simulasi';
+
+  @override
+  String get authForgot => 'Lupa kata sandi?';
+
+  @override
+  String get authSocial => 'Atau lanjutkan dengan';
+
+  @override
+  String get authEmailHint => 'nama@contoh.com';
+
+  @override
+  String get settingsDevice => 'Akun dan perangkat';
+
+  @override
+  String get settingsRecovery => 'Pulihkan kata sandi';
+
+  @override
+  String get settingsExamples => 'Notifikasi contoh';
+
+  @override
+  String get settingsReset =>
+      'Pilihan diatur ulang saat halaman ini dibuka kembali.';
+
+  @override
+  String get termsDemo =>
+      'Dokumen resmi belum tersedia. Halaman ini menjelaskan batasan demo.';
+
+  @override
+  String get termsAccount =>
+      'Pendaftaran dan pemulihan kata sandi hanya simulasi. Tidak ada akun yang dibuat.';
+
+  @override
+  String get termsFood =>
+      'Makanan, harga, stok, dan pesanan adalah contoh. Keranjang tidak membuat reservasi.';
+
+  @override
+  String get termsPayment =>
+      'Tidak ada tagihan, pembayaran, atau pengambilan yang diproses.';
 
   @override
   String get uiWelcomeBack => 'Selamat datang kembali!';

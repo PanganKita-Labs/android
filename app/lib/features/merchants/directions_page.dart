@@ -292,11 +292,7 @@ class _DirectionsSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          I18nText(
-            food.merchant,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          I18nText(food.pickupAddress),
+          _DestinationSummary(food: food),
           const SizedBox(height: 10),
           I18nText('$mode • jarak dan waktu belum tersedia'),
           const SizedBox(height: 8),
@@ -317,5 +313,40 @@ class _DirectionsSheet extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+class _DestinationSummary extends StatelessWidget {
+  const new({required this.food});
+  static const _destinationSize = 52.0;
+  final DemoFood food;
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: PanganKitaSpacing.sm,
+    children: [
+      ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        child: SizedBox.square(
+          dimension: _destinationSize,
+          child: Image.asset(
+            food.image,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+          ),
+        ),
+      ),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            I18nText(
+              food.merchant,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            I18nText(food.pickupAddress),
+          ],
+        ),
+      ),
+    ],
   );
 }

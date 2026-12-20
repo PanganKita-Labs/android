@@ -231,6 +231,56 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => '立即下单';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return '第$current项优惠，共$count项。查看下一项';
+  }
+
+  @override
+  String get discoveryDetail => '食品详情';
+
+  @override
+  String get discoveryUseBy => '食用期限';
+
+  @override
+  String get discoveryBuns => '1盒 · 5个 · 示例商品';
+
+  @override
+  String discoverySavings(String amount) {
+    return '每件节省$amount';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return '每盒节省$amount';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return '请在$time前自取';
+  }
+
+  @override
+  String get discoveryUnknown => '配料和过敏原信息未知';
+
+  @override
+  String get discoveryQuantity => '数量';
+
+  @override
+  String get discoveryExtras => '可选配料';
+
+  @override
+  String get discoveryTotal => '总计';
+
+  @override
+  String get discoveryCart => '加入购物车';
+
+  @override
+  String get discoveryLocal => '仅供演示。修改数量不会预留库存或创建订单。';
+
+  @override
   String get uiSampleProduct => '示例商品';
 
   @override
@@ -1384,6 +1434,81 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiPackOf52 => '（5 件装）';
+
+  @override
+  String get introTitle => '选购余量食品\n更省钱';
+
+  @override
+  String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
+
+  @override
+  String get authWelcome => '欢迎回来';
+
+  @override
+  String get authCreate => '创建新账户';
+
+  @override
+  String get authReset => '设置新密码';
+
+  @override
+  String get authWelcomeHint => '演示模式。请使用示例信息登录。';
+
+  @override
+  String get authCreateHint => '注册仅为模拟。请使用示例信息。';
+
+  @override
+  String get authResetHint => '请使用示例密码。更改不会保存。';
+
+  @override
+  String get authPassword => '密码';
+
+  @override
+  String get authNew => '新密码';
+
+  @override
+  String get authConfirm => '确认密码';
+
+  @override
+  String get authMismatch => '两次输入的密码不一致。';
+
+  @override
+  String get authRule => '至少 8 个字符，包含字母和数字。';
+
+  @override
+  String get authFinish => '完成模拟';
+
+  @override
+  String get authForgot => '忘记密码？';
+
+  @override
+  String get authSocial => '或使用以下方式继续';
+
+  @override
+  String get authEmailHint => '示例邮箱@example.com';
+
+  @override
+  String get settingsDevice => '账户与设备';
+
+  @override
+  String get settingsRecovery => '重置密码';
+
+  @override
+  String get settingsExamples => '示例通知';
+
+  @override
+  String get settingsReset => '重新打开此页面时，设置将重置。';
+
+  @override
+  String get termsDemo => '正式条款尚未发布。此页说明演示版的功能限制。';
+
+  @override
+  String get termsAccount => '注册和密码找回仅为模拟，不会创建账户。';
+
+  @override
+  String get termsFood => '食品、价格、库存和订单仅为示例。加入购物车不会预订商品。';
+
+  @override
+  String get termsPayment => '不会处理账单、付款或取货。';
 
   @override
   String get uiWelcomeBack => '欢迎回来！';
@@ -3586,6 +3711,56 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
+  String get discoveryOrder => '立即下单';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return '第$current项优惠，共$count项。查看下一项';
+  }
+
+  @override
+  String get discoveryDetail => '食品详情';
+
+  @override
+  String get discoveryUseBy => '食用期限';
+
+  @override
+  String get discoveryBuns => '1盒 · 5个 · 示例商品';
+
+  @override
+  String discoverySavings(String amount) {
+    return '每件节省$amount';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return '每盒节省$amount';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return '请在$time前自取';
+  }
+
+  @override
+  String get discoveryUnknown => '配料和过敏原信息未知';
+
+  @override
+  String get discoveryQuantity => '数量';
+
+  @override
+  String get discoveryExtras => '可选配料';
+
+  @override
+  String get discoveryTotal => '总计';
+
+  @override
+  String get discoveryCart => '加入购物车';
+
+  @override
+  String get discoveryLocal => '仅供演示。修改数量不会预留库存或创建订单。';
+
+  @override
   String get uiSampleProduct => '示例商品';
 
   @override
@@ -4739,6 +4914,81 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiPackOf52 => '（5 件装）';
+
+  @override
+  String get introTitle => '选购余量食品\n更省钱';
+
+  @override
+  String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
+
+  @override
+  String get authWelcome => '欢迎回来';
+
+  @override
+  String get authCreate => '创建新账户';
+
+  @override
+  String get authReset => '设置新密码';
+
+  @override
+  String get authWelcomeHint => '演示模式。请使用示例信息登录。';
+
+  @override
+  String get authCreateHint => '注册仅为模拟。请使用示例信息。';
+
+  @override
+  String get authResetHint => '请使用示例密码。更改不会保存。';
+
+  @override
+  String get authPassword => '密码';
+
+  @override
+  String get authNew => '新密码';
+
+  @override
+  String get authConfirm => '确认密码';
+
+  @override
+  String get authMismatch => '两次输入的密码不一致。';
+
+  @override
+  String get authRule => '至少 8 个字符，包含字母和数字。';
+
+  @override
+  String get authFinish => '完成模拟';
+
+  @override
+  String get authForgot => '忘记密码？';
+
+  @override
+  String get authSocial => '或使用以下方式继续';
+
+  @override
+  String get authEmailHint => '示例邮箱@example.com';
+
+  @override
+  String get settingsDevice => '账户与设备';
+
+  @override
+  String get settingsRecovery => '重置密码';
+
+  @override
+  String get settingsExamples => '示例通知';
+
+  @override
+  String get settingsReset => '重新打开此页面时，设置将重置。';
+
+  @override
+  String get termsDemo => '正式条款尚未发布。此页说明演示版的功能限制。';
+
+  @override
+  String get termsAccount => '注册和密码找回仅为模拟，不会创建账户。';
+
+  @override
+  String get termsFood => '食品、价格、库存和订单仅为示例。加入购物车不会预订商品。';
+
+  @override
+  String get termsPayment => '不会处理账单、付款或取货。';
 
   @override
   String get uiWelcomeBack => '欢迎回来！';

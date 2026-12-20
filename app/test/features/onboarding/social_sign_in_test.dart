@@ -23,7 +23,7 @@ void main() {
               child: RepaintBoundary(
                 child: ColoredBox(
                   color: PanganKitaColors.surfaceWarm,
-                  child: SocialSignIn(register: false),
+                  child: SocialSignIn(),
                 ),
               ),
             ),
@@ -40,7 +40,7 @@ void main() {
       }
     });
     await tester.pumpAndSettle();
-    final caption = find.text('Lanjutkan dengan');
+    final caption = find.text('Atau lanjutkan dengan');
     final captionStyle = DefaultTextStyle.of(tester.element(caption)).style
         .merge(tester.widget<Text>(caption).style);
     expect(captionStyle.fontFamily, 'Satoshi');

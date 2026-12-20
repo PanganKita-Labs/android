@@ -224,6 +224,51 @@
       }
     }
   },
+  "discoveryOrder": "Order now",
+  "discoverySlide": "Offer {current} of {count}. View next",
+  "@discoverySlide": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryDetail": "Food details",
+  "discoveryUseBy": "Consume by",
+  "discoveryBuns": "1 box · 5 pieces · Sample item",
+  "discoverySavings": "Save {amount} per item",
+  "@discoverySavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBoxSavings": "Save {amount} per box",
+  "@discoveryBoxSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryPickup": "Pick up by {time}",
+  "@discoveryPickup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryUnknown": "Ingredients and allergens unknown",
+  "discoveryQuantity": "Quantity",
+  "discoveryExtras": "Optional extras",
+  "discoveryTotal": "Order total",
+  "discoveryCart": "Add to cart",
+  "discoveryLocal": "Preview only. Changing the quantity does not reserve stock or create an order.",
   "uiSampleProduct": "Sample product",
   "@uiSampleProduct": {
     "description": "Localizes a previously hard-coded UI message."
@@ -1748,6 +1793,31 @@
   "@uiPackOf52": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "introTitle": "Save more\nwith surplus\nfood",
+  "introBody": "Choose unsold food from nearby shops. Collect your order at the time shown.",
+  "authWelcome": "Welcome back",
+  "authCreate": "Create an account",
+  "authReset": "Set a new password",
+  "authWelcomeHint": "Demo mode. Use sample details to sign in.",
+  "authCreateHint": "This is a registration demo. Use sample details.",
+  "authResetHint": "Use a sample password. Changes will not be saved.",
+  "authPassword": "Password",
+  "authNew": "New password",
+  "authConfirm": "Confirm password",
+  "authMismatch": "Passwords do not match.",
+  "authRule": "At least 8 characters, including letters and numbers.",
+  "authFinish": "Finish demo",
+  "authForgot": "Forgot password?",
+  "authSocial": "Or continue with",
+  "authEmailHint": "name@example.com",
+  "settingsDevice": "Account and device",
+  "settingsRecovery": "Reset password",
+  "settingsExamples": "Sample notifications",
+  "settingsReset": "These preferences reset when you reopen this page.",
+  "termsDemo": "Official terms are unavailable. This page explains the limits of the demo.",
+  "termsAccount": "Registration and password recovery are simulated. No account is created.",
+  "termsFood": "Food, prices, stock and orders are examples. The cart does not reserve items.",
+  "termsPayment": "No bills, payments or pickups are processed.",
   "uiWelcomeBack": "Welcome back!",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."

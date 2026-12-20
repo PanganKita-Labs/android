@@ -30,7 +30,10 @@ Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-prev
 
 Launch PanganKita and continue past the splash screen. Choose **Daftar** for the local registration preview or **Login** for the sign-in form.
 
-Forms and verification are local demonstrations. No real account is created.
+<img src="screenshots/onboarding/sign-in-preview.png" alt="Sign-in form with sample email hint" width="250" />
+<img src="screenshots/onboarding/register-preview.png" alt="Registration with password requirements and confirmation" width="250" />
+
+Use example details. The forms validate entries locally. Facebook, Google and Apple buttons show a demo notice. No account is created.
 
 #### Password recovery
 
@@ -38,7 +41,9 @@ Forms and verification are local demonstrations. No real account is created.
 
 From Login, choose the password-recovery action. Enter an example email and choose **Kirim Kode OTP** to proceed to the demonstration verification flow.
 
-No email, SMS, or password-reset request is sent.
+<img src="screenshots/onboarding/new-password-preview.png" alt="New password simulation" width="270" />
+
+After the example code, enter a matching sample password twice and choose **Selesaikan simulasi**. No email, SMS or password-reset request is sent.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -50,7 +55,7 @@ No email, SMS, or password-reset request is sent.
 
 <img src="screenshots/home-page/homepage-widget-render.png" alt="Home feed" width="270" />
 
-Continue through the local introductory flow to **Beranda**. Use the search field for local listings, select a category, open product cards, use the cart and notification icons, or use the bottom navigation. The merchant discovery section opens nearby-store previews. Scroll to **Lihat pratinjau untuk toko** for the [seller dashboard](#seller-dashboard).
+On **Beranda**, swipe through the offers and tap **Pesan sekarang** to open the featured food. Search, choose a category or browse nearby stores. Scroll to **Lihat pratinjau untuk toko** for the [seller dashboard](#seller-dashboard).
 
 Inventory, pickup deadlines, ratings, and locations are illustrative.
 
@@ -82,7 +87,7 @@ An empty result reflects only the local demonstration catalog.
 
 <img src="screenshots/products/product-detail-widget-render.png" alt="Product details" width="270" />
 
-Tap a food card in Home, Search, or a store listing. View the illustrative merchant and food information. Choose optional add-ons and quantity, then use **Tambah ke Keranjang (Demo)** to open the session cart.
+Tap a food card in Home, Search or a store listing. Check the example pickup deadline. Choose add-ons and quantity to see the total, then tap **Tambah ke keranjang**.
 
 Favorites, stock, ratings and prices are illustrative. Adding to cart does not reserve inventory.
 
@@ -91,7 +96,7 @@ Favorites, stock, ratings and prices are illustrative. Adding to cart does not r
 <img src="screenshots/products/food-unknown.png" alt="Food details with no verified allergen information" width="250" />
 <img src="screenshots/products/food-example.png" alt="Separate example of seller-provided food information" width="250" />
 
-Open **Lihat informasi makanan** on a product. The selected product has no verified allergen information. The menu lets you see a separate example or try the [loading](screenshots/products/food-loading.png) and [offline](screenshots/products/food-offline.png) states.
+Open **Informasi makanan** on a product. Check the allergen notice first. The menu offers a separate example with store details, plus [loading](screenshots/products/food-loading.png) and [offline](screenshots/products/food-offline.png) states. The example lists **Batas konsumsi** below pickup. Missing details stay unknown.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -357,7 +362,7 @@ These are not persisted account favorites.
 
 <img src="screenshots/profile/settings-preview.png" alt="Settings" width="270" />
 
-From Profile, choose **Pengaturan**. Open **Syarat & Ketentuan**, **Kebijakan Privasi**, **Pusat Bantuan**, or example password recovery. Notification switches are display-only.
+From Profile, choose **Pengaturan**. The account section links to password recovery and language settings. The notification switches reset when you reopen the screen. Open the terms, privacy or support sections below.
 
 Preferences and notification switches are not saved to an account.
 
