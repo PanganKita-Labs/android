@@ -39,11 +39,7 @@ fi
 # Local runs can still exercise the original build-and-test path.
 if [[ ${SMOKE_PREBUILT:-false} == true ]]; then
   bash ../.github/scripts/android_toolchain.sh wait apk
-  timeout --kill-after=30s 12m flutter drive --no-pub --debug -d emulator-5554 \
-    --use-application-binary="$RUNNER_TEMP/smoke.apk" \
-    --screenshot="$artifact_dir" \
-    --driver=test_driver/launch_smoke_driver.dart \
-    --target=integration_test/launch_smoke_test.dart
+  timeout --kill-after=30s 12m python3 ../.github/scripts/drive_smoke_apk.py
 else
   timeout --kill-after=30s 12m flutter test --no-pub \
     integration_test/launch_smoke_test.dart -d emulator-5554 --reporter expanded

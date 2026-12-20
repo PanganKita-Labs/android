@@ -14,6 +14,7 @@ on:
       - '.github/scripts/run_android_smoke.sh'
       - '.github/scripts/android_toolchain.sh'
       - '.github/scripts/fetch_smoke_apk.py'
+      - '.github/scripts/drive_smoke_apk.py'
       - 'app/test_driver/**/*.dart'
       - '.github/scripts/fetch_satoshi.py'
       - 'app/lib/**/*.dart'
@@ -165,8 +166,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7_pro
-          # The integration APK now compiles on its own runner.
-          cores: 4
+          # API 36 benefited from the full runner during boot and installation.
+          cores: ${{ matrix.api-level == 36 && 4 || 2 }}
           disable-animations: true
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -noaudio

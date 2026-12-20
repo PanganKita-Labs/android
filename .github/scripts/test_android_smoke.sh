@@ -73,6 +73,12 @@ check wrong-api 1 36
 
 cat > "$scratch/python3" <<'SH'
 #!/usr/bin/env bash
+if [[ "$1" == ../.github/scripts/drive_smoke_apk.py ]]; then
+  [[ -z ${GH_TOKEN:-} ]] || exit 99
+  echo "$*" >> "$SMOKE_ARTIFACT_DIR/flutter"
+  if [[ "$SCENARIO" == failure ]]; then exit 42; fi
+  exit 0
+fi
 [[ "$1" == */.github/scripts/fetch_smoke_apk.py || "$1" == .github/scripts/fetch_smoke_apk.py ]] || exit 99
 [[ "$GH_TOKEN" == fixture ]] || exit 98
 if [[ $SCENARIO == invalid ]]; then exit 27; fi
@@ -94,9 +100,7 @@ for scenario in success failure invalid; do
     failure) [[ $status == 42 && -f "$SMOKE_ARTIFACT_DIR/devices.txt" ]] ;;
     success) [[ $status == 0 ]] ;;
   esac
-  expected="drive --no-pub --debug -d emulator-5554 --use-application-binary=$RUNNER_TEMP/smoke.apk"
-  expected+=" --screenshot=$SMOKE_ARTIFACT_DIR"
-  expected+=" --driver=test_driver/launch_smoke_driver.dart --target=integration_test/launch_smoke_test.dart"
+  expected='../.github/scripts/drive_smoke_apk.py'
   [[ $(<"$SMOKE_ARTIFACT_DIR/flutter") == "$expected" ]]
 done
 

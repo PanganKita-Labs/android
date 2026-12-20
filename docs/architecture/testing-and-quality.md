@@ -130,8 +130,11 @@ boot. System image installation overlaps Flutter setup. A separate process
 downloads the APK while the emulator boots, keeping the read token out of
 the emulator and test runner. Each job checks the device API, current run
 and attempt, SHA-256 archive digest and Git revision before installing the
-test APK. The host driver
-requires successful completion of the welcome assertions. Each API runs the
+test APK. The script installs the APK once with ADB's non-streaming mode,
+starts the launcher activity once and connects the integration driver to
+that process. This avoids Flutter's automatic launch attempts. Failure
+screenshots are taken before the emulator exits. The host driver requires
+successful completion of the welcome assertions. Each API runs the
 whole launch test. There is only one such test to distribute. Never reuse a
 device containing application state. A full new run produces a new artifact.
 
