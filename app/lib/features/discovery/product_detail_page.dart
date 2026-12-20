@@ -222,10 +222,15 @@ class _ProductSummary extends StatelessWidget {
     spacing: _contentGap,
     children: [
       _ProductPhoto(food: food),
-      Text(
-        food.id == 'buns' ? 'Mawar Coconut Buns' : food.title,
-        style: Theme.of(context).textTheme.titleLarge
-            ?.copyWith(fontSize: _titleSize, fontWeight: FontWeight.w700),
+      Semantics(
+        header: true,
+        child: DefaultTextStyle.merge(
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontSize: _titleSize, fontWeight: FontWeight.w700),
+          child: food.id == 'buns'
+              ? const Text('Mawar Coconut Buns')
+              : Text(food.title),
+        ),
       ),
       Text(
         food.id == 'buns'

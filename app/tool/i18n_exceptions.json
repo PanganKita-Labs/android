@@ -23,6 +23,12 @@
   },
   "source_exceptions": [
     {
+      "path": "features/discovery/product_detail_page.dart",
+      "kind": "raw Text",
+      "value": "Mawar Coconut Buns",
+      "reason": "Preserve the brand and product name. Pack contents are localized separately."
+    },
+    {
       "path": "features/profile/terms_page.dart",
       "kind": "localized display",
       "value": "Dokumen Syarat & Ketentuan resmi belum tersedia. Halaman ini menjelaskan kemampuan aplikasi contoh saat ini dan belum menjadi perjanjian penggunaan.",
