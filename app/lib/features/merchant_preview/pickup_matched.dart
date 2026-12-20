@@ -6,7 +6,6 @@ const _matchedGap = 10.0;
 const _noticeInset = 13.0;
 const _noticeBorderAlpha = .24;
 const _detailIconSize = 19.0;
-const _codeFontSize = 20.0;
 const _minimumTapTarget = 48.0;
 const _checkFontSize = 14.0;
 const _disclaimerFontSize = 12.0;
@@ -41,7 +40,10 @@ class _PickupMatchedState extends State<_PickupMatched> {
       const SizedBox(height: _matchedGap),
       const _SampleOrderCard(view: _PickupView.matched),
       const SizedBox(height: _matchedGap),
-      _MatchedDetails(onChangeCode: widget.onChangeCode),
+      _MatchedDetails(
+        onChangeCode: widget.onChangeCode,
+        paid: _paymentReceived,
+      ),
       const SizedBox(height: _matchedGap),
       const _PickupNotice(
         icon: Icons.ac_unit,
@@ -152,7 +154,8 @@ class _PickupChecklist extends StatelessWidget {
 }
 
 class _MatchedDetails extends StatelessWidget {
-  const new({required this.onChangeCode});
+  const new({required this.onChangeCode, required this.paid});
+  final bool paid;
 
   final VoidCallback onChangeCode;
 
@@ -161,35 +164,30 @@ class _MatchedDetails extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            const Expanded(child: I18nText('Kode verifikasi')),
-            const SizedBox(width: _itemSpacing),
-            Flexible(
-              child: Text(
-                _shownMatchingCode,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: _bodyInk,
-                  fontSize: _codeFontSize,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            TextButton(onPressed: onChangeCode, child: const I18nText('Ubah')),
-          ],
+        const _DetailLine(
+          icon: Icons.pin_outlined,
+          label: 'Kode verifikasi',
+          value: _shownMatchingCode,
         ),
-        const Divider(color: PanganKitaColors.borderNeutral),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: onChangeCode,
+            child: const I18nText('Ubah'),
+          ),
+        ),
+        const Divider(height: 16, color: Color(0xffd4dad6)),
         const _DetailLine(
           icon: Icons.schedule,
           label: 'Jadwal ambil',
           value: '18.00 – 19.00 WIB',
         ),
-        const Divider(color: PanganKitaColors.borderNeutral),
-        const _DetailLine(
+        const Divider(height: 22, thickness: 1.35, color: Color(0xffb4bfb9)),
+        _DetailLine(
           icon: Icons.payments_outlined,
           label: 'Pembayaran di toko',
           value: _previewPrice,
-          showUnpaid: true,
+          paid: paid,
         ),
       ],
     ),
@@ -303,13 +301,13 @@ class _DetailLine extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
-    this.showUnpaid = false,
+    this.paid,
   });
 
   final IconData icon;
   final String label;
   final String value;
-  final bool showUnpaid;
+  final bool? paid;
 
   @override
   Widget build(BuildContext context) {
@@ -317,7 +315,7 @@ class _DetailLine extends StatelessWidget {
     final title = I18nText(label, style: const TextStyle(color: _bodyInk));
     final detail = _DetailValue(
       value: value,
-      showUnpaid: showUnpaid,
+      paid: paid,
       align: stack ? CrossAxisAlignment.start : CrossAxisAlignment.end,
     );
     return Row(
@@ -342,15 +340,12 @@ class _DetailLine extends StatelessWidget {
 }
 
 class _DetailValue extends StatelessWidget {
-  const new({
-    required this.value,
-    required this.showUnpaid,
-    required this.align,
-  });
+  const new({required this.value, required this.paid, required this.align});
 
   final String value;
-  final bool showUnpaid;
+  final bool? paid;
   final CrossAxisAlignment align;
+  static const _paymentSize = 13.0;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -361,9 +356,16 @@ class _DetailValue extends StatelessWidget {
         textAlign: align == CrossAxisAlignment.end ? TextAlign.end : null,
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
-      if (showUnpaid)
+      if (paid case final received?)
         I18nText(
-          'Belum dibayar (contoh)',
+          received
+              ? (context.i18n ?? lookupAppLocalizations(const Locale('id')))
+                    .sellerReceived
+              : 'Belum dibayar (contoh)',
+          style: TextStyle(
+            color: received ? _green : _bodyInk,
+            fontSize: _paymentSize,
+          ),
           textAlign: align == CrossAxisAlignment.end ? TextAlign.end : null,
         ),
     ],

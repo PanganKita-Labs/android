@@ -5232,6 +5232,156 @@ abstract class AppLocalizations {
   /// **'Check all six digits of the sample code again.'**
   String get uiMerchantVerificationCorrection;
 
+  /// No description provided for @sellerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} packs available until 20:00 WIB'**
+  String sellerAvailable(String count);
+
+  /// No description provided for @sellerManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get sellerManage;
+
+  /// No description provided for @sellerReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received (example)'**
+  String get sellerReceived;
+
+  /// No description provided for @sellerStepThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 4 · Sample draft'**
+  String get sellerStepThree;
+
+  /// No description provided for @sellerStepFour.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 4 of 4 · Sample draft'**
+  String get sellerStepFour;
+
+  /// No description provided for @sellerBuyerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer preview'**
+  String get sellerBuyerPreview;
+
+  /// No description provided for @sellerReviewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and stock'**
+  String get sellerReviewDetails;
+
+  /// No description provided for @sellerReviewTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing and storage'**
+  String get sellerReviewTime;
+
+  /// No description provided for @sellerOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original price'**
+  String get sellerOriginal;
+
+  /// No description provided for @sellerHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'Special handling'**
+  String get sellerHandling;
+
+  /// No description provided for @sellerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get sellerOptional;
+
+  /// No description provided for @sellerMainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter main ingredients'**
+  String get sellerMainHint;
+
+  /// No description provided for @sellerReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'The store reviewed these entries in this example.'**
+  String get sellerReviewed;
+
+  /// No description provided for @sellerDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sellerDate;
+
+  /// No description provided for @sellerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sellerHour;
+
+  /// No description provided for @sellerMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared or cooked'**
+  String get sellerMade;
+
+  /// No description provided for @sellerLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Store’s consume-by time'**
+  String get sellerLimit;
+
+  /// No description provided for @sellerSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same-day pickup · WIB'**
+  String get sellerSameDay;
+
+  /// No description provided for @sellerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Store note'**
+  String get sellerNote;
+
+  /// No description provided for @sellerInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer instructions'**
+  String get sellerInstructions;
+
+  /// No description provided for @sellerCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer again'**
+  String get sellerCopy;
+
+  /// No description provided for @sellerCopyLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied draft · Name and prices cannot be changed here.'**
+  String get sellerCopyLock;
+
+  /// No description provided for @sellerNewQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'New pack quantity'**
+  String get sellerNewQuantity;
+
+  /// No description provided for @sellerCopyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The times and quantity apply only to this copy.'**
+  String get sellerCopyTime;
+
+  /// No description provided for @sellerCheckDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Check draft'**
+  String get sellerCheckDraft;
+
   /// Sample pickup queue with no real order data.
   ///
   /// In en, this message translates to:

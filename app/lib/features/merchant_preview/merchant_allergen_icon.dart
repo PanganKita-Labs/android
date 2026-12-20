@@ -37,6 +37,12 @@ class _FoodPainter extends CustomPainter {
     }
   }
 
+  Paint _outline() => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..color = const Color(0xFF263D34);
+
   void _wheat(Canvas canvas) {
     final stem = Path()
       ..moveTo(6, 17)
@@ -44,13 +50,11 @@ class _FoodPainter extends CustomPainter {
     final leaves = Path()
       ..addPolygon(const [Offset(6, 16), Offset(1, 11), Offset(1, 6)], true)
       ..addPolygon(const [Offset(5, 16), Offset(7, 9), Offset(11, 6)], true);
-    final green = Paint()
-      ..color = const Color(0xFF71812D)
-      ..strokeWidth = 1;
+    final green = _outline();
     canvas
       ..drawPath(leaves, green)
-      ..drawPath(stem, green..style = PaintingStyle.stroke);
-    final grain = Paint()..color = const Color(0xFFE2A231);
+      ..drawPath(stem, green);
+    final grain = _outline();
     for (final ear in const [
       Rect.fromLTRB(5, 1, 9, 3.5),
       Rect.fromLTRB(6, 3, 8, 7),
@@ -73,44 +77,24 @@ class _FoodPainter extends CustomPainter {
         Offset(5, 16),
       ], true);
     const rim = Rect.fromLTRB(3.5, 1.5, 14.5, 4.5);
-    final edge = Paint()
-      ..color = const Color(0xFF859BA3)
-      ..strokeWidth = 1
-      ..style = PaintingStyle.stroke;
+    final edge = _outline();
     canvas
-      ..drawPath(glass, Paint()..color = const Color(0xFFDBE9EC))
       ..drawPath(glass, edge)
-      ..drawOval(rim, Paint()..color = Colors.white)
       ..drawOval(rim, edge)
-      ..drawPath(
-        Path()..addPolygon(const [
-          Offset(5, 6),
-          Offset(13, 6),
-          Offset(12, 14),
-          Offset(6, 14),
-        ], true),
-        Paint()..color = const Color(0xFFFFFEF4),
-      );
+      ..drawLine(const Offset(4, 8), const Offset(14, 8), edge);
   }
 
   void _egg(Canvas canvas) {
-    const shell = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [Color(0xFFFFFAEE), Color(0xFFF3D9BB), Color(0xFFBB8866)],
-    );
     final egg = Path()
       ..moveTo(9, 1)
       ..cubicTo(3, 1, -1, 17, 9, 17)
       ..cubicTo(19, 17, 15, 1, 9, 1);
-    canvas.drawPath(egg, Paint()..shader = shell.createShader(egg.getBounds()));
+    canvas.drawPath(egg, _outline());
   }
 
   void _peanut(Canvas canvas) {
-    final shell = Paint()..color = const Color(0xFFD99040);
-    final ridges = Paint()
-      ..color = const Color(0xFF994E21)
-      ..strokeWidth = 1;
+    final shell = _outline();
+    final ridges = _outline();
     canvas
       ..drawOval(const Rect.fromLTRB(7, 1, 16, 11), shell)
       ..drawOval(const Rect.fromLTRB(2, 7, 12, 17), shell)
@@ -125,8 +109,8 @@ class _FoodPainter extends CustomPainter {
       ..moveTo(1, 16)
       ..cubicTo(1, 8, 9, 1, 17, 1)
       ..cubicTo(16, 9, 9, 16, 1, 16);
-    canvas.drawPath(pod, Paint()..color = const Color(0xFF56882D));
-    final bean = Paint()..color = const Color(0xFFB9DA54);
+    canvas.drawPath(pod, _outline());
+    final bean = _outline();
     for (final center in const [Offset(5, 12), Offset(9, 9), Offset(13, 5)]) {
       canvas.drawCircle(center, 2, bean);
     }
@@ -136,14 +120,9 @@ class _FoodPainter extends CustomPainter {
     final tail = Path()
       ..addPolygon(const [Offset(11, 9), Offset(17, 4), Offset(17, 14)], true);
     const body = Rect.fromLTRB(1, 4, 14, 14);
-    const scales = LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFF28638E), Color(0xFF78B9D4), Color(0xFFDAEAF1)],
-    );
     canvas
-      ..drawPath(tail, Paint()..color = const Color(0xFF3477A6))
-      ..drawOval(body, Paint()..shader = scales.createShader(body))
+      ..drawPath(tail, _outline())
+      ..drawOval(body, _outline())
       ..drawCircle(const Offset(4, 8), 1, Paint());
   }
 

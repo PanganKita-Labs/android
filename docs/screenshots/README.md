@@ -113,7 +113,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [Cross-contact choices and clear action](merchants/merchant-offer-ingredients-declaration.png)
 - [Step 4 final offer review](merchants/merchant-offer-ingredients-review.png)
 - [Step 4 final offer review at 1.6× text](merchants/merchant-offer-ingredients-review-large-text.png)
-- [Ingredient declaration at 1.6x text, scrolled](merchants/merchant-offer-ingredients-large-text.png)
+- [Ingredient declaration at 1.6× text](merchants/merchant-offer-ingredients-large-text.png)
 - [merchant-offer-timing.png](merchants/merchant-offer-timing.png)
 - [merchant-offer-timing-validation.png](merchants/merchant-offer-timing-validation.png)
 - [merchant-offer-timing-instructions.png](merchants/merchant-offer-timing-instructions.png) (390 × 844, scrolled to the sample instruction chips)

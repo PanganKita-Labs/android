@@ -328,7 +328,11 @@ class _PickupHours extends StatelessWidget {
     final strings = context.setupStrings;
     return DecoratedBox(
       decoration: const BoxDecoration(
-        border: Border(left: BorderSide(color: _green, width: 3)),
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(16)),
+        border: Border.fromBorderSide(
+          BorderSide(color: PanganKitaColors.borderNeutral),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(_small),

@@ -2703,6 +2703,83 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
 
   @override
+  String sellerAvailable(String count) {
+    return '$count 份可供预订，截止至印尼西部时间 20:00';
+  }
+
+  @override
+  String get sellerManage => '管理';
+
+  @override
+  String get sellerReceived => '已收款（示例）';
+
+  @override
+  String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
+
+  @override
+  String get sellerStepFour => '第 4 步，共 4 步 · 示例草稿';
+
+  @override
+  String get sellerBuyerPreview => '买家预览';
+
+  @override
+  String get sellerReviewDetails => '详情与库存';
+
+  @override
+  String get sellerReviewTime => '时间与储存';
+
+  @override
+  String get sellerOriginal => '原价';
+
+  @override
+  String get sellerHandling => '特殊处理';
+
+  @override
+  String get sellerOptional => '选填';
+
+  @override
+  String get sellerMainHint => '填写主要配料';
+
+  @override
+  String get sellerReviewed => '此示例中商店已检查填写的内容。';
+
+  @override
+  String get sellerDate => '日期';
+
+  @override
+  String get sellerHour => '时间';
+
+  @override
+  String get sellerMade => '制作或烹饪时间';
+
+  @override
+  String get sellerLimit => '商店提供的食用期限';
+
+  @override
+  String get sellerSameDay => '当日取货 · 印尼西部时间';
+
+  @override
+  String get sellerNote => '商店备注';
+
+  @override
+  String get sellerInstructions => '顾客须知';
+
+  @override
+  String get sellerCopy => '再次上架';
+
+  @override
+  String get sellerCopyLock => '复制的草稿 · 无法在此处更改名称和价格。';
+
+  @override
+  String get sellerNewQuantity => '新数量';
+
+  @override
+  String get sellerCopyTime => '时间与数量仅适用于此副本。';
+
+  @override
+  String get sellerCheckDraft => '检查草稿';
+
+  @override
   String get merchantOrdersHandledTitle => '已全部处理';
 
   @override
@@ -6000,6 +6077,83 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiMerchantVerificationCorrection => '请再次检查示例码的六位数字。';
+
+  @override
+  String sellerAvailable(String count) {
+    return '$count 份可供预订，截止至印尼西部时间 20:00';
+  }
+
+  @override
+  String get sellerManage => '管理';
+
+  @override
+  String get sellerReceived => '已收款（示例）';
+
+  @override
+  String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
+
+  @override
+  String get sellerStepFour => '第 4 步，共 4 步 · 示例草稿';
+
+  @override
+  String get sellerBuyerPreview => '买家预览';
+
+  @override
+  String get sellerReviewDetails => '详情与库存';
+
+  @override
+  String get sellerReviewTime => '时间与储存';
+
+  @override
+  String get sellerOriginal => '原价';
+
+  @override
+  String get sellerHandling => '特殊处理';
+
+  @override
+  String get sellerOptional => '选填';
+
+  @override
+  String get sellerMainHint => '填写主要配料';
+
+  @override
+  String get sellerReviewed => '此示例中商店已检查填写的内容。';
+
+  @override
+  String get sellerDate => '日期';
+
+  @override
+  String get sellerHour => '时间';
+
+  @override
+  String get sellerMade => '制作或烹饪时间';
+
+  @override
+  String get sellerLimit => '商店提供的食用期限';
+
+  @override
+  String get sellerSameDay => '当日取货 · 印尼西部时间';
+
+  @override
+  String get sellerNote => '商店备注';
+
+  @override
+  String get sellerInstructions => '顾客须知';
+
+  @override
+  String get sellerCopy => '再次上架';
+
+  @override
+  String get sellerCopyLock => '复制的草稿 · 无法在此处更改名称和价格。';
+
+  @override
+  String get sellerNewQuantity => '新数量';
+
+  @override
+  String get sellerCopyTime => '时间与数量仅适用于此副本。';
+
+  @override
+  String get sellerCheckDraft => '检查草稿';
 
   @override
   String get merchantOrdersHandledTitle => '已全部处理';

@@ -135,7 +135,7 @@ void main() {
     },
   );
 
-  testWidgets('the 390 px sale badge stays beside the example prices', (
+  testWidgets('the 390 px dashboard pairs prices and summarizes stock once', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -150,12 +150,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     final price = find.text('Rp15.000');
-    final badge = find.text('Hemat 50%').first;
-    expect(tester.getCenter(badge).dy, closeTo(tester.getCenter(price).dy, 2));
+    final original = find.text('Rp30.000');
     expect(
-      tester.getTopLeft(badge).dx,
+      tester.getCenter(original).dy,
+      closeTo(tester.getCenter(price).dy, 2),
+    );
+    expect(
+      tester.getTopLeft(original).dx,
       greaterThan(tester.getTopRight(price).dx),
     );
+    expect(find.text('8 paket tersedia hingga 20.00 WIB'), findsOneWidget);
+    expect(find.text('Kelola'), findsNWidgets(2));
     expect(find.byType(MerchantSurplusIcon), findsWidgets);
     expect(
       tester

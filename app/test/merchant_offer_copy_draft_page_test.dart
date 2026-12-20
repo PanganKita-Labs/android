@@ -13,8 +13,8 @@ import 'helpers/font_test_utils.dart';
 
 const _copyEntry = 'Tawarkan lagi';
 const _quantity = 'Jumlah paket contoh';
-const _save = 'Simpan Draf Terlebih Dahulu';
-const _check = 'Periksa draf contoh';
+const _save = 'Simpan draf';
+const _check = 'Periksa draf';
 const _banner = 'Berhasil disalin ke draf contoh';
 
 void main() {
@@ -73,7 +73,11 @@ void main() {
         ModalRoute.of(tester.element(page))?.settings.name,
         AppRoutes.merchantOfferCopyDraftPreview,
       );
-      expect(find.text(_banner), findsOneWidget);
+      expect(find.text(_banner), findsNothing);
+      expect(
+        find.textContaining('Nama dan harga tidak bisa diubah'),
+        findsOneWidget,
+      );
       expect(find.text('Croissant isi krim'), findsOneWidget);
       expect(find.text('Rp30.000'), findsOneWidget);
       expect(find.text('Rp15.000'), findsOneWidget);
@@ -91,19 +95,19 @@ void main() {
       final date = find.byTooltip('Tanggal dibuat');
       await _show(tester, date);
       expect(
-        find.descendant(of: date, matching: find.text('Pilih tanggal')),
+        find.descendant(of: date, matching: find.text('Tanggal')),
         findsOneWidget,
       );
       final pickup = find.byTooltip('Jam mulai pengambilan');
       await _show(tester, pickup);
       expect(
-        find.descendant(of: pickup, matching: find.text('Mulai · Pilih jam')),
+        find.descendant(of: pickup, matching: find.text('Mulai')),
         findsOneWidget,
       );
 
       await _show(tester, quantity);
       await tester.enterText(quantity, '9');
-      await _tap(tester, find.widgetWithText(OutlinedButton, _save));
+      await _tap(tester, find.widgetWithText(TextButton, _save));
       expect(find.textContaining('Draf contoh tersimpan'), findsOneWidget);
 
       await tester.tap(find.byType(BackButton));
@@ -145,9 +149,9 @@ void main() {
             .ignore();
         await tester.pumpAndSettle();
         expect(find.text(_banner), findsNothing);
-        final save = find.widgetWithText(OutlinedButton, _save);
+        final save = find.widgetWithText(TextButton, _save);
         await _show(tester, save);
-        expect(tester.widget<OutlinedButton>(save).onPressed, isNull);
+        expect(tester.widget<TextButton>(save).onPressed, isNull);
         expect(find.textContaining('Draf contoh tersimpan'), findsNothing);
         expect(rogue.value, same(original));
       },
@@ -165,7 +169,7 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       expect(
-        find.descendant(of: day, matching: find.text('Pilih tanggal')),
+        find.descendant(of: day, matching: find.text('Tanggal')),
         findsOneWidget,
       );
 
@@ -175,24 +179,28 @@ void main() {
       await tester.pumpAndSettle();
       final clock = find.byTooltip('Jam dibuat');
       expect(
-        find.descendant(of: clock, matching: find.text('Pilih jam')),
+        find.descendant(of: clock, matching: find.text('Jam')),
         findsOneWidget,
       );
     },
   );
 
-  testWidgets('a new copy has a dismissible success banner', (tester) async {
+  testWidgets('copy preserves read-only identity and prices before saving', (
+    tester,
+  ) async {
     final session = ValueNotifier<MerchantOfferCopyDraft?>(null);
     addTearDown(session.dispose);
     _viewport(tester, 390);
     await _pump(tester, session: session);
-    expect(find.text(_banner), findsOneWidget);
-    final closeLabel = MaterialLocalizations.of(
-      tester.element(find.byType(MerchantOfferCopyDraftPage)),
-    ).closeButtonTooltip;
-    await _tap(tester, find.byTooltip(closeLabel));
     expect(find.text(_banner), findsNothing);
-
+    expect(
+      find.textContaining('Nama dan harga tidak bisa diubah'),
+      findsOneWidget,
+    );
+    expect(find.byType(TextFormField), findsOneWidget);
+    expect(find.text('Croissant isi krim'), findsOneWidget);
+    expect(find.text('Rp30.000'), findsOneWidget);
+    expect(find.text('Rp15.000'), findsOneWidget);
     expect(session.value, isNull);
   });
   testWidgets('a reopened copy omits the banner and cannot publish', (
@@ -249,7 +257,7 @@ void main() {
       await tester.enterText(quantity, '7');
       tester.view.resetViewInsets();
       await tester.pumpAndSettle();
-      final button = find.widgetWithText(OutlinedButton, _save);
+      final button = find.widgetWithText(TextButton, _save);
       await _show(tester, button);
       expect(button.hitTestable(), findsOneWidget);
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
@@ -264,18 +272,18 @@ void main() {
   }
 
   for (final (locale, title, buttonText) in [
-    (const Locale('en'), 'Copied Draft', 'Save Draft First'),
+    (const Locale('en'), 'Offer again', 'Save draft'),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
-      '复制草稿',
-      '先保存草稿',
+      '再次上架',
+      '保存草稿',
     ),
   ]) {
     testWidgets('copy draft localizes to $locale', (tester) async {
       await _pump(tester, locale: locale);
       expect(find.text(title), findsOneWidget);
       await _show(tester, find.text(buttonText));
-      expect(find.widgetWithText(OutlinedButton, buttonText), findsOneWidget);
+      expect(find.widgetWithText(TextButton, buttonText), findsOneWidget);
     });
   }
 }

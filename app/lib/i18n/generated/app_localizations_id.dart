@@ -2867,6 +2867,86 @@ class AppLocalizationsId extends AppLocalizations {
       'Periksa kembali keenam digit kode contoh.';
 
   @override
+  String sellerAvailable(String count) {
+    return '$count paket tersedia hingga 20.00 WIB';
+  }
+
+  @override
+  String get sellerManage => 'Kelola';
+
+  @override
+  String get sellerReceived => 'Diterima (contoh)';
+
+  @override
+  String get sellerStepThree => 'Langkah 3 dari 4 · Draf contoh';
+
+  @override
+  String get sellerStepFour => 'Langkah 4 dari 4 · Draf contoh';
+
+  @override
+  String get sellerBuyerPreview => 'Pratinjau pembeli';
+
+  @override
+  String get sellerReviewDetails => 'Detail dan stok';
+
+  @override
+  String get sellerReviewTime => 'Waktu dan penyimpanan';
+
+  @override
+  String get sellerOriginal => 'Harga awal';
+
+  @override
+  String get sellerHandling => 'Penanganan khusus';
+
+  @override
+  String get sellerOptional => 'Opsional';
+
+  @override
+  String get sellerMainHint => 'Tulis bahan utama';
+
+  @override
+  String get sellerReviewed =>
+      'Isian sudah diperiksa oleh toko dalam contoh ini.';
+
+  @override
+  String get sellerDate => 'Tanggal';
+
+  @override
+  String get sellerHour => 'Jam';
+
+  @override
+  String get sellerMade => 'Dibuat atau dimasak';
+
+  @override
+  String get sellerLimit => 'Batas konsumsi dari toko';
+
+  @override
+  String get sellerSameDay => 'Pengambilan pada hari yang sama · WIB';
+
+  @override
+  String get sellerNote => 'Catatan toko';
+
+  @override
+  String get sellerInstructions => 'Petunjuk untuk pelanggan';
+
+  @override
+  String get sellerCopy => 'Tawarkan lagi';
+
+  @override
+  String get sellerCopyLock =>
+      'Draf salinan · Nama dan harga tidak bisa diubah di sini.';
+
+  @override
+  String get sellerNewQuantity => 'Jumlah paket baru';
+
+  @override
+  String get sellerCopyTime =>
+      'Waktu dan jumlah hanya berlaku untuk salinan ini.';
+
+  @override
+  String get sellerCheckDraft => 'Periksa draf';
+
+  @override
   String get merchantOrdersHandledTitle => 'Semua sudah ditangani';
 
   @override

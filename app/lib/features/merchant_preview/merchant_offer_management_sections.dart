@@ -39,7 +39,13 @@ class _MerchantOfferManagementSections extends StatelessWidget {
             status: paused ? _OfferStatus.paused : _OfferStatus.active,
             onDismiss: onDismiss,
           ),
-        _OfferSummary(example: example, paused: paused),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+            child: _OfferSummary(example: example, paused: paused),
+          ),
+        ),
         _OfferCounts(example: example),
         const _MerchantOfferManagementDetails(),
         const SizedBox(height: PanganKitaSpacing.md),
@@ -179,8 +185,8 @@ class _OfferSummary extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const PreviewThumbnail(PreviewPhoto.croissant, size: 100),
-        const SizedBox(width: PanganKitaSpacing.sm),
+        const PreviewThumbnail(PreviewPhoto.croissant, size: 78),
+        const SizedBox(width: 15),
         Expanded(
           child: _OfferSummaryText(example: example, paused: paused),
         ),

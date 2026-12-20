@@ -202,7 +202,7 @@ Future<void> _saveQuantity(
     find.widgetWithText(TextFormField, 'Jumlah paket contoh'),
     after,
   );
-  await _tap(tester, find.text('Simpan Draf Terlebih Dahulu'));
+  await _tap(tester, find.text('Simpan draf'));
   expect(find.textContaining('Draf contoh tersimpan'), findsOneWidget);
   await _back(tester);
 }

@@ -256,16 +256,10 @@ class _IngredientHeader extends StatelessWidget {
                 children: [
                   const BackButton(color: _ink),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          copy.merchantIngredientsTitle,
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(color: _green),
-                        ),
-                        _IngredientSubtext(copy.merchantOfferMerchant),
-                      ],
+                    child: Text(
+                      copy.merchantIngredientsTitle,
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(color: _ink),
                     ),
                   ),
                   if (wide) save,
@@ -294,12 +288,7 @@ class _IngredientFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = _copy(context);
-    final status =
-        feedback ??
-        (saved
-            ? copy.merchantIngredientsSaved
-            : copy.merchantIngredientsNotice);
-
+    final status = feedback ?? (saved ? copy.merchantIngredientsSaved : null);
     return SafeArea(
       top: false,
       child: Padding(
@@ -311,18 +300,19 @@ class _IngredientFooter extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                status,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: feedback == null
-                      ? _green
-                      : Theme.of(context).colorScheme.error,
+            if (status != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  status,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: feedback == null
+                        ? _green
+                        : Theme.of(context).colorScheme.error,
+                  ),
                 ),
               ),
-            ),
             const SizedBox(height: PanganKitaSpacing.xs),
             FilledButton(
               onPressed: onReview,
