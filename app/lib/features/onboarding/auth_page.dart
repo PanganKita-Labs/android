@@ -9,15 +9,11 @@ import 'package:pangankita/features/onboarding/social_sign_in.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
 
-const _minFormGutter = 20.0;
-const _maxFormGutter = 29.0;
-const _formGutterFraction = .07;
-const _formBottom = 28.0;
 const _loginTop = 70.0;
 const _formTop = 16.0;
-const _fieldGap = 12.0;
-const _submitGap = 24.0;
-const _compactSubmitGap = 8.0;
+const _fieldGap = 11.0;
+AppLocalizations _labels(BuildContext context) =>
+    context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
 /// Distinguishes login, registration, and password replacement previews.
 enum _AuthMode {
@@ -25,25 +21,20 @@ enum _AuthMode {
   register,
   password;
 
-  String get title => switch (this) {
-    login => 'Selamat datang kembali!',
-    register => 'Buat Akun Baru',
-    password => 'Buat Password Baru',
+  String title(AppLocalizations labels) => switch (this) {
+    login => labels.authWelcome,
+    register => labels.authCreate,
+    password => labels.authReset,
   };
-  String get subtitle => switch (this) {
-    login => 'Temukan makanan favorit dengan\nharga lebih hemat.',
-    register => 'Daftar dan nikmati makanan lezat\ndengan harga lebih hemat.',
-    password => 'Pastikan password mudah diingat\nnamun sulit ditebak.',
+  String subtitle(AppLocalizations labels) => switch (this) {
+    login => labels.authWelcomeHint,
+    register => labels.authCreateHint,
+    password => labels.authResetHint,
   };
-  String get passwordLabel => switch (this) {
-    login => 'Password',
-    register => 'Buat password',
-    password => 'Password baru',
-  };
-  String get submitLabel => switch (this) {
-    login => 'Masuk',
-    register => 'Daftar',
-    password => 'Simpan Password',
+  String submitLabel(AppLocalizations labels) => switch (this) {
+    login => labels.uiSignIn,
+    register => labels.uiSignUp,
+    password => labels.authFinish,
   };
   String get nextRoute => switch (this) {
     login => AppRoutes.home,
@@ -73,15 +64,10 @@ class AuthPage extends StatelessWidget {
           SliverFillRemaining(
             hasScrollBody: false,
             child: Padding(
-              padding:
-                  EdgeInsets.symmetric(
-                    horizontal:
-                        (MediaQuery.sizeOf(context).width * _formGutterFraction)
-                            .clamp(_minFormGutter, _maxFormGutter),
-                  ).copyWith(
-                    top: _mode == _AuthMode.login ? _loginTop : _formTop,
-                    bottom: _formBottom,
-                  ),
+              padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(
+                top: _mode == _AuthMode.login ? _loginTop : _formTop,
+                bottom: _formTop,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -92,13 +78,13 @@ class AuthPage extends StatelessWidget {
                     ),
                   const SizedBox(height: 20),
                   _AuthHeading(mode: _mode),
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 16),
                   _AuthForm(mode: _mode),
                   if (_mode != _AuthMode.password) ...[
-                    const SizedBox(height: 19),
-                    SocialSignIn(register: _mode == _AuthMode.register),
+                    const SizedBox(height: 14),
+                    const SocialSignIn(),
                     const Spacer(),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 12),
                     _AuthFooter(register: _mode == _AuthMode.register),
                   ],
                 ],
@@ -118,29 +104,21 @@ class _AuthHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: mode == _AuthMode.password
-        ? CrossAxisAlignment.center
-        : CrossAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      I18nText(
-        mode.title,
-        textAlign: mode == _AuthMode.password
-            ? TextAlign.center
-            : TextAlign.start,
+      Text(
+        mode.title(_labels(context)),
         style: const TextStyle(
           fontFamily: PanganKitaTheme.emphasisFontFamily,
-          fontSize: 27,
+          fontSize: 24,
           height: 1.18,
           fontWeight: FontWeight.w700,
           letterSpacing: -.55,
         ),
       ),
       const SizedBox(height: 4),
-      I18nText(
-        mode.subtitle,
-        textAlign: mode == _AuthMode.password
-            ? TextAlign.center
-            : TextAlign.start,
+      Text(
+        mode.subtitle(_labels(context)),
         style: const TextStyle(fontSize: 16, height: 1.38),
       ),
     ],
@@ -204,10 +182,12 @@ class _AuthFormState extends State<_AuthForm> {
   ///
   /// Returns an error for null, empty, or differing [value]; otherwise
   /// returns `null`.
-  String? _confirmation(String? value) =>
-      value != _password.text || value == null || value.isEmpty
-      ? 'Konfirmasi password tidak cocok.'
-      : null;
+  String? _confirmation(String? value) {
+    if (value == null || value.isEmpty) {
+      return _labels(context).uiThisFieldIsRequired;
+    }
+    return value == _password.text ? null : _labels(context).authMismatch;
+  }
 
   /// Validates local fields before navigating to the next demo screen.
   ///
@@ -235,18 +215,22 @@ class _AuthFormState extends State<_AuthForm> {
       children: [
         if (_register)
           AuthField(
-            label: 'Nama lengkap',
+            label: _labels(context).uiFullName,
             controller: _name,
             validator: AuthValidation.requiredValue,
           ),
         if (widget.mode != _AuthMode.password)
           AuthField(
-            label: 'Email',
+            label: _labels(context).uiEmail,
+            email: true,
             controller: _email,
             validator: AuthValidation.email,
           ),
         AuthField(
-          label: widget.mode.passwordLabel,
+          label: widget.mode == _AuthMode.password
+              ? _labels(context).authNew
+              : _labels(context).authPassword,
+          helper: _login ? null : _labels(context).authRule,
           controller: _password,
           password: true,
           validator: _login
@@ -255,20 +239,18 @@ class _AuthFormState extends State<_AuthForm> {
         ),
         if (!_login)
           AuthField(
-            label: widget.mode == _AuthMode.password
-                ? 'Konfirmasi password baru'
-                : 'Konfirmasi password',
+            label: _labels(context).authConfirm,
             controller: _confirm,
             password: true,
             validator: _confirmation,
           ),
         if (_login) const _ForgotPasswordLink(),
-        SizedBox(height: _login ? _submitGap : _compactSubmitGap),
+        if (!_login) const SizedBox(height: 10),
         FilledButton(
           onPressed: () {
             unawaited(_submit());
           },
-          child: I18nText(widget.mode.submitLabel),
+          child: Text(widget.mode.submitLabel(_labels(context))),
         ),
       ],
     ),
@@ -284,10 +266,7 @@ class _ForgotPasswordLink extends StatelessWidget {
     alignment: Alignment.centerRight,
     child: TextButton(
       onPressed: () => Navigator.pushNamed(context, AppRoutes.recover),
-      child: const I18nText(
-        'Lupa Password?',
-        style: TextStyle(fontSize: 13, color: Colors.blueGrey),
-      ),
+      child: Text(_labels(context).authForgot),
     ),
   );
 }

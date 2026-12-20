@@ -12,6 +12,9 @@ const _regularContentBudget = 360.0;
 const _minimumArtworkHeight = 80.0;
 const _maximumArtworkHeight = 400.0;
 
+AppLocalizations _labels(BuildContext context) =>
+    context.i18n ?? lookupAppLocalizations(const Locale('id'));
+
 /// Illustrated introduction with reachable actions on shorter phones.
 class WelcomePage extends StatelessWidget {
   /// Creates the introduction.
@@ -64,14 +67,14 @@ class _WelcomeCopy extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.only(left: 29, top: 20, right: 29),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(left: 29, top: 20, right: 29),
     child: Column(
       children: [
-        I18nText(
-          'Makanan Berkualitas,\nHarga Lebih Bersahabat.',
+        Text(
+          _labels(context).introTitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontFamily: PanganKitaTheme.emphasisFontFamily,
             fontSize: _headingSize,
             height: 1.25,
@@ -79,13 +82,11 @@ class _WelcomeCopy extends StatelessWidget {
             letterSpacing: -.65,
           ),
         ),
-        SizedBox(height: 12),
-        I18nText(
-          'Temukan makanan surplus berkualitas dari bisnis '
-          'terpercaya di sekitarmu sebelum waktu pengambilannya '
-          'berakhir.',
+        const SizedBox(height: 12),
+        Text(
+          _labels(context).introBody,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 15.5, height: 1.2),
+          style: const TextStyle(fontSize: 15.5, height: 1.2),
         ),
       ],
     ),

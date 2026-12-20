@@ -2658,6 +2658,156 @@ abstract class AppLocalizations {
   /// **'(Pack of 5)'**
   String get uiPackOf52;
 
+  /// No description provided for @introTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save more\nwith surplus\nfood'**
+  String get introTitle;
+
+  /// No description provided for @introBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose unsold food from nearby shops. Collect your order at the time shown.'**
+  String get introBody;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcome;
+
+  /// No description provided for @authCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreate;
+
+  /// No description provided for @authReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get authReset;
+
+  /// No description provided for @authWelcomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode. Use sample details to sign in.'**
+  String get authWelcomeHint;
+
+  /// No description provided for @authCreateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a registration demo. Use sample details.'**
+  String get authCreateHint;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a sample password. Changes will not be saved.'**
+  String get authResetHint;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNew;
+
+  /// No description provided for @authConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirm;
+
+  /// No description provided for @authMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authMismatch;
+
+  /// No description provided for @authRule.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters, including letters and numbers.'**
+  String get authRule;
+
+  /// No description provided for @authFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish demo'**
+  String get authFinish;
+
+  /// No description provided for @authForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgot;
+
+  /// No description provided for @authSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get authSocial;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get authEmailHint;
+
+  /// No description provided for @settingsDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and device'**
+  String get settingsDevice;
+
+  /// No description provided for @settingsRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get settingsRecovery;
+
+  /// No description provided for @settingsExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample notifications'**
+  String get settingsExamples;
+
+  /// No description provided for @settingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'These preferences reset when you reopen this page.'**
+  String get settingsReset;
+
+  /// No description provided for @termsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Official terms are unavailable. This page explains the limits of the demo.'**
+  String get termsDemo;
+
+  /// No description provided for @termsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration and password recovery are simulated. No account is created.'**
+  String get termsAccount;
+
+  /// No description provided for @termsFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food, prices, stock and orders are examples. The cart does not reserve items.'**
+  String get termsFood;
+
+  /// No description provided for @termsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills, payments or pickups are processed.'**
+  String get termsPayment;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:

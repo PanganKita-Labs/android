@@ -29,18 +29,6 @@
       "reason": "Preserve the brand and product name. Pack contents are localized separately."
     },
     {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Dokumen Syarat & Ketentuan resmi belum tersedia. Halaman ini menjelaskan kemampuan aplikasi contoh saat ini dan belum menjadi perjanjian penggunaan.",
-      "reason": "KNOWN TRANSLATION DEBT: demo terms paragraph needs ARB translation before release"
-    },
-    {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Ketentuan resmi perlu diterbitkan dan ditinjau oleh tim sebelum layanan nyata digunakan.",
-      "reason": "KNOWN TRANSLATION DEBT: final demo terms paragraph needs ARB translation before release"
-    },
-    {
       "path": "features/profile/profile_page.dart",
       "kind": "localized display",
       "value": "Vincent",

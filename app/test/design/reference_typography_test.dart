@@ -134,11 +134,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      _styleOf(tester, find.text('Selamat datang kembali!')).fontFamily,
+      _styleOf(tester, find.text('Selamat datang kembali')).fontFamily,
       'Geist',
     );
     expect(_styleOf(tester, find.text('Masuk')).fontFamily, 'Geist');
-    expect(_styleOf(tester, find.text('Lupa Password?')).fontFamily, 'Geist');
+    expect(_styleOf(tester, find.text('Lupa kata sandi?')).fontFamily, 'Geist');
     for (final field in tester.widgetList<EditableText>(
       find.byType(EditableText),
     )) {

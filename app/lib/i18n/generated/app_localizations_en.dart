@@ -1438,6 +1438,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiPackOf52 => '(Pack of 5)';
 
   @override
+  String get introTitle => 'Save more\nwith surplus\nfood';
+
+  @override
+  String get introBody =>
+      'Choose unsold food from nearby shops. Collect your order at the time shown.';
+
+  @override
+  String get authWelcome => 'Welcome back';
+
+  @override
+  String get authCreate => 'Create an account';
+
+  @override
+  String get authReset => 'Set a new password';
+
+  @override
+  String get authWelcomeHint => 'Demo mode. Use sample details to sign in.';
+
+  @override
+  String get authCreateHint =>
+      'This is a registration demo. Use sample details.';
+
+  @override
+  String get authResetHint =>
+      'Use a sample password. Changes will not be saved.';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authNew => 'New password';
+
+  @override
+  String get authConfirm => 'Confirm password';
+
+  @override
+  String get authMismatch => 'Passwords do not match.';
+
+  @override
+  String get authRule =>
+      'At least 8 characters, including letters and numbers.';
+
+  @override
+  String get authFinish => 'Finish demo';
+
+  @override
+  String get authForgot => 'Forgot password?';
+
+  @override
+  String get authSocial => 'Or continue with';
+
+  @override
+  String get authEmailHint => 'name@example.com';
+
+  @override
+  String get settingsDevice => 'Account and device';
+
+  @override
+  String get settingsRecovery => 'Reset password';
+
+  @override
+  String get settingsExamples => 'Sample notifications';
+
+  @override
+  String get settingsReset =>
+      'These preferences reset when you reopen this page.';
+
+  @override
+  String get termsDemo =>
+      'Official terms are unavailable. This page explains the limits of the demo.';
+
+  @override
+  String get termsAccount =>
+      'Registration and password recovery are simulated. No account is created.';
+
+  @override
+  String get termsFood =>
+      'Food, prices, stock and orders are examples. The cart does not reserve items.';
+
+  @override
+  String get termsPayment => 'No bills, payments or pickups are processed.';
+
+  @override
   String get uiWelcomeBack => 'Welcome back!';
 
   @override
