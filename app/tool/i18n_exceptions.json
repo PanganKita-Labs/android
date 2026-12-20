@@ -24,21 +24,9 @@
   "source_exceptions": [
     {
       "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "Mandala by Pass, Medan",
-      "reason": "Demonstration location name; not translated"
-    },
-    {
-      "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "1/1",
-      "reason": "Image pagination count; language-neutral"
-    },
-    {
-      "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "4.8",
-      "reason": "Numeric demonstration rating; language-neutral"
+      "kind": "raw Text",
+      "value": "Mawar Coconut Buns",
+      "reason": "Preserve the brand and product name. Pack contents are localized separately."
     },
     {
       "path": "features/profile/profile_page.dart",

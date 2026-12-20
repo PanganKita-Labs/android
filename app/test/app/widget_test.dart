@@ -198,7 +198,8 @@ void main() {
     await tester.tap(find.text('Mawar Coconut\nBuns (Isi 5 pcs)'));
     await tester.pumpAndSettle();
     expect(find.byType(ProductDetailPage), findsOneWidget);
-    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsOneWidget);
+    expect(find.text('Mawar Coconut Buns'), findsOneWidget);
+    expect(find.text('1 kotak · 5 buah · Produk contoh'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

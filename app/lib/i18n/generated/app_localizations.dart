@@ -527,6 +527,90 @@ abstract class AppLocalizations {
   /// **'Demo pickup: {arg0} · {arg1}'**
   String uiDemoPickupValueValue(String arg0, String arg1);
 
+  /// No description provided for @discoveryOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order now'**
+  String get discoveryOrder;
+
+  /// No description provided for @discoverySlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer {current} of {count}. View next'**
+  String discoverySlide(String current, String count);
+
+  /// No description provided for @discoveryDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Food details'**
+  String get discoveryDetail;
+
+  /// No description provided for @discoveryUseBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume by'**
+  String get discoveryUseBy;
+
+  /// No description provided for @discoveryBuns.
+  ///
+  /// In en, this message translates to:
+  /// **'1 box · 5 pieces · Sample item'**
+  String get discoveryBuns;
+
+  /// No description provided for @discoverySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} per item'**
+  String discoverySavings(String amount);
+
+  /// No description provided for @discoveryBoxSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} per box'**
+  String discoveryBoxSavings(String amount);
+
+  /// No description provided for @discoveryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up by {time}'**
+  String discoveryPickup(String time);
+
+  /// No description provided for @discoveryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and allergens unknown'**
+  String get discoveryUnknown;
+
+  /// No description provided for @discoveryQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get discoveryQuantity;
+
+  /// No description provided for @discoveryExtras.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional extras'**
+  String get discoveryExtras;
+
+  /// No description provided for @discoveryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order total'**
+  String get discoveryTotal;
+
+  /// No description provided for @discoveryCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get discoveryCart;
+
+  /// No description provided for @discoveryLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only. Changing the quantity does not reserve stock or create an order.'**
+  String get discoveryLocal;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:

@@ -66,8 +66,8 @@ void main() {
 
       for (final label in [
         'Selamat Pagi, Vincent',
-        'Croissant Favoritmu,\nDiskon Hingga 60%',
-        'Pesan Sekarang!',
+        'Mawar Coconut Buns',
+        'Pesan sekarang',
         'Kategori',
         'Flash Sale',
         'Dekat dari Lokasimu',
@@ -107,7 +107,7 @@ void main() {
       final card = find.byType(FoodCard).first;
       final saving = find.descendant(
         of: card,
-        matching: find.text('Hemat 60%'),
+        matching: find.text('Hemat 51%'),
       );
       expect(_styleOf(tester, saving).fontFamily, 'Satoshi');
       final savingSpan = tester.widget<Text>(saving).textSpan! as TextSpan;

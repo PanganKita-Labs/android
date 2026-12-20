@@ -231,6 +231,56 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => '立即下单';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return '第$current项优惠，共$count项。查看下一项';
+  }
+
+  @override
+  String get discoveryDetail => '食品详情';
+
+  @override
+  String get discoveryUseBy => '食用期限';
+
+  @override
+  String get discoveryBuns => '1盒 · 5个 · 示例商品';
+
+  @override
+  String discoverySavings(String amount) {
+    return '每件节省$amount';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return '每盒节省$amount';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return '请在$time前自取';
+  }
+
+  @override
+  String get discoveryUnknown => '配料和过敏原信息未知';
+
+  @override
+  String get discoveryQuantity => '数量';
+
+  @override
+  String get discoveryExtras => '可选配料';
+
+  @override
+  String get discoveryTotal => '总计';
+
+  @override
+  String get discoveryCart => '加入购物车';
+
+  @override
+  String get discoveryLocal => '仅供演示。修改数量不会预留库存或创建订单。';
+
+  @override
   String get uiSampleProduct => '示例商品';
 
   @override
@@ -3603,6 +3653,56 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String uiDemoPickupValueValue(String arg0, String arg1) {
     return '示例取货：$arg0 · $arg1';
   }
+
+  @override
+  String get discoveryOrder => '立即下单';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return '第$current项优惠，共$count项。查看下一项';
+  }
+
+  @override
+  String get discoveryDetail => '食品详情';
+
+  @override
+  String get discoveryUseBy => '食用期限';
+
+  @override
+  String get discoveryBuns => '1盒 · 5个 · 示例商品';
+
+  @override
+  String discoverySavings(String amount) {
+    return '每件节省$amount';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return '每盒节省$amount';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return '请在$time前自取';
+  }
+
+  @override
+  String get discoveryUnknown => '配料和过敏原信息未知';
+
+  @override
+  String get discoveryQuantity => '数量';
+
+  @override
+  String get discoveryExtras => '可选配料';
+
+  @override
+  String get discoveryTotal => '总计';
+
+  @override
+  String get discoveryCart => '加入购物车';
+
+  @override
+  String get discoveryLocal => '仅供演示。修改数量不会预留库存或创建订单。';
 
   @override
   String get uiSampleProduct => '示例商品';

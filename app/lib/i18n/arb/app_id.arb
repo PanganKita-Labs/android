@@ -224,6 +224,51 @@
       }
     }
   },
+  "discoveryOrder": "Pesan sekarang",
+  "discoverySlide": "Penawaran {current} dari {count}. Lihat berikutnya",
+  "@discoverySlide": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryDetail": "Detail makanan",
+  "discoveryUseBy": "Batas konsumsi",
+  "discoveryBuns": "1 kotak · 5 buah · Produk contoh",
+  "discoverySavings": "Hemat {amount} per item",
+  "@discoverySavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBoxSavings": "Hemat {amount} per kotak",
+  "@discoveryBoxSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryPickup": "Ambil sendiri sebelum {time}",
+  "@discoveryPickup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryUnknown": "Bahan dan alergen belum diketahui",
+  "discoveryQuantity": "Jumlah",
+  "discoveryExtras": "Tambahan opsional",
+  "discoveryTotal": "Total",
+  "discoveryCart": "Tambah ke keranjang",
+  "discoveryLocal": "Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.",
   "uiSampleProduct": "Produk contoh",
   "@uiSampleProduct": {
     "description": "Localizes a previously hard-coded UI message."

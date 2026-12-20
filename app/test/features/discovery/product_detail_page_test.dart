@@ -30,9 +30,12 @@ void _registerProductNavigationTest() {
     for (final food in DemoFood.examples) {
       navigator.pushNamed<void>(AppRoutes.product(food.id));
       await tester.pumpAndSettle();
-      expect(find.text(food.title), findsOneWidget);
+      expect(
+        find.text(food.id == 'buns' ? 'Mawar Coconut Buns' : food.title),
+        findsOneWidget,
+      );
       expect(find.text(food.merchant), findsOneWidget);
-      expect(find.text(food.price), findsOneWidget);
+      expect(find.text(food.price), findsNWidgets(2));
       expect(tester.takeException(), isNull);
       navigator.pop();
       await tester.pumpAndSettle();
@@ -76,12 +79,11 @@ void _registerProductCartTest() {
     );
     await tester.pumpAndSettle();
     expect(find.text(DemoFood.examples.first.price), findsOneWidget);
+    expect(find.text('Rp42.000'), findsOneWidget);
     await _verifyQuantityBounds(tester);
-    await tester.scrollUntilVisible(
-      find.text('Tambah ke Keranjang (Demo)'),
-      100,
-    );
-    await tester.tap(find.text('Tambah ke Keranjang (Demo)'));
+    expect(find.text('Rp378.000'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Tambah ke keranjang'), 100);
+    await tester.tap(find.text('Tambah ke keranjang'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(find.byType(CartPage), findsOneWidget);
@@ -116,13 +118,16 @@ void _registerProductResponsiveTests() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.scrollUntilVisible(
-          find.text('Tambah ke Keranjang (Demo)'),
-          150,
-        );
+        await tester.scrollUntilVisible(find.text('Tambah ke keranjang'), 150);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        expect(find.text('Ulasan Pelanggan'), findsOneWidget);
+        expect(find.text('Ulasan Pelanggan'), findsNothing);
+        expect(find.text('1/1'), findsNothing);
+        expect(find.text('Tambah ke keranjang').hitTestable(), findsOneWidget);
+        expect(
+          tester.getTopLeft(find.text('Jumlah')).dy,
+          lessThan(tester.getTopLeft(find.text('Tambahan opsional')).dy),
+        );
       });
     }
   }
