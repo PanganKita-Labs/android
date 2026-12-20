@@ -67,6 +67,8 @@ class _CalendarFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = _copy(context);
+    final issue = errorKey == null ? null : current.issue;
+    final limitError = issue == MerchantOfferTimingIssue.limitOrder;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,27 +90,16 @@ class _CalendarFields extends StatelessWidget {
           timeField: _TimingField.limitTime,
           onPick: onPick,
         ),
-        if (errorKey != null &&
-            current.issue == MerchantOfferTimingIssue.limitOrder)
+        if (limitError)
           _WindowError(copy.merchantTimingLimitError, key: errorKey),
         const SizedBox(height: _gutter),
         _PickupFields(
-          key:
-              current.pickupEndNotBeforeLimit &&
-                  current.issue == MerchantOfferTimingIssue.pickupBounds
-              ? errorKey
-              : null,
+          key: limitError ? null : errorKey,
+          issue: issue,
           current: current,
           onPick: onPick,
           onApplyPickupEnd: onApplyPickupEnd,
         ),
-        if (errorKey != null &&
-            current.issue == MerchantOfferTimingIssue.pickupOrder)
-          _WindowError(copy.merchantTimingPickupError, key: errorKey),
-        if (errorKey != null &&
-            current.issue == MerchantOfferTimingIssue.pickupBounds &&
-            !current.pickupEndNotBeforeLimit)
-          _WindowError(copy.merchantTimingBoundsError, key: errorKey),
       ],
     );
   }
@@ -159,12 +150,22 @@ class _DatedMoment extends StatelessWidget {
 class _PickupFields extends StatelessWidget {
   const new({
     required this.current,
+    required this.issue,
     required this.onPick,
     required this.onApplyPickupEnd,
     super.key,
   });
 
   final MerchantOfferTimingDraft current;
+  final MerchantOfferTimingIssue? issue;
+
+  String? _pickupError(AppLocalizations copy) => switch (issue) {
+    MerchantOfferTimingIssue.pickupOrder => copy.merchantTimingPickupError,
+    MerchantOfferTimingIssue.pickupBounds
+        when !current.pickupEndNotBeforeLimit =>
+      copy.merchantTimingBoundsError,
+    _ => null,
+  };
   final Future<void> Function(_TimingField) onPick;
   final VoidCallback onApplyPickupEnd;
 
@@ -197,6 +198,7 @@ class _PickupFields extends StatelessWidget {
             onApply: onApplyPickupEnd,
           ),
         ],
+        if (_pickupError(copy) case final message?) _WindowError(message),
       ],
     );
   }

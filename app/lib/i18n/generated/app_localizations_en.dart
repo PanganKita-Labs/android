@@ -2872,16 +2872,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerStepThree => 'Step 3 of 4 · Sample draft';
 
   @override
-  String get sellerStepFour => 'Step 4 of 4 · Sample draft';
+  String get sellerExpand => 'Show details';
+
+  @override
+  String get sellerCollapse => 'Show less';
 
   @override
   String get sellerBuyerPreview => 'Buyer preview';
-
-  @override
-  String get sellerReviewDetails => 'Details and stock';
-
-  @override
-  String get sellerReviewTime => 'Timing and storage';
 
   @override
   String get sellerOriginal => 'Original price';

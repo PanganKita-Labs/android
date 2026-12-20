@@ -198,7 +198,46 @@ void main() {
     });
   }
 
-  testWidgets('example instruction chips are optional and save only on tap', (
+  final labels = lookupAppLocalizations(const Locale('id'));
+  for (final (name, invalid, error) in [
+    (
+      'limit',
+      _example(limit: const TimeOfDay(hour: 12, minute: 0)),
+      labels.merchantTimingLimitError,
+    ),
+    (
+      'pickup order',
+      _example(end: const TimeOfDay(hour: 17, minute: 0)),
+      labels.merchantTimingPickupError,
+    ),
+    (
+      'pickup bounds',
+      _example(start: const TimeOfDay(hour: 13, minute: 0)),
+      labels.merchantTimingBoundsError,
+    ),
+  ]) {
+    testWidgets('invalid $name stays on Step 2 with inline feedback', (
+      tester,
+    ) async {
+      _viewport(tester, 320);
+      final draft = _draft(invalid);
+      addTearDown(draft.dispose);
+      await _pumpTiming(
+        tester,
+        draft: draft,
+        scale: 1.6,
+        allowIngredientsRoute: true,
+      );
+      expect(find.text(error), findsNothing);
+      await _tapText(tester, _next);
+      expect(find.text(error).hitTestable(), findsOneWidget);
+      expect(find.text('ingredients route'), findsNothing);
+      expect(draft.value?.timing, same(invalid));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('example instruction buttons are optional and save only on tap', (
     tester,
   ) async {
     _viewport(tester, 320);

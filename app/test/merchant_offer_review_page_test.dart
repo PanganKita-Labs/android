@@ -193,9 +193,9 @@ void main() {
       await _openFinalReview(tester, argument);
       final labels = lookupAppLocalizations(const Locale('id'));
       expect(find.text(labels.merchantReviewUnavailable), findsOneWidget);
-      expect(find.text(labels.sellerStepFour), findsNothing);
+      expect(find.text(labels.merchantFinalStep), findsNothing);
       expect(find.text(labels.merchantFinalEdit), findsNothing);
-      expect(find.text(labels.merchantOfferSaveDraft), findsNothing);
+      expect(find.text(labels.merchantFinalSave), findsNothing);
       expect(find.text(labels.merchantFinalPublish), findsNothing);
       expect(find.byType(PreviewThumbnail), findsNothing);
     });
@@ -215,32 +215,14 @@ void main() {
     expect(argument.validated, argument.offer);
     await _openFinalReview(tester, argument);
     final labels = lookupAppLocalizations(const Locale('id'));
-    expect(find.text(labels.sellerStepFour), findsOneWidget);
+    expect(find.text(labels.merchantFinalStep), findsOneWidget);
     final none = find.text(labels.merchantIngredientsNone);
     await _show(tester, none);
     expect(none.hitTestable(), findsOneWidget);
-    // Only the two optional entries are missing. An explicit empty selection
-    // must be kept distinct from missing cross-contact or handling notes.
-    final missing = find.text(labels.merchantReviewMissing);
-    expect(missing, findsNWidgets(2));
-    for (final label in [
-      labels.merchantIngredientsCross,
-      labels.sellerHandling,
-    ]) {
-      final row = find
-          .ancestor(of: find.text(label), matching: find.byType(Row))
-          .first;
-      expect(find.descendant(of: row, matching: missing), findsOneWidget);
-    }
-    expect(find.text(labels.merchantFinalUnavailable), findsOneWidget);
-    expect(find.text(labels.merchantFinalPublish), findsNothing);
+    expect(find.text(labels.merchantReviewMissing), findsNothing);
     expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, labels.merchantOfferSaveDraft),
-          )
-          .onPressed,
-      isNotNull,
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
     );
   });
 
@@ -272,9 +254,12 @@ void main() {
             await tester.pumpAndSettle();
             final labels = lookupAppLocalizations(locale);
             expect(
-              find.text(labels.sellerStepFour).hitTestable(),
+              find.text(labels.merchantFinalStep).hitTestable(),
               findsOneWidget,
             );
+            await _tap(tester, find.text(labels.sellerExpand));
+            expect(find.text(labels.sellerCollapse), findsOneWidget);
+            expect(find.text(labels.sellerOriginal), findsOneWidget);
             for (final target in [
               find.text(argument.offer.name),
               find.textContaining(argument.offer.contents),
@@ -287,17 +272,16 @@ void main() {
               expect(target.hitTestable(), findsOneWidget);
             }
             final save = find.widgetWithText(
+              OutlinedButton,
+              labels.merchantFinalSave,
+            );
+            final publish = find.widgetWithText(
               FilledButton,
-              labels.merchantOfferSaveDraft,
+              labels.merchantFinalPublish,
             );
             expect(save.hitTestable(), findsOneWidget);
-            expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
-            expect(
-              find.text(labels.merchantFinalUnavailable).hitTestable(),
-              findsOneWidget,
-            );
-            expect(find.text(labels.merchantFinalPublish), findsNothing);
-            expect(find.byType(FilledButton), findsOneWidget);
+            expect(tester.widget<OutlinedButton>(save).onPressed, isNotNull);
+            expect(tester.widget<FilledButton>(publish).onPressed, isNull);
             expect(tester.takeException(), isNull);
           },
         );

@@ -30,25 +30,43 @@ void main() {
     (tester) async {
       final owner = await _openReview(tester);
       final prior = owner.value;
-      expect(find.text('Langkah 4 dari 4 · Draf contoh'), findsOneWidget);
+      expect(find.text('Langkah 4 dari 4 · Tinjau Penawaran'), findsOneWidget);
       expect(find.text('Pratinjau pembeli'), findsOneWidget);
       expect(find.text('Roti contoh'), findsOneWidget);
       expect(find.text('Sisa 2 paket'), findsOneWidget);
+      expect(find.text('Hemat 50%'), findsOneWidget);
+      expect(find.text('Harga awal'), findsNothing);
+      await _tap(tester, find.text('Lihat detail'));
       expect(find.text('Harga awal'), findsOneWidget);
-      expect(find.text('Harga surplus'), findsOneWidget);
-      expect(find.text('Gandum, Susu'), findsOneWidget);
-      expect(find.text('Dingin (contoh)'), findsOneWidget);
       expect(find.text('Waktu pembuatan'), findsOneWidget);
       expect(find.text('14 Des 2026 · 12.00 WIB'), findsOneWidget);
-      expect(find.text('Batas konsumsi dari toko'), findsOneWidget);
       expect(find.text('14 Des 2026 · 21.00 WIB'), findsOneWidget);
-      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.text('Penanganan khusus'), findsOneWidget);
+      expect(find.text('Sisa 2 paket'), findsOneWidget);
+      expect(find.text('Edit'), findsNWidgets(3));
+      await _tap(tester, find.text('Ringkas'));
+      expect(find.text('Harga awal'), findsNothing);
+      expect(find.text('Lihat detail'), findsOneWidget);
+      expect(owner.value, same(prior));
+      expect(find.text('Gandum, Susu'), findsOneWidget);
+      final timing = find.text('Dingin (contoh)');
+      await _tap(tester, timing);
+      expect(
+        find.textContaining('Waktu pembuatan: 14 Des 2026 · 12.00 WIB'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'Batas konsumsi dari toko: 14 Des 2026 · 21.00 WIB',
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, timing);
+      expect(find.textContaining('Waktu pembuatan:'), findsNothing);
       expect(find.text(_newIngredients), findsOneWidget);
       expect(find.textContaining(_newNote), findsOneWidget);
       final publish = find.widgetWithText(FilledButton, 'Terbitkan Penawaran');
-      expect(publish, findsNothing);
-      expect(find.textContaining('Penerbitan belum tersedia'), findsOneWidget);
-      expect(find.byType(FilledButton), findsOneWidget);
+      expect(tester.widget<FilledButton>(publish).onPressed, isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await _expectCurrentAnswers(tester);
@@ -61,6 +79,7 @@ void main() {
     (tester) async {
       final owner = await _openReview(tester);
       final prior = owner.value;
+      await _tap(tester, find.text('Lihat detail'));
       await _tap(tester, find.text('Edit').at(2));
       await _expectCurrentAnswers(tester);
       await _enter(tester, find.byType(TextFormField).last, 'Catatan tambahan');
@@ -68,7 +87,7 @@ void main() {
       await _tap(tester, find.text(_review));
       expect(find.text('Catatan tambahan'), findsOneWidget);
       expect(owner.value, same(prior));
-      await _tap(tester, find.text('Simpan draf'));
+      await _tap(tester, find.text('Simpan Draf'));
       _expectRoute(
         tester,
         MerchantOfferIngredientsPage,
@@ -126,8 +145,8 @@ void main() {
       await _tap(tester, find.text(_ingredients));
       await _expectCurrentAnswers(tester);
       await _tap(tester, find.text(_review));
-      expect(find.text('Rp12.000'), findsNWidgets(2));
-      expect(find.text('Rp30.000'), findsNWidgets(2));
+      expect(find.text('Rp12.000'), findsOneWidget);
+      expect(find.text('Hemat 60%'), findsOneWidget);
       expect(owner.value, same(prior));
     },
   );

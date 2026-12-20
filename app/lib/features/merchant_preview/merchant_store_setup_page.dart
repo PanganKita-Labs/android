@@ -326,49 +326,44 @@ class _PickupHours extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.setupStrings;
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(16)),
-        border: Border.fromBorderSide(
-          BorderSide(color: PanganKitaColors.borderNeutral),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(_small),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: _small,
-          children: [
-            Row(
-              spacing: _small,
-              children: [
-                const Icon(Icons.schedule_outlined, color: _green),
-                Expanded(
-                  child: Text(
-                    strings.merchantSetupHours,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-              ],
-            ),
-            _TimeFields(hours: hours, onPick: onPick),
-            Text(
-              strings.merchantSetupZone,
-              style: const TextStyle(color: _muted),
-            ),
-            if (invalid)
-              Semantics(
-                liveRegion: true,
+    return Padding(
+      padding: const EdgeInsets.only(top: _small),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: _small,
+        children: [
+          Row(
+            spacing: _small,
+            children: [
+              const CircleAvatar(
+                backgroundColor: _green,
+                foregroundColor: Colors.white,
+                child: Icon(Icons.schedule_outlined),
+              ),
+              Expanded(
                 child: Text(
-                  strings.merchantSetupRangeError,
-                  style: const TextStyle(color: PanganKitaColors.danger),
+                  strings.merchantSetupHours,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
-            const SizedBox(height: _tiny),
-            instructions,
-          ],
-        ),
+            ],
+          ),
+          _TimeFields(hours: hours, onPick: onPick),
+          Text(
+            strings.merchantSetupZone,
+            style: const TextStyle(color: _muted),
+          ),
+          if (invalid)
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                strings.merchantSetupRangeError,
+                style: const TextStyle(color: PanganKitaColors.danger),
+              ),
+            ),
+          const SizedBox(height: _tiny),
+          instructions,
+        ],
       ),
     );
   }

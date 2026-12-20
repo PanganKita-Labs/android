@@ -430,9 +430,9 @@ Tap **Lanjut ke bahan & alergen**. Enter ingredients and select allergens or exp
 
 <img src="screenshots/merchants/merchant-offer-ingredients-review.png" alt="Customer card and editable summaries in the final offer review" width="270" />
 
-Check the customer card and remaining stock. Compare preparation, pickup and the store’s example limit in the time section. Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers.
+Check the customer card, remaining stock and the three summaries. Tap **Lihat detail** to [expand all three sections](screenshots/merchants/merchant-offer-review-expanded.png). Choose **Ringkas** to collapse them. In the compact view, tap the pickup time to see preparation time and the store’s limit.
 
-Back returns to Step 3 with your entries intact. **Simpan draf** saves all three sections and returns to Step 3. Publishing is unavailable here. The [publication preview](#publication-preview) uses a separate sample offer.
+Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers. Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections and returns to Step 3. **Terbitkan Penawaran** stays disabled. The [publication preview](#publication-preview) uses a separate sample offer.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 

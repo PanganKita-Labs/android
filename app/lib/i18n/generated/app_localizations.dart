@@ -5256,29 +5256,23 @@ abstract class AppLocalizations {
   /// **'Step 3 of 4 · Sample draft'**
   String get sellerStepThree;
 
-  /// No description provided for @sellerStepFour.
+  /// No description provided for @sellerExpand.
   ///
   /// In en, this message translates to:
-  /// **'Step 4 of 4 · Sample draft'**
-  String get sellerStepFour;
+  /// **'Show details'**
+  String get sellerExpand;
+
+  /// No description provided for @sellerCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get sellerCollapse;
 
   /// No description provided for @sellerBuyerPreview.
   ///
   /// In en, this message translates to:
   /// **'Buyer preview'**
   String get sellerBuyerPreview;
-
-  /// No description provided for @sellerReviewDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Details and stock'**
-  String get sellerReviewDetails;
-
-  /// No description provided for @sellerReviewTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Timing and storage'**
-  String get sellerReviewTime;
 
   /// No description provided for @sellerOriginal.
   ///

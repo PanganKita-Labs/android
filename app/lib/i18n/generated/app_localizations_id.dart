@@ -2881,16 +2881,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get sellerStepThree => 'Langkah 3 dari 4 · Draf contoh';
 
   @override
-  String get sellerStepFour => 'Langkah 4 dari 4 · Draf contoh';
+  String get sellerExpand => 'Lihat detail';
+
+  @override
+  String get sellerCollapse => 'Ringkas';
 
   @override
   String get sellerBuyerPreview => 'Pratinjau pembeli';
-
-  @override
-  String get sellerReviewDetails => 'Detail dan stok';
-
-  @override
-  String get sellerReviewTime => 'Waktu dan penyimpanan';
 
   @override
   String get sellerOriginal => 'Harga awal';

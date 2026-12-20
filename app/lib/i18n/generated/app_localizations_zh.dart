@@ -2717,16 +2717,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
 
   @override
-  String get sellerStepFour => '第 4 步，共 4 步 · 示例草稿';
+  String get sellerExpand => '查看详情';
+
+  @override
+  String get sellerCollapse => '收起详情';
 
   @override
   String get sellerBuyerPreview => '买家预览';
-
-  @override
-  String get sellerReviewDetails => '详情与库存';
-
-  @override
-  String get sellerReviewTime => '时间与储存';
 
   @override
   String get sellerOriginal => '原价';
@@ -6093,16 +6090,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
 
   @override
-  String get sellerStepFour => '第 4 步，共 4 步 · 示例草稿';
+  String get sellerExpand => '查看详情';
+
+  @override
+  String get sellerCollapse => '收起详情';
 
   @override
   String get sellerBuyerPreview => '买家预览';
-
-  @override
-  String get sellerReviewDetails => '详情与库存';
-
-  @override
-  String get sellerReviewTime => '时间与储存';
 
   @override
   String get sellerOriginal => '原价';
