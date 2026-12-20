@@ -171,7 +171,10 @@ class I18nCheckerTests(unittest.TestCase):
 
     def test_missing_source_exception_fails(self) -> None:
         """Rejects removal of a necessary source exception."""
-        self.config["source_exceptions"] = self.config["source_exceptions"][1:]
+        self.config["source_exceptions"] = [
+            item for item in self.config["source_exceptions"]
+            if item["value"] != "Mandala by Pass, Medan"
+        ]
         self.assertTrue(any("Mandala by Pass" in e for e in self.check()))
 
 

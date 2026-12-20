@@ -243,6 +243,57 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => 'Order now';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return 'Offer $current of $count. View next';
+  }
+
+  @override
+  String get discoveryDetail => 'Food details';
+
+  @override
+  String get discoveryUseBy => 'Consume by';
+
+  @override
+  String get discoveryBuns => '1 box · 5 pieces · Sample item';
+
+  @override
+  String discoverySavings(String amount) {
+    return 'Save $amount per item';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return 'Save $amount per box';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return 'Pick up by $time';
+  }
+
+  @override
+  String get discoveryUnknown => 'Ingredients and allergens unknown';
+
+  @override
+  String get discoveryQuantity => 'Quantity';
+
+  @override
+  String get discoveryExtras => 'Optional extras';
+
+  @override
+  String get discoveryTotal => 'Order total';
+
+  @override
+  String get discoveryCart => 'Add to cart';
+
+  @override
+  String get discoveryLocal =>
+      'Preview only. Changing the quantity does not reserve stock or create an order.';
+
+  @override
   String get uiSampleProduct => 'Sample product';
 
   @override
@@ -719,6 +770,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiPayNow => 'Pay Now';
+
+  @override
+  String get payDemo => 'Simulation';
+
+  @override
+  String get payNoBill => 'Nothing to pay';
+
+  @override
+  String get paySample =>
+      'Choose an example result to see the next step. Your cart stays unchanged.';
+
+  @override
+  String get paySampleMethod => 'QRIS · Example only';
+
+  @override
+  String get payOutcomes => 'Example payment outcomes';
+
+  @override
+  String get paySuccess => 'Successful';
+
+  @override
+  String get payFailed => 'Unsuccessful';
+
+  @override
+  String get payReceipt => 'Show fictional receipt';
+
+  @override
+  String get payHideReceipt => 'Hide fictional receipt';
+
+  @override
+  String get payReceiptDemo =>
+      'Simulation · Fictional data\nNo payment or order has been made.';
+
+  @override
+  String get payReceiptStatus => 'Successful · Simulation';
+
+  @override
+  String get payReceiptTime => '14 Dec 2026 · 19:15 WIB';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · Local check';
+  }
+
+  @override
+  String get reportDetailsTitle => 'Problem details';
+
+  @override
+  String get reportPhotoTitle => 'Sample photo · Optional';
+
+  @override
+  String get reportHint => 'At least 10 characters';
+
+  @override
+  String get reportLocalHint => 'Details stay on this page. No report is sent.';
+
+  @override
+  String get reportValidate => 'Check details';
 
   @override
   String get uiCart => 'Cart';
@@ -1385,6 +1494,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiPackOf52 => '(Pack of 5)';
+
+  @override
+  String get introTitle => 'Save more\nwith surplus\nfood';
+
+  @override
+  String get introBody =>
+      'Choose unsold food from nearby shops. Collect your order at the time shown.';
+
+  @override
+  String get authWelcome => 'Welcome back';
+
+  @override
+  String get authCreate => 'Create an account';
+
+  @override
+  String get authReset => 'Set a new password';
+
+  @override
+  String get authWelcomeHint => 'Demo mode. Use sample details to sign in.';
+
+  @override
+  String get authCreateHint =>
+      'This is a registration demo. Use sample details.';
+
+  @override
+  String get authResetHint =>
+      'Use a sample password. Changes will not be saved.';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authNew => 'New password';
+
+  @override
+  String get authConfirm => 'Confirm password';
+
+  @override
+  String get authMismatch => 'Passwords do not match.';
+
+  @override
+  String get authRule =>
+      'At least 8 characters, including letters and numbers.';
+
+  @override
+  String get authFinish => 'Finish demo';
+
+  @override
+  String get authForgot => 'Forgot password?';
+
+  @override
+  String get authSocial => 'Or continue with';
+
+  @override
+  String get authEmailHint => 'name@example.com';
+
+  @override
+  String get settingsDevice => 'Account and device';
+
+  @override
+  String get settingsRecovery => 'Reset password';
+
+  @override
+  String get settingsExamples => 'Sample notifications';
+
+  @override
+  String get settingsReset =>
+      'These preferences reset when you reopen this page.';
+
+  @override
+  String get termsDemo =>
+      'Official terms are unavailable. This page explains the limits of the demo.';
+
+  @override
+  String get termsAccount =>
+      'Registration and password recovery are simulated. No account is created.';
+
+  @override
+  String get termsFood =>
+      'Food, prices, stock and orders are examples. The cart does not reserve items.';
+
+  @override
+  String get termsPayment => 'No bills, payments or pickups are processed.';
 
   @override
   String get uiWelcomeBack => 'Welcome back!';

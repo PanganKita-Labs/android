@@ -121,7 +121,7 @@ void main() {
     await tester.ensureVisible(find.text('Daftar').first);
     await tester.tap(find.text('Daftar').first);
     await tester.pumpAndSettle();
-    expect(find.text('Konfirmasi password tidak cocok.'), findsOneWidget);
+    expect(find.text('Konfirmasi kata sandi tidak cocok.'), findsOneWidget);
     await tester.enterText(fields.at(3), 'DemoPass1');
     await tester.ensureVisible(find.text('Daftar').first);
     await tester.tap(find.text('Daftar').first);
@@ -143,7 +143,7 @@ void main() {
     await tester.ensureVisible(find.text('Login'));
     await tester.tap(find.text('Login'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Lupa Password?'));
+    await tester.tap(find.text('Lupa kata sandi?'));
     await tester.pumpAndSettle();
     expect(find.text('Lupa Password?'), findsOneWidget);
     await tester.tap(find.text('Kirim Kode OTP'));
@@ -160,13 +160,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).at(0), 'NewPassword1');
     await tester.enterText(find.byType(TextFormField).at(1), 'NewPassword1');
-    await tester.tap(find.text('Simpan Password'));
+    await tester.tap(find.text('Selesaikan simulasi'));
     await tester.pumpAndSettle();
     expect(find.byType(PasswordSuccessPage), findsOneWidget);
     await tester.ensureVisible(find.text('Kembali ke Login'));
     await tester.tap(find.text('Kembali ke Login'));
     await tester.pumpAndSettle();
-    expect(find.text('Selamat datang kembali!'), findsOneWidget);
+    expect(find.text('Selamat datang kembali'), findsOneWidget);
   });
 
   testWidgets('search, category filters, empty results and details work', (
@@ -198,7 +198,8 @@ void main() {
     await tester.tap(find.text('Mawar Coconut\nBuns (Isi 5 pcs)'));
     await tester.pumpAndSettle();
     expect(find.byType(ProductDetailPage), findsOneWidget);
-    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsOneWidget);
+    expect(find.text('Mawar Coconut Buns'), findsOneWidget);
+    expect(find.text('1 kotak · 5 buah · Produk contoh'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

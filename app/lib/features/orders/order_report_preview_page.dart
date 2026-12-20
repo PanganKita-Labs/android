@@ -15,7 +15,7 @@ const double _gutter = PanganKitaSpacing.md;
 const _minDetailsLength = 10;
 const _detailsMinLines = 2;
 const _sampleOrderQuantity = 1;
-const _sampleProductSize = 48.0;
+const _sampleProductSize = 60.0;
 const _choiceLabelSize = 14.0;
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _muted = PanganKitaColors.textSecondaryCool;
@@ -111,8 +111,7 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
   }
 
   String _sampleReference(BuildContext context) =>
-      _labels(context)
-          .orderReportSampleReference('DEMO-${widget.food.id.toUpperCase()}');
+      _labels(context).reportLocal('DEMO-${widget.food.id.toUpperCase()}');
 
   void _choosePreview(_ReportDemoChoice choice) {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -222,24 +221,28 @@ class _ReportFields extends StatelessWidget {
           const SizedBox.shrink(),
         _SampleOrder(food: food),
         const SizedBox(height: _gap),
+        ExcludeFocus(
+          key: const ValueKey('report-inputs'),
+          excluding: sending,
+          child: AbsorbPointer(
+            absorbing: sending,
+            child: _ReportInputs(
+              attachment: attachment,
+              compact: simulation != _ReportSimulation.none,
+            ),
+          ),
+        ),
+        const SizedBox(height: PanganKitaSpacing.xs),
         if (editing) ...[
           Text(
             simulation == _ReportSimulation.none
-                ? labels.orderReportOffline
+                ? labels.reportLocalHint
                 : labels.orderReportDemoOffline,
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: _muted),
           ),
-          const SizedBox(height: PanganKitaSpacing.xs),
+          const SizedBox(height: 12),
         ],
-        ExcludeFocus(
-          excluding: sending,
-          child: AbsorbPointer(
-            absorbing: sending,
-            child: _ReportInputs(attachment: attachment),
-          ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.xs),
         actions,
       ],
     );
@@ -247,7 +250,8 @@ class _ReportFields extends StatelessWidget {
 }
 
 class _ReportInputs extends StatelessWidget {
-  const new({required this.attachment});
+  const new({required this.attachment, required this.compact});
+  final bool compact;
 
   final Widget attachment;
 
@@ -266,11 +270,11 @@ class _ReportInputs extends StatelessWidget {
           },
           missing: labels.orderReportChooseIssue,
         ),
-        const SizedBox(height: PanganKitaSpacing.xs),
+        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
         const _ReportDetails(),
-        const SizedBox(height: PanganKitaSpacing.xs),
+        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
         attachment,
-        const SizedBox(height: PanganKitaSpacing.xs),
+        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
         _ReportChoices<_Resolution>(
           title: labels.orderReportResolution,
           options: {
@@ -340,7 +344,7 @@ class _SampleOrder extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(PanganKitaSpacing.xs),
+      padding: const EdgeInsets.all(_gap),
       child: Row(
         children: [
           PreviewThumbnail(
@@ -412,29 +416,26 @@ class _ReportChoices<T> extends StatelessWidget {
           groupValue: field.value,
           onChanged: field.didChange,
           child: Column(
-            children: ListTile.divideTiles(
-              color: PanganKitaColors.borderNeutral,
-              tiles: [
-                for (final option in options.entries)
-                  RadioListTile<T>(
-                    value: option.key,
-                    contentPadding: EdgeInsets.zero,
-                    horizontalTitleGap: _gap,
-                    visualDensity: VisualDensity.compact,
-                    title: Text(
-                      option.value,
-                      style: TextStyle(
-                        color: PanganKitaColors.inkDeep,
-                        fontSize: _choiceLabelSize,
-                        fontWeight: field.value == option.key
-                            ? FontWeight.w700
-                            : FontWeight.normal,
-                      ),
+            children: [
+              for (final option in options.entries)
+                RadioListTile<T>(
+                  value: option.key,
+                  contentPadding: EdgeInsets.zero,
+                  horizontalTitleGap: _gap,
+                  visualDensity: VisualDensity.compact,
+                  title: Text(
+                    option.value,
+                    style: TextStyle(
+                      color: PanganKitaColors.inkDeep,
+                      fontSize: _choiceLabelSize,
+                      fontWeight: field.value == option.key
+                          ? FontWeight.w700
+                          : FontWeight.normal,
                     ),
-                    selected: field.value == option.key,
                   ),
-              ],
-            ).toList(),
+                  selected: field.value == option.key,
+                ),
+            ],
           ),
         ),
         if (field.errorText case final error?)
@@ -461,9 +462,9 @@ class _ReportDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: PanganKitaSpacing.xs,
       children: [
-        ExcludeSemantics(child: _ReportHeading(labels.orderReportDetails)),
+        ExcludeSemantics(child: _ReportHeading(labels.reportDetailsTitle)),
         Semantics(
-          label: labels.orderReportDetails,
+          label: labels.reportDetailsTitle,
           child: TextFormField(
             style: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(color: _ink),
@@ -482,8 +483,8 @@ class _ReportDetails extends StatelessWidget {
                   Radius.circular(PanganKitaRadii.control),
                 ),
               ),
-              helperText: labels.orderReportMinimum(_minDetailsLength),
-              helperMaxLines: _detailsHelperMaxLines,
+              hintText: labels.reportHint,
+              hintMaxLines: _detailsHelperMaxLines,
               errorMaxLines: _detailsErrorMaxLines,
             ),
             validator: (value) =>
@@ -518,7 +519,7 @@ class _SampleAttachment extends StatelessWidget {
       key: const ValueKey('order-report-attachment'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ReportHeading(labels.orderReportPhoto),
+        _ReportHeading(labels.reportPhotoTitle),
         const SizedBox(height: PanganKitaSpacing.xs),
         if (simulation == _ReportSimulation.attachmentFailed)
           _ReportAttachmentFailure(

@@ -66,8 +66,8 @@ void main() {
 
       for (final label in [
         'Selamat Pagi, Vincent',
-        'Croissant Favoritmu,\nDiskon Hingga 60%',
-        'Pesan Sekarang!',
+        'Mawar Coconut Buns',
+        'Pesan sekarang',
         'Kategori',
         'Flash Sale',
         'Dekat dari Lokasimu',
@@ -107,7 +107,7 @@ void main() {
       final card = find.byType(FoodCard).first;
       final saving = find.descendant(
         of: card,
-        matching: find.text('Hemat 60%'),
+        matching: find.text('Hemat 51%'),
       );
       expect(_styleOf(tester, saving).fontFamily, 'Satoshi');
       final savingSpan = tester.widget<Text>(saving).textSpan! as TextSpan;
@@ -134,11 +134,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      _styleOf(tester, find.text('Selamat datang kembali!')).fontFamily,
+      _styleOf(tester, find.text('Selamat datang kembali')).fontFamily,
       'Geist',
     );
     expect(_styleOf(tester, find.text('Masuk')).fontFamily, 'Geist');
-    expect(_styleOf(tester, find.text('Lupa Password?')).fontFamily, 'Geist');
+    expect(_styleOf(tester, find.text('Lupa kata sandi?')).fontFamily, 'Geist');
     for (final field in tester.widgetList<EditableText>(
       find.byType(EditableText),
     )) {

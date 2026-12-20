@@ -224,6 +224,51 @@
       }
     }
   },
+  "discoveryOrder": "Pesan sekarang",
+  "discoverySlide": "Penawaran {current} dari {count}. Lihat berikutnya",
+  "@discoverySlide": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryDetail": "Detail makanan",
+  "discoveryUseBy": "Batas konsumsi",
+  "discoveryBuns": "1 kotak · 5 buah · Produk contoh",
+  "discoverySavings": "Hemat {amount} per item",
+  "@discoverySavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBoxSavings": "Hemat {amount} per kotak",
+  "@discoveryBoxSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryPickup": "Ambil sendiri sebelum {time}",
+  "@discoveryPickup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryUnknown": "Bahan dan alergen belum diketahui",
+  "discoveryQuantity": "Jumlah",
+  "discoveryExtras": "Tambahan opsional",
+  "discoveryTotal": "Total",
+  "discoveryCart": "Tambah ke keranjang",
+  "discoveryLocal": "Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.",
   "uiSampleProduct": "Produk contoh",
   "@uiSampleProduct": {
     "description": "Localizes a previously hard-coded UI message."
@@ -829,6 +874,31 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "payDemo": "Simulasi",
+  "payNoBill": "Tidak ada tagihan",
+  "paySample": "Pilih contoh hasil untuk melihat langkah berikutnya. Keranjangmu tidak berubah.",
+  "paySampleMethod": "QRIS · Hanya contoh",
+  "payOutcomes": "Contoh hasil pembayaran",
+  "paySuccess": "Berhasil",
+  "payFailed": "Belum berhasil",
+  "payReceipt": "Tampilkan data rekaan",
+  "payHideReceipt": "Sembunyikan data rekaan",
+  "payReceiptDemo": "Simulasi · Data rekaan\nTidak ada transaksi atau pesanan yang dibuat.",
+  "payReceiptStatus": "Berhasil · Simulasi",
+  "payReceiptTime": "14 Des 2026 · 19.15 WIB",
+  "reportLocal": "{id} · Pemeriksaan lokal",
+  "@reportLocal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsTitle": "Detail masalah",
+  "reportPhotoTitle": "Foto contoh · Opsional",
+  "reportHint": "Minimal 10 karakter",
+  "reportLocalHint": "Isian hanya tersedia di halaman ini. Tidak ada laporan yang dikirim.",
+  "reportValidate": "Periksa isian",
   "uiCart": "Keranjang",
   "@uiCart": {
     "description": "Localizes a previously hard-coded UI message."
@@ -1723,6 +1793,31 @@
   "@uiPackOf52": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "introTitle": "Lebih Hemat\ndengan Makanan\nSurplus",
+  "introBody": "Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.",
+  "authWelcome": "Selamat datang kembali",
+  "authCreate": "Buat akun baru",
+  "authReset": "Buat kata sandi baru",
+  "authWelcomeHint": "Mode demo. Gunakan data contoh untuk masuk.",
+  "authCreateHint": "Pendaftaran ini hanya simulasi. Gunakan data contoh.",
+  "authResetHint": "Gunakan kata sandi contoh. Perubahan ini tidak disimpan.",
+  "authPassword": "Kata sandi",
+  "authNew": "Kata sandi baru",
+  "authConfirm": "Konfirmasi kata sandi",
+  "authMismatch": "Konfirmasi kata sandi tidak cocok.",
+  "authRule": "Minimal 8 karakter, termasuk huruf dan angka.",
+  "authFinish": "Selesaikan simulasi",
+  "authForgot": "Lupa kata sandi?",
+  "authSocial": "Atau lanjutkan dengan",
+  "authEmailHint": "nama@contoh.com",
+  "settingsDevice": "Akun dan perangkat",
+  "settingsRecovery": "Pulihkan kata sandi",
+  "settingsExamples": "Notifikasi contoh",
+  "settingsReset": "Pilihan diatur ulang saat halaman ini dibuka kembali.",
+  "termsDemo": "Dokumen resmi belum tersedia. Halaman ini menjelaskan batasan demo.",
+  "termsAccount": "Pendaftaran dan pemulihan kata sandi hanya simulasi. Tidak ada akun yang dibuat.",
+  "termsFood": "Makanan, harga, stok, dan pesanan adalah contoh. Keranjang tidak membuat reservasi.",
+  "termsPayment": "Tidak ada tagihan, pembayaran, atau pengambilan yang diproses.",
   "uiWelcomeBack": "Selamat datang kembali!",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."

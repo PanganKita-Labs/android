@@ -325,8 +325,7 @@ class _PickupPerson extends StatelessWidget {
       minVerticalPadding: _personVerticalPadding,
       leading: const CircleAvatar(
         radius: 24,
-        backgroundColor: PanganKitaColors.surfaceWarm,
-        child: Icon(Icons.person_outline, color: PanganKitaColors.brandPrimary),
+        backgroundImage: AssetImage('assets/prototype/avatar.webp'),
       ),
       title: I18nText(
         'Vincent',

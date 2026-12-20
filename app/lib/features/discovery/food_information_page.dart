@@ -244,7 +244,15 @@ class _Information extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: _gap,
       children: [
-        _ConsumptionLimit(sample: sample),
+        _Notice(
+          text: sample
+              ? labels.foodPreviewAllergens
+              : labels.uiFoodInformationAllergenUnknown,
+          detail: sample
+              ? labels.foodPreviewContact
+              : labels.uiFoodInformationNoAssumption,
+          warning: true,
+        ),
         _Fact(
           Icons.bakery_dining_outlined,
           labels.uiFoodInformationPrepared,
@@ -255,24 +263,10 @@ class _Information extends StatelessWidget {
           sample ? labels.uiPickup : labels.uiFoodInformationExamplePickup,
           product?.pickupTime ?? labels.foodPreviewWindow,
         ),
+        _ConsumptionLimit(sample: sample),
         _Heading(labels.uiFoodInformationStorage),
-        _Panel(
-          children: [
-            _Fact(
-              Icons.storefront_outlined,
-              labels.uiFoodInformationAtStore,
-              sample ? labels.foodPreviewChilled : labels.uiUnavailable,
-            ),
-            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-            _Fact(
-              Icons.ac_unit,
-              labels.uiFoodInformationAfterPickup,
-              sample ? labels.foodPreviewCarry : labels.uiUnavailable,
-            ),
-            if (sample) _Notice(text: labels.foodPreviewCream),
-          ],
-        ),
-        _Heading(labels.uiFoodInformationIngredients),
+        _StorageDetails(sample: sample),
+        _Heading(labels.uiFoodInformationMainIngredients),
         _Ingredients(sample: sample),
         Text(_source(labels), style: Theme.of(context).textTheme.bodySmall),
       ],
@@ -287,34 +281,25 @@ class _ConsumptionLimit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
-    return Container(
-      padding: const EdgeInsets.all(_gap),
-      decoration: BoxDecoration(
-        color: PanganKitaColors.positiveSurface,
-        border: Border.all(color: _green),
-        borderRadius: _radius,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            labels.uiFoodInformationUseBy,
-            style: const TextStyle(color: _green),
-          ),
-          Text(
-            sample ? labels.foodPreviewLimit : labels.uiUnavailable,
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(color: _green),
-          ),
-          Text(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Fact(
+          Icons.schedule_outlined,
+          labels.discoveryUseBy,
+          sample ? labels.foodPreviewLimit : labels.uiUnavailable,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: _iconSize + _gap, top: 2),
+          child: Text(
             sample
                 ? labels.foodPreviewCondition
                 : labels.uiFoodInformationNoLimit,
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: _green),
+                ?.copyWith(color: _muted),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -327,20 +312,7 @@ class _Ingredients extends StatelessWidget {
     final labels = _labels(context);
     return _Panel(
       children: [
-        Text(
-          labels.uiFoodInformationMainIngredients,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
         Text(sample ? labels.foodPreviewIngredients : labels.uiUnavailable),
-        _Notice(
-          text: sample
-              ? labels.foodPreviewAllergens
-              : labels.uiFoodInformationAllergenUnknown,
-          detail: sample
-              ? labels.foodPreviewContact
-              : labels.uiFoodInformationNoAssumption,
-          warning: true,
-        ),
       ],
     );
   }
@@ -474,8 +446,8 @@ class _SavedInformation extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: _gap,
       children: [
-        const _SavedFacts(),
         const _SavedAllergens(),
+        const _SavedFacts(),
         Text(
           labels.foodPreviewStale,
           textAlign: TextAlign.center,
@@ -496,16 +468,6 @@ class _SavedFacts extends StatelessWidget {
       children: [
         _Heading(labels.foodPreviewSaved),
         _Fact(
-          Icons.schedule,
-          labels.uiFoodInformationUseBy,
-          labels.foodPreviewLimit,
-        ),
-        Text(
-          labels.foodPreviewCondition,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Fact(
           Icons.bakery_dining_outlined,
           labels.uiFoodInformationPrepared,
           labels.foodPreviewMade,
@@ -514,6 +476,16 @@ class _SavedFacts extends StatelessWidget {
           Icons.shopping_bag_outlined,
           labels.uiPickup,
           labels.foodPreviewWindow,
+        ),
+        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+        _Fact(
+          Icons.schedule_outlined,
+          labels.discoveryUseBy,
+          labels.foodPreviewLimit,
+        ),
+        Text(
+          labels.foodPreviewCondition,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         const Divider(height: 1, color: PanganKitaColors.borderNeutral),
         _Fact(
@@ -602,8 +574,9 @@ class _LoadingExample extends StatelessWidget {
       children: [
         const _LoadingBanner(),
         _PlaceholderRow(
-          Icons.calendar_today_outlined,
-          labels.uiFoodInformationUseBy,
+          Icons.warning_amber,
+          labels.foodDemoAllergensHeading,
+          inline: true,
         ),
         _PlaceholderRow(
           Icons.bakery_dining_outlined,
@@ -615,6 +588,11 @@ class _LoadingExample extends StatelessWidget {
           labels.uiPickup,
           inline: true,
         ),
+        _PlaceholderRow(
+          Icons.schedule_outlined,
+          labels.discoveryUseBy,
+          inline: true,
+        ),
         const Divider(height: 1, color: PanganKitaColors.borderNeutral),
         _Heading(labels.uiFoodInformationStorage),
         const _SkeletonLines(Icons.thermostat),
@@ -622,11 +600,6 @@ class _LoadingExample extends StatelessWidget {
         _Heading(labels.foodDemoIngredientsHeading),
         const _SkeletonLines(Icons.rice_bowl_outlined),
         const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _PlaceholderRow(
-          Icons.warning_amber,
-          labels.foodDemoAllergensHeading,
-          inline: true,
-        ),
         Text(
           labels.foodDemoLoadingHint,
           textAlign: TextAlign.center,
@@ -792,5 +765,30 @@ class _Action extends StatelessWidget {
       AppRoutes.merchantChat,
       arguments: (food: selected, message: null),
     ).ignore();
+  }
+}
+
+class _StorageDetails extends StatelessWidget {
+  const new({required this.sample});
+  final bool sample;
+  @override
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    return _Panel(
+      children: [
+        _Fact(
+          Icons.storefront_outlined,
+          labels.uiFoodInformationAtStore,
+          sample ? labels.foodPreviewChilled : labels.uiUnavailable,
+        ),
+        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+        _Fact(
+          Icons.ac_unit,
+          labels.uiFoodInformationAfterPickup,
+          sample ? labels.foodPreviewCarry : labels.uiUnavailable,
+        ),
+        if (sample) _Notice(text: labels.foodPreviewCream),
+      ],
+    );
   }
 }

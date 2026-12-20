@@ -16,22 +16,24 @@ const _merchantRadius = 26.0;
 Set<String> _merchantNames(DemoCart cart) =>
     cart.lines.map((line) => line.food.merchant).toSet();
 
-/// Returns a shared example pickup label for [cart], when available.
-///
-/// Uses the single pickup time only if all lines have one merchant and one
-/// time label. Otherwise returns a per-product Checkout hint. An empty cart
-/// also returns that hint.
-String _pickupTimeLabel(DemoCart cart) {
-  final merchants = _merchantNames(cart);
-  final times = cart.lines.map((line) => line.food.pickupTime).toSet();
-  if (merchants.length == 1 && times.length == 1) {
-    return times.single;
+AppLocalizations _labels(BuildContext context) =>
+    context.i18n ?? lookupAppLocalizations(const Locale('id'));
+
+const _stackScale = 1.25;
+
+String _pickupTimeLabel(DemoCart cart, AppLocalizations labels) {
+  final times = cart.lines
+      .map((line) => (merchant: line.food.merchant, time: line.food.pickupTime))
+      .toSet();
+  if (times.length == 1) {
+    return labels.uiDemoPickupDeadlineValue(times.single.time);
   }
-  return 'per produk, lihat Checkout';
+  final rows = times.map((entry) => '${entry.merchant} · ${entry.time}');
+  return [labels.uiDemoPickupDeadline, ...rows].join('\n');
 }
 
 /// A success-layout example without payment or order confirmation.
-class PaymentSuccessPage extends StatelessWidget {
+class PaymentSuccessPage extends StatefulWidget {
   /// Renders a hypothetical success layout for the shared [cart].
   ///
   /// The caller retains cart ownership. This page neither confirms a
@@ -42,6 +44,13 @@ class PaymentSuccessPage extends StatelessWidget {
   final DemoCart cart;
 
   @override
+  State<PaymentSuccessPage> createState() => _PaymentSuccessPageState();
+}
+
+class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
+  bool _example = false;
+  DemoCart get cart => widget.cart;
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: cart,
     builder: (context, child) => Scaffold(
@@ -49,6 +58,17 @@ class PaymentSuccessPage extends StatelessWidget {
       appBar: AppBar(
         leading: const BackButton(),
         title: const I18nText('Pembayaran'),
+        actions: [
+          if (cart.lines.isNotEmpty)
+            IconButton(
+              tooltip: _example
+                  ? _labels(context).payHideReceipt
+                  : _labels(context).payReceipt,
+              isSelected: _example,
+              onPressed: () => setState(() => _example = !_example),
+              icon: const Icon(Icons.receipt_long_outlined),
+            ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -58,27 +78,7 @@ class PaymentSuccessPage extends StatelessWidget {
                   'Keranjang kosong. Tidak ada contoh pembayaran.',
                 ),
               )
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                children: [
-                  const _SuccessHeader(),
-                  const SizedBox(height: 12),
-                  _PaymentSummary(cart: cart),
-                  const SizedBox(height: 12),
-                  _PickupNotice(time: _pickupTimeLabel(cart)),
-                  const SizedBox(height: 12),
-                  I18nText(
-                    'Rincian pesanan contoh',
-                    style: Theme.of(context).textTheme.titleLarge
-                        ?.copyWith(color: _ink),
-                  ),
-                  const SizedBox(height: 8),
-                  for (final line in cart.lines) ...[
-                    _ProductCard(line: line),
-                    const SizedBox(height: 8),
-                  ],
-                ],
-              ),
+            : _Receipt(cart: cart, example: _example),
       ),
       bottomNavigationBar: cart.lines.isEmpty ? null : const _SuccessActions(),
     ),
@@ -87,7 +87,8 @@ class PaymentSuccessPage extends StatelessWidget {
 
 /// Displays the illustrative success heading and disclaimer.
 class _SuccessHeader extends StatelessWidget {
-  const new();
+  const new({required this.example});
+  final bool example;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -109,9 +110,11 @@ class _SuccessHeader extends StatelessWidget {
             ?.copyWith(color: _ink),
       ),
       const SizedBox(height: 4),
-      const I18nText(
-        'Pratinjau tampilan setelah pembayaran.\n'
-        'Belum ada transaksi atau pesanan yang dibuat.',
+      I18nText(
+        example
+            ? _labels(context).payReceiptDemo
+            : 'Pratinjau tampilan setelah pembayaran.\n'
+                  'Belum ada transaksi atau pesanan yang dibuat.',
         textAlign: TextAlign.center,
       ),
     ],
@@ -155,7 +158,8 @@ class _PaymentMerchantIdentity extends StatelessWidget {
 
 /// Displays example order totals without payment confirmation.
 class _PaymentSummary extends StatelessWidget {
-  const new({required this.cart});
+  const new({required this.cart, required this.example});
+  final bool example;
 
   final DemoCart cart;
 
@@ -177,19 +181,27 @@ class _PaymentSummary extends StatelessWidget {
             value: formatRupiah(cart.subtotal),
           ),
           const SizedBox(height: 4),
-          const _SummaryRow(
+          _SummaryRow(
             label: 'Metode pembayaran',
-            value: 'Belum tersedia',
+            value: example ? 'QRIS' : 'Belum tersedia',
           ),
           const SizedBox(height: 4),
-          const _SummaryRow(
+          _SummaryRow(
             label: 'Status pembayaran',
-            value: 'Belum tersedia',
+            value: example
+                ? _labels(context).payReceiptStatus
+                : 'Belum tersedia',
           ),
           const SizedBox(height: 4),
-          const _SummaryRow(label: 'Waktu pembayaran', value: 'Belum tersedia'),
+          _SummaryRow(
+            label: 'Waktu pembayaran',
+            value: example ? _labels(context).payReceiptTime : 'Belum tersedia',
+          ),
           const SizedBox(height: 4),
-          const _SummaryRow(label: 'ID pesanan', value: 'Belum tersedia'),
+          _SummaryRow(
+            label: 'ID pesanan',
+            value: example ? 'DEMO-001' : 'Belum tersedia',
+          ),
         ],
       ),
     ),
@@ -219,7 +231,7 @@ class _PickupNotice extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 I18nText(
-                  'Batas pickup contoh: $time',
+                  time,
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(color: _orange),
                 ),
@@ -264,15 +276,22 @@ class _ProductCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 I18nText(line.food.merchant),
+                if (MediaQuery.textScalerOf(context).scale(1) >= _stackScale)
+                  Text(
+                    formatRupiah(line.total),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(color: _green),
+                  ),
                 I18nText('${line.quantity} x ${formatRupiah(line.unitPrice)}'),
               ],
             ),
           ),
-          I18nText(
-            formatRupiah(line.total),
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: _green),
-          ),
+          if (MediaQuery.textScalerOf(context).scale(1) < _stackScale)
+            Text(
+              formatRupiah(line.total),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: _green),
+            ),
         ],
       ),
     ),
@@ -287,14 +306,29 @@ class _SummaryRow extends StatelessWidget {
   final String value;
 
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(child: I18nText(label)),
-      const SizedBox(width: 8),
-      Flexible(child: I18nText(value, textAlign: TextAlign.end)),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) >= _stackScale
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              I18nText(
+                label,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              I18nText(value),
+            ],
+          ),
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: I18nText(label)),
+            const SizedBox(width: 8),
+            Flexible(child: I18nText(value, textAlign: TextAlign.end)),
+          ],
+        );
 }
 
 /// Navigates to other local demonstration screens.
@@ -315,7 +349,10 @@ class _SuccessActions extends StatelessWidget {
             FilledButton(
               onPressed: () =>
                   Navigator.pushNamed(context, AppRoutes.orders).ignore(),
-              child: const I18nText('Lihat contoh pesanan'),
+              child: const I18nText(
+                'Lihat contoh pesanan',
+                textAlign: TextAlign.center,
+              ),
             ),
             const SizedBox(height: 8),
             OutlinedButton(
@@ -330,5 +367,32 @@ class _SuccessActions extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+class _Receipt extends StatelessWidget {
+  const new({required this.cart, required this.example});
+  final DemoCart cart;
+  final bool example;
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+    children: [
+      _SuccessHeader(example: example),
+      const SizedBox(height: 12),
+      _PickupNotice(time: _pickupTimeLabel(cart, _labels(context))),
+      const SizedBox(height: 12),
+      _PaymentSummary(cart: cart, example: example),
+      const SizedBox(height: 12),
+      I18nText(
+        'Rincian pesanan contoh',
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _ink),
+      ),
+      const SizedBox(height: 8),
+      for (final line in cart.lines) ...[
+        _ProductCard(line: line),
+        const SizedBox(height: 8),
+      ],
+    ],
   );
 }

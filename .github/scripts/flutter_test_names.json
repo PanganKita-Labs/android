@@ -39,7 +39,7 @@
     "retry returns to offline and leaving cancels the simulation"
   ],
   "test/features/discovery/hero_banner_promotion_test.dart": [
-    "croissant CTA reports unavailable promotion without unrelated details"
+    "swipe, wrap, and open the displayed food without ordering"
   ],
   "test/features/discovery/homepage_reference_test.dart": [
     "compact titles retain reference line breaks",

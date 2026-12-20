@@ -28,26 +28,20 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Pembayaran belum tersedia'), findsOneWidget);
-    expect(
-      find.text('Belum ada tagihan yang perlu diselesaikan.'),
-      findsOneWidget,
-    );
-    expect(find.text('Rp32.000'), findsWidgets);
+    expect(find.text('Tidak ada tagihan'), findsOneWidget);
+    expect(find.textContaining('Keranjangmu tidak berubah.'), findsOneWidget);
+    expect(find.text('Rp32.000'), findsOneWidget);
     expect(find.text(DemoFood.examples.first.merchant), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Status pratinjau'), 150);
+    expect(find.text('QRIS · Hanya contoh'), findsOneWidget);
+    expect(find.text('Simpan QR'), findsNothing);
+    expect(find.text('ID Pesanan'), findsNothing);
+    expect(find.text('Berhasil'), findsOneWidget);
+    expect(find.text('Belum berhasil'), findsOneWidget);
+    await tester.tap(find.byTooltip('Tentang pratinjau pembayaran'));
     await tester.pumpAndSettle();
-    expect(find.text('QR belum tersedia'), findsOneWidget);
-    expect(find.text('ID Pesanan'), findsOneWidget);
-    expect(find.text('Belum tersedia'), findsWidgets);
-    expect(
-      tester
-          .widget<OutlinedButton>(
-            find.widgetWithText(OutlinedButton, 'Simpan QR'),
-          )
-          .onPressed,
-      isNull,
-    );
+    expect(find.text('Pembayaran belum tersedia'), findsOneWidget);
+    await tester.tap(find.text('Tutup'));
+    await tester.pumpAndSettle();
     expect(cart.itemCount, 1);
     expect(cart.subtotal, 32000);
     expect(find.text('Lunas'), findsNothing);
@@ -57,6 +51,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Rp64.000'), findsWidgets);
     expect(cart.itemCount, 2);
+    await tester.scrollUntilVisible(find.text('Kembali ke Beranda'), 150);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kembali ke Beranda'));
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
@@ -103,7 +99,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.scrollUntilVisible(find.text('ID Pesanan'), 150);
+        await tester.scrollUntilVisible(find.text('Kembali ke Beranda'), 150);
+        expect(find.text('Kembali ke Beranda').hitTestable(), findsOneWidget);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });

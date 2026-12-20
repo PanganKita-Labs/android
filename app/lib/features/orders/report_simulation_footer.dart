@@ -17,7 +17,8 @@ class _ReportSimulationFooter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (simulation != _ReportSimulation.attachmentFailed) ...[
+        if (simulation != _ReportSimulation.attachmentFailed &&
+            simulation != _ReportSimulation.none) ...[
           _SimulationNotice(simulation),
           const SizedBox(height: _gap),
         ],
@@ -53,7 +54,7 @@ class _ReportSimulationFooter extends StatelessWidget {
   }
 
   String _action(AppLocalizations labels) => switch (simulation) {
-    _ReportSimulation.none => labels.orderReportCheck,
+    _ReportSimulation.none => labels.reportValidate,
     _ReportSimulation.sendFailed => labels.orderReportDemoRetrySend,
     _ReportSimulation.attachmentFailed =>
       labels.orderReportDemoSendWithoutPhoto,

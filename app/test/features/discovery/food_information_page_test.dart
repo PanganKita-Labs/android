@@ -12,7 +12,7 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
 
-const _entry = 'Lihat informasi makanan';
+const _entry = 'Informasi makanan';
 const _ask = 'Tanyakan ke toko (contoh)';
 const _warning = 'Alergen dan kontak silang belum diketahui';
 
@@ -80,7 +80,7 @@ void main() {
     tester,
   ) async {
     await _pumpInformation(tester);
-    expect(find.text('Batas konsumsi dari toko'), findsOneWidget);
+    expect(find.text('Batas konsumsi'), findsOneWidget);
     expect(find.text('Belum tersedia'), findsNWidgets(5));
     expect(find.text(_warning), findsOneWidget);
     expect(
@@ -111,6 +111,14 @@ void main() {
     expect(find.text('Croissant isi krim'), findsOneWidget);
     expect(find.text(DemoFood.examples.first.title), findsNothing);
     expect(find.text('Kontak silang belum diinformasikan.'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Kontak silang belum diinformasikan.')).dy,
+      lessThan(tester.getTopLeft(find.text('Pengambilan')).dy),
+    );
+    expect(
+      tester.getTopLeft(find.text('Batas konsumsi')).dy,
+      greaterThan(tester.getTopLeft(find.text('Pengambilan')).dy),
+    );
     await _tap(tester, _ask);
     expect(find.byType(MerchantChatPage), findsNothing);
     expect(
@@ -148,6 +156,14 @@ void main() {
       expect(find.text(allergen), findsOneWidget);
     }
     expect(find.text('Kontak silang belum diinformasikan.'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Kontak silang belum diinformasikan.')).dy,
+      lessThan(tester.getTopLeft(find.text('Pengambilan')).dy),
+    );
+    expect(
+      tester.getTopLeft(find.text('Batas konsumsi')).dy,
+      greaterThan(tester.getTopLeft(find.text('Pengambilan')).dy),
+    );
     expect(find.text('Perubahan belum dapat diperiksa.'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     final retry = find.text('Coba sambungkan lagi');

@@ -527,6 +527,90 @@ abstract class AppLocalizations {
   /// **'Demo pickup: {arg0} · {arg1}'**
   String uiDemoPickupValueValue(String arg0, String arg1);
 
+  /// No description provided for @discoveryOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order now'**
+  String get discoveryOrder;
+
+  /// No description provided for @discoverySlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer {current} of {count}. View next'**
+  String discoverySlide(String current, String count);
+
+  /// No description provided for @discoveryDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Food details'**
+  String get discoveryDetail;
+
+  /// No description provided for @discoveryUseBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume by'**
+  String get discoveryUseBy;
+
+  /// No description provided for @discoveryBuns.
+  ///
+  /// In en, this message translates to:
+  /// **'1 box · 5 pieces · Sample item'**
+  String get discoveryBuns;
+
+  /// No description provided for @discoverySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} per item'**
+  String discoverySavings(String amount);
+
+  /// No description provided for @discoveryBoxSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} per box'**
+  String discoveryBoxSavings(String amount);
+
+  /// No description provided for @discoveryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up by {time}'**
+  String discoveryPickup(String time);
+
+  /// No description provided for @discoveryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients and allergens unknown'**
+  String get discoveryUnknown;
+
+  /// No description provided for @discoveryQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get discoveryQuantity;
+
+  /// No description provided for @discoveryExtras.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional extras'**
+  String get discoveryExtras;
+
+  /// No description provided for @discoveryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order total'**
+  String get discoveryTotal;
+
+  /// No description provided for @discoveryCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get discoveryCart;
+
+  /// No description provided for @discoveryLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only. Changing the quantity does not reserve stock or create an order.'**
+  String get discoveryLocal;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:
@@ -1388,6 +1472,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay Now'**
   String get uiPayNow;
+
+  /// No description provided for @payDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation'**
+  String get payDemo;
+
+  /// No description provided for @payNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get payNoBill;
+
+  /// No description provided for @paySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an example result to see the next step. Your cart stays unchanged.'**
+  String get paySample;
+
+  /// No description provided for @paySampleMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'QRIS · Example only'**
+  String get paySampleMethod;
+
+  /// No description provided for @payOutcomes.
+  ///
+  /// In en, this message translates to:
+  /// **'Example payment outcomes'**
+  String get payOutcomes;
+
+  /// No description provided for @paySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful'**
+  String get paySuccess;
+
+  /// No description provided for @payFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuccessful'**
+  String get payFailed;
+
+  /// No description provided for @payReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fictional receipt'**
+  String get payReceipt;
+
+  /// No description provided for @payHideReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide fictional receipt'**
+  String get payHideReceipt;
+
+  /// No description provided for @payReceiptDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation · Fictional data\nNo payment or order has been made.'**
+  String get payReceiptDemo;
+
+  /// No description provided for @payReceiptStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful · Simulation'**
+  String get payReceiptStatus;
+
+  /// No description provided for @payReceiptTime.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec 2026 · 19:15 WIB'**
+  String get payReceiptTime;
+
+  /// No description provided for @reportLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} · Local check'**
+  String reportLocal(String id);
+
+  /// No description provided for @reportDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem details'**
+  String get reportDetailsTitle;
+
+  /// No description provided for @reportPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample photo · Optional'**
+  String get reportPhotoTitle;
+
+  /// No description provided for @reportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters'**
+  String get reportHint;
+
+  /// No description provided for @reportLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Details stay on this page. No report is sent.'**
+  String get reportLocalHint;
+
+  /// No description provided for @reportValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check details'**
+  String get reportValidate;
 
   /// Localizes a previously hard-coded UI message.
   ///
@@ -2573,6 +2765,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(Pack of 5)'**
   String get uiPackOf52;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save more\nwith surplus\nfood'**
+  String get introTitle;
+
+  /// No description provided for @introBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose unsold food from nearby shops. Collect your order at the time shown.'**
+  String get introBody;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcome;
+
+  /// No description provided for @authCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreate;
+
+  /// No description provided for @authReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get authReset;
+
+  /// No description provided for @authWelcomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode. Use sample details to sign in.'**
+  String get authWelcomeHint;
+
+  /// No description provided for @authCreateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a registration demo. Use sample details.'**
+  String get authCreateHint;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a sample password. Changes will not be saved.'**
+  String get authResetHint;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNew;
+
+  /// No description provided for @authConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirm;
+
+  /// No description provided for @authMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authMismatch;
+
+  /// No description provided for @authRule.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters, including letters and numbers.'**
+  String get authRule;
+
+  /// No description provided for @authFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish demo'**
+  String get authFinish;
+
+  /// No description provided for @authForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgot;
+
+  /// No description provided for @authSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get authSocial;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get authEmailHint;
+
+  /// No description provided for @settingsDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and device'**
+  String get settingsDevice;
+
+  /// No description provided for @settingsRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get settingsRecovery;
+
+  /// No description provided for @settingsExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample notifications'**
+  String get settingsExamples;
+
+  /// No description provided for @settingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'These preferences reset when you reopen this page.'**
+  String get settingsReset;
+
+  /// No description provided for @termsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Official terms are unavailable. This page explains the limits of the demo.'**
+  String get termsDemo;
+
+  /// No description provided for @termsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration and password recovery are simulated. No account is created.'**
+  String get termsAccount;
+
+  /// No description provided for @termsFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food, prices, stock and orders are examples. The cart does not reserve items.'**
+  String get termsFood;
+
+  /// No description provided for @termsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills, payments or pickups are processed.'**
+  String get termsPayment;
 
   /// Localizes a previously hard-coded UI message.
   ///

@@ -24,33 +24,9 @@
   "source_exceptions": [
     {
       "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "Mandala by Pass, Medan",
-      "reason": "Demonstration location name; not translated"
-    },
-    {
-      "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "1/1",
-      "reason": "Image pagination count; language-neutral"
-    },
-    {
-      "path": "features/discovery/product_detail_page.dart",
-      "kind": "localized display",
-      "value": "4.8",
-      "reason": "Numeric demonstration rating; language-neutral"
-    },
-    {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Dokumen Syarat & Ketentuan resmi belum tersedia. Halaman ini menjelaskan kemampuan aplikasi contoh saat ini dan belum menjadi perjanjian penggunaan.",
-      "reason": "KNOWN TRANSLATION DEBT: demo terms paragraph needs ARB translation before release"
-    },
-    {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Ketentuan resmi perlu diterbitkan dan ditinjau oleh tim sebelum layanan nyata digunakan.",
-      "reason": "KNOWN TRANSLATION DEBT: final demo terms paragraph needs ARB translation before release"
+      "kind": "raw Text",
+      "value": "Mawar Coconut Buns",
+      "reason": "Preserve the brand and product name. Pack contents are localized separately."
     },
     {
       "path": "features/profile/profile_page.dart",

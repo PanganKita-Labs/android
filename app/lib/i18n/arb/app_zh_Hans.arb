@@ -224,6 +224,51 @@
       }
     }
   },
+  "discoveryOrder": "立即下单",
+  "discoverySlide": "第{current}项优惠，共{count}项。查看下一项",
+  "@discoverySlide": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryDetail": "食品详情",
+  "discoveryUseBy": "食用期限",
+  "discoveryBuns": "1盒 · 5个 · 示例商品",
+  "discoverySavings": "每件节省{amount}",
+  "@discoverySavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBoxSavings": "每盒节省{amount}",
+  "@discoveryBoxSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryPickup": "请在{time}前自取",
+  "@discoveryPickup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryUnknown": "配料和过敏原信息未知",
+  "discoveryQuantity": "数量",
+  "discoveryExtras": "可选配料",
+  "discoveryTotal": "总计",
+  "discoveryCart": "加入购物车",
+  "discoveryLocal": "仅供演示。修改数量不会预留库存或创建订单。",
   "uiSampleProduct": "示例商品",
   "@uiSampleProduct": {
     "description": "Localizes a previously hard-coded UI message."
@@ -829,6 +874,31 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "payDemo": "模拟",
+  "payNoBill": "无需付款",
+  "paySample": "选择示例结果以查看下一步。购物车不会发生变化。",
+  "paySampleMethod": "QRIS · 仅为示例",
+  "payOutcomes": "付款结果示例",
+  "paySuccess": "成功",
+  "payFailed": "未成功",
+  "payReceipt": "显示虚构收据",
+  "payHideReceipt": "隐藏虚构收据",
+  "payReceiptDemo": "模拟 · 虚构数据\n未发生交易或创建订单。",
+  "payReceiptStatus": "成功 · 模拟",
+  "payReceiptTime": "2026年12月14日 · 19:15 印尼西部时间",
+  "reportLocal": "{id} · 本地检查",
+  "@reportLocal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsTitle": "问题详情",
+  "reportPhotoTitle": "示例照片 · 可选",
+  "reportHint": "至少 10 个字符",
+  "reportLocalHint": "内容仅在此页显示。不会发送报告。",
+  "reportValidate": "检查内容",
   "uiCart": "购物车",
   "@uiCart": {
     "description": "Localizes a previously hard-coded UI message."
@@ -1723,6 +1793,31 @@
   "@uiPackOf52": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "introTitle": "选购余量食品\n更省钱",
+  "introBody": "选择附近商店尚未售出的食品，按所示时间到店自取。",
+  "authWelcome": "欢迎回来",
+  "authCreate": "创建新账户",
+  "authReset": "设置新密码",
+  "authWelcomeHint": "演示模式。请使用示例信息登录。",
+  "authCreateHint": "注册仅为模拟。请使用示例信息。",
+  "authResetHint": "请使用示例密码。更改不会保存。",
+  "authPassword": "密码",
+  "authNew": "新密码",
+  "authConfirm": "确认密码",
+  "authMismatch": "两次输入的密码不一致。",
+  "authRule": "至少 8 个字符，包含字母和数字。",
+  "authFinish": "完成模拟",
+  "authForgot": "忘记密码？",
+  "authSocial": "或使用以下方式继续",
+  "authEmailHint": "示例邮箱@example.com",
+  "settingsDevice": "账户与设备",
+  "settingsRecovery": "重置密码",
+  "settingsExamples": "示例通知",
+  "settingsReset": "重新打开此页面时，设置将重置。",
+  "termsDemo": "正式条款尚未发布。此页说明演示版的功能限制。",
+  "termsAccount": "注册和密码找回仅为模拟，不会创建账户。",
+  "termsFood": "食品、价格、库存和订单仅为示例。加入购物车不会预订商品。",
+  "termsPayment": "不会处理账单、付款或取货。",
   "uiWelcomeBack": "欢迎回来！",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."
