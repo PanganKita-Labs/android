@@ -724,44 +724,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiPayNow => 'Bayar Sekarang';
 
   @override
-  String get basketDemo => 'Ambil sendiri di toko · Simulasi';
-
-  @override
-  String basketStores(String count) {
-    return 'Ambil sendiri di $count toko · Simulasi';
-  }
-
-  @override
-  String basketTime(String time) {
-    return 'Ambil sebelum $time';
-  }
-
-  @override
-  String get basketMore => 'Kembali memilih makanan';
-
-  @override
-  String get basketRemove => 'Hapus';
-
-  @override
-  String get basketNotes => 'Catatan pribadi';
-
-  @override
-  String get basketNoteHint => 'Contoh catatan';
-
-  @override
-  String get basketNotePrivacy =>
-      'Hanya di halaman ini. Catatan tidak dikirim ke toko.';
-
-  @override
-  String get basketStock => 'Keranjang ini tidak menahan stok.';
-
-  @override
-  String get basketClear => 'Kosongkan keranjang';
-
-  @override
-  String get basketNext => 'Lanjut ke checkout';
-
-  @override
   String get payDemo => 'Simulasi';
 
   @override

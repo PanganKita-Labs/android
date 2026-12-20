@@ -829,31 +829,6 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "basketDemo": "Collect in store · Demo",
-  "basketStores": "Collect from {count} stores · Demo",
-  "@basketStores": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "basketTime": "Pick up before {time}",
-  "@basketTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "basketMore": "Choose more food",
-  "basketRemove": "Remove",
-  "basketNotes": "Personal note",
-  "basketNoteHint": "Sample note",
-  "basketNotePrivacy": "Only on this page. Notes are not sent to the store.",
-  "basketStock": "Items in this cart are not reserved.",
-  "basketClear": "Empty cart",
-  "basketNext": "Continue to checkout",
   "payDemo": "Simulation",
   "payNoBill": "Nothing to pay",
   "paySample": "Choose an example result to see the next step. Your cart stays unchanged.",

@@ -685,43 +685,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiPayNow => '立即付款';
 
   @override
-  String get basketDemo => '到店自取 · 演示';
-
-  @override
-  String basketStores(String count) {
-    return '到 $count 家商店自取 · 演示';
-  }
-
-  @override
-  String basketTime(String time) {
-    return '请在 $time 前取货';
-  }
-
-  @override
-  String get basketMore => '继续选购食品';
-
-  @override
-  String get basketRemove => '移除';
-
-  @override
-  String get basketNotes => '个人备注';
-
-  @override
-  String get basketNoteHint => '示例备注';
-
-  @override
-  String get basketNotePrivacy => '仅在此页显示。备注不会发送给商店。';
-
-  @override
-  String get basketStock => '加入购物车不会预留库存。';
-
-  @override
-  String get basketClear => '清空购物车';
-
-  @override
-  String get basketNext => '继续结算';
-
-  @override
   String get payDemo => '模拟';
 
   @override
@@ -4075,43 +4038,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiPayNow => '立即付款';
-
-  @override
-  String get basketDemo => '到店自取 · 演示';
-
-  @override
-  String basketStores(String count) {
-    return '到 $count 家商店自取 · 演示';
-  }
-
-  @override
-  String basketTime(String time) {
-    return '请在 $time 前取货';
-  }
-
-  @override
-  String get basketMore => '继续选购食品';
-
-  @override
-  String get basketRemove => '移除';
-
-  @override
-  String get basketNotes => '个人备注';
-
-  @override
-  String get basketNoteHint => '示例备注';
-
-  @override
-  String get basketNotePrivacy => '仅在此页显示。备注不会发送给商店。';
-
-  @override
-  String get basketStock => '加入购物车不会预留库存。';
-
-  @override
-  String get basketClear => '清空购物车';
-
-  @override
-  String get basketNext => '继续结算';
 
   @override
   String get payDemo => '模拟';

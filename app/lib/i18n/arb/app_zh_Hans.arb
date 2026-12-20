@@ -829,31 +829,6 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "basketDemo": "到店自取 · 演示",
-  "basketStores": "到 {count} 家商店自取 · 演示",
-  "@basketStores": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "basketTime": "请在 {time} 前取货",
-  "@basketTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "basketMore": "继续选购食品",
-  "basketRemove": "移除",
-  "basketNotes": "个人备注",
-  "basketNoteHint": "示例备注",
-  "basketNotePrivacy": "仅在此页显示。备注不会发送给商店。",
-  "basketStock": "加入购物车不会预留库存。",
-  "basketClear": "清空购物车",
-  "basketNext": "继续结算",
   "payDemo": "模拟",
   "payNoBill": "无需付款",
   "paySample": "选择示例结果以查看下一步。购物车不会发生变化。",

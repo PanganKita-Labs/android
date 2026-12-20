@@ -721,44 +721,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiPayNow => 'Pay Now';
 
   @override
-  String get basketDemo => 'Collect in store · Demo';
-
-  @override
-  String basketStores(String count) {
-    return 'Collect from $count stores · Demo';
-  }
-
-  @override
-  String basketTime(String time) {
-    return 'Pick up before $time';
-  }
-
-  @override
-  String get basketMore => 'Choose more food';
-
-  @override
-  String get basketRemove => 'Remove';
-
-  @override
-  String get basketNotes => 'Personal note';
-
-  @override
-  String get basketNoteHint => 'Sample note';
-
-  @override
-  String get basketNotePrivacy =>
-      'Only on this page. Notes are not sent to the store.';
-
-  @override
-  String get basketStock => 'Items in this cart are not reserved.';
-
-  @override
-  String get basketClear => 'Empty cart';
-
-  @override
-  String get basketNext => 'Continue to checkout';
-
-  @override
   String get payDemo => 'Simulation';
 
   @override

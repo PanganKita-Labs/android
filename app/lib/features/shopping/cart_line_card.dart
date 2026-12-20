@@ -6,11 +6,8 @@ import 'package:pangankita/shared/format_rupiah.dart';
 
 const _lineGap = 12.0;
 const _quantityGap = 8.0;
-const _cartPhotoSize = 64.0;
+const _cartPhotoSize = 82.0;
 const _cartTextGap = 6.0;
-
-AppLocalizations _labels(BuildContext context) =>
-    context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
 /// One configured product with local quantity and removal controls.
 class CartLineCard extends StatelessWidget {
@@ -29,44 +26,53 @@ class CartLineCard extends StatelessWidget {
   final DemoCart cart;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      _CartProduct(line: line),
-      const SizedBox(height: 6),
-      Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          _CartQuantityControls(line: line, cart: cart),
-          TextButton(
-            onPressed: () => cart.remove(line.id),
-            child: Text(
-              _labels(context).basketRemove,
-              semanticsLabel: _labels(context).uiRemoveValue(line.food.title),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _lineGap,
+      children: [
+        ClipRRect(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          child: SizedBox.square(
+            dimension: _cartPhotoSize,
+            child: Image.asset(
+              line.food.image,
+              fit: BoxFit.cover,
+              semanticLabel: line.food.title,
             ),
           ),
-        ],
-      ),
-      const Divider(height: 16),
-      Row(
-        children: [
-          const Icon(
-            Icons.schedule,
-            size: 18,
-            color: PanganKitaColors.brandPrimary,
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: _cartTextGap,
+            children: [
+              I18nText(
+                line.food.title,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              if (line.addons.isNotEmpty)
+                I18nText(
+                  line.addons.map((addon) => addon.label).join(', '),
+                  style: const TextStyle(fontSize: 11, color: Colors.black54),
+                ),
+              I18nText(
+                formatRupiah(line.unitPrice),
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: PanganKitaColors.brandPrimary),
+              ),
+              _CartQuantityControls(line: line, cart: cart),
+            ],
           ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              _labels(context).basketTime(line.food.pickupTime),
-              style: const TextStyle(color: PanganKitaColors.brandPrimary),
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 6),
-    ],
+        ),
+        IconButton(
+          tooltip: translateDisplayText(context, 'Hapus ${line.food.title}'),
+          onPressed: () => cart.remove(line.id),
+          icon: const Icon(Icons.delete_outline),
+        ),
+      ],
+    ),
   );
 }
 
@@ -110,52 +116,7 @@ class _CartQuantityControls extends StatelessWidget {
 }
 
 final ButtonStyle _cartQuantityStyle = IconButton.styleFrom(
-  backgroundColor: PanganKitaColors.savingsSurface,
-  foregroundColor: PanganKitaColors.brandPrimaryStrong,
-  disabledBackgroundColor: PanganKitaColors.borderNeutral,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(12)),
-  ),
+  backgroundColor: PanganKitaColors.borderNeutral,
+  foregroundColor: PanganKitaColors.textPrimary,
   disabledForegroundColor: Colors.grey,
 );
-
-class _CartProduct extends StatelessWidget {
-  const new({required this.line});
-  final DemoCartLine line;
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: _lineGap,
-    children: [
-      ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        child: SizedBox.square(
-          dimension: _cartPhotoSize,
-          child: Image.asset(
-            line.food.image,
-            fit: BoxFit.cover,
-            semanticLabel: line.food.title,
-          ),
-        ),
-      ),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: _cartTextGap,
-          children: [
-            I18nText(
-              line.food.title,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            if (line.addons.isNotEmpty)
-              I18nText(
-                line.addons.map((addon) => addon.label).join(', '),
-                style: const TextStyle(fontSize: 11, color: Colors.black54),
-              ),
-            Text('${line.quantity} × ${formatRupiah(line.unitPrice)}'),
-          ],
-        ),
-      ),
-    ],
-  );
-}

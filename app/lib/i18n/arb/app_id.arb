@@ -829,31 +829,6 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "basketDemo": "Ambil sendiri di toko · Simulasi",
-  "basketStores": "Ambil sendiri di {count} toko · Simulasi",
-  "@basketStores": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "basketTime": "Ambil sebelum {time}",
-  "@basketTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "basketMore": "Kembali memilih makanan",
-  "basketRemove": "Hapus",
-  "basketNotes": "Catatan pribadi",
-  "basketNoteHint": "Contoh catatan",
-  "basketNotePrivacy": "Hanya di halaman ini. Catatan tidak dikirim ke toko.",
-  "basketStock": "Keranjang ini tidak menahan stok.",
-  "basketClear": "Kosongkan keranjang",
-  "basketNext": "Lanjut ke checkout",
   "payDemo": "Simulasi",
   "payNoBill": "Tidak ada tagihan",
   "paySample": "Pilih contoh hasil untuk melihat langkah berikutnya. Keranjangmu tidak berubah.",

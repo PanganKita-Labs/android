@@ -34,25 +34,22 @@ void _registerCartBehaviorTests() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(
-      find.text('Ambil sebelum ${DemoFood.examples.first.pickupTime}'),
-      findsOneWidget,
-    );
-    expect(find.text('Keranjang ini tidak menahan stok.'), findsOneWidget);
-    expect(find.text('Total contoh'), findsOneWidget);
+    await tester.tap(find.text('Ambil di toko'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Jadwal contoh Mawar Bakery'), findsOneWidget);
     await tester.tap(find.byTooltip('Tambah ${DemoFood.examples.first.title}'));
     await tester.pumpAndSettle();
     expect(cart.subtotal, 64000);
     expect(find.text('Rp64.000'), findsWidgets);
-    await tester.tap(find.text('Lanjut ke checkout'));
+    await tester.tap(find.text('Lanjut Checkout'));
     await tester.pumpAndSettle();
     expect(find.byType(CheckoutPage), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hapus'));
+    await tester.tap(find.byTooltip('Hapus ${DemoFood.examples.first.title}'));
     await tester.pumpAndSettle();
     expect(find.text('Keranjangmu masih kosong'), findsOneWidget);
-    expect(find.text('Lanjut ke checkout'), findsNothing);
+    expect(find.text('Lanjut Checkout'), findsNothing);
   });
 
   testWidgets('cart survives route changes and the Home cart button opens it', (
@@ -80,13 +77,7 @@ void _registerCartBehaviorTests() {
     await tester.tap(find.byTooltip('Keranjang'));
     await tester.pumpAndSettle();
     expect(find.text(DemoFood.examples.first.title), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Kosongkan keranjang'),
-      160,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kosongkan keranjang'));
+    await tester.tap(find.text('Hapus Semua'));
     await tester.pumpAndSettle();
     expect(find.text('Keranjangmu masih kosong'), findsOneWidget);
   });
@@ -132,7 +123,7 @@ void _registerCartResponsiveTests() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await tester.scrollUntilVisible(
-          find.text('Biaya layanan'),
+          find.text('Ringkasan pesanan'),
           150,
           scrollable: find.byType(Scrollable).first,
         );

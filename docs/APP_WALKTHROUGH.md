@@ -165,7 +165,7 @@ The app does not request or use live device location and the area is not persist
 
 <img src="screenshots/cart-checkout/cart-widget-render.png" alt="Cart" width="270" />
 
-Open the cart from a product or **Beranda**. Check each item’s pickup deadline under its store. Change quantities, remove items or write a personal note that stays on this screen. Choose **Lanjut ke checkout** to review the total.
+Add an item from Product Details or tap the cart button on Home. Modify quantities, remove items, clear the example cart or continue to Checkout.
 
 The cart lasts for this session. It creates no order or reservation.
 
