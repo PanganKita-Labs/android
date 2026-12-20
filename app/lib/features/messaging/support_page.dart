@@ -175,7 +175,7 @@ class _ExampleOrderCard extends StatelessWidget {
             child: SizedBox.square(
               dimension: _orderImageSize,
               child: Image.asset(
-                'assets/prototype/support-coconut-buns.png',
+                'assets/prototype/support-coconut-buns.webp',
                 fit: BoxFit.cover,
               ),
             ),

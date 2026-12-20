@@ -11,6 +11,12 @@ workflow at `.github/workflows/release-android-beta.yml`. It prepares a
 No PR merge automatically publishes an APK. The app is currently an
 educational and research prototype, not a live food-ordering service.
 
+The universal release APK contains ARMv7, ARM64 and x86-64 libraries.
+Android extracts the matching compressed libraries at installation. Include
+those files when measuring installed size. Single-ABI APKs and APKs generated
+from the bundle keep their native libraries uncompressed for direct loading.
+Compare like-for-like artifacts with identical version and signing settings.
+
 ## Mandatory release checks
 
 1. **Code rights and attribution:** Verify that each contributor can license

@@ -111,15 +111,6 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     super.dispose();
   }
 
-  int? get _savings {
-    final original = positiveOfferPrice(_original.text);
-    final surplus = positiveOfferPrice(_surplus.text);
-    if (original == null || surplus == null || surplus >= original) {
-      return null;
-    }
-    return (original - surplus) * _percentScale ~/ original;
-  }
-
   String? _validateSurplus(String? value) {
     final surplus = positiveOfferPrice(value);
     if (surplus == null) return context.editorStrings.merchantOfferPriceError;
@@ -287,7 +278,9 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     _savedAt = null;
   });
 
-  void _formChanged() => setState(() => _savedAt = null);
+  void _formChanged() {
+    if (_savedAt != null) setState(() => _savedAt = null);
+  }
 
   void _pickPhoto() => _changePhoto().ignore();
 
@@ -310,7 +303,6 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
           original: _original,
           surplus: _surplus,
           validateSurplus: _validateSurplus,
-          savings: _savings,
         ),
         _PackageCount(count: _packages, onChange: _changePackages),
         _RequiredOfferInput(
@@ -322,24 +314,39 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
           _ReviewDraftButton(onPressed: () => _review().ignore()),
       ],
     );
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            _EditorHeader(onSave: _saveDraft),
-            Expanded(child: details),
-          ],
-        ),
+    final body = SafeArea(
+      child: Column(
+        children: [
+          _EditorHeader(onSave: _saveDraft),
+          Expanded(child: details),
+        ],
       ),
-      bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
-          ? null
-          : _EditorFooter(
-              onNext: () => _continue().ignore(),
-              savedAt: _savedAt,
-              canSave: widget.draft != null,
-            ),
+    );
+    return _EditorScaffold(
+      body: body,
+      footer: _EditorFooter(
+        onNext: () => _continue().ignore(),
+        savedAt: _savedAt,
+        canSave: widget.draft != null,
+      ),
     );
   }
+}
+
+/// Keep the form subtree stable while the keyboard animates the bottom inset.
+class _EditorScaffold extends StatelessWidget {
+  const new({required this.body, required this.footer});
+
+  final Widget body;
+  final Widget footer;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: body,
+    bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
+        ? null
+        : footer,
+  );
 }
 
 class _ReviewDraftButton extends StatelessWidget {
@@ -633,24 +640,31 @@ class _EditorPrices extends StatelessWidget {
     required this.original,
     required this.surplus,
     required this.validateSurplus,
-    required this.savings,
   });
 
   final TextEditingController original;
   final TextEditingController surplus;
   final FormFieldValidator<String> validateSurplus;
-  final int? savings;
+  static const _currencyStyle = TextStyle(color: _green);
+
+  int? get _savings {
+    final full = positiveOfferPrice(original.text);
+    final reduced = positiveOfferPrice(surplus.text);
+    if (full == null || reduced == null || reduced >= full) return null;
+    return (full - reduced) * _percentScale ~/ full;
+  }
 
   @override
   Widget build(BuildContext context) {
     final strings = context.editorStrings;
+    final priceDecoration = _editorInput.copyWith(prefixText: 'Rp');
     final originalPrice = _LabeledField(
       label: strings.merchantOfferOriginalPrice,
       child: TextFormField(
         controller: original,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
-        decoration: _editorInput.copyWith(prefixText: 'Rp'),
+        decoration: priceDecoration,
         validator: (value) => positiveOfferPrice(value) == null
             ? strings.merchantOfferPriceError
             : null,
@@ -663,30 +677,31 @@ class _EditorPrices extends StatelessWidget {
         style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
-        decoration: _editorInput.copyWith(
-          prefixText: 'Rp',
-          prefixStyle: const TextStyle(color: _green),
-        ),
+        decoration: priceDecoration.copyWith(prefixStyle: _currencyStyle),
         validator: validateSurplus,
       ),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: _tinyGap,
-      children: [
-        _PriceLayout(original: originalPrice, surplus: surplusPrice),
-        if (savings case final percent? when percent > 0)
-          Chip(
-            visualDensity: VisualDensity.compact,
-            backgroundColor: PanganKitaColors.savingsSurface,
-            side: BorderSide.none,
-            avatar: const Icon(Icons.sell_outlined, color: _green),
-            label: Text(
-              strings.merchantOfferSavings(percent),
-              style: const TextStyle(color: _green),
+    return ListenableBuilder(
+      listenable: Listenable.merge([original, surplus]),
+      child: _PriceLayout(original: originalPrice, surplus: surplusPrice),
+      builder: (context, fields) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: _tinyGap,
+        children: [
+          ?fields,
+          if (_savings case final percent? when percent > 0)
+            Chip(
+              visualDensity: VisualDensity.compact,
+              backgroundColor: PanganKitaColors.savingsSurface,
+              side: BorderSide.none,
+              avatar: const Icon(Icons.sell_outlined, color: _green),
+              label: Text(
+                strings.merchantOfferSavings(percent),
+                style: _currencyStyle,
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

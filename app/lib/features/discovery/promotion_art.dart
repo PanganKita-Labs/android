@@ -26,7 +26,7 @@ class _PromotionArt extends StatelessWidget {
           clipper: _FoodCrop(food.id),
           child: Image.asset(
             food.id == 'buns'
-                ? 'assets/prototype/support-coconut-buns.png'
+                ? 'assets/prototype/support-coconut-buns.webp'
                 : food.image,
             fit: BoxFit.cover,
             excludeFromSemantics: true,

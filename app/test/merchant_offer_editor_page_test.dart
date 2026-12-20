@@ -5,6 +5,7 @@ import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import 'helpers/font_test_utils.dart';
 
@@ -146,6 +147,53 @@ void main() {
         find.textContaining('Draf tersimpan untuk sesi ini'),
         findsNothing,
       );
+    },
+  );
+
+  testWidgets('typing and keyboard insets keep the editor photo mounted', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetViewInsets);
+    await _pumpEditor(tester);
+    final photo = find.byType(PreviewThumbnail);
+    final initial = tester.widget<PreviewThumbnail>(photo);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.first, 'Roti');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+    await tester.pumpAndSettle();
+    expect(find.text('Lanjut ke waktu & penyimpanan'), findsNothing);
+    expect(tester.widget<PreviewThumbnail>(photo), same(initial));
+
+    await tester.enterText(fields.at(1), '25.000');
+    await tester.pump();
+    expect(find.text('Hemat 40%'), findsOneWidget);
+    await tester.enterText(fields.at(1), '');
+    await tester.pump();
+    expect(find.textContaining('Hemat'), findsNothing);
+    expect(tester.widget<PreviewThumbnail>(photo), same(initial));
+    expect(find.text('Roti'), findsOneWidget);
+  });
+
+  testWidgets(
+    'the first edit clears saved feedback without changing the draft',
+    (tester) async {
+      await _pumpApp(tester);
+      await _openSurplusFromHome(tester);
+      await _openFromSurplus(tester);
+      final name = find.byType(TextFormField).first;
+      final notice = find.textContaining('Draf tersimpan untuk sesi ini');
+      await tester.enterText(name, 'Roti A');
+      await tester.tap(find.text('Simpan draf'));
+      await tester.pumpAndSettle();
+      expect(notice, findsOneWidget);
+      await tester.enterText(name, 'Roti B');
+      await tester.pumpAndSettle();
+      expect(notice, findsNothing);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await _openFromSurplus(tester);
+      expect(find.text('Roti A'), findsOneWidget);
+      expect(find.text('Roti B'), findsNothing);
     },
   );
 

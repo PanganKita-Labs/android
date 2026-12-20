@@ -76,6 +76,18 @@ flutter {
     source = "../.."
 }
 
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        // The GitHub APK carries every ABI. Extracting one ABI at install still
+        // costs less space than storing all three uncompressed. Keep direct
+        // loading for single-ABI APKs and Play's bundle-generated splits.
+        val targets = providers.gradleProperty("target-platform").orNull
+        if (variant.outputs.size == 1 && (targets == null || ',' in targets)) {
+            variant.packaging.jniLibs.useLegacyPackaging.set(true)
+        }
+    }
+}
+
 // Compressed Flutter assets include the licensed Satoshi files. Keep them
 // out of the Gradle build cache shared with pull request runners.
 tasks.configureEach {
