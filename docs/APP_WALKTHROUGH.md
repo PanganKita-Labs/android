@@ -390,7 +390,7 @@ On **Beranda**, scroll to **Lihat pratinjau untuk toko** and tap it to open **Su
 | Open the store | [Dashboard](#seller-dashboard) · [Pickup hours](#store-setup) · [Results](#store-results) |
 | Create an offer | [1. Details](#step-1-offer-details) · [2. Pickup and storage](#step-2-pickup-and-storage) · [3. Ingredients](#step-3-ingredients-and-allergens) · [4. Final review](#step-4-final-offer-review) |
 | Manage surplus | [Pause or resume](#manage-sample-merchant-offer) · [Publication preview](#publication-preview) · [Closed offers](#closed-offers) · [Copy a draft](#copy-a-draft) |
-| Check other states | [Early draft](#preview-a-draft-from-step-1) · [Empty list](#simulate-an-empty-surplus-list) · [Load failure](#simulate-surplus-load-failure) |
+| Check other states | [Early draft](#preview-a-draft-from-step-1) · [Loading offers](#loading-offers) · [Offline offers](#offline-offers) · [Empty list](#simulate-an-empty-surplus-list) · [Load failure](#simulate-surplus-load-failure) |
 | Prepare orders | [Orders](#store-orders) · [Empty pickup queue](#empty-pickup-queue) · [Camera access](#camera-access) |
 | Verify pickup | [Check a code](#pickup-verification) · [Unmatched or uncertain](#code-problems) · [Handoff](#simulated-handoff) · [Used code](#used-pickup-code) |
 
@@ -470,6 +470,20 @@ Choose **Tawarkan roti lagi** or **Tawarkan lagi**. Enter a new quantity and sch
 <img src="screenshots/merchants/merchant-offer-review-widget-render.png" alt="Read-only preview of a partially completed draft" width="270" />
 
 From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the editor fields and tap **Tinjau draf contoh**. This early preview is read-only. It shows the current offer and any matching timing, storage and ingredient entries. Missing values stay unavailable. **Kembali ke draf** returns to your form without saving. For [Step 4](#step-4-final-offer-review), continue through timing and ingredients.
+
+### Loading offers
+
+<img src="screenshots/merchants/surplus-loading.png" alt="Progress bar and three placeholder rows while sample offers load" width="270" />
+
+On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi memuat penawaran**. Wait four seconds to return to **Aktif**, or use Back to cancel and return to the previous tab.
+
+### Offline offers
+
+<img src="screenshots/merchants/surplus-offline.png" alt="Two offline sample offers with last known quantities, locked stock and a retry button" width="270" />
+
+On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi offline**. **Coba lagi** simulates a retry. **Buat draf offline** opens an empty editor. Only an explicit save replaces the session draft. Nothing is uploaded.
+
+[Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
 ### Simulate an empty Surplus list
 

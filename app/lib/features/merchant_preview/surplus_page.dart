@@ -16,10 +16,12 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'surplus_load_failure_preview.dart';
 part 'surplus_empty_preview.dart';
+part 'surplus_list_preview.dart';
+part 'surplus_offline_preview.dart';
 part 'merchant_surplus_listing.dart';
 part 'surplus_closed_offers.dart';
 
-enum _Preview { failure, empty }
+enum _Preview { failure, empty, loading, offline }
 
 const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
@@ -137,6 +139,13 @@ class _SurplusPageState extends State<SurplusPage> {
             onClosed: () => _restoreTab(_closedTab),
             onDraft: _openSavedDraft,
             hasDraft: widget.offerDraft.value != null,
+          ),
+          _Preview.loading || _Preview.offline => _SurplusListPreview(
+            offline: _preview == _Preview.offline,
+            drafts: widget.offerDraft,
+            onAdd: _openFreshOffer,
+            onResume: _openOfferEditor,
+            onTab: _restoreTab,
           ),
           null => _SurplusNormalPanel(
             session: _session,
@@ -645,6 +654,14 @@ class _SurplusPreviewMenu extends StatelessWidget {
         PopupMenuItem(
           value: _Preview.empty,
           child: Text(copy.merchantEmptyEntry),
+        ),
+        PopupMenuItem(
+          value: _Preview.loading,
+          child: Text(copy.merchantLoadingEntry),
+        ),
+        PopupMenuItem(
+          value: _Preview.offline,
+          child: Text(copy.merchantOfflineEntry),
         ),
       ],
     );

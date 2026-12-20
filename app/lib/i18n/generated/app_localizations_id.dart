@@ -1554,6 +1554,47 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
 
   @override
+  String get merchantLoadingEntry => 'Simulasi memuat penawaran';
+
+  @override
+  String get merchantOfflineEntry => 'Simulasi offline';
+
+  @override
+  String get merchantOfflineStatus => 'Sedang offline';
+
+  @override
+  String get merchantOfflineUpdated => 'Data contoh pukul 18.20 WIB';
+
+  @override
+  String merchantOfflineStock(int count) {
+    return '$count tersedia · Data pukul 18.20 WIB';
+  }
+
+  @override
+  String get merchantOfflineDeadline => 'Ambil sampai 20.00 WIB';
+
+  @override
+  String get merchantOfflineLock => 'Mode offline · Stok terkunci';
+
+  @override
+  String merchantOfflineCount(int count) {
+    return 'Stok terakhir $count paket';
+  }
+
+  @override
+  String get merchantOfflineDraftTitle => 'Buat draf saat offline';
+
+  @override
+  String get merchantOfflineDraftHint =>
+      'Draf hanya tersimpan selama sesi ini dan tidak akan diunggah.';
+
+  @override
+  String get merchantOfflineDraft => 'Buat draf offline';
+
+  @override
+  String get merchantOfflineRetry => 'Mencoba lagi…';
+
+  @override
   String get uiMerchantPreviewLink => 'Lihat pratinjau untuk toko';
 
   @override

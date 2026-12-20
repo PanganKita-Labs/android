@@ -30,7 +30,7 @@ class _SurplusEmptyPreview extends StatelessWidget {
           const SizedBox(height: _emptyGap),
           Text(copy.uiDemoDate, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: _emptyGap),
-          _EmptyPreviewTabs(onResume: resume, onClosed: onClosed),
+          _ActivePreviewTabs(onResume: resume, onClosed: onClosed),
           const Divider(height: 1),
           const SizedBox(height: _emptyGutter),
           const _EmptyPreviewHeading(),
@@ -44,7 +44,7 @@ class _SurplusEmptyPreview extends StatelessWidget {
   );
 }
 
-class _EmptyPreviewTabs extends StatelessWidget {
+class _ActivePreviewTabs extends StatelessWidget {
   const new({required this.onResume, required this.onClosed});
 
   final VoidCallback? onResume;
@@ -54,6 +54,9 @@ class _EmptyPreviewTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = _labels(context);
 
+    final draftLabel = onResume == null
+        ? copy.merchantEmptyTabDraft
+        : copy.merchantEmptyTabSaved;
     return Row(
       children: [
         Expanded(
@@ -77,26 +80,21 @@ class _EmptyPreviewTabs extends StatelessWidget {
             ),
           ),
         ),
-        Expanded(
-          child: TextButton(
-            onPressed: onResume,
-            child: Text(
-              onResume == null
-                  ? copy.merchantEmptyTabDraft
-                  : copy.merchantEmptyTabSaved,
-              textAlign: TextAlign.center,
+        for (final (:label, :action) in [
+          (label: draftLabel, action: onResume),
+          (label: copy.merchantEmptyTabClosed, action: onClosed),
+        ])
+          Expanded(
+            child: TextButton(
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: PanganKitaSpacing.xs,
+                ),
+              ),
+              onPressed: action,
+              child: Text(label, textAlign: TextAlign.center),
             ),
           ),
-        ),
-        Expanded(
-          child: TextButton(
-            onPressed: onClosed,
-            child: Text(
-              copy.merchantEmptyTabClosed,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
       ],
     );
   }

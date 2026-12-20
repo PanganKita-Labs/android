@@ -1546,6 +1546,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiTryAnotherSearchTerm => 'Try another search term.';
 
   @override
+  String get merchantLoadingEntry => 'Simulate loading offers';
+
+  @override
+  String get merchantOfflineEntry => 'Simulate offline mode';
+
+  @override
+  String get merchantOfflineStatus => 'Offline';
+
+  @override
+  String get merchantOfflineUpdated => 'Sample data from 18:20 WIB';
+
+  @override
+  String merchantOfflineStock(int count) {
+    return '$count available as of 18:20 WIB';
+  }
+
+  @override
+  String get merchantOfflineDeadline => 'Pick up by 20:00 WIB';
+
+  @override
+  String get merchantOfflineLock => 'Offline · Stock locked';
+
+  @override
+  String merchantOfflineCount(int count) {
+    return 'Last stock count · $count packs';
+  }
+
+  @override
+  String get merchantOfflineDraftTitle => 'Create a draft offline';
+
+  @override
+  String get merchantOfflineDraftHint =>
+      'Drafts stay in this session and will not be uploaded.';
+
+  @override
+  String get merchantOfflineDraft => 'Create offline draft';
+
+  @override
+  String get merchantOfflineRetry => 'Retrying…';
+
+  @override
   String get uiMerchantPreviewLink => 'View merchant preview';
 
   @override

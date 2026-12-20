@@ -1923,6 +1923,34 @@
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "merchantLoadingEntry": "Simulasi memuat penawaran",
+  "merchantOfflineEntry": "Simulasi offline",
+  "merchantOfflineStatus": "Sedang offline",
+  "merchantOfflineUpdated": "Data contoh pukul 18.20 WIB",
+  "merchantOfflineStock": "{count} tersedia · Data pukul 18.20 WIB",
+  "@merchantOfflineStock": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDeadline": "Ambil sampai 20.00 WIB",
+  "merchantOfflineLock": "Mode offline · Stok terkunci",
+  "merchantOfflineCount": "Stok terakhir {count} paket",
+  "@merchantOfflineCount": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDraftTitle": "Buat draf saat offline",
+  "merchantOfflineDraftHint": "Draf hanya tersimpan selama sesi ini dan tidak akan diunggah.",
+  "merchantOfflineDraft": "Buat draf offline",
+  "merchantOfflineRetry": "Mencoba lagi…",
   "uiMerchantPreviewLink": "Lihat pratinjau untuk toko",
   "@uiMerchantPreviewLink": {
     "description": "Merchant preview label."

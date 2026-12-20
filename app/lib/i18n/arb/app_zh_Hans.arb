@@ -1923,6 +1923,34 @@
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "merchantLoadingEntry": "模拟加载优惠",
+  "merchantOfflineEntry": "模拟离线模式",
+  "merchantOfflineStatus": "当前离线",
+  "merchantOfflineUpdated": "示例数据更新于 18:20 WIB",
+  "merchantOfflineStock": "截至 18:20 WIB 还有 {count} 份",
+  "@merchantOfflineStock": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDeadline": "请于 20:00 WIB 前取餐",
+  "merchantOfflineLock": "离线模式 · 库存已锁定",
+  "merchantOfflineCount": "上次记录的库存为 {count} 份",
+  "@merchantOfflineCount": {
+    "description": "Stock in a read-only example from the offline preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchantOfflineDraftTitle": "离线创建草稿",
+  "merchantOfflineDraftHint": "草稿仅保存在本次会话中，不会上传。",
+  "merchantOfflineDraft": "创建离线草稿",
+  "merchantOfflineRetry": "正在重试…",
   "uiMerchantPreviewLink": "查看商家预览",
   "@uiMerchantPreviewLink": {
     "description": "Merchant preview label."

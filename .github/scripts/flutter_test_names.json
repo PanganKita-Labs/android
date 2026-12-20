@@ -670,6 +670,18 @@
     "foreign fresh owner cannot save or report success",
     "merchant empty preview does not change the normal sample list"
   ],
+  "test/merchant_surplus_list_preview_test.dart": [
+    "back and switching tabs cancel pending preview callbacks",
+    "both previews fit 320.0 at 1.6× with accessible actions",
+    "both previews fit 360.0 at 1.6× with accessible actions",
+    "both previews fit 390.0 at 1.6× with accessible actions",
+    "both previews fit 412.0 at 1.6× with accessible actions",
+    "creating and abandoning a fresh draft keeps the saved one",
+    "loading and offline previews localize to en",
+    "loading and offline previews localize to zh_Hans",
+    "loading announces one preview and restores the Active list",
+    "offline examples stay read-only while retrying once"
+  ],
   "test/merchant_surplus_load_failure_preview_test.dart": [
     "back returns to closed but retry returns to active",
     "closed exits the simulated view and opens the normal closed tab",
