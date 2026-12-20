@@ -282,8 +282,43 @@ entry points and the [catalog](screenshots/README.md) includes narrow screens.
 - The food and report simulations cancel their pending timers on disposal.
   Widget tests cover retry, navigation, larger text and failure states.
 
-The synthetic food thumbnails use `app/assets/prototype/preview-food-grid.png`,
-an original OpenAI ImageGen illustration created for this demo. The supplied
-design archive stays outside version control. The existing
+The source for the synthetic food thumbnails is
+`app/assets/prototype/preview-food-grid.png`, an original OpenAI ImageGen
+illustration created for this demo. The supplied design archive stays outside
+version control. The existing
 [asset review requirements](RELEASING.md#asset-provenance-and-redistribution)
 still apply to the rest of the prototype.
+
+The asset list in `app/pubspec.yaml` names the runtime files explicitly.
+Keep the grid and `support-coconut-buns.png` masters for reproduction.
+Both ship as lossless WebP at the original dimensions. This preserves the
+fractional grid boundaries and lets the renderer filter the support photo
+from the original pixels. [The asset tests](../app/test/preview_assets_test.dart)
+compare the decoded pixels with each master. Verify sampling changes on
+Android as well as in host goldens.
+
+### Android rendering measurements
+
+Run [rendering_test.dart](../app/integration_test/rendering_test.dart) on a
+dedicated test device with local demo data. The following PowerShell example
+uses one connected ARM64 Android test device from `app/`. Use a clean device
+without another installation of the app.
+
+```powershell
+flutter build apk --profile --target-platform android-arm64 -t integration_test/rendering_test.dart
+adb install -t build/app/outputs/flutter-apk/app-profile.apk
+$package = 'com.pangankitalabs.pangankita'
+adb shell am start -W -n "$package/.MainActivity"
+$appProcess = adb shell pidof $package
+adb logcat --pid=$appProcess -v raw flutter:I '*:S' | Select-String 'PK '
+```
+
+The test starts the app, scrolls Home, opens food information and support,
+and exercises the merchant editor and keyboard. Record the `PK` log lines.
+Use the refresh rate in `PK start` and require `profile=true` for timings.
+The four numbers per frame are vsync start, build duration, raster duration
+and total span, all in microseconds. Assign frames by vsync timestamp within
+each half-open `PK window` interval. Check that `PK done` matches the frame
+count. Report cycle zero separately from the five repeat cycles. Keep the
+same device, refresh rate, locale, thermal state and fixture data on both
+runs. Image cache bytes cover cached decoded images only.

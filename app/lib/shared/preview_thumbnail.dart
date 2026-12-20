@@ -29,7 +29,7 @@ class PreviewThumbnail extends StatelessWidget {
               : Transform.scale(
                   scale: 1 / _tileFraction,
                   alignment: tile._center,
-                  child: Image.asset('assets/prototype/preview-food-grid.png'),
+                  child: Image.asset('assets/prototype/preview-food-grid.webp'),
                 ),
         ),
       ),

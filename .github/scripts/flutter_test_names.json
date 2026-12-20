@@ -456,6 +456,8 @@
     "invalid editor entry cannot save a draft (not a draft owner)",
     "invalid editor entry cannot save a draft (null)",
     "saved editor fits the contents and helper above the footer",
+    "the first edit clears saved feedback without changing the draft",
+    "typing and keyboard insets keep the editor photo mounted",
     "validates required inputs even after the field scrolls offscreen"
   ],
   "test/merchant_offer_final_review_test.dart": [
@@ -698,6 +700,11 @@
     "the fallback reopens only the actual saved session draft",
     "the simulated failure localizes to en",
     "the simulated failure localizes to zh_Hans"
+  ],
+  "test/preview_assets_test.dart": [
+    "only runtime versions of the preview art ship in the bundle",
+    "preview-food-grid preserves the original dimensions and pixels",
+    "support-coconut-buns preserves the original dimensions and pixels"
   ],
   "test/surplus_page_test.dart": [
     "Home opens the separate merchant preview",

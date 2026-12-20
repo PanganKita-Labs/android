@@ -28,8 +28,42 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/brand/logo-primary.png
-    - assets/prototype/
+    # List runtime artwork explicitly to keep source PNGs out of every build.
+    - assets/prototype/avatar.webp
+    - assets/prototype/buns.webp
+    - assets/prototype/chicken.webp
+    - assets/prototype/garlic-bread.webp
+    - assets/prototype/hero.png
+    - assets/prototype/icon-badge.png
+    - assets/prototype/icon-bag.png
+    - assets/prototype/icon-bell.png
+    - assets/prototype/icon-bolt.png
+    - assets/prototype/icon-cart.png
+    - assets/prototype/icon-chat.png
+    - assets/prototype/icon-chevron.png
+    - assets/prototype/icon-eye-off.png
+    - assets/prototype/icon-eye.png
+    - assets/prototype/icon-filter.png
+    - assets/prototype/icon-home-filled.png
+    - assets/prototype/icon-home.png
+    - assets/prototype/icon-pin.png
+    - assets/prototype/icon-search.png
+    - assets/prototype/icon-star.png
+    - assets/prototype/icon-store.png
+    - assets/prototype/icon-tag.png
+    - assets/prototype/mawar-mark.webp
+    - assets/prototype/preview-food-grid.webp
+    - assets/prototype/qris-logo-black.png
+    - assets/prototype/rendang.webp
+    - assets/prototype/roti.webp
+    - assets/prototype/social-apple.png
+    - assets/prototype/social-facebook.png
+    - assets/prototype/social-google.png
+    - assets/prototype/soto.webp
+    - assets/prototype/splash.webp
+    - assets/prototype/store-croissants.webp
+    - assets/prototype/support-coconut-buns.webp
+    - assets/prototype/welcome.webp
     - assets/fonts/Geist-OFL.txt
     - assets/fonts/Satoshi-FFL.txt
   fonts:
