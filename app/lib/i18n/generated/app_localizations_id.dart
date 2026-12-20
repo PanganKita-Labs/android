@@ -244,6 +244,57 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => 'Pesan sekarang';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return 'Penawaran $current dari $count. Lihat berikutnya';
+  }
+
+  @override
+  String get discoveryDetail => 'Detail makanan';
+
+  @override
+  String get discoveryUseBy => 'Batas konsumsi';
+
+  @override
+  String get discoveryBuns => '1 kotak · 5 buah · Produk contoh';
+
+  @override
+  String discoverySavings(String amount) {
+    return 'Hemat $amount per item';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return 'Hemat $amount per kotak';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return 'Ambil sendiri sebelum $time';
+  }
+
+  @override
+  String get discoveryUnknown => 'Bahan dan alergen belum diketahui';
+
+  @override
+  String get discoveryQuantity => 'Jumlah';
+
+  @override
+  String get discoveryExtras => 'Tambahan opsional';
+
+  @override
+  String get discoveryTotal => 'Total';
+
+  @override
+  String get discoveryCart => 'Tambah ke keranjang';
+
+  @override
+  String get discoveryLocal =>
+      'Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.';
+
+  @override
   String get uiSampleProduct => 'Produk contoh';
 
   @override

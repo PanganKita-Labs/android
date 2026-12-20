@@ -299,6 +299,8 @@ Future<void> _openSurplusFromHome(WidgetTester tester) async {
     );
   }
   await tester.ensureVisible(link);
+  await tester.pumpAndSettle();
+  expect(link.hitTestable(), findsOneWidget);
   await tester.tap(link);
   await tester.pumpAndSettle();
 }

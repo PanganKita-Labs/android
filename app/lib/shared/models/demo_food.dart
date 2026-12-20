@@ -16,16 +16,20 @@ class DemoFood {
     required this.merchant,
     required this.title,
     required this.rating,
-    required this.saving,
     required this.priceRupiah,
-    required this.original,
+    required this.originalRupiah,
     required this.pickupTime,
     required this.distance,
     required this.stock,
     this.flash = false,
     this.searchTerms = '',
     this.pickupAddress = 'Lokasi toko contoh',
-  });
+  }) : assert(
+         originalRupiah > 0 &&
+             originalRupiah >= priceRupiah &&
+             priceRupiah >= 0,
+         'Invalid sample price',
+       );
 
   /// Asset identifier.
   final String id;
@@ -46,7 +50,19 @@ class DemoFood {
   final String rating;
 
   /// Reference discount label, not calculated.
-  final String saving;
+  String get saving => 'Hemat $savingPercent%';
+
+  /// Whole percentage rounded to the nearest point for the example prices.
+  int get savingPercent =>
+      (savedRupiah * _percent + originalRupiah ~/ 2) ~/ originalRupiah;
+
+  static const _percent = 100;
+
+  /// Price difference for the base item, excluding add-ons.
+  int get savedRupiah => originalRupiah - priceRupiah;
+
+  /// Original example price, in whole rupiah.
+  final int originalRupiah;
 
   /// Reference formatted price.
   String get price => formatRupiah(priceRupiah);
@@ -55,7 +71,7 @@ class DemoFood {
   final int priceRupiah;
 
   /// Reference formatted original price.
-  final String original;
+  String get original => formatRupiah(originalRupiah);
 
   /// Illustrative pickup clock label; not an authoritative deadline.
   final String pickupTime;
@@ -102,9 +118,8 @@ class DemoFood {
     pickupAddress: 'Mandala by Pass, Medan',
     title: 'Best Cheesy Garlic Bread',
     rating: '4.8 (contoh)',
-    saving: 'Hemat 60%',
     priceRupiah: 32000,
-    original: 'Rp80.000',
+    originalRupiah: 80000,
     pickupTime: '20.30',
     distance: 'Belum tersedia',
     stock: 'Stok contoh',
@@ -128,9 +143,8 @@ class DemoFood {
       title: 'Mawar Coconut Buns (Isi 5 pcs)',
       searchTerms: 'roti',
       rating: '4.8 (106+ ratings)',
-      saving: 'Hemat 60%',
       priceRupiah: 32000,
-      original: 'Rp65.000',
+      originalRupiah: 65000,
       pickupTime: '20.30',
       distance: '30 menit lagi',
       stock: 'Sisa 2 kotak',
@@ -142,9 +156,8 @@ class DemoFood {
       merchant: 'Soto Kesawan',
       title: 'Paket Nasi Soto Jeroan Kesawan',
       rating: '4.9 (120+ ratings)',
-      saving: 'Hemat 51%',
       priceRupiah: 28500,
-      original: 'Rp58.000',
+      originalRupiah: 58000,
       pickupTime: '21.30',
       distance: '50 menit lagi',
       stock: 'Tersisa 1 porsi',
@@ -156,9 +169,8 @@ class DemoFood {
       merchant: 'Raihan Bakery & Cake',
       title: 'Roti Abon Ayam',
       rating: '4.7 (84+ ratings)',
-      saving: 'Hemat 41%',
       priceRupiah: 18500,
-      original: 'Rp38.000',
+      originalRupiah: 38000,
       pickupTime: '19.20',
       distance: '800 m',
       stock: 'Tersisa 3 kotak',
@@ -169,9 +181,8 @@ class DemoFood {
       merchant: 'Hisana Fried Chicken',
       title: 'Ayam Paha Atas Tanpa Tulang',
       rating: '5.0 (300+ ratings)',
-      saving: 'Hemat 70%',
       priceRupiah: 8500,
-      original: 'Rp38.000',
+      originalRupiah: 38000,
       pickupTime: '21.00',
       distance: '400 m',
       stock: 'Tersisa 4 potong',
@@ -182,9 +193,8 @@ class DemoFood {
       merchant: 'RM Putra Buana',
       title: 'Paket Ayam Pop + Rendang Sapi',
       rating: '4.2 (34+ ratings)',
-      saving: 'Hemat 16%',
       priceRupiah: 26700,
-      original: 'Rp38.000',
+      originalRupiah: 38000,
       pickupTime: '20.50',
       distance: '100 m',
       stock: 'Tersisa 3 porsi',
