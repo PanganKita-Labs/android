@@ -15,16 +15,31 @@ class _TestRun:
         self.cases: dict[str, list[str]] = {}
         self.started: set[int] = set()
         self.pending: dict[int, dict] = {}
-        self.suite_counts: list[int] = []
+        self.suite_count: int | None = None
+        self.handlers = {
+            "suite": self.add_suite,
+            "allSuites": self.declare_count,
+            "testStart": self.start_test,
+            "testDone": self.finish_test,
+        }
 
-    def add_suite(self, suite: dict) -> None:
+    def add_suite(self, event: dict) -> None:
+        suite = event["suite"]
         path = Path(suite["path"]).relative_to(Path.cwd()).as_posix()
         if suite["id"] in self.paths or path in self.cases:
             raise ValueError("Repeated suite")
         self.paths[suite["id"]] = path
         self.cases[path] = []
 
-    def start_test(self, test: dict) -> None:
+    def declare_count(self, event: dict) -> None:
+        if self.suite_count is not None:
+            raise ValueError("Repeated Flutter suite count")
+        if type(event["count"]) is not int:
+            raise ValueError("Invalid Flutter suite count")
+        self.suite_count = event["count"]
+
+    def start_test(self, event: dict) -> None:
+        test = event["test"]
         test_id = test["id"]
         if test_id in self.started:
             raise ValueError("Duplicate test ID")
@@ -41,22 +56,18 @@ class _TestRun:
             self.cases[self.paths[test["suiteID"]]].append(test["name"])
 
     def observe(self, event: dict) -> None:
-        match event["type"]:
-            case "suite":
-                self.add_suite(event["suite"])
-            case "testStart":
-                self.start_test(event["test"])
-            case "testDone":
-                self.finish_test(event)
-            case "allSuites":
-                self.suite_counts.append(event["count"])
-            case "start" | "done" | "error":
-                raise ValueError("Error or repeated Flutter run marker")
+        kind = event["type"]
+        if kind in ("start", "done", "error"):
+            raise ValueError("Error or repeated Flutter run marker")
+        # Group and print events carry no test outcomes.
+        handler = self.handlers.get(kind)
+        if handler is not None:
+            handler(event)
 
     def require_complete(self) -> None:
         if self.pending:
             raise ValueError("Incomplete Flutter test")
-        if self.suite_counts != [len(self.paths)]:
+        if self.suite_count != len(self.paths):
             raise ValueError("Missing or incorrect Flutter suite count")
         if not self.cases or not all(self.cases.values()):
             raise ValueError("Empty Flutter test suite")
@@ -86,8 +97,12 @@ def read_results(report: Path) -> dict[str, list[str]]:
     return run.result()
 
 
-def verify_cases(observed: dict, selected: list[str]) -> None:
-    expected = json.loads(INVENTORY.read_text(encoding="utf-8"))
+def read_inventory() -> dict[str, list[str]]:
+    """Read the reviewed expectations once for the whole verification pass."""
+    return json.loads(INVENTORY.read_text(encoding="utf-8"))
+
+
+def verify_cases(observed: dict, selected: list[str], expected: dict) -> None:
     if sorted(observed) != sorted(selected):
         raise ValueError("Flutter did not load exactly the selected test files")
     for path in selected:

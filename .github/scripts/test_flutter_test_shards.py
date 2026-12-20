@@ -144,6 +144,8 @@ class FlutterTestShardsTests(unittest.TestCase):
             (1, '{"type":"done","success":true}\n' + original[1]),
             (len(original) - 2, None),
             (len(original) - 2, '{"type":"allSuites","count":1}'),
+            (len(original) - 2, '{"type":"allSuites","count":2.0}'),
+            (len(original) - 2, original[-2] + "\n" + original[-2]),
             (1, original[1] + "\n" + original[1]),
             (4, original[4].replace('"id": 1', '"id": 0')),
             (5, original[5].replace('"id": 1', '"id": 0')),

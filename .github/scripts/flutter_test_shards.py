@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from flutter_results import INVENTORY, read_results, verify_cases
+from flutter_results import INVENTORY, read_inventory, read_results, verify_cases
 from merge_flutter_coverage import merge_coverage
 
 
@@ -63,7 +63,7 @@ def run_shard(index: int, count: int) -> None:
         check=True,
     )
     cases = read_results(report)
-    verify_cases(cases, selected)
+    verify_cases(cases, selected, read_inventory())
     record = _receipt(output, index, count)
     record["cases"] = cases
     (output / "suites.json").write_text(json.dumps(record), encoding="utf-8")
@@ -80,25 +80,26 @@ def _receipt(directory: Path, index: int, count: int) -> dict:
     }
 
 
-def _check_shard(directory: Path, index: int, count: int, files: list[str]) -> None:
+def _check_shard(directory: Path, index: int, count: int, expected: dict) -> None:
     record = json.loads((directory / "suites.json").read_text(encoding="utf-8"))
     if not isinstance(record, dict) or "cases" not in record:
         raise ValueError("Invalid shard inventory")
     cases = record.pop("cases")
     if record != _receipt(directory, index, count):
         raise ValueError(f"Invalid coverage or shard provenance for {index}")
-    verify_cases(cases, select_shard(files, index, count))
+    verify_cases(cases, select_shard(list(expected), index, count), expected)
 
 
 def combine(directory: Path) -> None:
     """Verify every named test and exact partition before combining coverage."""
     files = discover_tests()
-    if sorted(files) != sorted(json.loads(INVENTORY.read_text(encoding="utf-8"))):
+    expected = read_inventory()
+    if sorted(files) != sorted(expected):
         raise ValueError("Test files differ from reviewed inventory")
     shards = sorted(directory.glob("flutter-coverage-*"))
     count = len(shards)
     for index, shard in enumerate(shards, 1):
-        _check_shard(shard, index, count, files)
+        _check_shard(shard, index, count, expected)
     merge_coverage([shard / "lcov.info" for shard in shards], Path("coverage/lcov.info"))
     print(f"Verified {len(files)} test files across {count} shards")
 

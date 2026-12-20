@@ -16,7 +16,7 @@ class SingleLaunchTests(unittest.TestCase):
         self.steps = [
             "Success", "Starting: Intent { act=android.intent.action.MAIN }", "123",
             "The Dart VM service is listening on http://127.0.0.1:4444/test=/",
-            "3333", "",
+            "123", "3333", "",
         ]
 
     @patch("drive_smoke_apk.run_driver")
@@ -28,7 +28,7 @@ class SingleLaunchTests(unittest.TestCase):
             driver.return_value = code
             self.assertEqual(main("device", Path("test.apk")), code)
             driver.assert_called_once_with("http://127.0.0.1:3333/test=/")
-            self.assertEqual(len(self.adb.call_args_list), 6)
+            self.assertEqual(len(self.adb.call_args_list), 7)
             self.assertEqual(self.adb.call_args_list[0].args,
                              ("device", "install", "--no-streaming", "-t", "test.apk"))
             self.assertEqual(self.adb.call_args_list[1].args[1:4], ("shell", "am", "start"))
@@ -66,12 +66,37 @@ class SingleLaunchTests(unittest.TestCase):
 
     @patch("drive_smoke_apk.run_driver")
     def test_install_launch_and_process_errors_are_terminal(self, driver):
-        for index, invalid in ((0, "Failure"), (1, "Error: activity"), (2, "123 456"), (4, "")):
+        for index, invalid in (
+            (0, "Failure"), (1, "Error: activity"), (2, "123 456"), (4, "999"), (5, ""),
+        ):
             self.adb.reset_mock()
             self.adb.side_effect = [*self.steps[:index], invalid]
             with self.subTest(index=index), self.assertRaises(RuntimeError):
                 main("device", Path("test.apk"))
             self.assertEqual(self.adb.call_count, index + 1)
+        driver.assert_not_called()
+
+    @patch("drive_smoke_apk.run_driver")
+    @patch("drive_smoke_apk.time.sleep")
+    def test_temporary_pid_gap_requires_same_live_process(self, sleep, driver):
+        missing = subprocess.CalledProcessError(1, "pidof", output="")
+        self.adb.side_effect = [*self.steps[:4], missing, *self.steps[3:]]
+        driver.return_value = 0
+        self.assertEqual(main("device", Path("test.apk")), 0)
+        sleep.assert_called_once()
+        driver.assert_called_once()
+        calls = [call.args for call in self.adb.call_args_list]
+        self.assertEqual(sum("start" in args for args in calls), 1)
+        self.assertEqual(sum("--pid=123" in args for args in calls), 2)
+
+    @patch("drive_smoke_apk.run_driver")
+    @patch("drive_smoke_apk.time.sleep")
+    @patch("drive_smoke_apk.time.monotonic", side_effect=[0, 0, 0, 0, 0, 0, 61])
+    def test_stale_service_alone_cannot_pass(self, clock, sleep, driver):
+        missing = subprocess.CalledProcessError(1, "pidof", output="")
+        self.adb.side_effect = [*self.steps[:4], missing]
+        with self.assertRaisesRegex(TimeoutError, "Flutter service"):
+            main("device", Path("test.apk"))
         driver.assert_not_called()
 
     @patch("drive_smoke_apk.run_driver")

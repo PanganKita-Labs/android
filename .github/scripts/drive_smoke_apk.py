@@ -69,11 +69,14 @@ def service(serial: str, pid: str) -> tuple[str, str]:
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         logs = adb(serial, "logcat", "-d", "-v", "raw", f"--pid={pid}", "flutter:I", "*:S")
-        match = SERVICE.search(logs)
-        if match:
-            return match.group(1), match.group(2)
-        if adb(serial, "shell", "pidof", PACKAGE) != pid:
+        # pidof can be briefly empty during process initialization. A different
+        # PID is a relaunch, and a log from an exited process cannot pass.
+        current = _process_id(serial)
+        if current not in (None, pid):
             raise RuntimeError("Android application exited during startup")
+        match = SERVICE.search(logs)
+        if match and current == pid:
+            return match.group(1), match.group(2)
         time.sleep(1)
     raise TimeoutError("Flutter service was not ready within 60 seconds")
 
