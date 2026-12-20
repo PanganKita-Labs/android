@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/android-build.yml'
       - '.github/scripts/fetch_satoshi.py'
+      - '.github/scripts/android_toolchain.sh'
       - 'app/lib/**/*.dart'
       - 'app/lib/i18n/arb/*.arb'
       - 'app/android/**'
@@ -20,6 +21,7 @@ on:
     paths:
       - '.github/workflows/android-build.yml'
       - '.github/scripts/fetch_satoshi.py'
+      - '.github/scripts/android_toolchain.sh'
       - 'app/lib/**/*.dart'
       - 'app/lib/i18n/arb/*.arb'
       - 'app/android/**'
@@ -49,6 +51,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Start Android package setup
+        run: bash ../.github/scripts/android_toolchain.sh start
 
       - name: Set up Java
         id: java
@@ -86,6 +91,9 @@ jobs:
 
       - name: Fetch licensed Satoshi font
         run: python3 ../.github/scripts/fetch_satoshi.py
+
+      - name: Require Android packages
+        run: bash ../.github/scripts/android_toolchain.sh wait
 
       - name: Build debug APK
         env:

@@ -19,6 +19,7 @@ exec /usr/bin/timeout "$@"
 SH
 cat > "$scratch/flutter" <<'SH'
 #!/usr/bin/env bash
+if [[ -n "${GH_TOKEN:-}" ]]; then exit 99; fi
 echo "$*" >> "$SMOKE_ARTIFACT_DIR/flutter"
 if [[ $SCENARIO == hung ]]; then exec sleep 5; fi
 if [[ $SCENARIO != success ]]; then exit 42; fi
@@ -69,3 +70,43 @@ check failure 42
 check hung 124
 check broken-adb 42
 check wrong-api 1 36
+
+cat > "$scratch/python3" <<'SH'
+#!/usr/bin/env bash
+[[ "$1" == ../.github/scripts/fetch_smoke_apk.py ]] || exit 99
+if [[ $SCENARIO == invalid ]]; then exit 27; fi
+SH
+chmod +x "$scratch/python3"
+export SMOKE_PREBUILT=true RUNNER_TEMP="$scratch" EXPECTED_API_LEVEL=24
+for scenario in success failure invalid; do
+  export SCENARIO="$scenario" SMOKE_ARTIFACT_DIR="$scratch/drive-$scenario"
+  status=0
+  GH_TOKEN=fixture bash "$runner" || status=$?
+  case "$scenario" in
+    invalid)
+      [[ $status == 27 && ! -e "$SMOKE_ARTIFACT_DIR/flutter" ]]
+      continue ;;
+    failure) [[ $status == 42 && -f "$SMOKE_ARTIFACT_DIR/devices.txt" ]] ;;
+    success) [[ $status == 0 ]] ;;
+  esac
+  expected="drive --no-pub --debug -d emulator-5554 --use-application-binary=$scratch/smoke.apk"
+  expected+=" --driver=test_driver/launch_smoke_driver.dart --target=integration_test/launch_smoke_test.dart"
+  [[ $(<"$SMOKE_ARTIFACT_DIR/flutter") == "$expected" ]]
+done
+
+# Package preparation must join before Gradle, including on a failed install.
+toolchain="$(dirname "$runner")/android_toolchain.sh"
+cat > "$scratch/sdkmanager" <<'SH'
+#!/usr/bin/env bash
+[[ "$*" == '--install ndk;28.2.13676358 cmake;3.22.1' ]] || exit 99
+exit "$SDK_STATUS"
+SH
+chmod +x "$scratch/sdkmanager"
+for result in 0 41; do
+  export RUNNER_TEMP="$scratch/sdk-$result" SDK_STATUS="$result"
+  mkdir "$RUNNER_TEMP"
+  bash "$toolchain" start
+  status=0
+  bash "$toolchain" wait || status=$?
+  [[ $status == "$result" ]]
+done

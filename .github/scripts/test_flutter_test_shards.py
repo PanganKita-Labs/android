@@ -24,6 +24,12 @@ class FlutterTestShardsTests(unittest.TestCase):
         self.files = [self.large, self.first, self.last]
         for path, size in zip(self.files, (8, 3, 3)):
             Path(path).write_bytes(b"x" * size)
+        inventory = Path("inventory.json")
+        inventory.write_text(json.dumps({name: ["case"] for name in self.files}))
+        for module in ("flutter_results", "flutter_test_shards"):
+            fixture = patch(f"{module}.INVENTORY", inventory)
+            fixture.start()
+            self.addCleanup(fixture.stop)
 
     def test_discovers_only_test_suites_and_splits_by_size_then_path(self):
         for other in ("test/helper.dart", "test/not_test.dart.bak", "outside_test.dart"):
@@ -59,13 +65,19 @@ class FlutterTestShardsTests(unittest.TestCase):
         self.assertFalse(Path("coverage/flutter-coverage-1/suites.json").exists())
 
     def write_events(self, index, loaded, success=True):
-        events = [{"type": "start"}] + [
-            {"type": "suite", "suite": {"path": str(Path(name).absolute())}}
-            for name in loaded
-        ]
+        events = [{"type": "start"}]
+        for i, name in enumerate(loaded):
+            events.extend([
+                {"type": "suite", "suite": {"id": i, "path": str(Path(name).absolute())}},
+                {"type": "testStart", "test": {"id": i, "suiteID": i, "name": "case"}},
+                {"type": "testDone", "testID": i, "result": "success",
+                 "skipped": False, "hidden": False},
+            ])
         if success is not None:
             events.append({"type": "done", "success": success})
-        Path("coverage").mkdir(exist_ok=True)
+        folder = Path(f"coverage/flutter-coverage-{index}")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "lcov.info").write_bytes(b"fixture")
         Path(f"coverage/shard-{index}.jsonl").write_text(
             "\n".join(map(json.dumps, events)), encoding="utf-8"
         )
@@ -118,3 +130,39 @@ class FlutterTestShardsTests(unittest.TestCase):
         merge.assert_called_once_with(
             [root / f"flutter-coverage-{i}/lcov.info" for i in (1, 2)], root / "lcov.info"
         )
+
+    @patch("flutter_test_shards.subprocess.run")
+    def test_exact_identities_and_complete_events_are_mandatory(self, _):
+        self.write_events(1, [self.large, self.last])
+        path = Path("coverage/shard-1.jsonl")
+        original = path.read_text(encoding="utf-8").splitlines()
+        for index, invalid in (
+            (1, original[1] + "\n" + original[1]),
+            (2, original[2].replace("case", "wrong")),
+            (3, original[3].replace('"skipped": false', '"skipped": true')),
+            (3, original[3].replace("success", "failure")),
+            (3, original[3].replace('"hidden": false', '"hidden": true')),
+            (3, original[3] + "\n" + original[3]),
+            (3, None),
+        ):
+            changed = original.copy()
+            changed[index:index + 1] = [invalid] if invalid else []
+            path.write_text("\n".join(changed), encoding="utf-8")
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                run_shard(1, 2)
+
+    @patch("flutter_test_shards.subprocess.run")
+    def test_changed_receipt_or_lcov_cannot_pass_merge(self, _):
+        self.write_events(1, self.files)
+        run_shard(1, 1)
+        root = Path("coverage/flutter-coverage-1")
+        manifest = root / "suites.json"
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        for key in ("revision", "run", "shard", "count", "cases"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                manifest.write_text(json.dumps({**data, key: "wrong"}), encoding="utf-8")
+                combine(root.parent)
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        (root / "lcov.info").write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            combine(root.parent)

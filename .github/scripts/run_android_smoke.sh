@@ -36,6 +36,15 @@ if [[ -n "${EXPECTED_API_LEVEL:-}" ]]; then
   fi
 fi
 
-# Leave time for diagnostics if the build, install or test stalls.
-timeout --kill-after=30s 12m flutter test --no-pub \
-  integration_test/launch_smoke_test.dart -d emulator-5554 --reporter expanded
+# Local runs can still exercise the original build-and-test path.
+if [[ ${SMOKE_PREBUILT:-false} == true ]]; then
+  timeout --kill-after=10s 11m python3 ../.github/scripts/fetch_smoke_apk.py
+  unset GH_TOKEN
+  timeout --kill-after=30s 12m flutter drive --no-pub --debug -d emulator-5554 \
+    --use-application-binary="$RUNNER_TEMP/smoke.apk" \
+    --driver=test_driver/launch_smoke_driver.dart \
+    --target=integration_test/launch_smoke_test.dart
+else
+  timeout --kill-after=30s 12m flutter test --no-pub \
+    integration_test/launch_smoke_test.dart -d emulator-5554 --reporter expanded
+fi

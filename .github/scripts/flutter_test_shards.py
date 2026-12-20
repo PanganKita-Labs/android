@@ -2,11 +2,13 @@
 
 import argparse
 from collections.abc import Iterator
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 
+from flutter_results import INVENTORY, read_results, verify_cases
 from merge_flutter_coverage import merge_coverage
 
 
@@ -60,38 +62,55 @@ def run_shard(index: int, count: int) -> None:
         ],
         check=True,
     )
-    # Verify what Flutter actually loaded. Keep raw events out of artifacts.
-    loaded = []
-    complete = False
-    with report.open(encoding="utf-8") as events:
-        for line in events:
-            event = json.loads(line)
-            if event["type"] == "suite":
-                path = Path(event["suite"]["path"])
-                loaded.append(path.relative_to(Path.cwd()).as_posix())
-            elif event["type"] == "done":
-                complete = event.get("success") is True
-    if not complete:
-        raise ValueError("Flutter did not report a successful test run")
-    if sorted(loaded) != sorted(selected):
-        raise ValueError("Flutter did not load exactly the selected test files")
-    (output / "suites.json").write_text(json.dumps(loaded), encoding="utf-8")
+    cases = read_results(report)
+    verify_cases(cases, selected)
+    record = _receipt(output, index, count)
+    record["cases"] = cases
+    (output / "suites.json").write_text(json.dumps(record), encoding="utf-8")
+
+
+def _receipt(directory: Path, index: int, count: int) -> dict:
+    return {
+        "revision": os.environ.get("GITHUB_SHA", "local"),
+        "run": os.environ.get("GITHUB_RUN_ID", "local"),
+        "shard": index,
+        "count": count,
+        "lcov": hashlib.sha256((directory / "lcov.info").read_bytes()).hexdigest(),
+    }
+
+
+def _check_shard(directory: Path, index: int, count: int, files: list[str]) -> None:
+    record = json.loads((directory / "suites.json").read_text(encoding="utf-8"))
+    if not isinstance(record, dict) or "cases" not in record:
+        raise ValueError("Invalid shard inventory")
+    cases = record.pop("cases")
+    if record != _receipt(directory, index, count):
+        raise ValueError(f"Invalid coverage or shard provenance for {index}")
+    verify_cases(cases, select_shard(files, index, count))
 
 
 def combine(directory: Path) -> None:
-    """Reject missing or repeated suites, even if all submitted jobs passed."""
-    loaded = []
+    """Verify every named test and exact partition before combining coverage."""
+    files = discover_tests()
+    if sorted(files) != sorted(json.loads(INVENTORY.read_text(encoding="utf-8"))):
+        raise ValueError("Test files differ from reviewed inventory")
     shards = sorted(directory.glob("flutter-coverage-*"))
-    for shard in shards:
-        suites = json.loads((shard / "suites.json").read_text(encoding="utf-8"))
-        if not isinstance(suites, list) or not suites:
-            raise ValueError(f"Invalid suite inventory in {shard}")
-        loaded.extend(suites)
-    if sorted(loaded) != sorted(discover_tests()):
-        raise ValueError("Shards must cover every Flutter test file exactly once")
-    output = Path("coverage/lcov.info")
-    merge_coverage([shard / "lcov.info" for shard in shards], output)
-    print(f"Verified {len(loaded)} test files across {len(shards)} shards")
+    count = len(shards)
+    for index, shard in enumerate(shards, 1):
+        _check_shard(shard, index, count, files)
+    merge_coverage([shard / "lcov.info" for shard in shards], Path("coverage/lcov.info"))
+    print(f"Verified {len(files)} test files across {count} shards")
+
+
+def record_inventory(report: Path) -> None:
+    """Explicit local refresh from an independent, full Flutter test run."""
+    cases = read_results(report)
+    if sorted(cases) != sorted(discover_tests()):
+        raise ValueError("Only an unsharded report can update test identities")
+    INVENTORY.write_text(
+        json.dumps(cases, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
@@ -99,8 +118,11 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--shard", nargs=2, type=int, metavar=("INDEX", "COUNT"))
     mode.add_argument("--combine", type=Path)
+    mode.add_argument("--record", type=Path)
     args = parser.parse_args()
     if args.shard:
         run_shard(*args.shard)
-    else:
+    elif args.combine:
         combine(args.combine)
+    else:
+        record_inventory(args.record)
