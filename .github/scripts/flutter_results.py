@@ -21,30 +21,29 @@ def _passed(event: dict) -> bool:
     return event["hidden"] is False
 
 
-def _validate_events(events: list[dict], suite_count: int) -> None:
-    if not events or events[-1]["type"] != "done":
-        raise ValueError("Missing successful test run marker")
+def _validate_events(events: list[dict]) -> None:
+    kinds = [event["type"] for event in events]
+    if kinds[:1] != ["start"] or kinds[-1:] != ["done"]:
+        raise ValueError("Missing successful test run markers")
     if events[-1]["success"] is not True:
         raise ValueError("Expected a successful test run")
-    if any(e["type"] in ("error", "done") for e in events[:-1]):
-        raise ValueError("Error or premature end of Flutter test stream")
-    if events[0]["type"] != "start" or any(e["type"] == "start" for e in events[1:]):
-        raise ValueError("Missing or repeated start of Flutter test stream")
-    if [e["count"] for e in events if e["type"] == "allSuites"] != [suite_count]:
-        raise ValueError("Missing or incorrect Flutter suite count")
+    if {"error", "start", "done"}.intersection(kinds[1:-1]):
+        raise ValueError("Error or repeated Flutter run marker")
 
 
 def _completions(events: list[dict]) -> list[dict]:
+    """A completion must consume a previously started, still pending test."""
     pending = set()
     completed = []
     for event in events:
         if event["type"] == "testStart":
             pending.add(event["test"]["id"])
-        elif event["type"] == "testDone":
-            if event["testID"] not in pending:
-                raise ValueError("Unmatched Flutter test completion")
-            pending.remove(event["testID"])
-            completed.append(event)
+        if event["type"] != "testDone":
+            continue
+        if event["testID"] not in pending:
+            raise ValueError("Unmatched Flutter test completion")
+        pending.remove(event["testID"])
+        completed.append(event)
     if pending:
         raise ValueError("Incomplete Flutter test")
     return completed
@@ -54,8 +53,10 @@ def read_results(report: Path) -> dict[str, list[str]]:
     """Preserve duplicate case names and match every start to one completion."""
     with report.open(encoding="utf-8") as stream:
         events = [json.loads(line) for line in stream]
+    _validate_events(events)
     suites = _index(events, "suite", "suite")
-    _validate_events(events, len(suites))
+    if [e["count"] for e in events if e["type"] == "allSuites"] != [len(suites)]:
+        raise ValueError("Missing or incorrect Flutter suite count")
     tests = _index(events, "testStart", "test")
     done = _completions(events)
     paths = {key: Path(s["path"]).relative_to(Path.cwd()).as_posix() for key, s in suites.items()}

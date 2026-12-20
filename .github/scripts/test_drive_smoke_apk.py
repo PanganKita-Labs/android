@@ -14,7 +14,7 @@ class SingleLaunchTests(unittest.TestCase):
         self.adb = mock.start()
         self.addCleanup(mock.stop)
         self.steps = [
-            "Success", "Status: ok", "123",
+            "Success", "Starting: Intent { act=android.intent.action.MAIN }", "123",
             "The Dart VM service is listening on http://127.0.0.1:4444/test=/",
             "3333", "",
         ]
@@ -33,6 +33,36 @@ class SingleLaunchTests(unittest.TestCase):
                              ("device", "install", "--no-streaming", "-t", "test.apk"))
             self.assertEqual(self.adb.call_args_list[1].args[1:4], ("shell", "am", "start"))
             self.adb.assert_called_with("device", "forward", "--remove", "tcp:3333")
+
+    @patch("drive_smoke_apk.run_driver")
+    @patch("drive_smoke_apk.time.sleep")
+    def test_slow_process_creation_waits_without_another_start(self, sleep, driver):
+        missing = subprocess.CalledProcessError(1, "pidof", output="")
+        self.adb.side_effect = [*self.steps[:2], missing, *self.steps[2:]]
+        driver.return_value = 0
+        self.assertEqual(main("device", Path("test.apk")), 0)
+        launches = [call.args for call in self.adb.call_args_list if "start" in call.args]
+        self.assertEqual(len(launches), 1)
+        self.assertNotIn("-W", launches[0])
+        sleep.assert_called_once()
+        driver.assert_called_once()
+
+    @patch("drive_smoke_apk.run_driver")
+    @patch("drive_smoke_apk.time.monotonic", side_effect=[0, 0, 31, 62])
+    def test_missing_process_times_out_without_running_driver(self, clock, driver):
+        self.adb.side_effect = self.steps[:2]
+        with self.assertRaises(TimeoutError):
+            main("device", Path("test.apk"))
+        self.assertEqual(self.adb.call_count, 2)
+        driver.assert_not_called()
+
+    @patch("drive_smoke_apk.run_driver")
+    def test_device_error_is_terminal(self, driver):
+        offline = subprocess.CalledProcessError(1, "adb", output="device offline")
+        self.adb.side_effect = [*self.steps[:2], offline]
+        with self.assertRaises(subprocess.CalledProcessError):
+            main("device", Path("test.apk"))
+        driver.assert_not_called()
 
     @patch("drive_smoke_apk.run_driver")
     def test_install_launch_and_process_errors_are_terminal(self, driver):

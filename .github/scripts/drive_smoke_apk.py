@@ -14,7 +14,7 @@ SERVICE = re.compile(r"Dart VM service is listening on http://127\.0\.0\.1:(\d+)
 
 def adb(serial: str, *args: str, timeout: int = 15) -> str:
     return subprocess.check_output(
-        ["adb", "-s", serial, *args], text=True, timeout=timeout,
+        ["adb", "-s", serial, *args], text=True, timeout=timeout, stderr=subprocess.STDOUT,
         encoding="utf-8", errors="replace",
     ).strip()
 
@@ -29,17 +29,39 @@ def install(serial: str, apk: Path) -> None:
 
 
 def start(serial: str) -> str:
+    # Let the driver establish readiness. Activity Manager's -W waits for
+    # window drawing and can time out independently on a freshly booted API 36.
     result = adb(
-        serial, "shell", "am", "start", "-W", "-a", "android.intent.action.MAIN",
+        serial, "shell", "am", "start", "-a", "android.intent.action.MAIN",
         "-c", "android.intent.category.LAUNCHER", "--ez", "enable-checked-mode", "true",
         "--ez", "verify-entry-points", "true", "-n", f"{PACKAGE}/.MainActivity", timeout=60,
     )
-    if "Status: ok" not in result.splitlines() or "Error:" in result:
+    if "Starting: Intent" not in result or "Error:" in result:
         raise RuntimeError("Failed to launch the integration activity")
-    pid = adb(serial, "shell", "pidof", PACKAGE)
+    return wait_for_process(serial)
+
+
+def _process_id(serial: str) -> str | None:
+    """pidof returns 1 while the activity's first process is being created."""
+    try:
+        pid = adb(serial, "shell", "pidof", PACKAGE)
+    except subprocess.CalledProcessError as error:
+        if error.returncode != 1 or error.output:
+            raise
+        return None
     if not pid.isdecimal():
         raise RuntimeError("Expected a single running application")
     return pid
+
+
+def wait_for_process(serial: str) -> str:
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        pid = _process_id(serial)
+        if pid is not None:
+            return pid
+        time.sleep(0.5)
+    raise TimeoutError("The launched activity did not start a process")
 
 
 def service(serial: str, pid: str) -> tuple[str, str]:

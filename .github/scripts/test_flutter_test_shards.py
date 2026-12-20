@@ -140,6 +140,8 @@ class FlutterTestShardsTests(unittest.TestCase):
         for index, invalid in (
             (0, None),
             (0, original[0] + "\n" + original[0]),
+            (1, '{"type":"error"}\n' + original[1]),
+            (1, '{"type":"done","success":true}\n' + original[1]),
             (len(original) - 2, None),
             (len(original) - 2, '{"type":"allSuites","count":1}'),
             (1, original[1] + "\n" + original[1]),
