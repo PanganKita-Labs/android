@@ -874,6 +874,31 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "payDemo": "Simulasi",
+  "payNoBill": "Tidak ada tagihan",
+  "paySample": "Pilih contoh hasil untuk melihat langkah berikutnya. Keranjangmu tidak berubah.",
+  "paySampleMethod": "QRIS · Hanya contoh",
+  "payOutcomes": "Contoh hasil pembayaran",
+  "paySuccess": "Berhasil",
+  "payFailed": "Belum berhasil",
+  "payReceipt": "Tampilkan data rekaan",
+  "payHideReceipt": "Sembunyikan data rekaan",
+  "payReceiptDemo": "Simulasi · Data rekaan\nTidak ada transaksi atau pesanan yang dibuat.",
+  "payReceiptStatus": "Berhasil · Simulasi",
+  "payReceiptTime": "14 Des 2026 · 19.15 WIB",
+  "reportLocal": "{id} · Pemeriksaan lokal",
+  "@reportLocal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsTitle": "Detail masalah",
+  "reportPhotoTitle": "Foto contoh · Opsional",
+  "reportHint": "Minimal 10 karakter",
+  "reportLocalHint": "Isian hanya tersedia di halaman ini. Tidak ada laporan yang dikirim.",
+  "reportValidate": "Periksa isian",
   "uiCart": "Keranjang",
   "@uiCart": {
     "description": "Localizes a previously hard-coded UI message."

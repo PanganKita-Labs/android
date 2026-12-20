@@ -1473,6 +1473,114 @@ abstract class AppLocalizations {
   /// **'Pay Now'**
   String get uiPayNow;
 
+  /// No description provided for @payDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation'**
+  String get payDemo;
+
+  /// No description provided for @payNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get payNoBill;
+
+  /// No description provided for @paySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an example result to see the next step. Your cart stays unchanged.'**
+  String get paySample;
+
+  /// No description provided for @paySampleMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'QRIS · Example only'**
+  String get paySampleMethod;
+
+  /// No description provided for @payOutcomes.
+  ///
+  /// In en, this message translates to:
+  /// **'Example payment outcomes'**
+  String get payOutcomes;
+
+  /// No description provided for @paySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful'**
+  String get paySuccess;
+
+  /// No description provided for @payFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuccessful'**
+  String get payFailed;
+
+  /// No description provided for @payReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fictional receipt'**
+  String get payReceipt;
+
+  /// No description provided for @payHideReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide fictional receipt'**
+  String get payHideReceipt;
+
+  /// No description provided for @payReceiptDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation · Fictional data\nNo payment or order has been made.'**
+  String get payReceiptDemo;
+
+  /// No description provided for @payReceiptStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful · Simulation'**
+  String get payReceiptStatus;
+
+  /// No description provided for @payReceiptTime.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec 2026 · 19:15 WIB'**
+  String get payReceiptTime;
+
+  /// No description provided for @reportLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} · Local check'**
+  String reportLocal(String id);
+
+  /// No description provided for @reportDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem details'**
+  String get reportDetailsTitle;
+
+  /// No description provided for @reportPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample photo · Optional'**
+  String get reportPhotoTitle;
+
+  /// No description provided for @reportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters'**
+  String get reportHint;
+
+  /// No description provided for @reportLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Details stay on this page. No report is sent.'**
+  String get reportLocalHint;
+
+  /// No description provided for @reportValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check details'**
+  String get reportValidate;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:

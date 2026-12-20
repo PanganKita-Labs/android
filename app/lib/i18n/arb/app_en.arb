@@ -874,6 +874,31 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "payDemo": "Simulation",
+  "payNoBill": "Nothing to pay",
+  "paySample": "Choose an example result to see the next step. Your cart stays unchanged.",
+  "paySampleMethod": "QRIS · Example only",
+  "payOutcomes": "Example payment outcomes",
+  "paySuccess": "Successful",
+  "payFailed": "Unsuccessful",
+  "payReceipt": "Show fictional receipt",
+  "payHideReceipt": "Hide fictional receipt",
+  "payReceiptDemo": "Simulation · Fictional data\nNo payment or order has been made.",
+  "payReceiptStatus": "Successful · Simulation",
+  "payReceiptTime": "14 Dec 2026 · 19:15 WIB",
+  "reportLocal": "{id} · Local check",
+  "@reportLocal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsTitle": "Problem details",
+  "reportPhotoTitle": "Sample photo · Optional",
+  "reportHint": "At least 10 characters",
+  "reportLocalHint": "Details stay on this page. No report is sent.",
+  "reportValidate": "Check details",
   "uiCart": "Cart",
   "@uiCart": {
     "description": "Localizes a previously hard-coded UI message."

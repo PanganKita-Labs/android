@@ -30,12 +30,27 @@ void main() {
         },
       ),
     );
-    await tester.tap(find.text('Lihat contoh pembayaran berhasil'));
+    await tester.ensureVisible(find.text('Berhasil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Berhasil'));
     await tester.pumpAndSettle();
     expect(find.byType(PaymentSuccessPage), findsOneWidget);
     expect(find.text('Contoh pembayaran berhasil'), findsOneWidget);
     expect(find.text('Belum tersedia'), findsNWidgets(4));
     expect(find.text('Lunas'), findsNothing);
+    expect(
+      tester.getTopLeft(find.textContaining('Batas pickup contoh')).dy,
+      lessThan(tester.getTopLeft(find.text('Total contoh')).dy),
+    );
+    await tester.tap(find.byTooltip('Tampilkan data rekaan'));
+    await tester.pumpAndSettle();
+    expect(find.text('DEMO-001'), findsOneWidget);
+    expect(find.text('Berhasil · Simulasi'), findsOneWidget);
+    expect(find.textContaining('Simulasi · Data rekaan'), findsOneWidget);
+    expect(cart.itemCount, 1);
+    await tester.tap(find.byTooltip('Sembunyikan data rekaan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Belum tersedia'), findsNWidgets(4));
     expect(find.text('Rp32.000'), findsWidgets);
     expect(cart.itemCount, 1);
     await tester.tap(find.text('Lihat contoh pesanan'));
@@ -63,7 +78,12 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.textContaining('per produk, lihat Checkout'), findsOneWidget);
+    for (final line in cart.lines) {
+      expect(
+        find.textContaining('${line.food.merchant} · ${line.food.pickupTime}'),
+        findsOneWidget,
+      );
+    }
     expect(cart.itemCount, 2);
   });
 

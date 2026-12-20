@@ -874,6 +874,31 @@
   "@uiPayNow": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "payDemo": "模拟",
+  "payNoBill": "无需付款",
+  "paySample": "选择示例结果以查看下一步。购物车不会发生变化。",
+  "paySampleMethod": "QRIS · 仅为示例",
+  "payOutcomes": "付款结果示例",
+  "paySuccess": "成功",
+  "payFailed": "未成功",
+  "payReceipt": "显示虚构收据",
+  "payHideReceipt": "隐藏虚构收据",
+  "payReceiptDemo": "模拟 · 虚构数据\n未发生交易或创建订单。",
+  "payReceiptStatus": "成功 · 模拟",
+  "payReceiptTime": "2026年12月14日 · 19:15 印尼西部时间",
+  "reportLocal": "{id} · 本地检查",
+  "@reportLocal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsTitle": "问题详情",
+  "reportPhotoTitle": "示例照片 · 可选",
+  "reportHint": "至少 10 个字符",
+  "reportLocalHint": "内容仅在此页显示。不会发送报告。",
+  "reportValidate": "检查内容",
   "uiCart": "购物车",
   "@uiCart": {
     "description": "Localizes a previously hard-coded UI message."

@@ -772,6 +772,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiPayNow => 'Pay Now';
 
   @override
+  String get payDemo => 'Simulation';
+
+  @override
+  String get payNoBill => 'Nothing to pay';
+
+  @override
+  String get paySample =>
+      'Choose an example result to see the next step. Your cart stays unchanged.';
+
+  @override
+  String get paySampleMethod => 'QRIS · Example only';
+
+  @override
+  String get payOutcomes => 'Example payment outcomes';
+
+  @override
+  String get paySuccess => 'Successful';
+
+  @override
+  String get payFailed => 'Unsuccessful';
+
+  @override
+  String get payReceipt => 'Show fictional receipt';
+
+  @override
+  String get payHideReceipt => 'Hide fictional receipt';
+
+  @override
+  String get payReceiptDemo =>
+      'Simulation · Fictional data\nNo payment or order has been made.';
+
+  @override
+  String get payReceiptStatus => 'Successful · Simulation';
+
+  @override
+  String get payReceiptTime => '14 Dec 2026 · 19:15 WIB';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · Local check';
+  }
+
+  @override
+  String get reportDetailsTitle => 'Problem details';
+
+  @override
+  String get reportPhotoTitle => 'Sample photo · Optional';
+
+  @override
+  String get reportHint => 'At least 10 characters';
+
+  @override
+  String get reportLocalHint => 'Details stay on this page. No report is sent.';
+
+  @override
+  String get reportValidate => 'Check details';
+
+  @override
   String get uiCart => 'Cart';
 
   @override
