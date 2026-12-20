@@ -1725,9 +1725,6 @@
   },
   "introTitle": "Lebih Hemat\ndengan Makanan\nSurplus",
   "introBody": "Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.",
-  "chatSupport": "Bantuan",
-  "chatReady": "Siap diambil",
-  "chatPrompt": "Tulis pesan",
   "authWelcome": "Selamat datang kembali",
   "authCreate": "Buat akun baru",
   "authReset": "Buat kata sandi baru",
@@ -1751,16 +1748,6 @@
   "termsAccount": "Pendaftaran dan pemulihan kata sandi hanya simulasi. Tidak ada akun yang dibuat.",
   "termsFood": "Makanan, harga, stok, dan pesanan adalah contoh. Keranjang tidak membuat reservasi.",
   "termsPayment": "Tidak ada tagihan, pembayaran, atau pengambilan yang diproses.",
-  "chatLocal": "Demo • Pesan tidak dikirim.",
-  "chatOnScreen": "Tersimpan di layar ini saja",
-  "chatExample": "Percakapan contoh · {id}",
-  "@chatExample": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "uiWelcomeBack": "Selamat datang kembali!",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."

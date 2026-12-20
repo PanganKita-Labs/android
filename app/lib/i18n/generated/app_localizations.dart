@@ -2586,24 +2586,6 @@ abstract class AppLocalizations {
   /// **'Choose unsold food from nearby shops. Collect your order at the time shown.'**
   String get introBody;
 
-  /// No description provided for @chatSupport.
-  ///
-  /// In en, this message translates to:
-  /// **'Support'**
-  String get chatSupport;
-
-  /// No description provided for @chatReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready for pickup'**
-  String get chatReady;
-
-  /// No description provided for @chatPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Write a message'**
-  String get chatPrompt;
-
   /// No description provided for @authWelcome.
   ///
   /// In en, this message translates to:
@@ -2741,24 +2723,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No bills, payments or pickups are processed.'**
   String get termsPayment;
-
-  /// No description provided for @chatLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'Demo • Messages are not sent.'**
-  String get chatLocal;
-
-  /// No description provided for @chatOnScreen.
-  ///
-  /// In en, this message translates to:
-  /// **'Only visible on this screen'**
-  String get chatOnScreen;
-
-  /// No description provided for @chatExample.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample conversation · {id}'**
-  String chatExample(String id);
 
   /// Localizes a previously hard-coded UI message.
   ///

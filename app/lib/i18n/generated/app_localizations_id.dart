@@ -1402,15 +1402,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.';
 
   @override
-  String get chatSupport => 'Bantuan';
-
-  @override
-  String get chatReady => 'Siap diambil';
-
-  @override
-  String get chatPrompt => 'Tulis pesan';
-
-  @override
   String get authWelcome => 'Selamat datang kembali';
 
   @override
@@ -1485,17 +1476,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get termsPayment =>
       'Tidak ada tagihan, pembayaran, atau pengambilan yang diproses.';
-
-  @override
-  String get chatLocal => 'Demo • Pesan tidak dikirim.';
-
-  @override
-  String get chatOnScreen => 'Tersimpan di layar ini saja';
-
-  @override
-  String chatExample(String id) {
-    return 'Percakapan contoh · $id';
-  }
 
   @override
   String get uiWelcomeBack => 'Selamat datang kembali!';

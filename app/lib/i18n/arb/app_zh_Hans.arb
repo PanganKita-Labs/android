@@ -1725,9 +1725,6 @@
   },
   "introTitle": "选购余量食品\n更省钱",
   "introBody": "选择附近商店尚未售出的食品，按所示时间到店自取。",
-  "chatSupport": "帮助",
-  "chatReady": "可取货",
-  "chatPrompt": "输入消息",
   "authWelcome": "欢迎回来",
   "authCreate": "创建新账户",
   "authReset": "设置新密码",
@@ -1751,16 +1748,6 @@
   "termsAccount": "注册和密码找回仅为模拟，不会创建账户。",
   "termsFood": "食品、价格、库存和订单仅为示例。加入购物车不会预订商品。",
   "termsPayment": "不会处理账单、付款或取货。",
-  "chatLocal": "演示 • 不会发送消息。",
-  "chatOnScreen": "仅在此页面显示",
-  "chatExample": "示例对话 · {id}",
-  "@chatExample": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "uiWelcomeBack": "欢迎回来！",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."

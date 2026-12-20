@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/messaging/conversation_history.dart';
-import 'package:pangankita/features/messaging/message_composer.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 const _photoSize = 48.0;
+const _merchantRadius = 18.0;
 const _bubbleWidthFraction = .82;
 
 /// A local conversation example without message delivery or persistence.
@@ -60,16 +59,15 @@ class _MerchantChatPageState extends State<MerchantChatPage> {
       top: false,
       child: Column(
         children: [
+          const _PreviewNotice(),
+          _ProductContext(food: widget.food),
           Expanded(
-            child: ConversationHistory(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
               children: [
-                if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
-                  _ProductContext(food: widget.food),
-                  const Divider(height: 32),
-                ],
                 if (widget.previewMessage case final message?)
                   _MessageBubble(message: message, local: false)
-                else if (_localMessages.isEmpty)
+                else
                   const Center(
                     child: I18nText('Belum ada contoh pesan untuk toko ini.'),
                   ),
@@ -80,11 +78,7 @@ class _MerchantChatPageState extends State<MerchantChatPage> {
               ],
             ),
           ),
-          MessageComposer(
-            controller: _controller,
-            onSend: _addLocalMessage,
-            tooltip: translateDisplayText(context, 'Tambahkan pesan contoh'),
-          ),
+          _Composer(controller: _controller, onSend: _addLocalMessage),
         ],
       ),
     ),
@@ -104,11 +98,37 @@ class _MerchantHeader extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) => AppBar(
     leading: const BackButton(),
     titleSpacing: 0,
-    title: Text(
-      food.merchant,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.titleLarge,
+    title: Row(
+      children: [
+        CircleAvatar(
+          radius: _merchantRadius,
+          backgroundImage: AssetImage(food.image),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: I18nText(
+            food.merchant,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Explains that the displayed chat is a local demonstration.
+class _PreviewNotice extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+    child: I18nText(
+      'Percakapan contoh. Pesan tidak dikirim atau disimpan.',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: Colors.black54),
     ),
   );
 }
@@ -120,29 +140,36 @@ class _ProductContext extends StatelessWidget {
   final DemoFood food;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-        child: SizedBox.square(
-          dimension: _photoSize,
-          child: Image.asset(food.image, fit: BoxFit.cover),
-        ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            I18nText(
-              food.title.replaceAll('\n', ' '),
-              style: Theme.of(context).textTheme.titleMedium,
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    color: Colors.white,
+    child: Padding(
+      padding: const EdgeInsets.all(10),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            child: SizedBox.square(
+              dimension: _photoSize,
+              child: Image.asset(food.image, fit: BoxFit.cover),
             ),
-            const I18nText('Produk contoh'),
-          ],
-        ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const I18nText('Produk contoh'),
+                I18nText(
+                  food.title,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-    ],
+    ),
   );
 }
 
@@ -170,19 +197,57 @@ class _MessageBubble extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (local) Text(message) else I18nText(message),
+              I18nText(message),
               const SizedBox(height: 6),
               I18nText(
-                local
-                    ? (context.i18n ??
-                              lookupAppLocalizations(const Locale('id')))
-                          .chatOnScreen
-                    : 'Pesan contoh toko',
+                local ? 'Pesan lokal, tidak terkirim' : 'Pesan contoh toko',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),
         ),
+      ),
+    ),
+  );
+}
+
+/// Collects a draft message and invokes the local submit callback.
+class _Composer extends StatelessWidget {
+  const new({required this.controller, required this.onSend});
+
+  final TextEditingController controller;
+  final VoidCallback onSend;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: Colors.white,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: controller,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => onSend(),
+              decoration: InputDecoration(
+                hintText: translateDisplayText(
+                  context,
+                  'Tulis pesan contoh...',
+                ),
+                border: const OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          IconButton.filled(
+            tooltip: translateDisplayText(context, 'Tambahkan pesan contoh'),
+            onPressed: onSend,
+            icon: const Icon(Icons.send),
+          ),
+        ],
       ),
     ),
   );

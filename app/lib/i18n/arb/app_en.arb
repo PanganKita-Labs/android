@@ -1725,9 +1725,6 @@
   },
   "introTitle": "Save more\nwith surplus\nfood",
   "introBody": "Choose unsold food from nearby shops. Collect your order at the time shown.",
-  "chatSupport": "Support",
-  "chatReady": "Ready for pickup",
-  "chatPrompt": "Write a message",
   "authWelcome": "Welcome back",
   "authCreate": "Create an account",
   "authReset": "Set a new password",
@@ -1751,16 +1748,6 @@
   "termsAccount": "Registration and password recovery are simulated. No account is created.",
   "termsFood": "Food, prices, stock and orders are examples. The cart does not reserve items.",
   "termsPayment": "No bills, payments or pickups are processed.",
-  "chatLocal": "Demo • Messages are not sent.",
-  "chatOnScreen": "Only visible on this screen",
-  "chatExample": "Sample conversation · {id}",
-  "@chatExample": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "uiWelcomeBack": "Welcome back!",
   "@uiWelcomeBack": {
     "description": "Localizes a previously hard-coded UI message."

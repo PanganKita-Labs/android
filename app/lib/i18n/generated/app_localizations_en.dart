@@ -1394,15 +1394,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose unsold food from nearby shops. Collect your order at the time shown.';
 
   @override
-  String get chatSupport => 'Support';
-
-  @override
-  String get chatReady => 'Ready for pickup';
-
-  @override
-  String get chatPrompt => 'Write a message';
-
-  @override
   String get authWelcome => 'Welcome back';
 
   @override
@@ -1477,17 +1468,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsPayment => 'No bills, payments or pickups are processed.';
-
-  @override
-  String get chatLocal => 'Demo • Messages are not sent.';
-
-  @override
-  String get chatOnScreen => 'Only visible on this screen';
-
-  @override
-  String chatExample(String id) {
-    return 'Sample conversation · $id';
-  }
 
   @override
   String get uiWelcomeBack => 'Welcome back!';

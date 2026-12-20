@@ -67,8 +67,8 @@
     {
       "path": "features/messaging/support_page.dart",
       "kind": "localized display",
-      "value": "Mawar Bakery & Cake",
-      "reason": "Preserve the demo merchant name"
+      "value": "MWR-028 • Mawar Bakery & Cake",
+      "reason": "Demo order identifier and merchant name; preserve identity"
     },
     {
       "path": "features/merchants/nearby_map_page.dart",

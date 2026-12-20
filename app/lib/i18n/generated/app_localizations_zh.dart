@@ -1336,15 +1336,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
 
   @override
-  String get chatSupport => '帮助';
-
-  @override
-  String get chatReady => '可取货';
-
-  @override
-  String get chatPrompt => '输入消息';
-
-  @override
   String get authWelcome => '欢迎回来';
 
   @override
@@ -1412,17 +1403,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get termsPayment => '不会处理账单、付款或取货。';
-
-  @override
-  String get chatLocal => '演示 • 不会发送消息。';
-
-  @override
-  String get chatOnScreen => '仅在此页面显示';
-
-  @override
-  String chatExample(String id) {
-    return '示例对话 · $id';
-  }
 
   @override
   String get uiWelcomeBack => '欢迎回来！';
@@ -4730,15 +4710,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
 
   @override
-  String get chatSupport => '帮助';
-
-  @override
-  String get chatReady => '可取货';
-
-  @override
-  String get chatPrompt => '输入消息';
-
-  @override
   String get authWelcome => '欢迎回来';
 
   @override
@@ -4806,17 +4777,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get termsPayment => '不会处理账单、付款或取货。';
-
-  @override
-  String get chatLocal => '演示 • 不会发送消息。';
-
-  @override
-  String get chatOnScreen => '仅在此页面显示';
-
-  @override
-  String chatExample(String id) {
-    return '示例对话 · $id';
-  }
 
   @override
   String get uiWelcomeBack => '欢迎回来！';
