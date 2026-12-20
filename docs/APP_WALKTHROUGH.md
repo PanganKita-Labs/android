@@ -165,7 +165,7 @@ The app does not request or use live device location and the area is not persist
 
 <img src="screenshots/cart-checkout/cart-widget-render.png" alt="Cart" width="270" />
 
-From Product Details, select **Tambah ke Keranjang (Demo)**, or tap the Home cart button. Modify quantities, remove items, clear the example cart, or continue to Checkout.
+Open the cart from a product or **Beranda**. Check each item’s pickup deadline under its store. Change quantities, remove items or write a personal note that stays on this screen. Choose **Lanjut ke checkout** to review the total.
 
 The cart lasts for this session. It creates no order or reservation.
 
@@ -189,7 +189,7 @@ No payment token, account, or scannable payment request is generated.
 
 <img src="screenshots/cart-checkout/payment-status-widget-render.png" alt="Payment status" width="270" />
 
-Acknowledge demo pickup terms on Checkout, then select **Bayar Sekarang**. Use the explicit preview actions to view sample successful or unsuccessful payment layouts. Navigate back to Checkout or Home.
+After **Bayar Sekarang**, choose **Berhasil** or **Belum berhasil** to see either sample outcome. Return to checkout or **Beranda** without changing the cart.
 
 The QR code, countdown, transaction ID and payment confirmation are unavailable.
 
@@ -197,7 +197,7 @@ The QR code, countdown, transaction ID and payment confirmation are unavailable.
 
 <img src="screenshots/cart-checkout/payment-success-preview.png" alt="Success layout preview" width="270" />
 
-On the payment-status page, choose **Lihat contoh pembayaran berhasil**. Review the example success layout and return to Home or view illustrative orders.
+Choose **Berhasil**. Check pickup deadlines above the order details. The receipt icon toggles [fictional payment details](screenshots/cart-checkout/payment-receipt-example.png). Return to Home or open the sample orders.
 
 This is a sample state. A real payment has not succeeded.
 
@@ -205,7 +205,7 @@ This is a sample state. A real payment has not succeeded.
 
 <img src="screenshots/cart-checkout/payment-failed-preview.png" alt="Unsuccessful payment layout preview" width="270" />
 
-On the payment-status page, choose **Lihat contoh pembayaran belum berhasil**. Review example next steps or the payment-method preview.
+Choose **Belum berhasil** to review example next steps or the payment method.
 
 No failed transaction has actually been recorded.
 

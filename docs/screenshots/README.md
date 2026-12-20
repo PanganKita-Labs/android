@@ -124,8 +124,9 @@ Keep those design references outside the repository unless explicitly approved.
 - [cart-widget-render.png](cart-checkout/cart-widget-render.png)
 - [checkout-widget-render.png](cart-checkout/checkout-widget-render.png)
 - [payment-method-selection.png](cart-checkout/payment-method-selection.png)
-- [payment-status-widget-render.png](cart-checkout/payment-status-widget-render.png)
-- [payment-success-preview.png](cart-checkout/payment-success-preview.png)
+- [Payment outcome picker](cart-checkout/payment-status-widget-render.png)
+- [Sample receipt with fictional data](cart-checkout/payment-receipt-example.png)
+- [Payment example with pickup deadlines](cart-checkout/payment-success-preview.png)
 - [payment-failed-preview.png](cart-checkout/payment-failed-preview.png)
 
 ### Order previews, pickup and review
