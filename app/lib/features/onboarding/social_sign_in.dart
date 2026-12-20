@@ -15,18 +15,14 @@ const _dividerColor = Color(0xFFE4E8EB);
 class SocialSignIn extends StatelessWidget {
   /// Creates provider-branded demonstration buttons.
   ///
-  /// [register] selects registration or sign-in wording for the divider.
   /// Provider taps only show an unavailable-feature notice, not OAuth.
-  const new({required this.register, super.key});
-
-  /// Whether this group appears below registration.
-  final bool register;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      _SocialDivider(register: register),
-      const SizedBox(height: 16),
+      const _SocialDivider(),
+      const SizedBox(height: 10),
       Row(
         spacing: _providerGap,
         children: [
@@ -47,7 +43,10 @@ class SocialSignIn extends StatelessWidget {
                   'digunakan.',
                 ),
                 child: Semantics(
-                  label: 'Lanjutkan dengan $provider',
+                  label:
+                      (context.i18n ??
+                              lookupAppLocalizations(const Locale('id')))
+                          .uiContinueWithValue(provider),
                   child: Image.asset(
                     'assets/prototype/social-${provider.toLowerCase()}.png',
                     width: _providerIconSize,
@@ -67,8 +66,7 @@ class SocialSignIn extends StatelessWidget {
 
 /// Separates the local credential form from illustrative provider buttons.
 class _SocialDivider extends StatelessWidget {
-  const new({required this.register});
-  final bool register;
+  const new();
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -84,7 +82,8 @@ class _SocialDivider extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: I18nText(
-              register ? 'Atau daftar dengan' : 'Lanjutkan dengan',
+              (context.i18n ?? lookupAppLocalizations(const Locale('id')))
+                  .authSocial,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontFamily: PanganKitaTheme.bodyFontFamily,

@@ -35,10 +35,21 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pusat Bantuan'));
     await tester.pumpAndSettle();
-    expect(find.text('Bantuan PanganKita'), findsOneWidget);
-    expect(find.text('Customer Service • contoh'), findsOneWidget);
-    expect(find.text('Siap diambil • contoh'), findsOneWidget);
-    expect(find.text('19.42 • contoh'), findsOneWidget);
+    expect(find.text('Bantuan'), findsOneWidget);
+    expect(find.text('Percakapan contoh · MWR-028'), findsOneWidget);
+    expect(find.text('Siap diambil'), findsOneWidget);
+    expect(find.text('19.42'), findsOneWidget);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 320);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpAndSettle();
+    expect(find.text('Pesanan belum siap'), findsNothing);
+    expect(
+      find.text('Baik, Kak. Bisa ceritakan kondisi di lokasi?').hitTestable(),
+      findsOneWidget,
+    );
+    expect(find.byType(TextField).hitTestable(), findsOneWidget);
+    tester.view.resetViewInsets();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Pesanan belum siap'));
     expect(find.byType(TextField), findsOneWidget);
     expect(
@@ -47,8 +58,11 @@ void main() {
     );
     await tester.tap(find.byTooltip('Kirim pesan contoh'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Pesan tidak dikirim'), findsOneWidget);
-    await tester.tap(find.byTooltip('Kembali ke Profil Saya'));
+    expect(
+      find.textContaining('Pesan tidak dikirim ke customer service.'),
+      findsOneWidget,
+    );
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Profil Saya'), findsOneWidget);
   });

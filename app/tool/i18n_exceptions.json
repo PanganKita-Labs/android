@@ -41,18 +41,6 @@
       "reason": "Numeric demonstration rating; language-neutral"
     },
     {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Dokumen Syarat & Ketentuan resmi belum tersedia. Halaman ini menjelaskan kemampuan aplikasi contoh saat ini dan belum menjadi perjanjian penggunaan.",
-      "reason": "KNOWN TRANSLATION DEBT: demo terms paragraph needs ARB translation before release"
-    },
-    {
-      "path": "features/profile/terms_page.dart",
-      "kind": "localized display",
-      "value": "Ketentuan resmi perlu diterbitkan dan ditinjau oleh tim sebelum layanan nyata digunakan.",
-      "reason": "KNOWN TRANSLATION DEBT: final demo terms paragraph needs ARB translation before release"
-    },
-    {
       "path": "features/profile/profile_page.dart",
       "kind": "localized display",
       "value": "Vincent",
@@ -79,8 +67,8 @@
     {
       "path": "features/messaging/support_page.dart",
       "kind": "localized display",
-      "value": "MWR-028 • Mawar Bakery & Cake",
-      "reason": "Demo order identifier and merchant name; preserve identity"
+      "value": "Mawar Bakery & Cake",
+      "reason": "Preserve the demo merchant name"
     },
     {
       "path": "features/merchants/nearby_map_page.dart",

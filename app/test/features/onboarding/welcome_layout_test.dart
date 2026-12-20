@@ -49,7 +49,7 @@ void main() {
     await _openWelcome(tester, const Size(360, 640));
     await tester.tap(find.widgetWithText(FilledButton, 'Daftar'));
     await tester.pumpAndSettle();
-    expect(find.text('Buat Akun Baru'), findsOneWidget);
+    expect(find.text('Buat akun baru'), findsOneWidget);
   });
 
   testWidgets('welcome remains scrollable in a constrained large-text window', (

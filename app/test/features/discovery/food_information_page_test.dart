@@ -44,10 +44,7 @@ void main() {
     expect(chat, findsOneWidget);
     expect(tester.widget<MerchantChatPage>(chat).food, same(food));
     expect(find.text('Belum ada contoh pesan untuk toko ini.'), findsOneWidget);
-    expect(
-      find.text('Percakapan contoh. Pesan tidak dikirim atau disimpan.'),
-      findsOneWidget,
-    );
+    expect(find.text('Demo • Pesan tidak dikirim.'), findsOneWidget);
     navigator.pop();
     await tester.pumpAndSettle();
     expect(foodPage, findsOneWidget);

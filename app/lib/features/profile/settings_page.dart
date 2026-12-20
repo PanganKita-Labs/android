@@ -82,21 +82,20 @@ class SettingsPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
             const _SettingsHeader(),
-            const SizedBox(height: 32),
-            _SectionTitle(i18n?.notificationsTitle ?? 'Notifikasi'),
+            const SizedBox(height: 20),
+            _SettingsAccountSection(
+              onChooseLanguage: () => _chooseLanguage(context).ignore(),
+            ),
+            const SizedBox(height: 21),
+            _SectionTitle(_labels(context).settingsExamples),
             const SizedBox(height: 6),
             I18nText(
-              i18n?.notificationsDemo ??
-                  'Pengaturan notifikasi hanya contoh dan tidak disimpan.',
+              _labels(context).settingsReset,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 10),
             const _NotificationCard(),
-            const SizedBox(height: 30),
-            _SettingsAccountSection(
-              onChooseLanguage: () => _chooseLanguage(context).ignore(),
-            ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 21),
             const _SettingsAboutSection(),
             const SizedBox(height: 22),
             I18nText(
@@ -158,13 +157,13 @@ class _SettingsAccountSection extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionTitle(i18n?.accountTitle ?? 'Akun'),
+        _SectionTitle(_labels(context).settingsDevice),
         const SizedBox(height: 10),
         _SettingsCard(
           rows: [
             _SettingsRow(
               Icons.lock_outline,
-              i18n?.changePassword ?? 'Ubah Password',
+              _labels(context).settingsRecovery,
               route: AppRoutes.recover,
             ),
             _SettingsRow(
@@ -398,3 +397,6 @@ class _SettingsCard extends StatelessWidget {
     );
   }
 }
+
+AppLocalizations _labels(BuildContext context) =>
+    context.i18n ?? lookupAppLocalizations(const Locale('id'));
