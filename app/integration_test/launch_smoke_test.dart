@@ -5,7 +5,7 @@ import 'package:pangankita/features/onboarding/splash_page.dart';
 import 'package:pangankita/features/onboarding/welcome_page.dart';
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('Android launches and transitions from splash to welcome', (
     tester,
@@ -21,5 +21,6 @@ void main() {
     expect(find.text('Daftar'), findsOneWidget);
     expect(find.text('Login'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    binding.reportData = {'welcomeAssertionsComplete': true};
   });
 }

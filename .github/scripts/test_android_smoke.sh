@@ -19,6 +19,7 @@ exec /usr/bin/timeout "$@"
 SH
 cat > "$scratch/flutter" <<'SH'
 #!/usr/bin/env bash
+if [[ -n "${GH_TOKEN:-}" ]]; then exit 99; fi
 echo "$*" >> "$SMOKE_ARTIFACT_DIR/flutter"
 if [[ $SCENARIO == hung ]]; then exec sleep 5; fi
 if [[ $SCENARIO != success ]]; then exit 42; fi
@@ -69,3 +70,61 @@ check failure 42
 check hung 124
 check broken-adb 42
 check wrong-api 1 36
+
+cat > "$scratch/python3" <<'SH'
+#!/usr/bin/env bash
+if [[ "$1" == ../.github/scripts/drive_smoke_apk.py ]]; then
+  [[ -z ${GH_TOKEN:-} ]] || exit 99
+  echo "$*" >> "$SMOKE_ARTIFACT_DIR/flutter"
+  if [[ "$SCENARIO" == failure ]]; then exit 42; fi
+  exit 0
+fi
+[[ "$1" == */.github/scripts/fetch_smoke_apk.py || "$1" == .github/scripts/fetch_smoke_apk.py ]] || exit 99
+[[ "$GH_TOKEN" == fixture ]] || exit 98
+if [[ $SCENARIO == invalid ]]; then exit 27; fi
+SH
+chmod +x "$scratch/python3"
+toolchain="$(dirname "$runner")/android_toolchain.sh"
+export SMOKE_PREBUILT=true EXPECTED_API_LEVEL=24
+for scenario in success failure invalid; do
+  export SCENARIO="$scenario" SMOKE_ARTIFACT_DIR="$scratch/drive-$scenario"
+  export RUNNER_TEMP="$scratch/$scenario-temp"
+  mkdir "$RUNNER_TEMP" "$SMOKE_ARTIFACT_DIR"
+  GH_TOKEN=fixture bash "$toolchain" start apk
+  status=0
+  bash "$runner" || status=$?
+  case "$scenario" in
+    invalid)
+      [[ $status == 27 && ! -e "$SMOKE_ARTIFACT_DIR/flutter" ]]
+      continue ;;
+    failure) [[ $status == 42 && -f "$SMOKE_ARTIFACT_DIR/devices.txt" ]] ;;
+    success) [[ $status == 0 ]] ;;
+  esac
+  expected='../.github/scripts/drive_smoke_apk.py'
+  [[ $(<"$SMOKE_ARTIFACT_DIR/flutter") == "$expected" ]]
+done
+
+# Package preparation must join before Gradle, including on a failed install.
+export ANDROID_HOME="$scratch/sdk"
+manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+mkdir -p "$(dirname "$manager")"
+cat > "$manager" <<'SH'
+#!/usr/bin/env bash
+[[ "$*" == "$PACKAGES" ]] || exit 99
+exit "$SDK_STATUS"
+SH
+chmod +x "$manager"
+for result in 0 41; do
+  export RUNNER_TEMP="$scratch/sdk-$result" SDK_STATUS="$result"
+  mkdir "$RUNNER_TEMP"
+  export PACKAGES='--install ndk;28.2.13676358 cmake;3.22.1'
+  bash "$toolchain" start
+  status=0
+  bash "$toolchain" wait || status=$?
+  [[ $status == "$result" ]]
+  export PACKAGES='--install system-images;android-24;google_apis;x86_64 --channel=0'
+  bash "$toolchain" start image
+  status=0
+  bash "$toolchain" wait image || status=$?
+  [[ $status == "$result" ]]
+done
