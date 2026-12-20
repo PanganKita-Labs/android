@@ -10,6 +10,16 @@ pluginManagement {
 
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
+    // The Kotlin Android marker is POM-only. Avoid probing its absent JAR
+    // on Maven Central, where a 429 can disable the repository for this build.
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "org.jetbrains.kotlin.android" && requested.version != null) {
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:${requested.version}")
+            }
+        }
+    }
+
     repositories {
         google()
         mavenCentral()

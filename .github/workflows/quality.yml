@@ -10,7 +10,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: quality-${{ github.workflow }}-${{ github.ref }}
+  # PR updates cover the whole diff. A later docs-only push to main must
+  # never cancel checks for the preceding code change.
+  group: quality-${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -37,10 +39,15 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # The classifier compares complete commit trees. Only the Python
+          # checks need files in the working tree.
+          sparse-checkout: |
+            .github/scripts
+            app/tool
 
-      - name: Exercise CI change-classification matrix
+      - name: Test Quality job selection, test sharding and coverage
         working-directory: .
-        run: python3 -m unittest discover -s .github/scripts -p 'test_classify_quality_changes.py' -v
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
       - name: Validate maintained Python syntax
         working-directory: .
@@ -114,12 +121,16 @@ jobs:
         run: python3 ../.github/scripts/fetch_satoshi.py
 
       - name: Run strict Flutter analyzer
-        run: flutter analyze --fatal-infos --fatal-warnings
+        run: flutter analyze --no-pub --fatal-infos --fatal-warnings
 
   dcl:
     needs: changes
     if: ${{ needs.changes.outputs.dcl == 'true' }}
-    name: Dart Code Linter
+    name: Dart Code Linter (${{ matrix.checks }})
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [rules, unused]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -136,33 +147,24 @@ jobs:
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Run Dart Code Linter
-        run: >
-          dart run dart_code_linter:metrics analyze
-          --reporter=github
-          --fatal-style
-          --fatal-performance
-          --fatal-warnings
-          lib
-
-      - name: Check unused Dart code
-        run: >
-          dart run dart_code_linter:metrics
-          check-unused-code
-          --analyze-private-members
-          lib
-
-      - name: Check unused Dart files
-        run: >
-          dart run dart_code_linter:metrics
-          check-unused-files
-          lib
-
-      - name: Check unnecessary nullable parameters
-        run: >
-          dart run dart_code_linter:metrics
-          check-unnecessary-nullable
-          lib
+      - name: Run both Dart Code Linter checks
+        env:
+          CHECKS: ${{ matrix.checks }}
+        run: |
+          failed=0
+          case "$CHECKS" in
+            rules)
+              dart run dart_code_linter:metrics analyze --reporter=github \
+                --fatal-style --fatal-performance --fatal-warnings lib || failed=1
+              dart run dart_code_linter:metrics check-unnecessary-nullable lib || failed=1
+              ;;
+            unused)
+              dart run dart_code_linter:metrics check-unused-code --analyze-private-members lib || failed=1
+              dart run dart_code_linter:metrics check-unused-files lib || failed=1
+              ;;
+            *) exit 2 ;;
+          esac
+          exit "$failed"
 
   complexity:
     needs: changes
@@ -210,11 +212,14 @@ jobs:
       - name: Validate Dart API documentation
         run: dart doc --dry-run .
 
-
-  tests:
+  test_shards:
     needs: changes
     if: ${{ needs.changes.outputs.tests == 'true' }}
-    name: Flutter tests (coverage)
+    name: Flutter test shard ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -240,7 +245,20 @@ jobs:
         run: python3 ../.github/scripts/fetch_satoshi.py
 
       - name: Run tests with coverage
-        run: flutter test --coverage
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 ../.github/scripts/flutter_test_shards.py --shard ${{ matrix.shard }} ${{ strategy.job-total }}
+
+      - name: Save coverage and observed suite paths
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-coverage-${{ matrix.shard }}
+          path: |
+            app/coverage/flutter-coverage-${{ matrix.shard }}/lcov.info
+            app/coverage/flutter-coverage-${{ matrix.shard }}/suites.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
 
   quality:
     name: Quality gate
@@ -252,9 +270,9 @@ jobs:
       - dcl
       - complexity
       - documentation
-      - tests
+      - test_shards
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
       - name: Verify required and deliberately skipped jobs
         working-directory: .
@@ -271,7 +289,7 @@ jobs:
           DOCUMENTATION_EXPECTED: ${{ needs.changes.outputs.documentation }}
           DOCUMENTATION_RESULT: ${{ needs.documentation.result }}
           TESTS_EXPECTED: ${{ needs.changes.outputs.tests }}
-          TESTS_RESULT: ${{ needs.tests.result }}
+          SHARDS_RESULT: ${{ needs.test_shards.result }}
         run: |
           failed=0
           if [ "$CLASSIFIER_RESULT" != "success" ]; then
@@ -284,7 +302,7 @@ jobs:
             "dcl:$DCL_EXPECTED:$DCL_RESULT" \
             "complexity:$COMPLEXITY_EXPECTED:$COMPLEXITY_RESULT" \
             "documentation:$DOCUMENTATION_EXPECTED:$DOCUMENTATION_RESULT" \
-            "tests:$TESTS_EXPECTED:$TESTS_RESULT"; do
+            "test_shards:$TESTS_EXPECTED:$SHARDS_RESULT"; do
             IFS=: read -r name expected result <<< "$entry"
             echo "$name: expected=$expected actual=$result"
             case "$expected:$result" in
@@ -296,3 +314,35 @@ jobs:
             esac
           done
           exit "$failed"
+
+      - name: Checkout test inventory and verification scripts
+        if: needs.changes.outputs.tests == 'true'
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts
+            app/test
+
+      - name: Collect shard reports
+        if: needs.changes.outputs.tests == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          digest-mismatch: error
+          pattern: flutter-coverage-*
+          path: ${{ runner.temp }}/shards
+
+      - name: Flutter tests (coverage) — verify test identities and merge coverage
+        if: needs.changes.outputs.tests == 'true'
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 ../.github/scripts/flutter_test_shards.py --combine "$RUNNER_TEMP/shards"
+
+      - name: Save combined coverage
+        if: needs.changes.outputs.tests == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-lcov
+          path: app/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true

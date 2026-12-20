@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/android-build.yml'
       - '.github/scripts/fetch_satoshi.py'
+      - '.github/scripts/android_toolchain.sh'
       - 'app/lib/**/*.dart'
       - 'app/lib/i18n/arb/*.arb'
       - 'app/android/**'
@@ -20,6 +21,7 @@ on:
     paths:
       - '.github/workflows/android-build.yml'
       - '.github/scripts/fetch_satoshi.py'
+      - '.github/scripts/android_toolchain.sh'
       - 'app/lib/**/*.dart'
       - 'app/lib/i18n/arb/*.arb'
       - 'app/android/**'
@@ -50,13 +52,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Start Android package setup
+        run: bash ../.github/scripts/android_toolchain.sh start
+
       - name: Set up Java
+        id: java
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
-          cache-dependency-path: app/android/**/*.gradle*
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle.properties
+            app/android/gradle/wrapper/gradle-wrapper.properties
+            app/pubspec.yaml
+            app/pubspec.lock
+
+      # Avoid sending both Android builds to Maven Central on a key change.
+      # Match setup-java's absolute cache path and key prefix on Ubuntu x64.
+      - name: Reuse downloaded dependencies on a Gradle cache miss
+        if: steps.java.outputs.cache-hit != 'true' && steps.java.outputs.cache-primary-key != ''
+        uses: actions/cache/restore@v5
+        with:
+          path: /home/runner/.gradle/caches
+          key: ${{ steps.java.outputs.cache-primary-key }}
+          restore-keys: setup-java-Linux-x64-gradle-
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -71,8 +92,14 @@ jobs:
       - name: Fetch licensed Satoshi font
         run: python3 ../.github/scripts/fetch_satoshi.py
 
+      - name: Require Android packages
+        run: bash ../.github/scripts/android_toolchain.sh wait
+
       - name: Build debug APK
-        run: flutter build apk --debug
+        env:
+          # setup-java restores Gradle's local cache across clean checkouts.
+          GRADLE_OPTS: -Dorg.gradle.caching=true
+        run: flutter build apk --debug --no-pub
 
       - name: Upload internal debug APK
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

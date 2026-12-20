@@ -102,6 +102,62 @@ git diff --check
 
 A structural change is not complete while required checks fail.
 
+## CI test evidence
+
+The Quality workflow distributes complete Flutter suites across six runners.
+The required Quality gate verifies successful jobs, matches every completed
+case by suite path and name (including repeated names), and merges line
+coverage. Missing, skipped, failed, repeated or incomplete results fail the
+gate. The gate verifies the artifact digests, checkout revision, run, attempt,
+partition and LCOV checksums before merging. It never rewrites expectations.
+Use a fresh full run for a new measurement. Partial reruns cannot combine
+artifacts across attempts.
+
+When deliberately adding, moving or renaming tests, run the full suite from
+`app/` and review the inventory diff alongside the affected test sources.
+Keep every existing assertion. The following commands use the pinned Flutter
+SDK and Python 3.
+
+```sh
+flutter test --coverage --file-reporter=json:coverage/full.jsonl
+python ../.github/scripts/flutter_test_shards.py --record coverage/full.jsonl
+git diff -- ../.github/scripts/flutter_test_names.json
+```
+
+Android Build checks the regular debug app. Android Launch Smoke builds the
+x86_64 integration entrypoint once while fresh API 24, 29, 35 and 36 emulators
+boot. System image installation overlaps Flutter setup. A separate process
+downloads the APK while the emulator boots, keeping the read token out of
+the emulator and test runner. Each job checks the device API, current run
+and attempt, SHA-256 archive digest and Git revision before installing the
+test APK. The script installs the APK once with ADB's non-streaming mode,
+starts the launcher activity once and connects the integration driver to
+that process. This avoids Flutter's automatic launch attempts. Failure
+screenshots are taken before the emulator exits. The host driver requires
+successful completion of the welcome assertions. Each API runs the
+whole launch test. There is only one such test to distribute. Never reuse a
+device containing application state. A full new run produces a new artifact.
+
+## Measuring CI
+
+Use the same app revision, workflow inputs and runner class for comparisons.
+For each GitHub Actions run, record the first attempt, including failures and
+cancellations. From the repository root, replace `RUN_ID` with the numeric ID.
+
+```sh
+gh api repos/{owner}/{repo}/actions/runs/RUN_ID/attempts/1
+gh api repos/{owner}/{repo}/actions/runs/RUN_ID/attempts/1/jobs
+gh run view RUN_ID --attempt 1 --log
+```
+
+Measure elapsed time from the earliest workflow creation to the last required
+completion. Sum job durations separately for runner usage. Include queueing,
+setup, transfers, artifact verification and cleanup. Report medians and the
+nearest-rank p95 for matched runs, recording cache hits and misses separately.
+Record emulator image installation, AVD creation, boot, APK installation and
+test completion from timestamped job logs. Build and device setup overlap.
+Do not add their durations to estimate elapsed time.
+
 ## Lint compatibility
 
 Do not weaken lint rules simply because a chosen architecture produces

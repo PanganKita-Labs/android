@@ -6,12 +6,18 @@ on:
       - main
     paths:
       - '.github/workflows/**'
+      - '.github/scripts/run_android_smoke.sh'
+      - '.github/scripts/android_toolchain.sh'
+      - '.github/scripts/test_android_smoke.sh'
 
   push:
     branches:
       - main
     paths:
       - '.github/workflows/**'
+      - '.github/scripts/run_android_smoke.sh'
+      - '.github/scripts/android_toolchain.sh'
+      - '.github/scripts/test_android_smoke.sh'
 
   workflow_dispatch:
 
@@ -32,3 +38,6 @@ jobs:
         uses: docker://rhysd/actionlint:1.7.12
         with:
           args: -color
+
+      - name: Verify Android smoke failure handling
+        run: bash .github/scripts/test_android_smoke.sh
