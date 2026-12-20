@@ -435,9 +435,9 @@ Tap **Lanjut ke bahan & alergen**. Enter ingredients and select allergens or exp
 
 <img src="screenshots/merchants/merchant-offer-ingredients-review.png" alt="Customer card and editable summaries in the final offer review" width="270" />
 
-Check the customer card. Expand the pickup time to see preparation time and the store’s example limit. Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers.
+Check the customer card, remaining stock and the three summaries. Tap **Lihat detail** to [expand all three sections](screenshots/merchants/merchant-offer-review-expanded.png). Choose **Ringkas** to collapse them. In the compact view, tap the pickup time to see preparation time and the store’s limit.
 
-Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections and returns to Step 3. **Terbitkan Penawaran** stays disabled. The [publication preview](#publication-preview) uses a separate sample offer.
+Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers. Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections and returns to Step 3. **Terbitkan Penawaran** stays disabled. The [publication preview](#publication-preview) uses a separate sample offer.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -448,7 +448,7 @@ Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three
 <img src="screenshots/merchants/merchant-offer-management-active.png" alt="Active croissant offer with sample stock" width="250" />
 <img src="screenshots/merchants/merchant-offer-management-paused.png" alt="Paused offer with the option to resume" width="250" />
 
-In **Surplus → Aktif**, open the croissant menu and choose **Kelola penawaran**. Tap **Jeda penawaran contoh** to open the [confirmation sheet](screenshots/merchants/merchant-offer-management-confirmation.png). Cancel or go back to keep the offer active. Confirm to pause it, then tap **Aktifkan kembali contoh** to resume. The pause lasts across tabs until you leave the seller preview.
+In **Surplus → Aktif**, tap **Kelola** on the croissant and choose **Kelola penawaran**. Tap **Jeda penawaran contoh** to open the [confirmation sheet](screenshots/merchants/merchant-offer-management-confirmation.png). Cancel or go back to keep the offer active. Confirm to pause it, then tap **Aktifkan kembali contoh** to resume. The pause lasts across tabs until you leave the seller preview.
 
 #### Publication preview
 
@@ -466,7 +466,7 @@ Open **Ditutup** to compare sold-out bread with a croissant whose pickup window 
 
 <img src="screenshots/merchants/merchant-copy-draft-widget-render.png" alt="Copy of a closed offer awaiting a new quantity and pickup schedule" width="270" />
 
-Choose **Tawarkan roti lagi** or **Tawarkan lagi**. Enter a new quantity and schedule. Each item keeps its own session copy, separate from the offer editor. **Periksa draf contoh** does not publish it.
+Choose **Tawarkan roti lagi** or **Tawarkan lagi**. The copied name and prices stay fixed. Enter a new quantity and schedule. **Simpan draf** keeps a separate copy for each item during the session. **Periksa draf** checks the entries without publishing.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 

@@ -34,7 +34,7 @@ void main() {
       expect(find.text('2 pesanan perlu disiapkan · contoh'), findsOneWidget);
       expect(find.text('Batas terdekat 19.00 WIB'), findsOneWidget);
       expect(_cubeIs(tester, selected: true), isTrue);
-      await _tap(tester, find.text('Lihat'));
+      await _tap(tester, find.text('2 pesanan perlu disiapkan · contoh'));
       final page = find.byType(MerchantOrdersPage);
       expect(page, findsOneWidget);
       final context = tester.element(page);

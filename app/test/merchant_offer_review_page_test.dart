@@ -257,6 +257,9 @@ void main() {
               find.text(labels.merchantFinalStep).hitTestable(),
               findsOneWidget,
             );
+            await _tap(tester, find.text(labels.sellerExpand));
+            expect(find.text(labels.sellerCollapse), findsOneWidget);
+            expect(find.text(labels.sellerOriginal), findsOneWidget);
             for (final target in [
               find.text(argument.offer.name),
               find.textContaining(argument.offer.contents),

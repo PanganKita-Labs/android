@@ -37,8 +37,7 @@ class _MerchantPickupQueueEmpty extends StatelessWidget {
           ),
         ),
         const SizedBox(height: PanganKitaSpacing.lg),
-        const _PickupSummary(),
-        const SizedBox(height: PanganKitaSpacing.lg),
+
         OutlinedButton(
           onPressed: onCompleted,
           style: OutlinedButton.styleFrom(textStyle: typography.titleMedium),
@@ -72,36 +71,6 @@ class _CheckedBag extends StatelessWidget {
           child: Icon(Icons.check_rounded, size: 28, color: _green),
         ),
       ],
-    ),
-  );
-}
-
-class _PickupSummary extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.positiveSurface,
-      borderRadius: BorderRadius.all(Radius.circular(PanganKitaRadii.control)),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(PanganKitaSpacing.md),
-      child: Row(
-        children: [
-          const Icon(Icons.check_circle, color: _green),
-          const SizedBox(width: PanganKitaSpacing.sm),
-          Expanded(
-            child: Text(
-              _labels(context).merchantOrdersPickupTotal(_completedCount),
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: PanganKitaColors.brandPrimaryStrong,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
     ),
   );
 }

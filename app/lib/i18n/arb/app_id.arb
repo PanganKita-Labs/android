@@ -3325,6 +3325,37 @@
   "@uiMerchantVerificationCorrection": {
     "description": "Offline merchant pickup verification sample label."
   },
+  "sellerAvailable": "{count} paket tersedia hingga 20.00 WIB",
+  "@sellerAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerManage": "Kelola",
+  "sellerReceived": "Diterima (contoh)",
+  "sellerStepThree": "Langkah 3 dari 4 · Draf contoh",
+  "sellerExpand": "Lihat detail",
+  "sellerCollapse": "Ringkas",
+  "sellerBuyerPreview": "Pratinjau pembeli",
+  "sellerOriginal": "Harga awal",
+  "sellerHandling": "Penanganan khusus",
+  "sellerOptional": "Opsional",
+  "sellerMainHint": "Tulis bahan utama",
+  "sellerReviewed": "Isian sudah diperiksa oleh toko dalam contoh ini.",
+  "sellerDate": "Tanggal",
+  "sellerHour": "Jam",
+  "sellerMade": "Dibuat atau dimasak",
+  "sellerLimit": "Batas konsumsi dari toko",
+  "sellerSameDay": "Pengambilan pada hari yang sama · WIB",
+  "sellerNote": "Catatan toko",
+  "sellerInstructions": "Petunjuk untuk pelanggan",
+  "sellerCopy": "Tawarkan lagi",
+  "sellerCopyLock": "Draf salinan · Nama dan harga tidak bisa diubah di sini.",
+  "sellerNewQuantity": "Jumlah paket baru",
+  "sellerCopyTime": "Waktu dan jumlah hanya berlaku untuk salinan ini.",
+  "sellerCheckDraft": "Periksa draf",
   "merchantOrdersHandledTitle": "Semua sudah ditangani",
   "@merchantOrdersHandledTitle": {
     "description": "Sample pickup queue with no real order data."

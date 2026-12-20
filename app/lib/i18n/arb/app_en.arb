@@ -3538,6 +3538,37 @@
   "@uiMerchantVerificationCorrection": {
     "description": "Offline merchant pickup verification sample label."
   },
+  "sellerAvailable": "{count} packs available until 20:00 WIB",
+  "@sellerAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerManage": "Manage",
+  "sellerReceived": "Received (example)",
+  "sellerStepThree": "Step 3 of 4 · Sample draft",
+  "sellerExpand": "Show details",
+  "sellerCollapse": "Show less",
+  "sellerBuyerPreview": "Buyer preview",
+  "sellerOriginal": "Original price",
+  "sellerHandling": "Special handling",
+  "sellerOptional": "Optional",
+  "sellerMainHint": "Enter main ingredients",
+  "sellerReviewed": "The store reviewed these entries in this example.",
+  "sellerDate": "Date",
+  "sellerHour": "Time",
+  "sellerMade": "Prepared or cooked",
+  "sellerLimit": "Store’s consume-by time",
+  "sellerSameDay": "Same-day pickup · WIB",
+  "sellerNote": "Store note",
+  "sellerInstructions": "Customer instructions",
+  "sellerCopy": "Offer again",
+  "sellerCopyLock": "Copied draft · Name and prices cannot be changed here.",
+  "sellerNewQuantity": "New pack quantity",
+  "sellerCopyTime": "The times and quantity apply only to this copy.",
+  "sellerCheckDraft": "Check draft",
   "merchantOrdersHandledTitle": "All caught up",
   "@merchantOrdersHandledTitle": {
     "description": "Sample pickup queue with no real order data."

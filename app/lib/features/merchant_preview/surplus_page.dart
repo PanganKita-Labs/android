@@ -27,7 +27,6 @@ const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
 const _green = Color(0xFF096237);
 const _cardRadius = BorderRadius.all(Radius.circular(13));
-const _noticeRadius = BorderRadius.all(Radius.circular(24));
 const _photoWidth = 86.0;
 const _priceGap = 4.0;
 const _surplusTitleSize = 25.0;
@@ -339,8 +338,7 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
       if (widget.selected != _SurplusPageState._closedTab) ...[
         _OrderAlert(onTap: _openOrders),
         const SizedBox(height: PanganKitaSpacing.sm),
-        const _ExpiryNotice(),
-        const SizedBox(height: PanganKitaSpacing.lg),
+        const SizedBox(height: PanganKitaSpacing.xs),
       ],
       _SurplusTabs(
         selected: widget.selected,
@@ -348,7 +346,7 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
         hasPaused: _paused,
       ),
       const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-      const SizedBox(height: PanganKitaSpacing.lg),
+      const SizedBox(height: PanganKitaSpacing.md),
       if (widget.selected == 0)
         _ActiveListings(
           paused: _paused,
@@ -382,6 +380,14 @@ class _ActiveListings extends StatelessWidget {
     final labels = _labels(context);
     return Column(
       children: [
+        _StockSummary(
+          paused
+              ? labels.merchantManagePausedStock
+              : labels.sellerAvailable(
+                  (_croissant.available + _bread.available).toString(),
+                ),
+        ),
+        const SizedBox(height: PanganKitaSpacing.md),
         MerchantSurplusListing(
           name: labels.merchantSurplusCroissant,
           symbol: PreviewPhoto.croissant,
@@ -395,11 +401,14 @@ class _ActiveListings extends StatelessWidget {
           ),
         ),
         if (paused)
-          Text(
-            labels.merchantManagePaused,
-            style: Theme.of(context).textTheme.labelLarge,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              labels.merchantManagePaused,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
           ),
-        const Divider(height: 28, color: PanganKitaColors.borderNeutral),
+        const SizedBox(height: PanganKitaSpacing.md),
         MerchantSurplusListing(
           name: labels.merchantSurplusChocolateBread,
           symbol: PreviewPhoto.chocolate,
@@ -407,24 +416,24 @@ class _ActiveListings extends StatelessWidget {
           oldPrice: 'Rp20.000',
           count: labels.merchantSurplusStock(_bread.available, _bread.reserved),
         ),
-        const Divider(height: 28, color: PanganKitaColors.borderNeutral),
-        Row(
-          children: [
-            const Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                paused
-                    ? labels.merchantManagePausedStock
-                    : labels.uiEightPackagesToday,
-                style: const TextStyle(color: _muted),
-              ),
-            ),
-          ],
-        ),
       ],
     );
   }
+}
+
+class _StockSummary extends StatelessWidget {
+  const new(this.message);
+  final String message;
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const Icon(Icons.inventory_2, color: _green, size: 18),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(message, style: const TextStyle(color: _green)),
+      ),
+    ],
+  );
 }
 
 class _OrderAlert extends StatelessWidget {
@@ -443,17 +452,9 @@ class _OrderAlert extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         child: Row(
           children: [
-            Icon(Icons.shopping_bag_outlined, color: Color(0xFF884316)),
+            Icon(Icons.schedule, color: Color(0xFF884316)),
             SizedBox(width: 8),
             Expanded(child: _OrderAlertMessage()),
-            I18nText(
-              'Lihat',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF884316),
-              ),
-            ),
-            SizedBox(width: 4),
             Icon(Icons.arrow_forward, size: 18, color: Color(0xFF884316)),
           ],
         ),
@@ -487,34 +488,6 @@ class _OrderAlertMessage extends StatelessWidget {
       ],
     );
   }
-}
-
-class _ExpiryNotice extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: PanganKitaSpacing.sm,
-      vertical: PanganKitaSpacing.xs,
-    ),
-    decoration: BoxDecoration(
-      border: Border.all(color: PanganKitaColors.borderNeutral),
-      borderRadius: _noticeRadius,
-    ),
-    child: const Row(
-      children: [
-        Icon(Icons.inventory_2_outlined, color: _muted, size: 18),
-        SizedBox(width: 10),
-        Expanded(
-          child: I18nText(
-            '8 paket surplus berakhir pukul 20.00 WIB',
-            style: TextStyle(color: _muted),
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 class _SurplusTabs extends StatelessWidget {

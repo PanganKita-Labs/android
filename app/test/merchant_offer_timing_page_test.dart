@@ -15,7 +15,13 @@ const _entry = 'Lanjut ke waktu & penyimpanan';
 const _next = 'Lanjut ke bahan & alergen';
 const _save = 'Simpan draf';
 const _saved = 'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
-const _storeNote = 'Petunjuk toko (opsional)';
+Finder _storeNote() => find.descendant(
+  of: find.byWidgetPredicate(
+    (widget) =>
+        widget is Semantics && widget.properties.label == 'Catatan toko',
+  ),
+  matching: find.byType(TextFormField),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -192,7 +198,46 @@ void main() {
     });
   }
 
-  testWidgets('example instruction chips are optional and save only on tap', (
+  final labels = lookupAppLocalizations(const Locale('id'));
+  for (final (name, invalid, error) in [
+    (
+      'limit',
+      _example(limit: const TimeOfDay(hour: 12, minute: 0)),
+      labels.merchantTimingLimitError,
+    ),
+    (
+      'pickup order',
+      _example(end: const TimeOfDay(hour: 17, minute: 0)),
+      labels.merchantTimingPickupError,
+    ),
+    (
+      'pickup bounds',
+      _example(start: const TimeOfDay(hour: 13, minute: 0)),
+      labels.merchantTimingBoundsError,
+    ),
+  ]) {
+    testWidgets('invalid $name stays on Step 2 with inline feedback', (
+      tester,
+    ) async {
+      _viewport(tester, 320);
+      final draft = _draft(invalid);
+      addTearDown(draft.dispose);
+      await _pumpTiming(
+        tester,
+        draft: draft,
+        scale: 1.6,
+        allowIngredientsRoute: true,
+      );
+      expect(find.text(error), findsNothing);
+      await _tapText(tester, _next);
+      expect(find.text(error).hitTestable(), findsOneWidget);
+      expect(find.text('ingredients route'), findsNothing);
+      expect(draft.value?.timing, same(invalid));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('example instruction buttons are optional and save only on tap', (
     tester,
   ) async {
     _viewport(tester, 320);
@@ -201,7 +246,7 @@ void main() {
     await _pumpTiming(tester, draft: draft, scale: 1.6);
     final labels = lookupAppLocalizations(const Locale('id'));
     final sample = labels.merchantTimingExampleRefrigerate;
-    final control = find.widgetWithText(ActionChip, sample);
+    final control = find.widgetWithText(OutlinedButton, sample);
     await _show(tester, control);
     expect(find.text(labels.merchantTimingExampleInstructions), findsOneWidget);
     for (var tap = 0; tap < 2; tap++) {
@@ -209,6 +254,12 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(control.hitTestable(), findsOneWidget);
+    expect(
+      tester
+          .getRect(control)
+          .contains(tester.getCenter(find.text(sample).first)),
+      isTrue,
+    );
     expect(draft.value?.timing?.customerNote, 'Catatan pembeli contoh');
     await _tapText(tester, _save);
     expect(
@@ -429,7 +480,7 @@ void main() {
       final field = find.byType(
         DropdownButtonFormField<MerchantOfferStorageExample>,
       );
-      final note = find.widgetWithText(TextFormField, _storeNote);
+      final note = _storeNote();
       final examples = find.text(copy.merchantTimingExampleInstructions);
       await _show(tester, heading);
       expect(
@@ -480,7 +531,7 @@ void main() {
       _viewport(tester, width);
       addTearDown(tester.view.resetViewInsets);
       await _pumpTiming(tester, scale: 1.6);
-      final note = find.widgetWithText(TextFormField, _storeNote);
+      final note = _storeNote();
       await _show(tester, note);
       await tester.tap(note);
       tester.view.viewInsets = const FakeViewPadding(bottom: 280);

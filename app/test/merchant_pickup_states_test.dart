@@ -14,7 +14,8 @@ void main() {
       final session = MerchantPreviewSession();
       final copy = await _openQueue(tester, session);
       expect(find.text(copy.merchantOrdersHandledTitle), findsOneWidget);
-      expect(find.text(copy.merchantOrdersPickupTotal(0)), findsOneWidget);
+      expect(find.text(copy.merchantOrdersPickupTotal(0)), findsNothing);
+      expect(find.text(copy.merchantOrdersReadyEmpty), findsOneWidget);
       await _tap(tester, copy.merchantOrdersViewCompleted);
       expect(find.text(copy.merchantOrdersCompletedEmpty), findsOneWidget);
       expect(find.text(copy.merchantOrdersHandledTitle), findsNothing);

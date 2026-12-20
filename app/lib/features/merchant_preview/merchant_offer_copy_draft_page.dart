@@ -45,7 +45,6 @@ class _MerchantOfferCopyDraftPageState
   late final Map<MerchantCopyClock, TimeOfDay> _clocks = {
     ...?widget.session?.value?.clocks,
   };
-  late bool _showBanner = widget.session?.value == null;
   String? _feedback;
 
   MerchantOfferCopyDraft get _current => MerchantOfferCopyDraft(
@@ -70,10 +69,6 @@ class _MerchantOfferCopyDraftPageState
           Expanded(
             child: _MerchantOfferCopyDraftFields(
               example: widget.example,
-              introduction: _CopyIntroduction(
-                onDismiss: _showBanner ? _dismissBanner : null,
-                copiedFromExample: widget.session != null,
-              ),
               batch: _CopyBatchFields(
                 quantity: _quantity,
                 draft: _current,
@@ -93,8 +88,6 @@ class _MerchantOfferCopyDraftPageState
     ),
   );
 
-  void _dismissBanner() => setState(() => _showBanner = false);
-
   void _quantityChanged(String _) {
     if (_feedback != null) setState(() => _feedback = null);
   }
@@ -109,7 +102,6 @@ class _MerchantOfferCopyDraftPageState
       clocks: Map.unmodifiable(_clocks),
     );
     setState(() {
-      _showBanner = false;
       _feedback = _copy(context).merchantCopySaved;
     });
   }
@@ -172,26 +164,9 @@ class _CopyHeader extends StatelessWidget {
         children: [
           const BackButton(color: _ink),
           Expanded(
-            child: Wrap(
-              spacing: _gap,
-              runSpacing: PanganKitaSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                _CopyHeading(copy.merchantCopyTitle),
-                DecoratedBox(
-                  decoration: const ShapeDecoration(
-                    color: PanganKitaColors.positiveSurfaceMuted,
-                    shape: StadiumBorder(),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: _gap,
-                      vertical: PanganKitaSpacing.xs,
-                    ),
-                    child: Text(copy.merchantCopyUnpublished),
-                  ),
-                ),
-              ],
+            child: Text(
+              copy.sellerCopy,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
         ],
@@ -225,12 +200,12 @@ class _CopyActions extends StatelessWidget {
         ],
         FilledButton(
           onPressed: onCheck,
-          child: Text(copy.merchantCopyCheck, textAlign: TextAlign.center),
+          child: Text(copy.sellerCheckDraft, textAlign: TextAlign.center),
         ),
         const SizedBox(height: _gap),
-        OutlinedButton(
+        TextButton(
           onPressed: onSave,
-          child: Text(copy.merchantCopySave, textAlign: TextAlign.center),
+          child: Text(copy.merchantOfferSaveDraft, textAlign: TextAlign.center),
         ),
       ],
     );

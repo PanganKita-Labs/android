@@ -36,6 +36,8 @@ class MerchantOfferTimingPage extends StatefulWidget {
 }
 
 class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
+  final GlobalKey _errorKey = GlobalKey();
+  bool _validateWindow = false;
   late final MerchantOfferDraft? _previous = widget.entry?.startFresh == true
       ? null
       : widget.entry?.owner.value;
@@ -93,6 +95,7 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
           Expanded(
             child: _MerchantOfferTimingFields(
               current: _current,
+              errorKey: _validateWindow ? _errorKey : null,
               onPick: _pick,
               onApplyPickupEnd: _applyPickupEnd,
               onStorage: (value) => _edit(() => _storage = value),
@@ -138,19 +141,25 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     });
   }
 
+  void _revealTimingError() {
+    setState(() => _validateWindow = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final target = _errorKey.currentContext;
+      if (target != null) Scrollable.ensureVisible(target).ignore();
+    });
+  }
+
   void _continue() {
     FocusScope.of(context).unfocus();
     final labels = _copy(context);
     final current = _current;
-    final message = switch (current.issue) {
-      MerchantOfferTimingIssue.incomplete => labels.merchantTimingIncomplete,
-      MerchantOfferTimingIssue.limitOrder => labels.merchantTimingLimitError,
-      MerchantOfferTimingIssue.pickupOrder => labels.merchantTimingPickupError,
-      MerchantOfferTimingIssue.pickupBounds => labels.merchantTimingBoundsError,
-      null => null,
-    };
-    if (message != null) {
-      DemoNotice.show(context, message);
+    if (current.issue != null) {
+      if (current.issue == MerchantOfferTimingIssue.incomplete) {
+        DemoNotice.show(context, labels.merchantTimingIncomplete);
+      } else {
+        _revealTimingError();
+      }
       return;
     }
     final entry = widget.entry;
@@ -321,12 +330,10 @@ class _TimingHeader extends StatelessWidget {
                 children: [
                   const BackButton(color: _ink),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _TimingHeading(copy.merchantTimingTitle),
-                        _Note(copy.merchantOfferMerchant),
-                      ],
+                    child: Text(
+                      copy.merchantTimingTitle,
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(color: _ink),
                     ),
                   ),
                   if (wide) save,

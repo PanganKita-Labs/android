@@ -3325,6 +3325,37 @@
   "@uiMerchantVerificationCorrection": {
     "description": "Offline merchant pickup verification sample label."
   },
+  "sellerAvailable": "{count} 份可供预订，截止至印尼西部时间 20:00",
+  "@sellerAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerManage": "管理",
+  "sellerReceived": "已收款（示例）",
+  "sellerStepThree": "第 3 步，共 4 步 · 示例草稿",
+  "sellerExpand": "查看详情",
+  "sellerCollapse": "收起详情",
+  "sellerBuyerPreview": "买家预览",
+  "sellerOriginal": "原价",
+  "sellerHandling": "特殊处理",
+  "sellerOptional": "选填",
+  "sellerMainHint": "填写主要配料",
+  "sellerReviewed": "此示例中商店已检查填写的内容。",
+  "sellerDate": "日期",
+  "sellerHour": "时间",
+  "sellerMade": "制作或烹饪时间",
+  "sellerLimit": "商店提供的食用期限",
+  "sellerSameDay": "当日取货 · 印尼西部时间",
+  "sellerNote": "商店备注",
+  "sellerInstructions": "顾客须知",
+  "sellerCopy": "再次上架",
+  "sellerCopyLock": "复制的草稿 · 无法在此处更改名称和价格。",
+  "sellerNewQuantity": "新数量",
+  "sellerCopyTime": "时间与数量仅适用于此副本。",
+  "sellerCheckDraft": "检查草稿",
   "merchantOrdersHandledTitle": "已全部处理",
   "@merchantOrdersHandledTitle": {
     "description": "Sample pickup queue with no real order data."

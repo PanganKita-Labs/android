@@ -5,6 +5,7 @@ class _MerchantOfferTimingFields extends StatelessWidget {
     required this.current,
     required this.onPick,
     required this.onApplyPickupEnd,
+    required this.errorKey,
     required this.onStorage,
     required this.onNote,
     required this.storeNote,
@@ -14,6 +15,7 @@ class _MerchantOfferTimingFields extends StatelessWidget {
   final MerchantOfferTimingDraft current;
   final Future<void> Function(_TimingField) onPick;
   final VoidCallback onApplyPickupEnd;
+  final GlobalKey? errorKey;
   final ValueChanged<MerchantOfferStorageExample?> onStorage;
   final ValueChanged<String> onNote;
   final TextEditingController storeNote;
@@ -34,6 +36,7 @@ class _MerchantOfferTimingFields extends StatelessWidget {
           current: current,
           onPick: onPick,
           onApplyPickupEnd: onApplyPickupEnd,
+          errorKey: errorKey,
         ),
         const SizedBox(height: _gutter),
         _StorageFields(
@@ -53,21 +56,25 @@ class _CalendarFields extends StatelessWidget {
     required this.current,
     required this.onPick,
     required this.onApplyPickupEnd,
+    required this.errorKey,
   });
 
   final MerchantOfferTimingDraft current;
   final Future<void> Function(_TimingField) onPick;
   final VoidCallback onApplyPickupEnd;
+  final GlobalKey? errorKey;
 
   @override
   Widget build(BuildContext context) {
     final copy = _copy(context);
+    final issue = errorKey == null ? null : current.issue;
+    final limitError = issue == MerchantOfferTimingIssue.limitOrder;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _DatedMoment(
-          label: copy.merchantTimingPrepared,
+          label: copy.sellerMade,
           date: current.preparedDay,
           time: current.preparedTime,
           dateField: _TimingField.preparedDay,
@@ -76,17 +83,19 @@ class _CalendarFields extends StatelessWidget {
         ),
         const SizedBox(height: _gutter),
         _DatedMoment(
-          label: copy.merchantTimingLimit,
+          label: copy.sellerLimit,
           date: current.limitDay,
           time: current.limitTime,
           dateField: _TimingField.limitDay,
           timeField: _TimingField.limitTime,
           onPick: onPick,
         ),
-        const SizedBox(height: _gap),
-        _Note(copy.merchantTimingCondition),
+        if (limitError)
+          _WindowError(copy.merchantTimingLimitError, key: errorKey),
         const SizedBox(height: _gutter),
         _PickupFields(
+          key: limitError ? null : errorKey,
+          issue: issue,
           current: current,
           onPick: onPick,
           onApplyPickupEnd: onApplyPickupEnd,
@@ -141,11 +150,22 @@ class _DatedMoment extends StatelessWidget {
 class _PickupFields extends StatelessWidget {
   const new({
     required this.current,
+    required this.issue,
     required this.onPick,
     required this.onApplyPickupEnd,
+    super.key,
   });
 
   final MerchantOfferTimingDraft current;
+  final MerchantOfferTimingIssue? issue;
+
+  String? _pickupError(AppLocalizations copy) => switch (issue) {
+    MerchantOfferTimingIssue.pickupOrder => copy.merchantTimingPickupError,
+    MerchantOfferTimingIssue.pickupBounds
+        when !current.pickupEndNotBeforeLimit =>
+      copy.merchantTimingBoundsError,
+    _ => null,
+  };
   final Future<void> Function(_TimingField) onPick;
   final VoidCallback onApplyPickupEnd;
 
@@ -156,8 +176,7 @@ class _PickupFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _TimingHeading(copy.merchantTimingPickup),
-        _Note(copy.merchantTimingSameDay),
+        _TimingHeading(copy.sellerSameDay),
         const SizedBox(height: _gap),
         _TimingPair(
           first: _TimeField(
@@ -179,6 +198,7 @@ class _PickupFields extends StatelessWidget {
             onApply: onApplyPickupEnd,
           ),
         ],
+        if (_pickupError(copy) case final message?) _WindowError(message),
       ],
     );
   }
@@ -260,7 +280,7 @@ class _StorageFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TimingHeading(copy.merchantTimingStorage),
-        const SizedBox(height: _gap + PanganKitaSpacing.xs),
+        const SizedBox(height: _gutter),
         DropdownButtonFormField<MerchantOfferStorageExample>(
           initialValue: choice,
           isExpanded: true,
@@ -274,7 +294,7 @@ class _StorageFields extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: PanganKitaSpacing.lg),
+        const SizedBox(height: _gutter),
         _TimingNotes(
           storeNote: storeNote,
           customerNote: customerNote,
@@ -333,26 +353,32 @@ class _TimingNotes extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextFormField(
-          controller: storeNote,
-          minLines: 1,
-          maxLines: _noteMaxLines,
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(
-            labelText: copy.merchantTimingStoreNote,
-            floatingLabelBehavior: noteLabel,
+        _TimingHeading(copy.sellerNote),
+        const SizedBox(height: _gap),
+        Semantics(
+          label: copy.sellerNote,
+          child: TextFormField(
+            controller: storeNote,
+            minLines: 1,
+            maxLines: _noteMaxLines,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              hintText: copy.sellerOptional,
+              floatingLabelBehavior: noteLabel,
+            ),
+            onChanged: onNote,
           ),
-          onChanged: onNote,
         ),
         const SizedBox(height: PanganKitaSpacing.lg),
-        _TimingHeading(copy.merchantTimingExampleInstructions),
+        _TimingHeading(copy.sellerInstructions),
+        _Note(copy.merchantTimingExampleInstructions),
         const SizedBox(height: _gap),
         _TimingExamples(onAdd: _addExample),
         const SizedBox(height: PanganKitaSpacing.lg),
         TextFormField(
           controller: customerNote,
           decoration: InputDecoration(
-            labelText: copy.merchantTimingAfterPickup,
+            labelText: copy.sellerOptional,
             floatingLabelBehavior: noteLabel,
             helperText: copy.merchantTimingCustomerNote,
             helperMaxLines: _helperLines,
@@ -383,8 +409,8 @@ class _TimingExamples extends StatelessWidget {
           copy.merchantTimingExampleRefrigerate,
           copy.merchantTimingExampleConsume,
         ])
-          ActionChip(
-            avatar: const Icon(Icons.add, color: _green),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.add, color: _green),
             label: Text(example),
             onPressed: () => onAdd(example),
           ),
@@ -446,7 +472,13 @@ class _Picker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = field.label(_copy(context));
+    final labels = _copy(context);
+    final label = field.label(labels);
+    final prompt = switch (field) {
+      _TimingField.preparedDay || _TimingField.limitDay => labels.sellerDate,
+      _TimingField.preparedTime || _TimingField.limitTime => labels.sellerHour,
+      _ => label,
+    };
 
     return Tooltip(
       message: label,
@@ -456,12 +488,16 @@ class _Picker extends StatelessWidget {
           foregroundColor: isInvalid ? PanganKitaColors.danger : _ink,
           side: isInvalid
               ? const BorderSide(color: PanganKitaColors.danger)
-              : null,
+              : const BorderSide(color: PanganKitaColors.borderNeutral),
+          backgroundColor: Colors.white,
           minimumSize: const Size.fromHeight(_controlHeight),
           alignment: AlignmentDirectional.centerStart,
         ),
         icon: Icon(icon),
-        label: Text(value ?? label),
+        label: Text(
+          value ?? prompt,
+          semanticsLabel: value == null ? label : null,
+        ),
       ),
     );
   }
@@ -538,4 +574,20 @@ class _Note extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Text(label, style: const TextStyle(color: _muted));
+}
+
+class _WindowError extends StatelessWidget {
+  const new(this.message, {super.key});
+  final String message;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Padding(
+      padding: const EdgeInsets.only(top: _gap),
+      child: Text(
+        message,
+        style: const TextStyle(color: PanganKitaColors.danger),
+      ),
+    ),
+  );
 }

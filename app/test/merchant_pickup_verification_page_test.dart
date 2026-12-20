@@ -190,6 +190,8 @@ void main() {
     await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
     await _tap(tester, 'Pembayaran contoh sudah diterima.');
+    expect(find.text('Diterima (contoh)'), findsOneWidget);
+    expect(find.text('Belum dibayar (contoh)'), findsNothing);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
     await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);

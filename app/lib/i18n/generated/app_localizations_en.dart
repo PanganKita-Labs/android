@@ -3050,6 +3050,83 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check all six digits of the sample code again.';
 
   @override
+  String sellerAvailable(String count) {
+    return '$count packs available until 20:00 WIB';
+  }
+
+  @override
+  String get sellerManage => 'Manage';
+
+  @override
+  String get sellerReceived => 'Received (example)';
+
+  @override
+  String get sellerStepThree => 'Step 3 of 4 · Sample draft';
+
+  @override
+  String get sellerExpand => 'Show details';
+
+  @override
+  String get sellerCollapse => 'Show less';
+
+  @override
+  String get sellerBuyerPreview => 'Buyer preview';
+
+  @override
+  String get sellerOriginal => 'Original price';
+
+  @override
+  String get sellerHandling => 'Special handling';
+
+  @override
+  String get sellerOptional => 'Optional';
+
+  @override
+  String get sellerMainHint => 'Enter main ingredients';
+
+  @override
+  String get sellerReviewed =>
+      'The store reviewed these entries in this example.';
+
+  @override
+  String get sellerDate => 'Date';
+
+  @override
+  String get sellerHour => 'Time';
+
+  @override
+  String get sellerMade => 'Prepared or cooked';
+
+  @override
+  String get sellerLimit => 'Store’s consume-by time';
+
+  @override
+  String get sellerSameDay => 'Same-day pickup · WIB';
+
+  @override
+  String get sellerNote => 'Store note';
+
+  @override
+  String get sellerInstructions => 'Customer instructions';
+
+  @override
+  String get sellerCopy => 'Offer again';
+
+  @override
+  String get sellerCopyLock =>
+      'Copied draft · Name and prices cannot be changed here.';
+
+  @override
+  String get sellerNewQuantity => 'New pack quantity';
+
+  @override
+  String get sellerCopyTime =>
+      'The times and quantity apply only to this copy.';
+
+  @override
+  String get sellerCheckDraft => 'Check draft';
+
+  @override
   String get merchantOrdersHandledTitle => 'All caught up';
 
   @override

@@ -60,45 +60,83 @@ class _MerchantOfferFinalReview extends StatelessWidget {
   }
 }
 
-class _FinalCards extends StatelessWidget {
+class _FinalCards extends StatefulWidget {
   const new(this.offer);
   final MerchantOfferReviewData offer;
 
   @override
+  State<_FinalCards> createState() => _FinalCardsState();
+}
+
+class _FinalCardsState extends State<_FinalCards> {
+  bool _expanded = false;
+
+  @override
   Widget build(BuildContext context) {
     final copy = context.reviewStrings;
+    final offer = widget.offer;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: _gutter),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            copy.merchantFinalPreview,
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(color: _muted),
+          _DetailToggle(
+            expanded: _expanded,
+            onPressed: () => setState(() => _expanded = !_expanded),
           ),
-          const SizedBox(height: _compact),
           _CustomerCard(offer),
           const SizedBox(height: _gutter),
           _EditCard(
             title: copy.merchantFinalDetails,
             action: MerchantReviewAction.details,
-            child: _FinalStock(offer),
+            child: _expanded ? _DetailedStock(offer) : _FinalStock(offer),
           ),
           const SizedBox(height: _cardSpacing),
           _EditCard(
             title: copy.merchantFinalTiming,
             action: MerchantReviewAction.timing,
-            child: _FinalTiming(offer.timing),
+            child: _FinalTiming(offer.timing, expanded: _expanded),
           ),
           const SizedBox(height: _cardSpacing),
           _EditCard(
             title: copy.merchantIngredientsTitle,
             action: null,
-            child: _FinalIngredients(offer.ingredients),
+            child: _expanded
+                ? _DetailedIngredients(offer.ingredients)
+                : _FinalIngredients(offer.ingredients),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _DetailToggle extends StatelessWidget {
+  const new({required this.expanded, required this.onPressed});
+  final bool expanded;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = context.reviewStrings;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: _compact,
+      children: [
+        Text(
+          copy.sellerBuyerPreview,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: _muted),
+        ),
+        Semantics(
+          expanded: expanded,
+          child: TextButton.icon(
+            onPressed: onPressed,
+            icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
+            label: Text(expanded ? copy.sellerCollapse : copy.sellerExpand),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -340,7 +378,8 @@ class _EditCard extends StatelessWidget {
 }
 
 class _FinalTiming extends StatelessWidget {
-  const new(this.timing);
+  const new(this.timing, {required this.expanded});
+  final bool expanded;
   final MerchantOfferTimingDraft? timing;
   @override
   Widget build(BuildContext context) {
@@ -349,40 +388,50 @@ class _FinalTiming extends StatelessWidget {
     final data = timing;
     final pickup = _pickup(format, data);
     final storage = _storage(copy, data?.storage);
+    final storeNote = data?.storeNote.trim() ?? '';
+    final customerNote = data?.customerNote.trim() ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _lineGap,
       children: [
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          minTileHeight: kMinInteractiveDimension,
-          shape: const Border(
-            top: BorderSide(color: PanganKitaColors.borderNeutral),
+        if (expanded) ...[
+          _ReviewLine(
+            copy.merchantReviewStorage,
+            storage ?? copy.merchantReviewMissing,
           ),
-          collapsedShape: const Border(),
-          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-          title: Text(
+          _ReviewLine(
+            copy.merchantFinalPickup,
             pickup ?? copy.merchantReviewMissing,
-            style: Theme.of(context).textTheme.bodyMedium,
           ),
-          subtitle: Text(storage ?? copy.merchantReviewMissing),
-          children: [_TimingBounds(data)],
-        ),
-        if (data != null) ...[
-          if (data.storeNote.trim().isNotEmpty)
-            Text('${copy.merchantTimingStoreNote}: ${data.storeNote.trim()}'),
-          if (data.customerNote.trim().isNotEmpty)
-            Text(
-              '${copy.merchantTimingAfterPickup}: ${data.customerNote.trim()}',
+          _TimingBounds(data, expanded: true),
+        ] else
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            minTileHeight: kMinInteractiveDimension,
+            shape: const Border(
+              top: BorderSide(color: PanganKitaColors.borderNeutral),
             ),
-        ],
+            collapsedShape: const Border(),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            title: Text(
+              pickup ?? copy.merchantReviewMissing,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            subtitle: Text(storage ?? copy.merchantReviewMissing),
+            children: [_TimingBounds(data)],
+          ),
+        if (storeNote.isNotEmpty)
+          Text('${copy.merchantTimingStoreNote}: $storeNote'),
+        if (customerNote.isNotEmpty)
+          Text('${copy.merchantTimingAfterPickup}: $customerNote'),
       ],
     );
   }
 }
 
 class _TimingBounds extends StatelessWidget {
-  const new(this.data);
+  const new(this.data, {this.expanded = false});
+  final bool expanded;
 
   final MerchantOfferTimingDraft? data;
 
@@ -396,9 +445,17 @@ class _TimingBounds extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _lineGap,
       children: [
-        if (prepared != null)
-          Text('${copy.merchantReviewPreparation}: $prepared'),
-        if (limit != null) Text('${copy.merchantReviewConsumeBy}: $limit'),
+        if (expanded) ...[
+          _ReviewLine(
+            copy.merchantReviewPreparation,
+            prepared ?? copy.merchantReviewMissing,
+          ),
+          _ReviewLine(copy.sellerLimit, limit ?? copy.merchantReviewMissing),
+        ] else ...[
+          if (prepared != null)
+            Text('${copy.merchantReviewPreparation}: $prepared'),
+          if (limit != null) Text('${copy.merchantReviewConsumeBy}: $limit'),
+        ],
       ],
     );
   }
@@ -510,6 +567,98 @@ class _ReviewButtons extends StatelessWidget {
       children: [
         Expanded(flex: 2, child: save),
         Expanded(flex: _publishFlex, child: publish),
+      ],
+    );
+  }
+}
+
+class _DetailedStock extends StatelessWidget {
+  const new(this.offer);
+  final MerchantOfferReviewData offer;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = context.reviewStrings;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: _lineGap,
+      children: [
+        _ReviewLine(copy.merchantOfferCategory, offer.category),
+        _ReviewLine(copy.merchantOfferContents, offer.contents),
+        _ReviewLine(
+          copy.merchantFinalStock,
+          copy.merchantFinalPackages(offer.packages),
+        ),
+        _ReviewLine(copy.sellerOriginal, formatRupiah(offer.originalPrice)),
+        _ReviewLine(copy.merchantFinalPrice, formatRupiah(offer.surplusPrice)),
+      ],
+    );
+  }
+}
+
+class _ReviewLine extends StatelessWidget {
+  const new(this.label, this.value);
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) {
+    final caption = Text(label, style: const TextStyle(color: _muted));
+    final content = Text(
+      value,
+      textAlign: _stackReview(context) ? TextAlign.start : TextAlign.end,
+      style: const TextStyle(fontWeight: FontWeight.w600),
+    );
+    if (_stackReview(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [caption, content],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _compact,
+      children: [
+        Expanded(child: caption),
+        Expanded(child: content),
+      ],
+    );
+  }
+}
+
+class _DetailedIngredients extends StatelessWidget {
+  const new(this.answers);
+  final MerchantOfferIngredientsDraft? answers;
+  @override
+  Widget build(BuildContext context) {
+    final copy = context.reviewStrings;
+    final contact = _contact(copy, answers);
+    final ingredients = answers?.ingredients.trim() ?? '';
+    final notes = answers?.specialNotes.trim() ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _lineGap,
+      children: [
+        _ReviewLine(
+          copy.merchantIngredientsMain,
+          ingredients.isEmpty ? copy.merchantReviewMissing : ingredients,
+        ),
+        _ReviewLine(
+          copy.merchantIngredientsAllergens,
+          _allergens(copy, answers),
+        ),
+        _ReviewLine(
+          copy.merchantIngredientsCross,
+          contact ?? copy.merchantReviewMissing,
+        ),
+        _ReviewLine(
+          copy.sellerHandling,
+          notes.isEmpty ? copy.merchantReviewMissing : notes,
+        ),
+        if (answers?.reviewed ?? false)
+          Text(
+            copy.sellerReviewed,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
       ],
     );
   }

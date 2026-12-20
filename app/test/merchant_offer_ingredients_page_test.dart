@@ -67,7 +67,7 @@ void main() {
         ModalRoute.of(tester.element(page))?.settings.name,
         AppRoutes.merchantOfferIngredientsPreview,
       );
-      expect(find.text('Langkah 3 dari 4 · Bahan & alergen'), findsOneWidget);
+      expect(find.text('Langkah 3 dari 4 · Draf contoh'), findsOneWidget);
       expect(owner.value, same(seeded));
       final main = find.byType(TextFormField).first;
       await _show(tester, main);

@@ -427,7 +427,6 @@
     "Settings language row opens the real language picker"
   ],
   "test/merchant_offer_copy_draft_page_test.dart": [
-    "a new copy has a dismissible success banner",
     "a reopened copy omits the banner and cannot publish",
     "copy draft fits 320.0 at 1.6× with keyboard insets",
     "copy draft fits 360.0 at 1.6× with keyboard insets",
@@ -435,6 +434,7 @@
     "copy draft fits 412.0 at 1.6× with keyboard insets",
     "copy draft localizes to en",
     "copy draft localizes to zh_Hans",
+    "copy preserves read-only identity and prices before saving",
     "empty batch receives local feedback and does not save on check",
     "new dates and clocks use native pickers; no automatic selection",
     "quantity and WIB sample chronology are checked without eligibility",
@@ -572,8 +572,11 @@
     "applies only pickup end at 320 px and 1.6x in en",
     "applies only pickup end at 320 px and 1.6x in id",
     "applies only pickup end at 320 px and 1.6x in zh_Hans",
-    "example instruction chips are optional and save only on tap",
+    "example instruction buttons are optional and save only on tap",
     "fresh editor isolates previous timing until explicitly saved",
+    "invalid limit stays on Step 2 with inline feedback",
+    "invalid pickup bounds stays on Step 2 with inline feedback",
+    "invalid pickup order stays on Step 2 with inline feedback",
     "localizes merchant timing in en",
     "localizes merchant timing in zh_Hans",
     "pickup must end strictly before the limit, by even one minute",
@@ -704,6 +707,6 @@
     "merchant preview fits 412.0 with larger text",
     "merchant surplus preview separates its sample tabs",
     "switches locale and exposes selected Surplus tabs and quantities",
-    "the 390 px sale badge stays beside the example prices"
+    "the 390 px dashboard pairs prices and summarizes stock once"
   ]
 }

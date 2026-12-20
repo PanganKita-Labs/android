@@ -32,7 +32,7 @@ class _MerchantOfferIngredientsFields extends StatelessWidget {
         vertical: _sectionSpace,
       ),
       children: [
-        _IngredientStage(copy.merchantIngredientsStep),
+        _IngredientStage(copy.sellerStepThree),
         const SizedBox(height: _gutter),
         textInputs,
         const SizedBox(height: _gutter),
@@ -68,7 +68,6 @@ class _IngredientTextInputs extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const _startingLines = 2;
   static const _visibleLines = 4;
 
   final TextEditingController ingredients;
@@ -83,36 +82,33 @@ class _IngredientTextInputs extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _IngredientHeading(copy.merchantIngredientsMain),
-        _IngredientSubtext(copy.merchantIngredientsMainHint),
         const SizedBox(height: PanganKitaSpacing.xs),
         Semantics(
           label: copy.merchantIngredientsMain,
           child: TextFormField(
             controller: ingredients,
-            minLines: _startingLines,
+            minLines: 1,
             maxLines: _visibleLines,
             onChanged: onChanged,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
+              hintText: copy.sellerMainHint,
               contentPadding: _fieldPadding,
               enabledBorder: _ingredientBorder,
             ),
           ),
         ),
         const SizedBox(height: _gutter),
-        _IngredientHeading(copy.merchantIngredientsSpecial),
-        Text(
-          copy.merchantIngredientsSpecialHint,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
+        _IngredientHeading(copy.sellerHandling),
         const SizedBox(height: PanganKitaSpacing.xs),
         Semantics(
-          label: copy.merchantIngredientsSpecialHint,
+          label: copy.sellerHandling,
           child: TextFormField(
             controller: specialNotes,
-            minLines: _startingLines,
+            minLines: 1,
             maxLines: _visibleLines,
             onChanged: onChanged,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
+              hintText: copy.sellerOptional,
               contentPadding: _fieldPadding,
               enabledBorder: _ingredientBorder,
             ),
@@ -142,7 +138,6 @@ class _AllergenChoices extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _IngredientHeading(copy.merchantIngredientsAllergens),
-        _IngredientSubtext(copy.merchantIngredientsAllergenHint),
         const SizedBox(height: PanganKitaSpacing.xs),
         Wrap(
           spacing: _gap,
@@ -167,6 +162,7 @@ class _AllergenChoices extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),
+        _IngredientSubtext(copy.merchantIngredientsAllergenCaution),
       ],
     );
   }
@@ -191,9 +187,7 @@ class _AllergenChip extends StatelessWidget {
       selected: selected,
       onSelected: onSelected,
       side: BorderSide(color: selected ? _green : const Color(0xFF949D9F)),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(PanganKitaSpacing.sm)),
-      ),
+      shape: const StadiumBorder(),
       checkmarkColor: _green,
       selectedColor: PanganKitaColors.positiveSurface,
       backgroundColor: Colors.white,
@@ -259,7 +253,6 @@ class _CrossContactField extends StatelessWidget {
           ],
         ),
         const SizedBox(height: PanganKitaSpacing.xs),
-        _IngredientSubtext(copy.merchantIngredientsAllergenCaution),
       ],
     );
   }
