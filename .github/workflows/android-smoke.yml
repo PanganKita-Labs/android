@@ -165,6 +165,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7_pro
+          # The integration APK now compiles on its own runner.
+          cores: 4
           disable-animations: true
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -noaudio
