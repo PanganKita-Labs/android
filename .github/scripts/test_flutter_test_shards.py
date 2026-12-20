@@ -73,6 +73,7 @@ class FlutterTestShardsTests(unittest.TestCase):
                 {"type": "testDone", "testID": i, "result": "success",
                  "skipped": False, "hidden": False},
             ])
+        events.append({"type": "allSuites", "count": len(loaded)})
         if success is not None:
             events.append({"type": "done", "success": success})
         folder = Path(f"coverage/flutter-coverage-{index}")
@@ -137,6 +138,10 @@ class FlutterTestShardsTests(unittest.TestCase):
         path = Path("coverage/shard-1.jsonl")
         original = path.read_text(encoding="utf-8").splitlines()
         for index, invalid in (
+            (0, None),
+            (0, original[0] + "\n" + original[0]),
+            (len(original) - 2, None),
+            (len(original) - 2, '{"type":"allSuites","count":1}'),
             (1, original[1] + "\n" + original[1]),
             (2, original[2].replace("case", "wrong")),
             (3, original[3].replace('"skipped": false', '"skipped": true')),
@@ -152,13 +157,23 @@ class FlutterTestShardsTests(unittest.TestCase):
                 run_shard(1, 2)
 
     @patch("flutter_test_shards.subprocess.run")
+    def test_completion_before_start_is_rejected(self, _):
+        self.write_events(1, [self.large, self.last])
+        path = Path("coverage/shard-1.jsonl")
+        events = path.read_text(encoding="utf-8").splitlines()
+        events[2], events[3] = events[3], events[2]
+        path.write_text("\n".join(events), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unmatched"):
+            run_shard(1, 2)
+
+    @patch("flutter_test_shards.subprocess.run")
     def test_changed_receipt_or_lcov_cannot_pass_merge(self, _):
         self.write_events(1, self.files)
         run_shard(1, 1)
         root = Path("coverage/flutter-coverage-1")
         manifest = root / "suites.json"
         data = json.loads(manifest.read_text(encoding="utf-8"))
-        for key in ("revision", "run", "shard", "count", "cases"):
+        for key in ("revision", "run", "attempt", "shard", "count", "cases"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 manifest.write_text(json.dumps({**data, key: "wrong"}), encoding="utf-8")
                 combine(root.parent)

@@ -73,15 +73,20 @@ check wrong-api 1 36
 
 cat > "$scratch/python3" <<'SH'
 #!/usr/bin/env bash
-[[ "$1" == ../.github/scripts/fetch_smoke_apk.py ]] || exit 99
+[[ "$1" == */.github/scripts/fetch_smoke_apk.py || "$1" == .github/scripts/fetch_smoke_apk.py ]] || exit 99
+[[ "$GH_TOKEN" == fixture ]] || exit 98
 if [[ $SCENARIO == invalid ]]; then exit 27; fi
 SH
 chmod +x "$scratch/python3"
-export SMOKE_PREBUILT=true RUNNER_TEMP="$scratch" EXPECTED_API_LEVEL=24
+toolchain="$(dirname "$runner")/android_toolchain.sh"
+export SMOKE_PREBUILT=true EXPECTED_API_LEVEL=24
 for scenario in success failure invalid; do
   export SCENARIO="$scenario" SMOKE_ARTIFACT_DIR="$scratch/drive-$scenario"
+  export RUNNER_TEMP="$scratch/$scenario-temp"
+  mkdir "$RUNNER_TEMP" "$SMOKE_ARTIFACT_DIR"
+  GH_TOKEN=fixture bash "$toolchain" start apk
   status=0
-  GH_TOKEN=fixture bash "$runner" || status=$?
+  bash "$runner" || status=$?
   case "$scenario" in
     invalid)
       [[ $status == 27 && ! -e "$SMOKE_ARTIFACT_DIR/flutter" ]]
@@ -89,27 +94,33 @@ for scenario in success failure invalid; do
     failure) [[ $status == 42 && -f "$SMOKE_ARTIFACT_DIR/devices.txt" ]] ;;
     success) [[ $status == 0 ]] ;;
   esac
-  expected="drive --no-pub --debug -d emulator-5554 --use-application-binary=$scratch/smoke.apk"
+  expected="drive --no-pub --debug -d emulator-5554 --use-application-binary=$RUNNER_TEMP/smoke.apk"
+  expected+=" --screenshot=$SMOKE_ARTIFACT_DIR"
   expected+=" --driver=test_driver/launch_smoke_driver.dart --target=integration_test/launch_smoke_test.dart"
   [[ $(<"$SMOKE_ARTIFACT_DIR/flutter") == "$expected" ]]
 done
 
 # Package preparation must join before Gradle, including on a failed install.
-toolchain="$(dirname "$runner")/android_toolchain.sh"
 export ANDROID_HOME="$scratch/sdk"
 manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 mkdir -p "$(dirname "$manager")"
 cat > "$manager" <<'SH'
 #!/usr/bin/env bash
-[[ "$*" == '--install ndk;28.2.13676358 cmake;3.22.1' ]] || exit 99
+[[ "$*" == "$PACKAGES" ]] || exit 99
 exit "$SDK_STATUS"
 SH
 chmod +x "$manager"
 for result in 0 41; do
   export RUNNER_TEMP="$scratch/sdk-$result" SDK_STATUS="$result"
   mkdir "$RUNNER_TEMP"
+  export PACKAGES='--install ndk;28.2.13676358 cmake;3.22.1'
   bash "$toolchain" start
   status=0
   bash "$toolchain" wait || status=$?
+  [[ $status == "$result" ]]
+  export PACKAGES='--install system-images;android-24;google_apis;x86_64 --channel=0'
+  bash "$toolchain" start image
+  status=0
+  bash "$toolchain" wait image || status=$?
   [[ $status == "$result" ]]
 done

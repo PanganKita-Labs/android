@@ -69,7 +69,7 @@ jobs:
             app/pubspec.yaml
             app/pubspec.lock
 
-      # A new key otherwise sends five fresh runners to Maven Central at once.
+      # Avoid sending both Android builds to Maven Central on a key change.
       # Match setup-java's absolute cache path and key prefix on Ubuntu x64.
       - name: Reuse downloaded dependencies on a Gradle cache miss
         if: steps.java.outputs.cache-hit != 'true' && steps.java.outputs.cache-primary-key != ''

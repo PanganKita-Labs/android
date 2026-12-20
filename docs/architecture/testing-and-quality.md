@@ -108,8 +108,10 @@ The Quality workflow distributes complete Flutter suites across six runners.
 The required Quality gate verifies successful jobs, matches every completed
 case by suite path and name (including repeated names), and merges line
 coverage. Missing, skipped, failed, repeated or incomplete results fail the
-gate. The gate verifies the artifact digests, checkout revision, run,
+gate. The gate verifies the artifact digests, checkout revision, run, attempt,
 partition and LCOV checksums before merging. It never rewrites expectations.
+Use a fresh full run for a new measurement. Partial reruns cannot combine
+artifacts across attempts.
 
 When deliberately adding, moving or renaming tests, run the full suite from
 `app/` and review the inventory diff alongside the affected test sources.
@@ -124,8 +126,11 @@ git diff -- ../.github/scripts/flutter_test_names.json
 
 Android Build checks the regular debug app. Android Launch Smoke builds the
 x86_64 integration entrypoint once while fresh API 24, 29, 35 and 36 emulators
-boot. Each job checks the device API, current run and attempt, SHA-256 archive
-digest and Git revision before installing the test APK. The host driver
+boot. System image installation overlaps Flutter setup. A separate process
+downloads the APK while the emulator boots, keeping the read token out of
+the emulator and test runner. Each job checks the device API, current run
+and attempt, SHA-256 archive digest and Git revision before installing the
+test APK. The host driver
 requires successful completion of the welcome assertions. Each API runs the
 whole launch test. There is only one such test to distribute. Never reuse a
 device containing application state. A full new run produces a new artifact.

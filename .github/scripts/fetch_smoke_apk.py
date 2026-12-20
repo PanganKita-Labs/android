@@ -26,23 +26,24 @@ def _published(result: dict, run: str, name: str) -> dict:
     return artifact
 
 
-def _check_build(run: str) -> None:
+def _build_complete(run: str) -> bool:
     jobs = json.loads(_api(f"runs/{run}/jobs"))["jobs"]
     for job in jobs:
         if job["name"] == "Build integration test APK":
             if job["conclusion"] not in (None, "success"):
                 raise RuntimeError("The smoke APK build did not succeed")
+            return job["conclusion"] == "success"
+    return False
 
 
 def _wait_for_artifact(run: str, name: str) -> dict:
     """Poll only for publication. API and verification failures are terminal."""
     deadline = time.monotonic() + 600
     while time.monotonic() < deadline:
-        result = json.loads(_api(f"runs/{run}/artifacts?name={name}"))
-        if result["total_count"]:
+        if _build_complete(run):
+            result = json.loads(_api(f"runs/{run}/artifacts?name={name}"))
             return _published(result, run, name)
-        _check_build(run)
-        time.sleep(5)
+        time.sleep(8)
     raise TimeoutError("The build did not publish the smoke APK in time")
 
 

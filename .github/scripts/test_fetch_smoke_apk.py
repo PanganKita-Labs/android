@@ -37,10 +37,26 @@ class SmokeArtifactTests(unittest.TestCase):
     @patch("fetch_smoke_apk._api")
     def test_failed_producer_is_terminal(self, api):
         job = {"name": "Build integration test APK", "conclusion": "failure"}
-        api.side_effect = [b'{"total_count": 0}', json.dumps({"jobs": [job]})]
+        api.return_value = json.dumps({"jobs": [job]})
         with self.assertRaisesRegex(RuntimeError, "did not succeed"):
             _wait_for_artifact("42", "smoke-abc-1")
-        self.assertEqual(api.call_count, 2)
+        api.assert_called_once_with("runs/42/jobs")
+
+    @patch("fetch_smoke_apk.time.sleep")
+    @patch("fetch_smoke_apk._api")
+    def test_waits_for_build_and_requires_exactly_one_artifact(self, api, sleep):
+        job = {"name": "Build integration test APK"}
+        item = {"name": "smoke-abc-1", "workflow_run": {"id": 42}, "expired": False}
+        success = json.dumps({"jobs": [dict(job, conclusion="success")]})
+        api.side_effect = [
+            json.dumps({"jobs": [dict(job, conclusion=None)]}),
+            success, json.dumps({"artifacts": [item]}),
+            success, json.dumps({"artifacts": []}),
+        ]
+        self.assertEqual(_wait_for_artifact("42", item["name"]), item)
+        sleep.assert_called_once()
+        with self.assertRaises(ValueError):
+            _wait_for_artifact("42", item["name"])
 
     @patch("fetch_smoke_apk.time.monotonic", side_effect=[0, 601])
     def test_missing_producer_times_out(self, _):

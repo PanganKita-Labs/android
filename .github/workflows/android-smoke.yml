@@ -57,7 +57,7 @@ jobs:
             app/pubspec.yaml
             app/pubspec.lock
 
-      # A new key otherwise sends five fresh runners to Maven Central at once.
+      # Avoid sending both Android builds to Maven Central on a key change.
       # Match setup-java's absolute cache path and key prefix on Ubuntu x64.
       - name: Reuse downloaded dependencies on a Gradle cache miss
         if: steps.java.outputs.cache-hit != 'true' && steps.java.outputs.cache-primary-key != ''
@@ -122,6 +122,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Start system image download
+        env:
+          EXPECTED_API_LEVEL: ${{ matrix.api-level }}
+        run: bash .github/scripts/android_toolchain.sh start image
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -139,11 +144,18 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Require system image before creating a fresh device
+        run: bash .github/scripts/android_toolchain.sh wait image
+
+      - name: Fetch and verify this run's APK during emulator boot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/android_toolchain.sh start apk
+
       - name: Launch Android emulator and verify welcome screen
         uses: reactivecircus/android-emulator-runner@v2
         env:
           SMOKE_PREBUILT: 'true'
-          GH_TOKEN: ${{ github.token }}
           EXPECTED_API_LEVEL: ${{ matrix.api-level }}
           SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/android-smoke
         with:

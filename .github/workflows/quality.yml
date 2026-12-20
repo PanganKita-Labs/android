@@ -126,7 +126,11 @@ jobs:
   dcl:
     needs: changes
     if: ${{ needs.changes.outputs.dcl == 'true' }}
-    name: Dart Code Linter
+    name: Dart Code Linter (${{ matrix.checks }})
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [rules, unused]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -143,21 +147,23 @@ jobs:
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Run all Dart Code Linter checks
+      - name: Run both Dart Code Linter checks
+        env:
+          CHECKS: ${{ matrix.checks }}
         run: |
-          dart run dart_code_linter:metrics analyze --reporter=github \
-            --fatal-style --fatal-performance --fatal-warnings lib &
-          analyze=$!
-          dart run dart_code_linter:metrics check-unused-code --analyze-private-members lib &
-          unused=$!
-          dart run dart_code_linter:metrics check-unused-files lib &
-          files=$!
-          dart run dart_code_linter:metrics check-unnecessary-nullable lib &
-          nullable=$!
           failed=0
-          for pid in "$analyze" "$unused" "$files" "$nullable"; do
-            wait "$pid" || failed=1
-          done
+          case "$CHECKS" in
+            rules)
+              dart run dart_code_linter:metrics analyze --reporter=github \
+                --fatal-style --fatal-performance --fatal-warnings lib || failed=1
+              dart run dart_code_linter:metrics check-unnecessary-nullable lib || failed=1
+              ;;
+            unused)
+              dart run dart_code_linter:metrics check-unused-code --analyze-private-members lib || failed=1
+              dart run dart_code_linter:metrics check-unused-files lib || failed=1
+              ;;
+            *) exit 2 ;;
+          esac
           exit "$failed"
 
   complexity:

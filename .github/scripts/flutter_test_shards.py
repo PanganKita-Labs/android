@@ -73,6 +73,7 @@ def _receipt(directory: Path, index: int, count: int) -> dict:
     return {
         "revision": os.environ.get("GITHUB_SHA", "local"),
         "run": os.environ.get("GITHUB_RUN_ID", "local"),
+        "attempt": os.environ.get("GITHUB_RUN_ATTEMPT", "local"),
         "shard": index,
         "count": count,
         "lcov": hashlib.sha256((directory / "lcov.info").read_bytes()).hexdigest(),
