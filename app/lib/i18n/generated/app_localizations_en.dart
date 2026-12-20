@@ -243,6 +243,57 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get discoveryOrder => 'Order now';
+
+  @override
+  String discoverySlide(String current, String count) {
+    return 'Offer $current of $count. View next';
+  }
+
+  @override
+  String get discoveryDetail => 'Food details';
+
+  @override
+  String get discoveryUseBy => 'Consume by';
+
+  @override
+  String get discoveryBuns => '1 box · 5 pieces · Sample item';
+
+  @override
+  String discoverySavings(String amount) {
+    return 'Save $amount per item';
+  }
+
+  @override
+  String discoveryBoxSavings(String amount) {
+    return 'Save $amount per box';
+  }
+
+  @override
+  String discoveryPickup(String time) {
+    return 'Pick up by $time';
+  }
+
+  @override
+  String get discoveryUnknown => 'Ingredients and allergens unknown';
+
+  @override
+  String get discoveryQuantity => 'Quantity';
+
+  @override
+  String get discoveryExtras => 'Optional extras';
+
+  @override
+  String get discoveryTotal => 'Order total';
+
+  @override
+  String get discoveryCart => 'Add to cart';
+
+  @override
+  String get discoveryLocal =>
+      'Preview only. Changing the quantity does not reserve stock or create an order.';
+
+  @override
   String get uiSampleProduct => 'Sample product';
 
   @override

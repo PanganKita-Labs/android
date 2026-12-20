@@ -224,6 +224,51 @@
       }
     }
   },
+  "discoveryOrder": "Order now",
+  "discoverySlide": "Offer {current} of {count}. View next",
+  "@discoverySlide": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryDetail": "Food details",
+  "discoveryUseBy": "Consume by",
+  "discoveryBuns": "1 box · 5 pieces · Sample item",
+  "discoverySavings": "Save {amount} per item",
+  "@discoverySavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBoxSavings": "Save {amount} per box",
+  "@discoveryBoxSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryPickup": "Pick up by {time}",
+  "@discoveryPickup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryUnknown": "Ingredients and allergens unknown",
+  "discoveryQuantity": "Quantity",
+  "discoveryExtras": "Optional extras",
+  "discoveryTotal": "Order total",
+  "discoveryCart": "Add to cart",
+  "discoveryLocal": "Preview only. Changing the quantity does not reserve stock or create an order.",
   "uiSampleProduct": "Sample product",
   "@uiSampleProduct": {
     "description": "Localizes a previously hard-coded UI message."

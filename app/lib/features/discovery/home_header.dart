@@ -89,6 +89,7 @@ class _HomeLocationSummary extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      const SizedBox(height: 6),
       Text.rich(
         TextSpan(
           text: translateDisplayText(context, 'Selamat Pagi, '),
@@ -107,13 +108,13 @@ class _HomeLocationSummary extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
       ),
-      const SizedBox(height: 3),
+      const SizedBox(height: 1),
       Tooltip(
         message: 'Pilih lokasi',
         child: InkWell(
           onTap: onLocationTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
             child: Row(
               spacing: PanganKitaSpacing.xs,
               children: [
