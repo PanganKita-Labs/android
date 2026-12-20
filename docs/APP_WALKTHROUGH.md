@@ -30,7 +30,10 @@ Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-prev
 
 Launch PanganKita and continue past the splash screen. Choose **Daftar** for the local registration preview or **Login** for the sign-in form.
 
-Forms and verification are local demonstrations. No real account is created.
+<img src="screenshots/onboarding/sign-in-preview.png" alt="Sign-in form with sample email hint" width="250" />
+<img src="screenshots/onboarding/register-preview.png" alt="Registration with password requirements and confirmation" width="250" />
+
+Use example details. The forms validate entries locally. Facebook, Google and Apple buttons show a demo notice. No account is created.
 
 #### Password recovery
 
@@ -38,7 +41,9 @@ Forms and verification are local demonstrations. No real account is created.
 
 From Login, choose the password-recovery action. Enter an example email and choose **Kirim Kode OTP** to proceed to the demonstration verification flow.
 
-No email, SMS, or password-reset request is sent.
+<img src="screenshots/onboarding/new-password-preview.png" alt="New password simulation" width="270" />
+
+After the example code, enter a matching sample password twice and choose **Selesaikan simulasi**. No email, SMS or password-reset request is sent.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -357,7 +362,7 @@ These are not persisted account favorites.
 
 <img src="screenshots/profile/settings-preview.png" alt="Settings" width="270" />
 
-From Profile, choose **Pengaturan**. Open **Syarat & Ketentuan**, **Kebijakan Privasi**, **Pusat Bantuan**, or example password recovery. Notification switches are display-only.
+From Profile, choose **Pengaturan**. The account section links to password recovery and language settings. The notification switches reset when you reopen the screen. Open the terms, privacy or support sections below.
 
 Preferences and notification switches are not saved to an account.
 

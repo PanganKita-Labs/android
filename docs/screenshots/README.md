@@ -41,6 +41,9 @@ Keep those design references outside the repository unless explicitly approved.
 ### Welcome and account recovery
 
 - [welcome-preview.png](onboarding/welcome-preview.png)
+- [Sign in](onboarding/sign-in-preview.png)
+- [Register](onboarding/register-preview.png)
+- [New password](onboarding/new-password-preview.png)
 - [recovery-preview.png](onboarding/recovery-preview.png)
 
 ### Search and filters
