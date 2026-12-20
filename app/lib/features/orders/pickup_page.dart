@@ -7,7 +7,7 @@ import 'package:pangankita/shared/models/demo_food.dart';
 
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const Color _ink = PanganKitaColors.inkDeep;
-const _noticeRadius = 16.0;
+
 const _photoRadius = 12.0;
 const _photoSize = 72.0;
 const _merchantRadius = 26.0;
@@ -59,8 +59,7 @@ class PickupPage extends StatelessWidget {
           const SizedBox(height: 16),
           _PickupSummary(food: food, quantity: quantity),
           const SizedBox(height: 12),
-          const _PickupThankYou(),
-          const SizedBox(height: 12),
+
           _PickupActions(food: food, quantity: quantity),
         ],
       ),
@@ -81,7 +80,8 @@ class _PickupActions extends StatelessWidget {
     children: [
       FilledButton.icon(
         style: FilledButton.styleFrom(
-          backgroundColor: PanganKitaColors.brandAccent,
+          backgroundColor: PanganKitaColors.brandPrimary,
+          foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(54),
         ),
         onPressed: () => Navigator.pushNamed(
@@ -104,35 +104,6 @@ class _PickupActions extends StatelessWidget {
         label: const I18nText('Kembali ke Beranda'),
       ),
     ],
-  );
-}
-
-/// Displays the example food-rescue acknowledgment.
-class _PickupThankYou extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.positiveSurface,
-      borderRadius: BorderRadius.all(Radius.circular(_noticeRadius)),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Row(
-        children: [
-          const Icon(Icons.eco_outlined, size: 32, color: _green),
-          const SizedBox(width: 16),
-          Expanded(
-            child: I18nText(
-              'Terima kasih telah memilih makanan surplus.',
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(color: _green),
-            ),
-          ),
-        ],
-      ),
-    ),
   );
 }
 

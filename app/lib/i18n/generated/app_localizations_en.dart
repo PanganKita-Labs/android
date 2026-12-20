@@ -721,6 +721,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiPayNow => 'Pay Now';
 
   @override
+  String get basketDemo => 'Collect in store · Demo';
+
+  @override
+  String basketStores(String count) {
+    return 'Collect from $count stores · Demo';
+  }
+
+  @override
+  String basketTime(String time) {
+    return 'Pick up before $time';
+  }
+
+  @override
+  String get basketMore => 'Choose more food';
+
+  @override
+  String get basketRemove => 'Remove';
+
+  @override
+  String get basketNotes => 'Personal note';
+
+  @override
+  String get basketNoteHint => 'Sample note';
+
+  @override
+  String get basketNotePrivacy =>
+      'Only on this page. Notes are not sent to the store.';
+
+  @override
+  String get basketStock => 'Items in this cart are not reserved.';
+
+  @override
+  String get basketClear => 'Empty cart';
+
+  @override
+  String get basketNext => 'Continue to checkout';
+
+  @override
+  String get payDemo => 'Simulation';
+
+  @override
+  String get payNoBill => 'Nothing to pay';
+
+  @override
+  String get paySample =>
+      'Choose an example result to see the next step. Your cart stays unchanged.';
+
+  @override
+  String get paySampleMethod => 'QRIS · Example only';
+
+  @override
+  String get payOutcomes => 'Example payment outcomes';
+
+  @override
+  String get paySuccess => 'Successful';
+
+  @override
+  String get payFailed => 'Unsuccessful';
+
+  @override
+  String get payReceipt => 'Show fictional receipt';
+
+  @override
+  String get payHideReceipt => 'Hide fictional receipt';
+
+  @override
+  String get payReceiptDemo =>
+      'Simulation · Fictional data\nNo payment or order has been made.';
+
+  @override
+  String get payReceiptStatus => 'Successful · Simulation';
+
+  @override
+  String get payReceiptTime => '14 Dec 2026 · 19:15 WIB';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · Local check';
+  }
+
+  @override
+  String get reportDetailsTitle => 'Problem details';
+
+  @override
+  String get reportPhotoTitle => 'Sample photo · Optional';
+
+  @override
+  String get reportHint => 'At least 10 characters';
+
+  @override
+  String get reportLocalHint => 'Details stay on this page. No report is sent.';
+
+  @override
+  String get reportValidate => 'Check details';
+
+  @override
   String get uiCart => 'Cart';
 
   @override

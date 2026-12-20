@@ -36,6 +36,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PickupPage), findsOneWidget);
     expect(find.byIcon(Icons.verified), findsNothing);
+    expect(
+      find.text('Terima kasih telah memilih makanan surplus.'),
+      findsNothing,
+    );
+    await tester.scrollUntilVisible(find.text('Beri Ulasan'), 160);
+    await tester.pumpAndSettle();
+    final review = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Beri Ulasan'),
+    );
+    expect(
+      review.style?.backgroundColor?.resolve({}),
+      PanganKitaColors.brandPrimary,
+    );
     expect(find.textContaining('Belum ada pengambilan nyata'), findsOneWidget);
     expect(find.text('Belum tersedia'), findsWidgets);
     expect(find.text('MWR-028'), findsNothing);

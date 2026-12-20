@@ -685,6 +685,99 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiPayNow => '立即付款';
 
   @override
+  String get basketDemo => '到店自取 · 演示';
+
+  @override
+  String basketStores(String count) {
+    return '到 $count 家商店自取 · 演示';
+  }
+
+  @override
+  String basketTime(String time) {
+    return '请在 $time 前取货';
+  }
+
+  @override
+  String get basketMore => '继续选购食品';
+
+  @override
+  String get basketRemove => '移除';
+
+  @override
+  String get basketNotes => '个人备注';
+
+  @override
+  String get basketNoteHint => '示例备注';
+
+  @override
+  String get basketNotePrivacy => '仅在此页显示。备注不会发送给商店。';
+
+  @override
+  String get basketStock => '加入购物车不会预留库存。';
+
+  @override
+  String get basketClear => '清空购物车';
+
+  @override
+  String get basketNext => '继续结算';
+
+  @override
+  String get payDemo => '模拟';
+
+  @override
+  String get payNoBill => '无需付款';
+
+  @override
+  String get paySample => '选择示例结果以查看下一步。购物车不会发生变化。';
+
+  @override
+  String get paySampleMethod => 'QRIS · 仅为示例';
+
+  @override
+  String get payOutcomes => '付款结果示例';
+
+  @override
+  String get paySuccess => '成功';
+
+  @override
+  String get payFailed => '未成功';
+
+  @override
+  String get payReceipt => '显示虚构收据';
+
+  @override
+  String get payHideReceipt => '隐藏虚构收据';
+
+  @override
+  String get payReceiptDemo => '模拟 · 虚构数据\n未发生交易或创建订单。';
+
+  @override
+  String get payReceiptStatus => '成功 · 模拟';
+
+  @override
+  String get payReceiptTime => '2026年12月14日 · 19:15 印尼西部时间';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · 本地检查';
+  }
+
+  @override
+  String get reportDetailsTitle => '问题详情';
+
+  @override
+  String get reportPhotoTitle => '示例照片 · 可选';
+
+  @override
+  String get reportHint => '至少 10 个字符';
+
+  @override
+  String get reportLocalHint => '内容仅在此页显示。不会发送报告。';
+
+  @override
+  String get reportValidate => '检查内容';
+
+  @override
   String get uiCart => '购物车';
 
   @override
@@ -3982,6 +4075,99 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiPayNow => '立即付款';
+
+  @override
+  String get basketDemo => '到店自取 · 演示';
+
+  @override
+  String basketStores(String count) {
+    return '到 $count 家商店自取 · 演示';
+  }
+
+  @override
+  String basketTime(String time) {
+    return '请在 $time 前取货';
+  }
+
+  @override
+  String get basketMore => '继续选购食品';
+
+  @override
+  String get basketRemove => '移除';
+
+  @override
+  String get basketNotes => '个人备注';
+
+  @override
+  String get basketNoteHint => '示例备注';
+
+  @override
+  String get basketNotePrivacy => '仅在此页显示。备注不会发送给商店。';
+
+  @override
+  String get basketStock => '加入购物车不会预留库存。';
+
+  @override
+  String get basketClear => '清空购物车';
+
+  @override
+  String get basketNext => '继续结算';
+
+  @override
+  String get payDemo => '模拟';
+
+  @override
+  String get payNoBill => '无需付款';
+
+  @override
+  String get paySample => '选择示例结果以查看下一步。购物车不会发生变化。';
+
+  @override
+  String get paySampleMethod => 'QRIS · 仅为示例';
+
+  @override
+  String get payOutcomes => '付款结果示例';
+
+  @override
+  String get paySuccess => '成功';
+
+  @override
+  String get payFailed => '未成功';
+
+  @override
+  String get payReceipt => '显示虚构收据';
+
+  @override
+  String get payHideReceipt => '隐藏虚构收据';
+
+  @override
+  String get payReceiptDemo => '模拟 · 虚构数据\n未发生交易或创建订单。';
+
+  @override
+  String get payReceiptStatus => '成功 · 模拟';
+
+  @override
+  String get payReceiptTime => '2026年12月14日 · 19:15 印尼西部时间';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · 本地检查';
+  }
+
+  @override
+  String get reportDetailsTitle => '问题详情';
+
+  @override
+  String get reportPhotoTitle => '示例照片 · 可选';
+
+  @override
+  String get reportHint => '至少 10 个字符';
+
+  @override
+  String get reportLocalHint => '内容仅在此页显示。不会发送报告。';
+
+  @override
+  String get reportValidate => '检查内容';
 
   @override
   String get uiCart => '购物车';

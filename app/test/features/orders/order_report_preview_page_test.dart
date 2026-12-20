@@ -13,7 +13,7 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 import '../../helpers/font_test_utils.dart';
 
 const _entry = 'Laporkan masalah (contoh)';
-const _check = 'Periksa isian contoh';
+const _check = 'Periksa isian';
 const _addAttachment = 'Tambah foto contoh';
 const _sendOption = 'Simulasi pengiriman laporan';
 const _photoOption = 'Simulasi unggah foto gagal';
@@ -45,7 +45,7 @@ void main() {
     );
     expect(find.text('1 × ${DemoFood.examples.first.title}'), findsOneWidget);
     expect(find.text(DemoFood.examples.first.merchant), findsOneWidget);
-    expect(find.text('Pesanan contoh · DEMO-BUNS'), findsOneWidget);
+    expect(find.text('DEMO-BUNS · Pemeriksaan lokal'), findsOneWidget);
     expect(find.textContaining('#PK-'), findsNothing);
     final input = find.byType(TextFormField);
     await _show(tester, input);
@@ -154,7 +154,7 @@ void main() {
     nav.pushNamed<void>(AppRoutes.orderReportPreview, arguments: food).ignore();
     await tester.pumpAndSettle();
 
-    expect(find.text('Pesanan contoh · DEMO-SOTO'), findsOneWidget);
+    expect(find.text('DEMO-SOTO · Pemeriksaan lokal'), findsOneWidget);
     expect(find.text('1 × ${food.title}'), findsOneWidget);
     expect(find.text(food.merchant), findsOneWidget);
     expect(
@@ -251,11 +251,11 @@ void main() {
   }
 
   for (final (locale, title, action) in [
-    (const Locale('en'), 'Report a problem', 'Check demo inputs'),
+    (const Locale('en'), 'Report a problem', 'Check details'),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
       '报告问题',
-      '检查示例表单',
+      '检查内容',
     ),
   ]) {
     testWidgets('form and action are localized in $locale', (tester) async {
@@ -285,7 +285,7 @@ void main() {
       await _completeAttempt(tester);
 
       expect(find.text(_failed), findsOneWidget);
-      expect(find.text('Pesanan contoh · DEMO-BUNS'), findsOneWidget);
+      expect(find.text('DEMO-BUNS · Pemeriksaan lokal'), findsOneWidget);
       expect(find.text(_exampleInput), findsOneWidget);
       expect(
         _attachmentContent(find.bySemanticsLabel('Ilustrasi contoh')),

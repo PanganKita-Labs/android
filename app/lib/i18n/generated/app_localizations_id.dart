@@ -724,6 +724,103 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiPayNow => 'Bayar Sekarang';
 
   @override
+  String get basketDemo => 'Ambil sendiri di toko · Simulasi';
+
+  @override
+  String basketStores(String count) {
+    return 'Ambil sendiri di $count toko · Simulasi';
+  }
+
+  @override
+  String basketTime(String time) {
+    return 'Ambil sebelum $time';
+  }
+
+  @override
+  String get basketMore => 'Kembali memilih makanan';
+
+  @override
+  String get basketRemove => 'Hapus';
+
+  @override
+  String get basketNotes => 'Catatan pribadi';
+
+  @override
+  String get basketNoteHint => 'Contoh catatan';
+
+  @override
+  String get basketNotePrivacy =>
+      'Hanya di halaman ini. Catatan tidak dikirim ke toko.';
+
+  @override
+  String get basketStock => 'Keranjang ini tidak menahan stok.';
+
+  @override
+  String get basketClear => 'Kosongkan keranjang';
+
+  @override
+  String get basketNext => 'Lanjut ke checkout';
+
+  @override
+  String get payDemo => 'Simulasi';
+
+  @override
+  String get payNoBill => 'Tidak ada tagihan';
+
+  @override
+  String get paySample =>
+      'Pilih contoh hasil untuk melihat langkah berikutnya. Keranjangmu tidak berubah.';
+
+  @override
+  String get paySampleMethod => 'QRIS · Hanya contoh';
+
+  @override
+  String get payOutcomes => 'Contoh hasil pembayaran';
+
+  @override
+  String get paySuccess => 'Berhasil';
+
+  @override
+  String get payFailed => 'Belum berhasil';
+
+  @override
+  String get payReceipt => 'Tampilkan data rekaan';
+
+  @override
+  String get payHideReceipt => 'Sembunyikan data rekaan';
+
+  @override
+  String get payReceiptDemo =>
+      'Simulasi · Data rekaan\nTidak ada transaksi atau pesanan yang dibuat.';
+
+  @override
+  String get payReceiptStatus => 'Berhasil · Simulasi';
+
+  @override
+  String get payReceiptTime => '14 Des 2026 · 19.15 WIB';
+
+  @override
+  String reportLocal(String id) {
+    return '$id · Pemeriksaan lokal';
+  }
+
+  @override
+  String get reportDetailsTitle => 'Detail masalah';
+
+  @override
+  String get reportPhotoTitle => 'Foto contoh · Opsional';
+
+  @override
+  String get reportHint => 'Minimal 10 karakter';
+
+  @override
+  String get reportLocalHint =>
+      'Isian hanya tersedia di halaman ini. Tidak ada laporan yang dikirim.';
+
+  @override
+  String get reportValidate => 'Periksa isian';
+
+  @override
   String get uiCart => 'Keranjang';
 
   @override

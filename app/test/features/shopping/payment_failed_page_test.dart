@@ -29,7 +29,9 @@ void main() {
         },
       ),
     );
-    await tester.tap(find.text('Lihat contoh pembayaran belum berhasil'));
+    await tester.ensureVisible(find.text('Belum berhasil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Belum berhasil'));
     await tester.pumpAndSettle();
     expect(find.text('Contoh pembayaran belum berhasil'), findsOneWidget);
     expect(find.text('Belum tersedia'), findsOneWidget);

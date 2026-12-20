@@ -63,7 +63,7 @@ void main() {
       await tester.tap(payment);
       await tester.pumpAndSettle();
       expect(find.byType(PaymentStatusPage), findsOneWidget);
-      expect(find.text('Pembayaran belum tersedia'), findsOneWidget);
+      expect(find.text('Tidak ada tagihan'), findsOneWidget);
       expect(cart.itemCount, 2);
       expect(cart.subtotal, 84000);
       expect(cart.lines.single.addons, [DemoAddon.cheese]);

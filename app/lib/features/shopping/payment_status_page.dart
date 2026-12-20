@@ -5,18 +5,8 @@ import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 
-const _pageGap = 12.0;
-const _cardGap = 14.0;
-const _stepGap = 10.0;
-const _wrapRunGap = 8.0;
-const _merchantAvatarRadius = 26.0;
-const _stepRadius = 14.0;
-const _qrisLogoWidth = 48.0;
-const _qrisLogoHeight = 24.0;
-const Color _orange = PanganKitaColors.referenceOrange;
-const _orangePale = Color(0xFFFFEED8);
-const _orangeSoft = Color(0xFFFFF5E8);
-const _qrPlaceholderSize = 166.0;
+AppLocalizations _labels(BuildContext context) =>
+    context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
 /// Payment layout preview without a transaction, QR code, or order.
 class PaymentStatusPage extends StatelessWidget {
@@ -51,16 +41,23 @@ class PaymentStatusPage extends StatelessWidget {
                   ),
                 ),
               )
-            : ListView(
-                padding: const EdgeInsets.all(_pageGap),
-                children: [
-                  const _PaymentNotice(),
-                  const SizedBox(height: _pageGap),
-                  _PaymentPreviewCard(cart: cart),
-                ],
-              ),
+            : _PaymentExamples(cart: cart),
       ),
-      bottomNavigationBar: cart.lines.isEmpty ? null : const _PaymentActions(),
+      bottomNavigationBar: cart.lines.isEmpty
+          ? null
+          : SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: FilledButton(
+                  onPressed: () => Navigator.maybePop(context),
+                  child: Text(
+                    _labels(context).uiBackToCheckout,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
     ),
   );
 }
@@ -92,310 +89,155 @@ class _PaymentHelpButton extends StatelessWidget {
   );
 }
 
-/// Shows an unavailable payment-time label, not a live countdown.
-class _PaymentTimeNotice extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
-      color: _orangePale,
-      borderRadius: BorderRadius.all(Radius.circular(12)),
-    ),
-    child: SizedBox(
-      width: double.infinity,
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          children: [
-            I18nText('Batas waktu pembayaran'),
-            I18nText(
-              'Belum tersedia',
-              style: TextStyle(
-                fontFamily: PanganKitaTheme.emphasisFontFamily,
-                fontWeight: FontWeight.w700,
-                fontSize: 22,
-                color: _orange,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-/// Formats the session cart subtotal for the payment preview.
-class _PaymentTotalRow extends StatelessWidget {
+class _PaymentExamples extends StatelessWidget {
   const new({required this.cart});
-
   final DemoCart cart;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
-    spacing: _pageGap,
-    runSpacing: _wrapRunGap,
-    children: [
-      const I18nText('Total pembayaran'),
-      I18nText(
-        formatRupiah(cart.subtotal),
-        style: Theme.of(context).textTheme.titleLarge
-            ?.copyWith(color: PanganKitaColors.brandPrimary),
-      ),
-    ],
-  );
-}
-
-/// Shows the QRIS example logo without starting payment.
-class _PaymentMethodRow extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.center,
-    spacing: _pageGap,
-    runSpacing: _wrapRunGap,
-    children: [
-      const I18nText('Metode pembayaran'),
-      Image.asset(
-        'assets/prototype/qris-logo-black.png',
-        width: _qrisLogoWidth,
-        height: _qrisLogoHeight,
-        semanticLabel: translateDisplayText(
-          context,
-          'Logo QRIS, metode pembayaran contoh',
-        ),
-      ),
-    ],
-  );
-}
-
-/// Explains that payment-status details are illustrative.
-class _PaymentNotice extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: _orangeSoft,
-      borderRadius: BorderRadius.all(Radius.circular(16)),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        spacing: _pageGap,
-        children: [
-          Row(
-            spacing: _pageGap,
-            children: [
-              const Icon(Icons.schedule_outlined, size: 40, color: _orange),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    I18nText(
-                      'Pembayaran belum tersedia',
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: _orange),
-                    ),
-                    const I18nText(
-                      'Belum ada tagihan yang perlu diselesaikan.',
-                    ),
-                  ],
+  Widget build(BuildContext context) {
+    final labels = _labels(context);
+    final textTheme = Theme.of(context).textTheme;
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: PanganKitaColors.savingsSurface,
+              borderRadius: BorderRadius.all(Radius.circular(12)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              child: Text(
+                labels.payDemo,
+                style: const TextStyle(
+                  color: PanganKitaColors.brandPrimaryStrong,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ],
+            ),
           ),
-          const _PaymentTimeNotice(),
-        ],
-      ),
-    ),
-  );
+        ),
+        const SizedBox(height: 8),
+        Text(labels.payNoBill, style: textTheme.headlineMedium),
+        const SizedBox(height: 6),
+        Text(labels.paySample),
+        const SizedBox(height: 16),
+        _PaymentPreviewCard(cart: cart),
+        const SizedBox(height: 20),
+        Text(labels.payOutcomes, style: textTheme.titleMedium),
+        const SizedBox(height: 8),
+        const _Outcomes(),
+        const SizedBox(height: 16),
+        TextButton(
+          onPressed: () => Navigator.pushNamedAndRemoveUntil<void>(
+            context,
+            AppRoutes.home,
+            (route) => false,
+          ),
+          child: Text(labels.uiBackToHome),
+        ),
+      ],
+    );
+  }
 }
 
-/// Groups fixture merchant and payment information.
 class _PaymentPreviewCard extends StatelessWidget {
   const new({required this.cart});
-
   final DemoCart cart;
+  @override
+  Widget build(BuildContext context) {
+    final stores = cart.lines.map((line) => line.food.merchant).toSet();
+    return Card(
+      color: Colors.white,
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final store in stores) ...[
+              _StoreTitle(store),
+              for (final line in cart.lines.where(
+                (line) => line.food.merchant == store,
+              ))
+                Padding(
+                  padding: const EdgeInsets.only(left: 34, top: 6),
+                  child: Text('${line.quantity} × ${line.food.title}'),
+                ),
+              const Divider(height: 28),
+            ],
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(_labels(context).uiDemoTotal),
+                Text(
+                  formatRupiah(cart.subtotal),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: PanganKitaColors.brandPrimary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(_labels(context).paySampleMethod),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
+class _Outcomes extends StatelessWidget {
+  const new();
   @override
   Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: _cardGap,
-        children: [
-          _PaymentMerchant(cart: cart),
-          const Divider(height: 1),
-          _PaymentTotalRow(cart: cart),
-          const Center(child: _UnavailableQr()),
-          const _PaymentMethodRow(),
-          OutlinedButton.icon(
-            onPressed: null,
-            icon: const Icon(Icons.download_outlined),
-            label: const I18nText('Simpan QR'),
-          ),
-          I18nText(
-            'Status pratinjau',
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const _PreviewStep(
-            number: '1',
-            text: 'Kode QR pembayaran belum diterbitkan.',
-          ),
-          const _PreviewStep(
-            number: '2',
-            text: 'Tidak ada transaksi yang bisa diperiksa.',
-          ),
-          const _PreviewStep(
-            number: '3',
-            text: 'Keranjang tetap tersimpan selama sesi ini.',
-          ),
-          const Divider(height: 1),
-          const Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: _pageGap,
-            runSpacing: _wrapRunGap,
-            children: [I18nText('ID Pesanan'), I18nText('Belum tersedia')],
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// Displays example merchant identity from current cart lines.
-class _PaymentMerchant extends StatelessWidget {
-  const new({required this.cart});
-
-  final DemoCart cart;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    spacing: _pageGap,
-    children: [
-      CircleAvatar(
-        radius: _merchantAvatarRadius,
-        backgroundImage: AssetImage(cart.lines.first.food.image),
-      ),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            I18nText(
-              cart.lines.map((line) => line.food.merchant).toSet().join(', '),
-              style: const TextStyle(fontWeight: FontWeight.w500),
-            ),
-            const I18nText(
-              'ID pesanan belum tersedia',
-              style: TextStyle(color: Colors.black54),
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
-/// Shows a placeholder instead of a usable payment QR code.
-class _UnavailableQr extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: _qrPlaceholderSize,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: PanganKitaColors.surfaceWarm,
-        border: Border.all(color: PanganKitaColors.borderNeutral),
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-      ),
-      child: const Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.qr_code_2_outlined, size: 56, color: Colors.black38),
-          I18nText(
-            'QR belum tersedia',
-            style: TextStyle(color: Colors.black54),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// Displays one static step in the sample payment flow.
-class _PreviewStep extends StatelessWidget {
-  const new({required this.number, required this.text});
-
-  final String number;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    spacing: _stepGap,
-    children: [
-      CircleAvatar(
-        radius: _stepRadius,
-        backgroundColor: PanganKitaColors.brandPrimary,
-        child: I18nText(number, style: const TextStyle(color: Colors.white)),
-      ),
-      Expanded(child: I18nText(text)),
-    ],
-  );
-}
-
-/// Navigates among example outcomes without issuing a charge.
-class _PaymentActions extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
     color: Colors.white,
-    child: SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: _pageGap,
-          children: [
-            TextButton(
-              onPressed: () => Navigator.pushNamed<void>(
-                context,
-                AppRoutes.paymentSuccessPreview,
-              ),
-              child: const I18nText('Lihat contoh pembayaran berhasil'),
-            ),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context),
-                child: const I18nText('Kembali ke Checkout'),
-              ),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pushNamedAndRemoveUntil<void>(
-                context,
-                AppRoutes.home,
-                (route) => false,
-              ),
-              child: const I18nText('Kembali ke Beranda'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pushNamed<void>(
-                context,
-                AppRoutes.paymentFailedPreview,
-              ),
-              child: const I18nText('Lihat contoh pembayaran belum berhasil'),
-            ),
-          ],
+    margin: EdgeInsets.zero,
+    child: Column(
+      children: [
+        ListTile(
+          leading: const Icon(
+            Icons.check_circle_outline,
+            color: PanganKitaColors.brandPrimary,
+          ),
+          title: Text(_labels(context).paySuccess),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.pushNamed<void>(
+            context,
+            AppRoutes.paymentSuccessPreview,
+          ),
         ),
-      ),
+        const Divider(height: 1, indent: 16, endIndent: 16),
+        ListTile(
+          leading: const Icon(
+            Icons.error_outline,
+            color: PanganKitaColors.brandPrimary,
+          ),
+          title: Text(_labels(context).payFailed),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.pushNamed<void>(
+            context,
+            AppRoutes.paymentFailedPreview,
+          ),
+        ),
+      ],
     ),
+  );
+}
+
+class _StoreTitle extends StatelessWidget {
+  const new(this.store);
+  final String store;
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const Icon(Icons.storefront, color: PanganKitaColors.brandPrimary),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Text(store, style: Theme.of(context).textTheme.titleMedium),
+      ),
+    ],
   );
 }
