@@ -145,6 +145,8 @@ class FlutterTestShardsTests(unittest.TestCase):
             (len(original) - 2, None),
             (len(original) - 2, '{"type":"allSuites","count":1}'),
             (1, original[1] + "\n" + original[1]),
+            (4, original[4].replace('"id": 1', '"id": 0')),
+            (5, original[5].replace('"id": 1', '"id": 0')),
             (2, original[2].replace("case", "wrong")),
             (3, original[3].replace('"skipped": false', '"skipped": true')),
             (3, original[3].replace("success", "failure")),
@@ -157,6 +159,18 @@ class FlutterTestShardsTests(unittest.TestCase):
             path.write_text("\n".join(changed), encoding="utf-8")
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 run_shard(1, 2)
+
+    @patch("flutter_test_shards.subprocess.run")
+    def test_interleaved_suites_can_complete_in_reverse_order(self, _):
+        self.write_events(1, [self.large, self.last])
+        path = Path("coverage/shard-1.jsonl")
+        events = path.read_text(encoding="utf-8").splitlines()
+        events.insert(6, events.pop(3))
+        path.write_text("\n".join(events), encoding="utf-8")
+        run_shard(1, 2)
+        record = Path("coverage/flutter-coverage-1/suites.json")
+        self.assertEqual(json.loads(record.read_text(encoding="utf-8"))["cases"],
+                         {self.large: ["case"], self.last: ["case"]})
 
     @patch("flutter_test_shards.subprocess.run")
     def test_completion_before_start_is_rejected(self, _):

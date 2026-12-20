@@ -7,73 +7,83 @@ from pathlib import Path
 INVENTORY = Path(__file__).with_name("flutter_test_names.json")
 
 
-def _index(events: list[dict], kind: str, field: str) -> dict:
-    items = [event[field] for event in events if event["type"] == kind]
-    result = {item["id"]: item for item in items}
-    if len(items) != len(result):
-        raise ValueError(f"Duplicate {kind} ID")
-    return result
+class _TestRun:
+    """Track the interleaved suite and test events from one Flutter process."""
 
+    def __init__(self) -> None:
+        self.paths: dict[int, str] = {}
+        self.cases: dict[str, list[str]] = {}
+        self.started: set[int] = set()
+        self.pending: dict[int, dict] = {}
+        self.suite_counts: list[int] = []
 
-def _passed(event: dict) -> bool:
-    if event["result"] != "success" or event["skipped"] is not False:
-        raise ValueError(f"Failed or skipped test {event['testID']}")
-    return event["hidden"] is False
+    def add_suite(self, suite: dict) -> None:
+        path = Path(suite["path"]).relative_to(Path.cwd()).as_posix()
+        if suite["id"] in self.paths or path in self.cases:
+            raise ValueError("Repeated suite")
+        self.paths[suite["id"]] = path
+        self.cases[path] = []
 
+    def start_test(self, test: dict) -> None:
+        test_id = test["id"]
+        if test_id in self.started:
+            raise ValueError("Duplicate test ID")
+        self.started.add(test_id)
+        self.pending[test_id] = test
 
-def _validate_events(events: list[dict]) -> None:
-    kinds = [event["type"] for event in events]
-    if kinds[:1] != ["start"] or kinds[-1:] != ["done"]:
-        raise ValueError("Missing successful test run markers")
-    if events[-1]["success"] is not True:
-        raise ValueError("Expected a successful test run")
-    if {"error", "start", "done"}.intersection(kinds[1:-1]):
-        raise ValueError("Error or repeated Flutter run marker")
-
-
-def _completions(events: list[dict]) -> list[dict]:
-    """A completion must consume a previously started, still pending test."""
-    pending = set()
-    completed = []
-    for event in events:
-        if event["type"] == "testStart":
-            pending.add(event["test"]["id"])
-        if event["type"] != "testDone":
-            continue
-        if event["testID"] not in pending:
+    def finish_test(self, event: dict) -> None:
+        test = self.pending.pop(event["testID"], None)
+        if test is None:
             raise ValueError("Unmatched Flutter test completion")
-        pending.remove(event["testID"])
-        completed.append(event)
-    if pending:
-        raise ValueError("Incomplete Flutter test")
-    return completed
+        if event["result"] != "success" or event["skipped"] is not False:
+            raise ValueError(f"Failed or skipped test {event['testID']}")
+        if event["hidden"] is False:
+            self.cases[self.paths[test["suiteID"]]].append(test["name"])
+
+    def observe(self, event: dict) -> None:
+        match event["type"]:
+            case "suite":
+                self.add_suite(event["suite"])
+            case "testStart":
+                self.start_test(event["test"])
+            case "testDone":
+                self.finish_test(event)
+            case "allSuites":
+                self.suite_counts.append(event["count"])
+            case "start" | "done" | "error":
+                raise ValueError("Error or repeated Flutter run marker")
+
+    def require_complete(self) -> None:
+        if self.pending:
+            raise ValueError("Incomplete Flutter test")
+        if self.suite_counts != [len(self.paths)]:
+            raise ValueError("Missing or incorrect Flutter suite count")
+        if not self.cases or not all(self.cases.values()):
+            raise ValueError("Empty Flutter test suite")
+
+    def result(self) -> dict[str, list[str]]:
+        self.require_complete()
+        for names in self.cases.values():
+            names.sort()
+        return self.cases
+
+
+def _validate_boundaries(events: list[dict]) -> None:
+    if not events or events[0]["type"] != "start":
+        raise ValueError("Missing start of Flutter test run")
+    if events[-1]["type"] != "done" or events[-1]["success"] is not True:
+        raise ValueError("Missing successful test run marker")
 
 
 def read_results(report: Path) -> dict[str, list[str]]:
-    """Preserve duplicate case names and match every start to one completion."""
+    """Keep duplicate names and require a unique completion for each start."""
     with report.open(encoding="utf-8") as stream:
-        events = [json.loads(line) for line in stream]
-    _validate_events(events)
-    suites = _index(events, "suite", "suite")
-    if [e["count"] for e in events if e["type"] == "allSuites"] != [len(suites)]:
-        raise ValueError("Missing or incorrect Flutter suite count")
-    tests = _index(events, "testStart", "test")
-    done = _completions(events)
-    paths = {key: Path(s["path"]).relative_to(Path.cwd()).as_posix() for key, s in suites.items()}
-    return _case_names(paths, tests, done)
-
-
-def _case_names(paths: dict, tests: dict, done: list[dict]) -> dict[str, list[str]]:
-    names = {path: [] for path in paths.values()}
-    if len(names) != len(paths):
-        raise ValueError("Repeated suite")
-    for event in done:
-        test = tests[event["testID"]]
-        if _passed(event):
-            names[paths[test["suiteID"]]].append(test["name"])
-    if not names or not all(names.values()):
-        raise ValueError("Empty Flutter test suite")
-    return {path: sorted(cases) for path, cases in names.items()}
+        events = list(map(json.loads, stream))
+    _validate_boundaries(events)
+    run = _TestRun()
+    for event in events[1:-1]:
+        run.observe(event)
+    return run.result()
 
 
 def verify_cases(observed: dict, selected: list[str]) -> None:
