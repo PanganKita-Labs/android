@@ -78,30 +78,50 @@ class MerchantOfferTimingDraft {
   /// This checks an internally consistent preview, not food safety or
   /// eligibility. Pickup starts and ends on the preparation calendar day.
   MerchantOfferTimingIssue? get issue {
-    final day = preparedDay;
-    final times = (
-      prepared: _onDay(day, preparedTime),
-      limit: _onDay(limitDay, limitTime),
-      start: _onDay(day, pickupStart),
-      end: _onDay(day, pickupEnd),
+    if (storage == null) return MerchantOfferTimingIssue.incomplete;
+    return checkOfferSchedule(
+      preparedDay: preparedDay,
+      preparedTime: preparedTime,
+      limitDay: limitDay,
+      limitTime: limitTime,
+      pickupStart: pickupStart,
+      pickupEnd: pickupEnd,
     );
-    if (times
-        case (
-          :final DateTime prepared,
-          :final DateTime limit,
-          :final DateTime start,
-          :final DateTime end,
-        )
-        when storage != null) {
-      if (!limit.isAfter(prepared)) return MerchantOfferTimingIssue.limitOrder;
-      if (!end.isAfter(start)) return MerchantOfferTimingIssue.pickupOrder;
-      if (start.isBefore(prepared) || !end.isBefore(limit)) {
-        return MerchantOfferTimingIssue.pickupBounds;
-      }
-      return null;
-    }
-    return MerchantOfferTimingIssue.incomplete;
   }
+}
+
+/// Compares civil minutes for both merchant previews, in feedback order.
+///
+/// The pickup window belongs to [preparedDay]. Starting at preparation is
+/// allowed, but the end must be strictly earlier than the entered limit.
+MerchantOfferTimingIssue? checkOfferSchedule({
+  required DateTime? preparedDay,
+  required TimeOfDay? preparedTime,
+  required DateTime? limitDay,
+  required TimeOfDay? limitTime,
+  required TimeOfDay? pickupStart,
+  required TimeOfDay? pickupEnd,
+}) {
+  final times = (
+    prepared: _onDay(preparedDay, preparedTime),
+    limit: _onDay(limitDay, limitTime),
+    start: _onDay(preparedDay, pickupStart),
+    end: _onDay(preparedDay, pickupEnd),
+  );
+  if (times case (
+    :final DateTime prepared,
+    :final DateTime limit,
+    :final DateTime start,
+    :final DateTime end,
+  )) {
+    if (!limit.isAfter(prepared)) return MerchantOfferTimingIssue.limitOrder;
+    if (!end.isAfter(start)) return MerchantOfferTimingIssue.pickupOrder;
+    if (start.isBefore(prepared) || !end.isBefore(limit)) {
+      return MerchantOfferTimingIssue.pickupBounds;
+    }
+    return null;
+  }
+  return MerchantOfferTimingIssue.incomplete;
 }
 
 /// Illustrative storage choices, not temperatures or recommendations.
