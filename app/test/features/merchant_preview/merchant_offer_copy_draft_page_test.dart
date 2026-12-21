@@ -9,7 +9,7 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 const _copyEntry = 'Tawarkan lagi';
 const _quantity = 'Jumlah paket contoh';

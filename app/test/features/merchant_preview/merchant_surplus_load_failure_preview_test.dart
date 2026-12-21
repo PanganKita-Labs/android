@@ -6,8 +6,8 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_edito
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-import 'helpers/font_test_utils.dart';
-import 'helpers/surplus_test_utils.dart' as surplus;
+import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' as surplus;
 
 const _menu = 'Opsi pratinjau toko';
 const _entry = 'Simulasi gagal memuat';

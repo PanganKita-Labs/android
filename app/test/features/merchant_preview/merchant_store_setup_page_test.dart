@@ -8,7 +8,7 @@ import 'package:pangankita/features/merchant_preview/merchant_preview_session.da
 import 'package:pangankita/features/merchant_preview/store_setup/merchant_store_setup_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
