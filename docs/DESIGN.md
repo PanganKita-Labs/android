@@ -112,12 +112,12 @@ controls, `RenderFlex` overflow or unintended horizontal scrolling. Ordinary
 Login/Daftar pages should not scroll because of giant spacers or controls;
 long feeds and genuinely constrained forms may scroll naturally.
 
-## From-scratch architecture rules
+## Architecture and existing behavior
 
-The previous UI, routes, repositories, fixtures, state transitions and tests
-were intentionally retired. Rebuild only features requested with approved
-reference screens and product requirements. There is no existing app behavior
-to preserve beyond the bootstrap, brand theme and engineering configuration.
+The earlier implementation was retired during the restart. The current app
+now has consumer and seller previews, named routes, local state, language
+selection and regression tests. Preserve those behaviors, the brand theme
+and the engineering configuration when implementing approved references.
 
 Prefer feature-first ownership where useful. Split screens and meaningful
 widgets by responsibility, not one godfile and not countless trivial files.
