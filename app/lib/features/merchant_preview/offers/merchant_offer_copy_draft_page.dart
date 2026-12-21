@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';

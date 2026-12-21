@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
 
 /// Decorative food artwork beside the chip's localized allergen name.
 class MerchantAllergenIcon extends StatelessWidget {

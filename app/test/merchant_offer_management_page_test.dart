@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_example.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_management_page.dart';
-import 'package:pangankita/features/merchant_preview/surplus_page.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_example.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_management_page.dart';
+import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/generated/app_localizations.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 

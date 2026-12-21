@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
-import 'package:pangankita/features/merchant_preview/surplus_page.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/features/onboarding/welcome_page.dart';
 import 'package:pangankita/main.dart' as app;
 

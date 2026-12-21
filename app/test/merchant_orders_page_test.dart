@@ -8,12 +8,12 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_destination_icon.dart';
-import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
-import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
-import 'package:pangankita/features/merchant_preview/merchant_results_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
-import 'package:pangankita/features/merchant_preview/surplus_page.dart';
+import 'package:pangankita/features/merchant_preview/orders/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/results/merchant_results_page.dart';
+import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 

@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_copy_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
-import 'package:pangankita/features/merchant_preview/surplus_page.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 

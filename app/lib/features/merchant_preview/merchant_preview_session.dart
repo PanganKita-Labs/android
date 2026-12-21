@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_example.dart';
-import 'package:pangankita/features/merchant_preview/merchant_store_setup_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_example.dart';
+import 'package:pangankita/features/merchant_preview/store_setup/merchant_store_setup_draft.dart';
 
 /// Local state passed between replacement merchant tabs, discarded on exit.
 class MerchantPreviewSession {

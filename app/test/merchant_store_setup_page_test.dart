@@ -5,7 +5,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
-import 'package:pangankita/features/merchant_preview/merchant_store_setup_page.dart';
+import 'package:pangankita/features/merchant_preview/store_setup/merchant_store_setup_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 import 'helpers/font_test_utils.dart';

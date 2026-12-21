@@ -8,9 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_order_example.dart';
-import 'package:pangankita/features/merchant_preview/merchant_orders_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_pickup_verification_page.dart';
+import 'package:pangankita/features/merchant_preview/orders/merchant_order_example.dart';
+import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
+import 'package:pangankita/features/merchant_preview/pickup/merchant_pickup_verification_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 

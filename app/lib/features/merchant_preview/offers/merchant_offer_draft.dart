@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 
 /// One saved session-only offer snapshot; it is never a live listing.
 typedef MerchantOfferDraft = ({
