@@ -253,7 +253,8 @@ class _ProfileFields extends StatelessWidget {
     if (value == null || !_emailShape.hasMatch(value.trim())) {
       return translateDisplayText(context, 'Masukkan email yang valid.');
     }
-    if (DemoSession.read(context)?.account.emailInUse(value) ?? false) {
+    if (DemoSession.read(context)?.account.emailInUse(AccountEmail(value)) ??
+        false) {
       return translateDisplayText(context, 'Email sudah digunakan.');
     }
     return null;

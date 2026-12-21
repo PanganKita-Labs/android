@@ -58,7 +58,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
         .whereType<DemoFood>();
     final stores = {
       for (final food in catalog.values)
-        if (account.isFavoriteStore(food.merchant)) food.merchant: food,
+        if (account.isFavoriteStore(food.store)) food.merchant: food,
     };
     return (foods: foods, stores: stores);
   }
@@ -88,9 +88,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
                 for (final food in stores.values)
                   _StoreCard(
                     food: food,
-                    onRemove: () => setState(
-                      () => account.toggleFavoriteStore(food.merchant),
-                    ),
+                    onRemove: () =>
+                        setState(() => account.toggleFavoriteStore(food.store)),
                   )
             else if (foods.isEmpty)
               const _EmptyFavorites(label: 'Tidak ada makanan favorit.')
@@ -98,8 +97,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
               for (final food in foods) ...[
                 _FoodCard(
                   food: food,
-                  onRemove: () =>
-                      setState(() => account.toggleFavorite(food.id)),
+                  onRemove: () => setState(() => account.toggleFavorite(food)),
                 ),
                 const SizedBox(height: 12),
               ],

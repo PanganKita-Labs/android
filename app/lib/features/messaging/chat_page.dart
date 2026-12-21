@@ -71,7 +71,7 @@ List<_Conversation> _threads(BuildContext context) {
 }
 
 _Conversation _updated(DemoSession session, _Conversation c) {
-  final name = c.food.merchant;
+  final name = c.food.store;
   final last = session.messages(name).lastOrNull;
   return (
     food: c.food,

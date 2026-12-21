@@ -8,6 +8,7 @@ import 'package:pangankita/features/onboarding/otp_page.dart';
 import 'package:pangankita/features/onboarding/role_page.dart';
 import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_account.dart';
+import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/font_test_utils.dart';
@@ -95,7 +96,7 @@ void main() {
       await first.setEnabled(NoticeChannel.orders, enabled: false);
       first
         ..phone = '0812'
-        ..toggleFavorite('buns')
+        ..toggleFavorite(DemoFood.buns)
         ..markRead([0, 1]);
       expect(device.values, {
         'pangankita.role.vincent': 'merchant',
@@ -111,7 +112,7 @@ void main() {
       expect(next.enabled(NoticeChannel.messages), isTrue);
       expect(next.hasUnreadNotices, isTrue);
       expect(next.phone, isEmpty);
-      expect(next.isFavorite('buns'), isTrue);
+      expect(next.isFavorite(DemoFood.buns), isTrue);
       await next.choose(AccountRole.buyer, remember: false);
       expect(device.values.containsKey('pangankita.role.vincent'), isFalse);
       expect(next.remembersRole, isFalse);
@@ -124,11 +125,11 @@ void main() {
     addTearDown(account.dispose);
     await account.choose(AccountRole.merchant, remember: true);
     account
-      ..toggleFavorite('buns')
+      ..toggleFavorite(DemoFood.buns)
       ..open('buyer@example.com');
     expect(account.canSwitch, isFalse);
     expect(account.isMerchant, isFalse);
-    expect(account.isFavorite('buns'), isTrue);
+    expect(account.isFavorite(DemoFood.buns), isTrue);
     account.switchRole();
     expect(account.isMerchant, isFalse);
     account.open('mawar@example.com');
@@ -136,7 +137,7 @@ void main() {
     expect(account.canSwitch, isFalse);
     expect(account.hasUnreadNotices, isFalse);
     account.open('vincent@example.com');
-    expect(account.isFavorite('buns'), isFalse);
+    expect(account.isFavorite(DemoFood.buns), isFalse);
     expect(account.isMerchant, isTrue);
   });
 
@@ -156,6 +157,19 @@ void main() {
     },
   );
 
+  test('registration and edits compare normalized profile addresses', () {
+    final account = DemoAccount();
+    addTearDown(account.dispose);
+    final own = AccountEmail('  Vincent@Example.com ');
+    expect(account.registered(own), isTrue);
+    expect(account.emailInUse(own), isFalse);
+    expect(account.emailInUse(AccountEmail(' MAWAR@example.com ')), isTrue);
+    account.open(' Buyer@Example.com ');
+    final id = account.identity;
+    account.open('buyer@example.com');
+    expect(account.identity, id);
+  });
+
   test('logout detaches personal edits while keeping provider names fixed', () {
     final account = DemoAccount();
     addTearDown(account.dispose);
@@ -166,7 +180,7 @@ void main() {
       avatar: DemoAccount.defaultAvatar,
     ));
     expect(account.name, 'Rini');
-    expect(account.emailInUse('mawar@example.com'), isTrue);
+    expect(account.emailInUse(AccountEmail('mawar@example.com')), isTrue);
     account.signOut();
     expect(account.email, isEmpty);
     expect(account.phone, isEmpty);

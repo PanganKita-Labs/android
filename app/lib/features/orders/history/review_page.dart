@@ -67,20 +67,19 @@ class _ReviewPageState extends State<ReviewPage> {
     if (ModalRoute.isCurrentOf(context) != true || _rating == 0) return;
     final session = DemoSession.read(context);
     final order = widget.order ?? session?.orderFor(widget.food);
-    if (session == null || order == null || session.reviewed(order.id)) return;
+    if (session == null || order == null) return;
+    if (session.reviewed(order)) return;
     final text = [
       ..._tags.map((key) => translateDisplayText(context, key)),
       _comment.trim(),
     ].where((item) => item.isNotEmpty).join(' · ');
-    session.review(
-      widget.food,
-      _rating,
-      text,
+    session.review(order, widget.food, (
+      stars: _rating,
+      text: text,
       anonymous: !_showName,
       photo: _photo ? widget.food.image : null,
-      orderId: order.id,
-    );
-    if (!session.reviewed(order.id)) return;
+    ));
+    if (!session.reviewed(order)) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(const SnackBar(content: I18nText('Ulasan terkirim')));

@@ -177,7 +177,7 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
     _form.currentState?.save();
     if (!session.reports.containsKey(order.id)) {
       final number = _firstReference + session.reports.length;
-      session.saveReport(order.id, (
+      session.saveReport(order, (
         id: 'LP-${number.toString().padLeft(_referenceLength, '0')}',
         details: _draft.details,
         issue: _draft.issue,

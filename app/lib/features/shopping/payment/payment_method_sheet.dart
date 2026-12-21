@@ -16,9 +16,9 @@ Future<void> showPaymentMethodSheet(BuildContext context, DemoCart cart) async {
     useSafeArea: true,
     builder: (context) => PaymentMethodSheet(initial: cart.paymentMethod),
   );
-  if (context.mounted && result != null && cart.merchant == store) {
-    cart.paymentMethod = result;
-  }
+  if (!context.mounted || result == null) return;
+  if (cart.merchant != store) return;
+  cart.paymentMethod = result;
 }
 
 /// A temporary payment choice with no credentials or real transaction.

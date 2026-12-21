@@ -52,7 +52,7 @@ class _SupportPageState extends State<SupportPage> {
     if (session == null) {
       setState(() => _local.addAll(entries));
     } else {
-      session.send(null, entries);
+      session.send(entries, food: null);
     }
     _message.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {

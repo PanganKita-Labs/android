@@ -2,6 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Case-insensitive lookup key shared by sign-in and profile editing.
+extension type AccountEmail._(String value) {
+  /// Normalizes the address without changing the displayed profile.
+  new(String input) : this._(input.trim().toLowerCase());
+}
+
 /// Session-only identities and saved items. No credentials are kept here.
 /// Only the opt-in role and notification switches are device preferences.
 class DemoAccount extends ChangeNotifier {
@@ -96,24 +102,27 @@ class DemoAccount extends ChangeNotifier {
     notifyListeners();
   }
 
-  _Profile? _lookup(String address) {
-    final normalized = address.trim().toLowerCase();
+  _Profile? _lookup(AccountEmail address) {
+    final normalized = address.value;
     final index = providers.indexWhere((p) => p.email == normalized);
     if (index >= 0) return _profiles[index];
     return _profiles
-        .where((p) => p.details.email.toLowerCase() == normalized)
+        .where((p) => AccountEmail(p.details.email) == address)
         .firstOrNull;
   }
 
-  /// Whether [value] belongs to another profile or is already registered.
-  bool emailInUse(String value, {bool registration = false}) {
-    final match = _lookup(value);
-    return match != null && (registration || match != _current);
+  /// Registration requires an address that is new to the session.
+  bool registered(AccountEmail email) => _lookup(email) != null;
+
+  /// Profile edits may retain the current account's own address.
+  bool emailInUse(AccountEmail email) {
+    final match = _lookup(email);
+    return match != null && match != _current;
   }
 
   /// Updates the current identity without storing contact details on disk.
   void updateProfile(ProfileDetails details) {
-    if (emailInUse(details.email)) return;
+    if (emailInUse(AccountEmail(details.email))) return;
     _current.details = details;
     notifyListeners();
   }
@@ -130,7 +139,7 @@ class DemoAccount extends ChangeNotifier {
   /// Activate a verified registration or a fixture entered by email.
   /// A new email without signup starts on the buyer side.
   void open(String address, {Registration? registration}) {
-    final normalized = address.trim().toLowerCase();
+    final normalized = AccountEmail(address);
     final known = _lookup(normalized);
     if (known == null) {
       _current = _newProfile(normalized, registration);
@@ -148,7 +157,8 @@ class DemoAccount extends ChangeNotifier {
     notifyListeners();
   }
 
-  _Profile _newProfile(String normalized, Registration? registration) {
+  _Profile _newProfile(AccountEmail address, Registration? registration) {
+    final normalized = address.value;
     final role = registration?.role ?? AccountRole.buyer;
     final shop = role == AccountRole.merchant;
     final title = registration?.name.trim() ?? '';
@@ -210,19 +220,18 @@ class DemoAccount extends ChangeNotifier {
   Set<String> get favorites => Set.unmodifiable(_current.favorites);
 
   /// Whether the listing is saved by the active user.
-  bool isFavorite(String id) => _current.favorites.contains(id);
+  bool isFavorite(DemoFood food) => _current.favorites.contains(food.id);
 
   /// Toggles a listing and refreshes all observing screens.
-  void toggleFavorite(String id) => _toggle(_current.favorites, id);
+  void toggleFavorite(DemoFood food) => _toggle(_current.favorites, food.id);
 
   /// Whether this store is saved, independent of its individual products.
-  bool isFavoriteStore(String merchant) => _current.stores.contains(merchant);
+  bool isFavoriteStore(StoreName store) => _current.stores.contains(store);
 
   /// Updates a store's saved state.
-  void toggleFavoriteStore(String merchant) =>
-      _toggle(_current.stores, merchant);
+  void toggleFavoriteStore(StoreName store) => _toggle(_current.stores, store);
 
-  void _toggle(Set<String> set, String value) {
+  void _toggle<T>(Set<T> set, T value) {
     if (!set.remove(value)) {
       final _ = set.add(value);
     }
@@ -329,6 +338,6 @@ class _Profile {
     DemoFood.garlicBread.id,
     DemoFood.roti.id,
   };
-  final Set<String> stores = {DemoFood.buns.merchant};
+  final Set<StoreName> stores = {DemoFood.buns.store};
   final readNotices = <int>{};
 }

@@ -102,9 +102,43 @@ void main() {
     expect(stock.reserved, 2);
     expect(stock.collected, 2);
     session
-      ..review(buns, 5, 'Cepat', anonymous: true, orderId: order.id)
-      ..review(buns, 1, 'Override', orderId: order.id);
-    expect(session.reviewsFor(buns.merchant).single.author, 'Anonim');
+      ..review(order, buns, (
+        stars: 5,
+        text: 'Cepat',
+        anonymous: true,
+        photo: null,
+      ))
+      ..review(order, buns, (
+        stars: 1,
+        text: 'Override',
+        anonymous: false,
+        photo: null,
+      ));
+    final saved = session.reviewsFor(buns.store).single;
+    expect(saved.author, 'Anonim');
+    expect(saved.stars, 5);
+    expect(saved.text, 'Cepat');
+  });
+
+  test('reviews require a collected purchase by the current buyer', () {
+    final order = session.checkout([box], expectedId: session.nextOrderId)!;
+    const draft = (stars: 4, text: 'Enak', anonymous: false, photo: null);
+    session.review(order.withStage(OrderStage.collected), buns, draft);
+    expect(session.reviewed(order), isFalse);
+    expect(session.ready(order.id), isTrue);
+    expect(session.collect(order.code), isTrue);
+    session
+      ..review(order, bread, draft)
+      ..review(order, buns, (
+        stars: 6,
+        text: '',
+        anonymous: false,
+        photo: null,
+      ));
+    expect(session.reviewed(order), isFalse);
+    session.account.open('mawar@example.com');
+    session.review(order, buns, draft);
+    expect(session.reviewed(order), isFalse);
   });
 
   test(
@@ -112,8 +146,10 @@ void main() {
     () {
       session
         ..setArea('Medan Tembung')
-        ..send(null, [(message: 'Private', time: '19.44', incoming: false)]);
-      expect(session.messages('support'), isEmpty);
+        ..send([
+          (message: 'Private', time: '19.44', incoming: false),
+        ], food: null);
+      expect(session.messages(const StoreName('support')), isEmpty);
       final placed = session.checkout([box], expectedId: session.nextOrderId)!;
       session.account.open('mawar@example.com');
       expect(session.messages(null), isEmpty);

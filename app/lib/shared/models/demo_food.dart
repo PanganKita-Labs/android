@@ -1,5 +1,8 @@
 import 'package:pangankita/shared/format_rupiah.dart';
 
+/// Store key used by the local catalog, favorites and buyer conversations.
+extension type const StoreName(String value);
+
 /// Illustrative listing copied from the supplied local prototype.
 /// Prices, stock, ratings, and merchants are display examples, not live offers.
 class DemoFood {
@@ -40,6 +43,9 @@ class DemoFood {
 
   /// Reference merchant name.
   final String merchant;
+
+  /// Shared across products offered by this store.
+  StoreName get store => StoreName(merchant);
 
   /// Illustrative pickup address; not a real location integration.
   final String pickupAddress;

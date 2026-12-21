@@ -194,7 +194,7 @@ class _CompletedActions extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: DemoSession.maybeOf(context)?.reviewed(order.id) == true
+            child: DemoSession.maybeOf(context)?.reviewed(order) == true
                 ? const Center(child: I18nText('Sudah diulas'))
                 : FilledButton(
                     onPressed: () => Navigator.pushNamed(

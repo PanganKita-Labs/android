@@ -135,6 +135,32 @@ void main() {
     expect(cart.itemCount, 1);
   });
 
+  testWidgets('changing stores discards an open payment choice', (
+    tester,
+  ) async {
+    final cart = DemoCart();
+    addTearDown(cart.dispose);
+    expect(cart.add(DemoFood.buns), isTrue);
+    expect(cart.add(DemoFood.roti), isTrue);
+    cart.select(DemoFood.buns.merchant);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: PanganKitaTheme.light,
+        home: CheckoutPage(cart: cart),
+      ),
+    );
+    await tester.scrollUntilVisible(find.text('Ubah'), 150);
+    await tester.tap(find.text('Ubah'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OVO').first);
+    await tester.pumpAndSettle();
+    cart.select(DemoFood.roti.merchant);
+    await tester.tap(find.text('Gunakan metode ini'));
+    await tester.pumpAndSettle();
+    expect(cart.merchant, DemoFood.roti.merchant);
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+  });
+
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
     for (final scale in [1.0, 1.6]) {
       testWidgets('checkout fits $width with text scale $scale', (

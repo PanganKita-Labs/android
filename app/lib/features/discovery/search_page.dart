@@ -158,21 +158,22 @@ class _SearchPageState extends State<SearchPage> {
 
   void _editSearch() => _searchFocus.requestFocus();
 
-  void _toggleFavorite(String id) {
+  void _toggleFavorite(DemoFood food) {
     final owner = DemoSession.read(context);
     if (owner != null) {
-      owner.account.toggleFavorite(id);
+      owner.account.toggleFavorite(food);
       return;
     }
+    final id = food.id;
     setState(
       () =>
           _favorites.contains(id) ? _favorites.remove(id) : _favorites.add(id),
     );
   }
 
-  bool _isFavorite(String id) =>
-      DemoSession.maybeOf(context)?.account.isFavorite(id) ??
-      _favorites.contains(id);
+  bool _isFavorite(DemoFood food) =>
+      DemoSession.maybeOf(context)?.account.isFavorite(food) ??
+      _favorites.contains(food.id);
 
   @override
   Widget build(BuildContext context) {
@@ -211,8 +212,8 @@ class _SearchPageState extends State<SearchPage> {
               for (final food in results) ...[
                 _SearchResultCard(
                   food: food,
-                  favorite: _isFavorite(food.id),
-                  onFavorite: () => _toggleFavorite(food.id),
+                  favorite: _isFavorite(food),
+                  onFavorite: () => _toggleFavorite(food),
                 ),
                 const SizedBox(height: _resultGap),
               ],

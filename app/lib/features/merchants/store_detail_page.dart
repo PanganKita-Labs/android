@@ -57,7 +57,7 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
   Iterable<DemoFood> get _products {
     final merchant = widget.food.merchant;
     final foods =
-        DemoSession.maybeOf(context)?.storeProducts(merchant) ??
+        DemoSession.maybeOf(context)?.storeProducts(widget.food.store) ??
         [
           ...DemoFood.examples,
           DemoFood.garlicBread,
@@ -101,7 +101,7 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
 
   bool get _saved =>
       DemoSession.maybeOf(context)?.account
-          .isFavoriteStore(widget.food.merchant) ??
+          .isFavoriteStore(widget.food.store) ??
       _favorite;
   void _toggle() {
     final owner = DemoSession.read(context);
@@ -109,7 +109,7 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
       setState(() => _favorite = !_favorite);
       return;
     }
-    owner.account.toggleFavoriteStore(widget.food.merchant);
+    owner.account.toggleFavoriteStore(widget.food.store);
   }
 
   @override
@@ -529,7 +529,7 @@ class _StoreReviews extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           for (final review
-              in DemoSession.maybeOf(context)?.reviewsFor(food.merchant) ??
+              in DemoSession.maybeOf(context)?.reviewsFor(food.store) ??
                   const <StoreReview>[]) ...[
             Text('${review.author} · ${review.stars} ★'),
             Text(review.text),

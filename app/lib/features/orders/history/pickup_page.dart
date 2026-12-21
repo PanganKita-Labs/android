@@ -100,7 +100,7 @@ class _PickupActions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (order case final entry?
-            when DemoSession.maybeOf(context)?.reviewed(entry.id) == true)
+            when DemoSession.maybeOf(context)?.reviewed(entry) == true)
           const Center(child: I18nText('Sudah diulas'))
         else
           FilledButton.icon(

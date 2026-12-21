@@ -102,7 +102,7 @@ class _OrderReportStatusPageState extends State<OrderReportStatusPage> {
 
   void _save(BuyerReport report) {
     if (widget.order case final order?) {
-      DemoSession.read(context)?.saveReport(order.id, report);
+      DemoSession.read(context)?.saveReport(order, report);
     } else {
       _standalone = report;
     }

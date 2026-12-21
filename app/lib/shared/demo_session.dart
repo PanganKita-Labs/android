@@ -32,34 +32,35 @@ class DemoSession extends ChangeNotifier {
   final account = DemoAccount();
   final Map<String, MockListing> _inventory = MarketFixtures.inventory();
   final List<MockOrder> _orders = MarketFixtures.initialOrders();
-  final _threads = <String, Map<String?, List<ChatEntry>>>{};
-  final _opened = <String, Set<String>>{};
-  final _contacts = <String, Map<String, DemoFood>>{};
+  final _threads = <String, Map<StoreName?, List<ChatEntry>>>{};
+  final _opened = <String, Set<StoreName>>{};
+  final _contacts = <String, Map<StoreName, DemoFood>>{};
 
   /// Merchants contacted by the current account.
   Iterable<DemoFood> get contacts =>
       _contacts[account.identity]?.values ?? const [];
 
   /// Null is reserved for support so a shop named support stays separate.
-  List<ChatEntry> messages(String? merchant) => List.unmodifiable(
+  List<ChatEntry> messages(StoreName? merchant) => List.unmodifiable(
     _threads[account.identity]?[merchant] ?? const <ChatEntry>[],
   );
 
   /// Whether the buyer has opened a thread.
-  bool opened(String merchant) =>
+  bool opened(StoreName merchant) =>
       _opened[account.identity]?.contains(merchant) ?? false;
 
   /// Clears unread markers for this account.
   void openThread(DemoFood food) {
-    if (_opened.putIfAbsent(account.identity, () => {}).add(food.merchant)) {
+    if (_opened.putIfAbsent(account.identity, () => {}).add(food.store)) {
       notifyListeners();
     }
   }
 
   /// Stores a local message and its scripted reply. No device data is sent.
-  void send(String? channel, List<ChatEntry> entries, {DemoFood? food}) {
-    if (food != null && channel != null) {
-      _contacts.putIfAbsent(account.identity, () => {})[channel] = food;
+  void send(List<ChatEntry> entries, {required DemoFood? food}) {
+    final channel = food?.store;
+    if (food != null) {
+      _contacts.putIfAbsent(account.identity, () => {})[food.store] = food;
     }
     _threads
         .putIfAbsent(account.identity, () => {})
@@ -76,13 +77,13 @@ class DemoSession extends ChangeNotifier {
   };
 
   /// Only the purchaser can file a report on an order.
-  void saveReport(String orderId, BuyerReport report) {
-    if (orderById(orderId)?.identity != account.identity) return;
-    _reports[orderId] = report;
+  void saveReport(MockOrder receipt, BuyerReport report) {
+    if (orderById(receipt.id)?.identity != account.identity) return;
+    _reports[receipt.id] = report;
     notifyListeners();
   }
 
-  final _reviews = <String, Map<String, StoreReview>>{};
+  final _reviews = <StoreName, Map<String, StoreReview>>{};
   static const _defaultStore = 'vincent';
   final Map<String, String> _owners = {
     'croissant': _defaultStore,
@@ -159,10 +160,12 @@ class DemoSession extends ChangeNotifier {
     _ => true,
   };
 
+  bool _onSale(MockListing item) => !item.paused && item.available > 0;
+
   /// Current public catalog in discovery order.
   List<DemoFood> get catalog => [
     for (final item in _inventory.values)
-      if (!item.paused && item.available > 0 && _inArea(item.food)) item.food,
+      if (_onSale(item) && _inArea(item.food)) item.food,
   ];
 
   /// Product information remains accessible when a listing is paused.
@@ -175,11 +178,8 @@ class DemoSession extends ChangeNotifier {
   bool publish(MockListing listing) {
     final id = listing.food.id;
     final old = _inventory[id];
-    if (!listing.complete ||
-        listing.available < 0 ||
-        listing.food.priceRupiah <= 0) {
-      return false;
-    }
+    if (!listing.complete) return false;
+    if (listing.available < 0 || listing.food.priceRupiah <= 0) return false;
     if (_owners[id] != account.identity && id != nextListingId) return false;
     _owners[id] = account.identity;
     _inventory[id] = listing.withStock(
@@ -207,13 +207,8 @@ class DemoSession extends ChangeNotifier {
       food.stock.replaceFirst(RegExp(r'\d+'), available(food).toString());
 
   /// All available products from one store, even outside the selected area.
-  Iterable<DemoFood> storeProducts(String merchant) => _inventory.values
-      .where(
-        (item) =>
-            item.food.merchant == merchant &&
-            !item.paused &&
-            item.available > 0,
-      )
+  Iterable<DemoFood> storeProducts(StoreName merchant) => _inventory.values
+      .where((item) => item.food.store == merchant && _onSale(item))
       .map((item) => item.food);
 
   /// Remaining purchasable stock for this offer version.
@@ -224,17 +219,19 @@ class DemoSession extends ChangeNotifier {
         : item.available;
   }
 
+  bool _sameStore(DemoFood first, DemoFood other) =>
+      first.store == other.store && _owner(first) == _owner(other);
+
+  bool _validLine(MockLine line) =>
+      line.quantity > 0 && line.unitPrice >= line.food.priceRupiah;
+
   bool _canReserve(List<MockLine> lines) {
     if (lines.isEmpty) return false;
     final units = <String, int>{};
     for (final line in lines) {
       final food = line.food;
-      if (line.quantity < 1 ||
-          line.unitPrice < food.priceRupiah ||
-          food.merchant != lines.first.food.merchant ||
-          _owner(food) != _owner(lines.first.food)) {
-        return false;
-      }
+      if (!_validLine(line)) return false;
+      if (!_sameStore(lines.first.food, food)) return false;
       final count = units.update(
         food.id,
         (n) => n + line.quantity,
@@ -330,42 +327,34 @@ class DemoSession extends ChangeNotifier {
   }
 
   /// Whether this receipt has already been reviewed.
-  bool reviewed(String id) =>
-      _reviews.values.any((entries) => entries.containsKey(id));
+  bool reviewed(MockOrder receipt) =>
+      _reviews.values.any((entries) => entries.containsKey(receipt.id));
+
+  /// Checks the current order, since the screen may hold an older snapshot.
+  MockOrder? _completedPurchase(MockOrder receipt, DemoFood food) {
+    final order = buyerOrders.where((o) => o.id == receipt.id).firstOrNull;
+    if (order == null || order.status != OrderStage.collected) return null;
+    return order.food.id == food.id ? order : null;
+  }
 
   /// Saves one review per completed order for the current buyer.
-  void review(
-    DemoFood food,
-    int stars,
-    String text, {
-    required String orderId,
-    bool anonymous = false,
-    String? photo,
-  }) {
+  void review(MockOrder receipt, DemoFood food, ReviewDraft draft) {
     const maximumStars = 5;
-    if (stars < 1 || stars > maximumStars) return;
-    final order = buyerOrders
-        .where(
-          (o) =>
-              o.id == orderId &&
-              o.status == OrderStage.collected &&
-              o.food.id == food.id,
-        )
-        .firstOrNull;
-    if (order == null) return;
-    if (reviewed(order.id)) return;
-    final entries = _reviews.putIfAbsent(food.merchant, () => {});
+    if (draft.stars < 1 || draft.stars > maximumStars) return;
+    final order = _completedPurchase(receipt, food);
+    if (order == null || reviewed(order)) return;
+    final entries = _reviews.putIfAbsent(order.food.store, () => {});
     entries[order.id] = (
-      photo: photo,
-      author: anonymous ? 'Anonim' : account.name,
-      stars: stars,
-      text: text.trim(),
+      photo: draft.photo,
+      author: draft.anonymous ? 'Anonim' : account.name,
+      stars: draft.stars,
+      text: draft.text.trim(),
     );
     notifyListeners();
   }
 
   /// Reviews displayed on the storefront.
-  Iterable<StoreReview> reviewsFor(String merchant) =>
+  Iterable<StoreReview> reviewsFor(StoreName merchant) =>
       _reviews[merchant]?.values ?? const [];
 
   @override
@@ -395,6 +384,9 @@ typedef BuyerReport = ({
   String? reply,
   bool closed,
 });
+
+/// Feedback from the form, before resolving authorship and eligibility.
+typedef ReviewDraft = ({int stars, String text, bool anonymous, String? photo});
 
 /// A store review saved for the app lifetime.
 typedef StoreReview = ({String author, int stars, String text, String? photo});

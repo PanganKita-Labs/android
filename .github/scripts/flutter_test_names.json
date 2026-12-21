@@ -1,4 +1,17 @@
 {
+  "test/app/demo_session_test.dart": [
+    "buyer and merchant see the same handoff with a single use code",
+    "drafts, chats, balances and order controls are scoped to each account",
+    "grouped add-ons and mixed merchants cannot partially reserve",
+    "local checkout preserves DANA when canceled",
+    "local checkout preserves OVO when canceled",
+    "local checkout preserves QRIS when canceled",
+    "local checkout preserves Transfer bank when canceled",
+    "pausing blocks new purchases and protects paid stock",
+    "receipt freezes prices and stock returns only once on cancellation",
+    "reviews require a collected purchase by the current buyer",
+    "unsupported methods leave the order and inventory unchanged"
+  ],
   "test/app/widget_test.dart": [
     "login validates input and opens the local feed",
     "opening logo stays visible then fades to Daftar",
@@ -26,22 +39,26 @@
     "theme assigns Geist to emphasis and Satoshi to supporting text"
   ],
   "test/features/discovery/food_information_page_test.dart": [
+    "allergen disclosures precede timing, storage and handling",
     "every registered product has its own illustrative information",
-    "example details never become the selected product data",
     "food information fits width 320.0 at 1.6× text",
     "food information fits width 360.0 at 1.6× text",
     "food information fits width 390.0 at 1.6× text",
     "food information fits width 412.0 at 1.6× text",
     "food safety labels and chat are localized in en",
     "food safety labels and chat are localized in zh_Hans",
-    "home product opens its information and existing offline chat",
-    "offline page never implies verified food data or safety",
-    "retry returns to offline and leaving cancels the simulation"
+    "home product opens its information and pre-filled store chat",
+    "store-specific facts never leak from a different listing"
   ],
   "test/features/discovery/hero_banner_promotion_test.dart": [
+    "beta artwork links to the local croissant and its real saving",
     "swipe, wrap, and open the displayed food without ordering"
   ],
   "test/features/discovery/homepage_reference_test.dart": [
+    "all four larger category labels fit one row at 320.0",
+    "all four larger category labels fit one row at 360.0",
+    "all four larger category labels fit one row at 390.0",
+    "all four larger category labels fit one row at 412.0",
     "compact titles retain reference line breaks",
     "pickup cards fit 320.0 at text scale 1.0",
     "pickup cards fit 320.0 at text scale 1.6",
@@ -77,13 +94,16 @@
     "detail fits 390.0 at scale 1.6",
     "detail fits 412.0 at scale 1.0",
     "detail fits 412.0 at scale 1.6",
-    "favorite, add-ons and quantity carry into the local cart"
+    "favorite, add-ons and quantity carry into the local cart",
+    "product quantity respects units already in the cart"
   ],
   "test/features/discovery/search_page_test.dart": [
     "Home search submission opens local results and filters",
     "bakery search result opens its product example",
     "empty result reset restores locally filtered cards",
+    "empty results show the active distance and reset only filters",
     "empty search offers actions and recommendations",
+    "expanded filters align both columns and keep all categories",
     "price filter accepts trimmed equal bounds",
     "price filter and reset update local results",
     "price filter preserves empty bounds and rejects malformed text",
@@ -96,6 +116,16 @@
     "search fits 390.0 at scale 1.6",
     "search fits 412.0 at scale 1.0",
     "search fits 412.0 at scale 1.6"
+  ],
+  "test/features/discovery/share_product_page_test.dart": [
+    "only own store listings hide the share-to-chat link"
+  ],
+  "test/features/discovery/v6_discovery_test.dart": [
+    "Salin confirms only successful writes (failure=false)",
+    "Salin confirms only successful writes (failure=true)",
+    "composer and sent message stay visible with keyboard on /chat/merchant",
+    "composer and sent message stay visible with keyboard on /profile/support",
+    "search gets keyboard first, persists query and restores Home"
   ],
   "test/features/merchant_preview/merchant_offer_copy_draft_page_test.dart": [
     "a reopened copy omits the banner and cannot publish",
@@ -115,18 +145,18 @@
   ],
   "test/features/merchant_preview/merchant_offer_editor_page_test.dart": [
     "Home opens the merchant Editor and can reopen its local draft",
-    "accepts a built-in illustration only and labels publishing unavailable",
+    "allows a bundled photo and links detached forms back to Surplus",
     "category changes and the pack quantity cannot drop below one",
     "discount rejects decimals and inverted prices",
-    "editor content and unavailable notice localize to en",
-    "editor content and unavailable notice localize to zh_Hans",
+    "editor and draft recovery localize to en",
+    "editor and draft recovery localize to zh_Hans",
     "fits width 320.0 with larger text and keyboard insets",
     "fits width 360.0 with larger text and keyboard insets",
     "fits width 390.0 with larger text and keyboard insets",
     "fits width 412.0 with larger text and keyboard insets",
     "invalid editor entry cannot save a draft (not a draft owner)",
     "invalid editor entry cannot save a draft (null)",
-    "saved editor fits the contents and helper above the footer",
+    "saved contents fit above the footer without sample text",
     "the first edit clears saved feedback without changing the draft",
     "typing and keyboard insets keep the editor photo mounted",
     "validates required inputs even after the field scrolls offscreen"
@@ -139,7 +169,9 @@
     "editing ingredients returns to the unsaved form until Save Draft",
     "editing price keeps pending later steps and recalculates savings",
     "editing timing keeps the pending ingredients and confirmation",
-    "missing artwork blocks Continue but allows a partial draft"
+    "missing artwork blocks Continue but allows a partial draft",
+    "publishing requires handling and cross-contact declarations",
+    "publishing uses the reviewed snapshot and updates available stock"
   ],
   "test/features/merchant_preview/merchant_offer_ingredient_restore_test.dart": [
     "canceling a food change restores the original confirmation",
@@ -168,6 +200,7 @@
   "test/features/merchant_preview/merchant_offer_management_page_test.dart": [
     "artwork does not identify the manageable offer",
     "invalid route arguments do not fabricate an offer",
+    "management links reserved orders and populated editor",
     "offer actions are reachable at width 320.0 and 1.6×",
     "offer actions are reachable at width 360.0 and 1.6×",
     "offer actions are reachable at width 390.0 and 1.6×",
@@ -175,8 +208,7 @@
     "offer detail is localized in en",
     "offer detail is localized in zh_Hans",
     "real merchant entry handles sample pause, resume, and reset",
-    "the chocolate bread menu preserves its existing no-op",
-    "unsupported management actions explain their limits"
+    "the chocolate menu opens its own offer and stock"
   ],
   "test/features/merchant_preview/merchant_offer_outcomes_test.dart": [
     "a foreign owner cannot write the saved sample drafts",
@@ -186,7 +218,7 @@
     "both outcomes remain accessible at 412.0 and 1.6×",
     "closed count and menus match the two source offers",
     "each closed offer restores only its own saved inputs",
-    "published example isolates quantities and previews sharing"
+    "published stock updates unreserved quantities and sharing"
   ],
   "test/features/merchant_preview/merchant_offer_review_page_test.dart": [
     "English review uses singular and plural pack counts",
@@ -245,13 +277,13 @@
     "applies only pickup end at 320 px and 1.6x in en",
     "applies only pickup end at 320 px and 1.6x in id",
     "applies only pickup end at 320 px and 1.6x in zh_Hans",
-    "example instruction buttons are optional and save only on tap",
     "fresh editor isolates previous timing until explicitly saved",
     "invalid limit stays on Step 2 with inline feedback",
     "invalid pickup bounds stays on Step 2 with inline feedback",
     "invalid pickup order stays on Step 2 with inline feedback",
     "localizes merchant timing in en",
     "localizes merchant timing in zh_Hans",
+    "optional instructions use a hint and save only on explicit save",
     "pickup must end strictly before the limit, by even one minute",
     "shows the error without a suggestion if no earlier time fits",
     "storage labels stay clear at 320.0 / 1.6×",
@@ -267,7 +299,7 @@
     "unowned timing route cannot save (wrong owner: true)",
     "uses the calendar and clock dialogs for example inputs",
     "valid example opens Step 3 without saving on Continue",
-    "valid timing with a detached owner reports Step 3 unavailable"
+    "valid timing with a detached owner points back to the draft"
   ],
   "test/features/merchant_preview/merchant_orders_page_test.dart": [
     "merchant bottom navigation opens Orders and returns to Surplus",
@@ -277,7 +309,7 @@
     "merchant orders fit 360.0 with enlarged text",
     "merchant orders fit 390.0 with enlarged text",
     "merchant orders fit 412.0 with enlarged text",
-    "ready action does not change example order state",
+    "ready action moves exactly one order into the pickup queue",
     "real Surplus alert, tab and visible cards use the same queue",
     "real merchant order fields and empty states localize in en",
     "real merchant order fields and empty states localize in zh_Hans"
@@ -291,7 +323,7 @@
     "simulated settings preserve entry and leave code validation in charge"
   ],
   "test/features/merchant_preview/merchant_pickup_verification_page_test.dart": [
-    "QR fallback has no camera access and still allows manual entry",
+    "a queue card accepts only its own code, general scan accepts either",
     "both handoff actions are visible at 390 × 844",
     "clear and camera fallback cannot reactivate the used code",
     "fits 320.0 with 1.6x text and keyboard insets",
@@ -300,6 +332,7 @@
     "fits 412.0 with 1.6x text and keyboard insets",
     "handoff needs both checks and consumed code cannot be reused",
     "large text keeps used-code actions and receipt accessible",
+    "local QR fills the six digits and still allows manual entry",
     "merchant queue opens verification without touching real orders",
     "mixed pasted code is not repaired into the valid sample",
     "only the exact sample code matches and errors reset on input",
@@ -321,11 +354,12 @@
     "weekly example opens the real merchant Surplus preview"
   ],
   "test/features/merchant_preview/merchant_store_setup_page_test.dart": [
-    "direct setup without a valid draft cannot save (not a setup draft)",
-    "direct setup without a valid draft cannot save (null)",
+    "direct setup accepts registration but rejects invalid args (not a setup draft)",
+    "direct setup accepts registration but rejects invalid args (null)",
     "merchant Toko opens setup and retains saved values for its session",
+    "new store setup counts only valid sections and respects cancel",
     "pickup time is editable and only a valid same-day interval saves",
-    "sample identity stays non-editable; Later does not save changes",
+    "profile and pickup edits are discarded by Later",
     "setup fits width 320.0, 1.6x text and keyboard insets",
     "setup fits width 360.0, 1.6x text and keyboard insets",
     "setup fits width 390.0, 1.6x text and keyboard insets",
@@ -361,11 +395,11 @@
   "test/features/merchant_preview/merchant_surplus_load_failure_preview_test.dart": [
     "back returns to closed but retry returns to active",
     "closed exits the simulated view and opens the normal closed tab",
-    "draft and support buttons never report fake data or leave Surplus",
     "failure actions fit 320.0 with 1.6× text",
     "failure actions fit 360.0 with 1.6× text",
     "failure actions fit 390.0 with 1.6× text",
     "failure actions fit 412.0 with 1.6× text",
+    "missing drafts give feedback and support opens the local help page",
     "real merchant entry shows a simulation and retries locally",
     "system back cancels retry; next back returns to Home",
     "the fallback reopens only the actual saved session draft",
@@ -373,12 +407,12 @@
     "the simulated failure localizes to zh_Hans"
   ],
   "test/features/merchant_preview/surplus_page_test.dart": [
-    "Home opens the separate merchant preview",
     "merchant preview fits 320.0 with larger text",
     "merchant preview fits 360.0 with larger text",
     "merchant preview fits 390.0 with larger text",
     "merchant preview fits 412.0 with larger text",
     "merchant surplus preview separates its sample tabs",
+    "merchant tools are separate from buyer home",
     "switches locale and exposes selected Surplus tabs and quantities",
     "the 390 px dashboard pairs prices and summarizes stock once"
   ],
@@ -408,7 +442,7 @@
     "nearby list opens map and selected merchant detail"
   ],
   "test/features/merchants/nearby_stores_page_test.dart": [
-    "Home merchant banner opens searchable store examples",
+    "Home merchant banner opens full store cards with filters and no search",
     "Stores fit 320.0 at text scale 1.0",
     "Stores fit 320.0 at text scale 1.6",
     "Stores fit 360.0 at text scale 1.0",
@@ -440,7 +474,8 @@
     "Chat fits 390.0 at text scale 1.6",
     "Chat fits 412.0 at text scale 1.0",
     "Chat fits 412.0 at text scale 1.6",
-    "Chat opens from Home and filters example conversations"
+    "Chat opens from Home and filters example conversations",
+    "empty inbox distinguishes search, unread and starting a chat"
   ],
   "test/features/messaging/merchant_chat_page_test.dart": [
     "Chat Toko opens selected merchant and keeps messages local",
@@ -476,6 +511,17 @@
     "completed notification points to matching example order",
     "notification cards open relevant preview pages"
   ],
+  "test/features/onboarding/account_flow_test.dart": [
+    "Back from a dual role picker cancels sign-in",
+    "logout detaches personal edits while keeping provider names fixed",
+    "merchant signup carries entered store and email through OTP",
+    "registration and edits compare normalized profile addresses",
+    "remembering a role survives restart without storing contact fields",
+    "single roles are isolated from a saved dual-role preference",
+    "social login, saved role and profile switching share one session",
+    "social signup respects the chosen role, including cancellation",
+    "storage failures leave role selection and session switching usable"
+  ],
   "test/features/onboarding/otp_input_test.dart": [
     "OTP full-code autofill works from a middle cell",
     "OTP hardware backspace handles empty cells and the first boundary",
@@ -494,7 +540,8 @@
     "welcome remains scrollable in a constrained large-text window"
   ],
   "test/features/orders/order_detail_page_test.dart": [
-    "active example opens its own detail without a pickup code",
+    "active example opens its own detail with the matching pickup code",
+    "cancel confirmation releases reserved stock once",
     "detail fits 320.0 at scale 1.0",
     "detail fits 320.0 at scale 1.6",
     "detail fits 360.0 at scale 1.0",
@@ -502,11 +549,12 @@
     "detail fits 390.0 at scale 1.0",
     "detail fits 390.0 at scale 1.6",
     "detail fits 412.0 at scale 1.0",
-    "detail fits 412.0 at scale 1.6"
+    "detail fits 412.0 at scale 1.6",
+    "repeat purchase shows its own code only during pickup readiness"
   ],
   "test/features/orders/order_report_preview_page_test.dart": [
-    "390×844 keeps recovery actions visible for Simulasi pengiriman laporan",
-    "390×844 keeps recovery actions visible for Simulasi unggah foto gagal",
+    "390×844 keeps recovery actions visible for Lampiran bermasalah",
+    "390×844 keeps recovery actions visible for Pengiriman tertunda",
     "a filled 390×844 report keeps the primary check above the fold",
     "customer form simulates sending and keeps a draft only while open",
     "form and action are localized in en",
@@ -533,9 +581,9 @@
     "adding information or seeking help never sends anything",
     "both example variants are localized in en",
     "both example variants are localized in zh_Hans",
-    "extra information and reply actions cannot collect or send data",
+    "canceling a reply discards input, valid reply updates this report",
     "opens a built-in attachment illustration, then returns to the same status",
-    "real customer order help opens a separate status example",
+    "order help links a submitted report to that same purchase",
     "report fits width 320.0 and 1.6x text",
     "report fits width 360.0 and 1.6x text",
     "report fits width 390.0 and 1.6x text",
@@ -546,14 +594,14 @@
     "report preview states fit 360.0 and 1.6x text",
     "report preview states fit 390.0 and 1.6x text",
     "report preview states fit 412.0 and 1.6x text",
+    "report requests more evidence and closes only on confirmation",
     "review timeline connectors follow the markers at 320.0",
     "review timeline connectors follow the markers at 390.0",
-    "the actual customer route previews both reference states",
     "the timeline and example refund never claim a financial result"
   ],
   "test/features/orders/orders_page_test.dart": [
     "Cari pesanan filters local order examples",
-    "home orders tab opens an honest preview",
+    "new buyer sees a dedicated empty state for each tab",
     "order cards use merchant logos or fallback initials",
     "orders fit 320.0 at text scale 1.0",
     "orders fit 320.0 at text scale 1.6",
@@ -562,7 +610,8 @@
     "orders fit 390.0 at text scale 1.0",
     "orders fit 390.0 at text scale 1.6",
     "orders fit 412.0 at text scale 1.0",
-    "orders fit 412.0 at text scale 1.6"
+    "orders fit 412.0 at text scale 1.6",
+    "orders tab supports all three states"
   ],
   "test/features/orders/pickup_page_test.dart": [
     "completed example opens pickup and returns to orders",
@@ -591,11 +640,11 @@
     "edit profile fits 412.0 at scale 1.6",
     "email rejects missing local and domain parts",
     "profile opens edit form and back discards local input",
-    "save validates input and reports unavailable persistence"
+    "save validates input and updates only the active profile"
   ],
   "test/features/profile/favorites_page_test.dart": [
     "Makanan and Toko tabs show local examples",
-    "Profile opens favorites and local removal resets on reopen",
+    "Profile opens favorites and removals survive reopening",
     "favorites fits 320.0 at scale 1.0",
     "favorites fits 320.0 at scale 1.6",
     "favorites fits 360.0 at scale 1.0",
@@ -608,6 +657,7 @@
   ],
   "test/features/profile/profile_page_test.dart": [
     "Home avatar opens profile and back returns Home",
+    "profile cancels role change, logs out then opens merchant home",
     "profile fits 320.0 at scale 1.0",
     "profile fits 320.0 at scale 1.6",
     "profile fits 360.0 at scale 1.0",
@@ -621,7 +671,7 @@
   "test/features/profile/settings_page_test.dart": [
     "account links open recovery and document status pages",
     "language selection returns Simplified Chinese locale",
-    "profile opens settings and switches reset on return",
+    "profile opens settings and preserves switches on return",
     "settings fits 320.0 at scale 1.0",
     "settings fits 320.0 at scale 1.6",
     "settings fits 360.0 at scale 1.0",
@@ -642,10 +692,13 @@
     "cart fits 412.0 with text scale 1.0 and keyboard",
     "cart fits 412.0 with text scale 1.6 and keyboard",
     "cart survives route changes and the Home cart button opens it",
-    "cart updates totals, removes lines and shows the empty state"
+    "cart updates totals, removes lines and shows the empty state",
+    "checkout rechecks stock after pickup agreement",
+    "stock is shared across cart rows and reacts to store edits"
   ],
   "test/features/shopping/checkout_page_test.dart": [
-    "Ubah shows the QRIS-only payment preview",
+    "Ubah confirms only the selected payment method",
+    "changing stores discards an open payment choice",
     "checkout fits 320.0 with text scale 1.0",
     "checkout fits 320.0 with text scale 1.6",
     "checkout fits 360.0 with text scale 1.0",
@@ -658,7 +711,10 @@
     "demo payment requires acknowledgement and leaves cart unchanged"
   ],
   "test/features/shopping/demo_cart_test.dart": [
+    "a shortage affects only its store and can be corrected in steps",
+    "all add-ons consume one product balance without reserving stock",
     "listeners fire only for actual cart mutations",
+    "payment choices end when their merchant leaves the cart",
     "preview limits reject invalid amounts without mutating the cart",
     "rupiah formatting keeps integer precision and thousands grouping",
     "whole-rupiah totals include options and combine identical selections"
@@ -666,11 +722,11 @@
   "test/features/shopping/payment_failed_page_test.dart": [
     "Ganti Metode Pembayaran shows available preview method",
     "empty cart cannot show a failed-payment claim",
+    "failed payment only shows selected merchant and retains others",
     "failed preview fits 320.0 with enlarged text",
     "failed preview fits 360.0 with enlarged text",
     "failed preview fits 390.0 with enlarged text",
     "failed preview fits 412.0 with enlarged text",
-    "multi-merchant failed preview shows every merchant",
     "payment preview opens failed-layout example without charging"
   ],
   "test/features/shopping/payment_status_page_test.dart": [
@@ -686,13 +742,15 @@
     "status stays a preview and reads the current cart"
   ],
   "test/features/shopping/payment_success_page_test.dart": [
+    "a stale payment status never places a second order",
+    "decline retains both stores and a retry pays only the selected one",
     "empty cart has no success claim",
     "multi-merchant success preview does not misattribute pickup",
-    "payment page opens an honest success-layout example",
     "success preview fits 320.0 with enlarged text",
     "success preview fits 360.0 with enlarged text",
     "success preview fits 390.0 with enlarged text",
-    "success preview fits 412.0 with enlarged text"
+    "success preview fits 412.0 with enlarged text",
+    "successful payment snapshots checkout and opens its receipt"
   ],
   "test/i18n/i18n_catalog_coverage_test.dart": [
     "all three i18n catalogs have matching keys and placeholders"
@@ -714,6 +772,7 @@
   "test/preview_assets_test.dart": [
     "only runtime versions of the preview art ship in the bundle",
     "preview-food-grid preserves the original dimensions and pixels",
-    "support-coconut-buns preserves the original dimensions and pixels"
+    "support-coconut-buns preserves the original dimensions and pixels",
+    "the original croissant campaign artwork ships intact"
   ]
 }

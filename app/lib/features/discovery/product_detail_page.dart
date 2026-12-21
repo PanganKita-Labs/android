@@ -88,7 +88,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       setState(() => _favorite = !_favorite);
       return;
     }
-    owner.account.toggleFavorite(widget.food.id);
+    owner.account.toggleFavorite(widget.food);
   }
 
   void _decrease() => setState(() => _quantity--);
@@ -114,7 +114,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             _DetailToolbar(
               favorite:
                   DemoSession.maybeOf(context)?.account
-                      .isFavorite(widget.food.id) ??
+                      .isFavorite(widget.food) ??
                   _favorite,
               onFavorite: _toggleFavorite,
               onCopy: () => Navigator.pushNamed<void>(

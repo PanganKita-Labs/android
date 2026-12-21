@@ -52,8 +52,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kirim Ulasan'));
     await tester.pumpAndSettle();
-    expect(session.reviewed(order.id), isTrue);
-    final review = session.reviewsFor(order.food.merchant).single;
+    expect(session.reviewed(order), isTrue);
+    final review = session.reviewsFor(order.food.store).single;
     expect(review.author, 'Anonim');
     expect(review.stars, 5);
     expect(review.photo, order.food.image);

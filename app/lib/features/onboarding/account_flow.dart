@@ -17,7 +17,7 @@ abstract final class AccountFlow {
     await account?.restoreRole();
     if (!context.mounted || !_active(context)) return;
     account?.open(email);
-    if (account != null && account.canSwitch && !account.remembersRole) {
+    if (account case DemoAccount(canSwitch: true, remembersRole: false)) {
       await Navigator.pushNamed<void>(context, AppRoutes.chooseRole);
       if (context.mounted && _active(context)) account.signOut();
       return;
@@ -37,7 +37,8 @@ abstract final class AccountFlow {
     String? selectedArea;
     if (!merchant) {
       final area = await Navigator.pushNamed(context, AppRoutes.location);
-      if (area is! String || !context.mounted || !_active(context)) return;
+      if (area is! String) return;
+      if (!context.mounted || !_active(context)) return;
       selectedArea = area;
     }
     session?.account.open(registration.email, registration: registration);

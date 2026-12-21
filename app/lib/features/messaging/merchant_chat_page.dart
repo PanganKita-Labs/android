@@ -63,7 +63,7 @@ class _MerchantChatPageState extends State<MerchantChatPage> {
     if (session == null) {
       setState(() => _local.addAll(entries));
     } else {
-      session.send(_merchant, entries, food: widget.food);
+      session.send(entries, food: widget.food);
     }
     _draft.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -97,7 +97,7 @@ class _MerchantChatPageState extends State<MerchantChatPage> {
     final order = widget.previewMessage == null
         ? owner?.orderFor(widget.food)
         : null;
-    final entries = owner?.messages(_merchant) ?? _local;
+    final entries = owner?.messages(widget.food.store) ?? _local;
     final asking = widget.previewMessage != null;
     return Scaffold(
       appBar: AppBar(

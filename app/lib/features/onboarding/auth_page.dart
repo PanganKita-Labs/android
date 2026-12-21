@@ -180,7 +180,7 @@ class _AuthFormState extends State<_AuthForm> {
     final error = AuthValidation.email(value);
     if (error != null || !_register || value == null) return error;
     final account = DemoSession.read(context)?.account;
-    return (account?.emailInUse(value, registration: true) ?? false)
+    return (account?.registered(AccountEmail(value)) ?? false)
         ? 'Email sudah digunakan.'
         : null;
   }
