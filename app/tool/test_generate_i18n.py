@@ -20,13 +20,18 @@ class PresentationTest(unittest.TestCase):
         self.assertLess(output.index("strings.specific"), output.index("strings.generic"))
         self.assertIn("strings.specific(match.group(1) ?? '', match.group(2) ?? '')", output)
 
+    def test_invalid_group_structure(self):
+        for spec in (None, {}, {**self.spec, "literals": []}, {**self.spec, "patterns": "generic"}):
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+                render(spec, self.catalog)
+
     def test_duplicate_or_unknown_keys(self):
         for key in ("absent", "fixed", "specific", "fixed()"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 render({**self.spec, "literals": ["fixed", key]}, self.catalog)
 
     def test_invalid_or_ambiguous_pattern(self):
-        for message in ("A {arg0}", "{arg1} / {arg0}", "{arg0}{arg1}", "{name}", "plain"):
+        for message in ("A {arg0}", "{arg1} / {arg0}", "{arg0}{arg1}", "{name}", "plain", "A '{arg0}'"):
             with self.subTest(message=message), self.assertRaises(ValueError):
                 render(self.spec, {**self.catalog, "specific": message})
 

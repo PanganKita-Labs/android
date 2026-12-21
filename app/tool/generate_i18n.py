@@ -18,30 +18,54 @@ LOOKUP = "i18n_presentation_lookup.g.dart"
 ARGUMENT = re.compile(r"\{arg(\d+)\}")
 
 
-def entries(spec, catalog):
-    """Reject ambiguous matches and unsupported ICU before emitting Dart."""
-    if set(spec) != {"literals", "patterns"}:
+def selected_keys(spec):
+    """Read the two ordered groups without inferring membership from the catalog."""
+    if not isinstance(spec, dict) or set(spec) != {"literals", "patterns"}:
         raise ValueError("Expected literals and patterns")
-    seen = set()
     for group in ("literals", "patterns"):
-        if not isinstance(spec[group], list) or not spec[group]:
+        keys = spec[group]
+        if not isinstance(keys, list) or not keys:
             raise ValueError(f"Expected a nonempty list for {group}")
-        for key in spec[group]:
-            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-zA-Z0-9_]*", key):
-                raise ValueError(f"Invalid message key in {group}")
-            value = catalog.get(key)
-            if not isinstance(value, str) or not value or value in seen:
-                raise ValueError(f"Missing or duplicate Indonesian display for {key}")
-            seen.add(value)
-            args = ARGUMENT.findall(value)
-            parts = ARGUMENT.split(value)[::2]
-            if any("{" in part or "}" in part for part in parts):
-                raise ValueError(f"Unsupported placeholder for {key}")
-            if bool(args) != (group == "patterns") or args != list(map(str, range(len(args)))):
-                raise ValueError(f"Wrong section or argument order for {key}")
-            if args and (not all(parts[1:-1]) or any(c in value for c in "'\r\n")):
-                raise ValueError(f"Ambiguous or unsupported pattern for {key}")
-            yield key, parts
+        for key in keys:
+            yield group, key
+
+
+def display_value(catalog, key):
+    """Require an existing Dart message identifier and Indonesian text."""
+    if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-zA-Z0-9_]*", key):
+        raise ValueError("Invalid message key")
+    value = catalog.get(key)
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"Missing Indonesian display for {key}")
+    return value
+
+
+def pattern_parts(key, value, group):
+    """Validate the adapter's limited placeholder syntax and capture order."""
+    args = ARGUMENT.findall(value)
+    parts = ARGUMENT.split(value)[::2]
+    if any("{" in part or "}" in part for part in parts):
+        raise ValueError(f"Unsupported placeholder for {key}")
+    if bool(args) != (group == "patterns"):
+        raise ValueError(f"Wrong section for {key}")
+    if args != list(map(str, range(len(args)))):
+        raise ValueError(f"Wrong argument order for {key}")
+    if not all(parts[1:-1]):
+        raise ValueError(f"Adjacent captures for {key}")
+    if args and any(c in value for c in "'\r\n"):
+        raise ValueError(f"Unsupported pattern for {key}")
+    return parts
+
+
+def entries(spec, catalog):
+    """Resolve keys in priority order, rejecting ambiguous source text."""
+    seen = set()
+    for group, key in selected_keys(spec):
+        value = display_value(catalog, key)
+        if value in seen:
+            raise ValueError(f"Duplicate Indonesian display for {key}")
+        seen.add(value)
+        yield key, pattern_parts(key, value, group)
 
 
 def render(spec, catalog):
