@@ -43,6 +43,7 @@ jobs:
           # checks need files in the working tree.
           sparse-checkout: |
             .github/scripts
+            app/.githooks
             app/tool
 
       - name: Test Quality job selection, test sharding and coverage
