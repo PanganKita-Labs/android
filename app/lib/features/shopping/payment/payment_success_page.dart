@@ -3,7 +3,10 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const Color _ink = PanganKitaColors.inkDeep;
@@ -13,83 +16,85 @@ const _photoRadius = 10.0;
 const _photoSize = 66.0;
 const _merchantRadius = 26.0;
 
-Set<String> _merchantNames(DemoCart cart) =>
-    cart.lines.map((line) => line.food.merchant).toSet();
-
-AppLocalizations _labels(BuildContext context) =>
-    context.i18n ?? lookupAppLocalizations(const Locale('id'));
-
+const _identityGap = 12.0;
+const _receiptAmountSize = 34.0;
+const _receiptSpacing = 10.0;
 const _stackScale = 1.25;
+const _paidAt = '19.15 WIB';
 
-String _pickupTimeLabel(DemoCart cart, AppLocalizations labels) {
-  final times = cart.lines
-      .map((line) => (merchant: line.food.merchant, time: line.food.pickupTime))
-      .toSet();
-  if (times.length == 1) {
-    return labels.uiDemoPickupDeadlineValue(times.single.time);
-  }
-  final rows = times.map((entry) => '${entry.merchant} · ${entry.time}');
-  return [labels.uiDemoPickupDeadline, ...rows].join('\n');
-}
+/// Confirmation of one local transaction, independent of future cart edits.
+class PaymentSuccessPage extends StatelessWidget {
+  /// Uses a checked-out order when available or the selected mock lines.
+  const new({required this.cart, this.order, super.key});
 
-/// A success-layout example without payment or order confirmation.
-class PaymentSuccessPage extends StatefulWidget {
-  /// Renders a hypothetical success layout for the shared [cart].
-  ///
-  /// The caller retains cart ownership. This page neither confirms a
-  /// payment nor clears the cart or creates a real order.
-  const new({required this.cart, super.key});
-
-  /// App-owned preview cart; it is never charged or cleared here.
+  /// Cart owner for a standalone view.
   final DemoCart cart;
 
-  @override
-  State<PaymentSuccessPage> createState() => _PaymentSuccessPageState();
-}
+  /// Immutable order created at confirmation.
+  final MockOrder? order;
 
-class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
-  bool _example = false;
-  DemoCart get cart => widget.cart;
+  MockOrder? _receipt(BuildContext context) {
+    final session = DemoSession.maybeOf(context);
+    if (session != null) {
+      return session.buyerOrders
+          .where((entry) => entry.id == order?.id)
+          .firstOrNull;
+    }
+    if (order != null || cart.selectedLines.isEmpty) return order;
+    return MockOrder(
+      id: 'MWR-028',
+      code: '482631',
+      buyer: 'Vincent',
+      identity: '',
+      lines: cart.orderLines,
+      paymentMethod: cart.paymentMethod.label,
+    );
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: cart,
-    builder: (context, child) => Scaffold(
-      backgroundColor: PanganKitaColors.surfaceWarm,
-      appBar: AppBar(
-        leading: const BackButton(),
-        title: const I18nText('Pembayaran'),
-        actions: [
-          if (cart.lines.isNotEmpty)
-            IconButton(
-              tooltip: _example
-                  ? _labels(context).payHideReceipt
-                  : _labels(context).payReceipt,
-              isSelected: _example,
-              onPressed: () => setState(() => _example = !_example),
-              icon: const Icon(Icons.receipt_long_outlined),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: cart.lines.isEmpty
-            ? const Center(
-                child: I18nText(
-                  'Keranjang kosong. Tidak ada contoh pembayaran.',
+    builder: (context, child) {
+      final purchase = _receipt(context);
+      return Scaffold(
+        backgroundColor: PanganKitaColors.surfaceWarm,
+        appBar: AppBar(
+          leading: const BackButton(),
+          title: const I18nText('Pembayaran'),
+          actions: [
+            if (purchase != null)
+              IconButton(
+                tooltip: translateDisplayText(context, 'Bukti pembayaran'),
+                onPressed: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) => _Receipt(order: purchase),
+                  ),
                 ),
-              )
-            : _Receipt(cart: cart, example: _example),
-      ),
-      bottomNavigationBar: cart.lines.isEmpty ? null : const _SuccessActions(),
-    ),
+                icon: const Icon(Icons.receipt_long_outlined),
+              ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: purchase == null
+              ? const Center(
+                  child: I18nText(
+                    'Keranjang kosong. Belum ada status pembayaran.',
+                  ),
+                )
+              : _Confirmation(order: purchase),
+        ),
+        bottomNavigationBar: purchase == null
+            ? null
+            : _SuccessActions(order: purchase),
+      );
+    },
   );
 }
 
-/// Displays the illustrative success heading and disclaimer.
 class _SuccessHeader extends StatelessWidget {
-  const new({required this.example});
-  final bool example;
-
+  const new();
   @override
   Widget build(BuildContext context) => Column(
     children: [
@@ -104,65 +109,23 @@ class _SuccessHeader extends StatelessWidget {
       ),
       const SizedBox(height: 8),
       I18nText(
-        'Contoh pembayaran berhasil',
+        'Pembayaran berhasil',
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineMedium
             ?.copyWith(color: _ink),
       ),
       const SizedBox(height: 4),
-      I18nText(
-        example
-            ? _labels(context).payReceiptDemo
-            : 'Pratinjau tampilan setelah pembayaran.\n'
-                  'Belum ada transaksi atau pesanan yang dibuat.',
+      const I18nText(
+        'Toko sedang menyiapkan pesananmu.',
         textAlign: TextAlign.center,
       ),
     ],
   );
 }
 
-/// Shows merchant fixture names from the current cart.
-class _PaymentMerchantIdentity extends StatelessWidget {
-  const new({required this.cart});
-
-  final DemoCart cart;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      CircleAvatar(
-        radius: _merchantRadius,
-        backgroundImage: _merchantNames(cart).length == 1
-            ? AssetImage(cart.lines.first.food.image)
-            : null,
-        child: _merchantNames(cart).length == 1
-            ? null
-            : const Icon(Icons.storefront_outlined),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            I18nText(
-              _merchantNames(cart).join(', '),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const I18nText('Merchant contoh'),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
-/// Displays example order totals without payment confirmation.
 class _PaymentSummary extends StatelessWidget {
-  const new({required this.cart, required this.example});
-  final bool example;
-
-  final DemoCart cart;
-
+  const new({required this.order});
+  final MockOrder order;
   @override
   Widget build(BuildContext context) => Card(
     color: Colors.white,
@@ -173,42 +136,43 @@ class _PaymentSummary extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.all(14),
       child: Column(
+        spacing: PanganKitaSpacing.xs,
         children: [
-          _PaymentMerchantIdentity(cart: cart),
+          Row(
+            spacing: _identityGap,
+            children: [
+              CircleAvatar(
+                radius: _merchantRadius,
+                backgroundImage: AssetImage(order.food.image),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    I18nText(
+                      order.food.merchant,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    I18nText(order.food.pickupAddress),
+                  ],
+                ),
+              ),
+            ],
+          ),
           const Divider(height: 16),
-          _SummaryRow(
-            label: 'Total contoh',
-            value: formatRupiah(cart.subtotal),
-          ),
-          const SizedBox(height: 4),
-          _SummaryRow(
-            label: 'Metode pembayaran',
-            value: example ? 'QRIS' : 'Belum tersedia',
-          ),
-          const SizedBox(height: 4),
-          _SummaryRow(
-            label: 'Status pembayaran',
-            value: example
-                ? _labels(context).payReceiptStatus
-                : 'Belum tersedia',
-          ),
-          const SizedBox(height: 4),
-          _SummaryRow(
+          _SummaryRow(label: 'Total', value: formatRupiah(order.total)),
+          _SummaryRow(label: 'Metode pembayaran', value: order.paymentMethod),
+          const _SummaryRow(
             label: 'Waktu pembayaran',
-            value: example ? _labels(context).payReceiptTime : 'Belum tersedia',
+            value: '14 Des 2026 · $_paidAt',
           ),
-          const SizedBox(height: 4),
-          _SummaryRow(
-            label: 'ID pesanan',
-            value: example ? 'DEMO-001' : 'Belum tersedia',
-          ),
+          _SummaryRow(label: 'ID pesanan', value: order.id),
         ],
       ),
     ),
   );
 }
 
-/// Provides illustrative pickup guidance for the preview.
 class _PickupNotice extends StatelessWidget {
   const new({required this.time});
 
@@ -235,7 +199,7 @@ class _PickupNotice extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(color: _orange),
                 ),
-                const I18nText('Jadwal ini bukan konfirmasi pesanan.'),
+                const I18nText('Tunjukkan kode pengambilan di kasir.'),
               ],
             ),
           ),
@@ -249,7 +213,7 @@ class _PickupNotice extends StatelessWidget {
 class _ProductCard extends StatelessWidget {
   const new({required this.line});
 
-  final DemoCartLine line;
+  final MockLine line;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -333,7 +297,8 @@ class _SummaryRow extends StatelessWidget {
 
 /// Navigates to other local demonstration screens.
 class _SuccessActions extends StatelessWidget {
-  const new();
+  const new({required this.order});
+  final MockOrder order;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -342,57 +307,196 @@ class _SuccessActions extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            FilledButton(
-              onPressed: () =>
-                  Navigator.pushNamed(context, AppRoutes.orders).ignore(),
-              child: const I18nText(
-                'Lihat contoh pesanan',
-                textAlign: TextAlign.center,
+        child: PairedActions(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton(
+                onPressed: () => Navigator.pushNamed<void>(
+                  context,
+                  AppRoutes.orderDetail,
+                  arguments: order,
+                ),
+                child: const I18nText(
+                  'Lihat pesanan',
+                  textAlign: TextAlign.center,
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                context,
-                AppRoutes.home,
-                (route) => false,
-              ).ignore(),
-              child: const I18nText('Kembali ke Beranda'),
-            ),
-          ],
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  AppRoutes.home,
+                  (route) => false,
+                ).ignore(),
+                child: const I18nText('Kembali ke Beranda'),
+              ),
+            ],
+          ),
         ),
       ),
     ),
   );
 }
 
-class _Receipt extends StatelessWidget {
-  const new({required this.cart, required this.example});
-  final DemoCart cart;
-  final bool example;
+class _Confirmation extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  String get _times =>
+      order.lines.map((line) => line.food.pickupTime).toSet().join(', ');
   @override
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
     children: [
-      _SuccessHeader(example: example),
+      const _SuccessHeader(),
       const SizedBox(height: 12),
-      _PickupNotice(time: _pickupTimeLabel(cart, _labels(context))),
+      _PickupNotice(time: 'Batas pickup: $_times'),
       const SizedBox(height: 12),
-      _PaymentSummary(cart: cart, example: example),
+      _PaymentSummary(order: order),
       const SizedBox(height: 12),
       I18nText(
-        'Rincian pesanan contoh',
+        'Rincian pesanan',
         style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _ink),
       ),
       const SizedBox(height: 8),
-      for (final line in cart.lines) ...[
+      for (final line in order.lines) ...[
         _ProductCard(line: line),
         const SizedBox(height: 8),
       ],
+    ],
+  );
+}
+
+class _Receipt extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      titleSpacing: 0,
+      leadingWidth: kMinInteractiveDimension,
+      title: const I18nText('Bukti pembayaran'),
+    ),
+    body: SafeArea(
+      top: false,
+      child: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          const CircleAvatar(
+            radius: 37,
+            backgroundColor: Color(0xffddf3e6),
+            child: Icon(Icons.check, color: _green, size: 38),
+          ),
+          const SizedBox(height: 12),
+          I18nText(
+            'Pembayaran berhasil',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 14),
+          Text(
+            formatRupiah(order.total),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displayLarge
+                ?.copyWith(color: _green, fontSize: _receiptAmountSize),
+          ),
+          const SizedBox(height: 12),
+          I18nText(order.food.merchant, textAlign: TextAlign.center),
+          const SizedBox(height: 14),
+          _ReceiptLines(order: order),
+        ],
+      ),
+    ),
+    bottomNavigationBar: _ReceiptAction(order: order),
+  );
+}
+
+class _ReceiptLines extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        spacing: _receiptSpacing,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ReceiptRow(
+            label: context.i18n?.buyerOrderLabel ?? 'Pesanan',
+            value: order.id,
+          ),
+          const _ReceiptRow(label: 'Waktu', value: _paidAt),
+          _ReceiptRow(
+            label: context.i18n?.reportStatusMethod ?? 'Metode',
+            value: order.paymentMethod,
+          ),
+          for (final line in order.lines) ...[
+            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+            _ReceiptRow(
+              label: line.food.title.replaceFirst(' (Isi 5 pcs)', ''),
+              value:
+                  context.i18n?.merchantFinalPackages(line.quantity) ??
+                  '${line.quantity} paket',
+            ),
+            _ReceiptRow(
+              label: 'Harga per paket',
+              value: formatRupiah(line.unitPrice),
+            ),
+          ],
+          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+          _ReceiptRow(label: 'Total', value: formatRupiah(order.total)),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ReceiptAction extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.all(18),
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          shape: const StadiumBorder(),
+          minimumSize: const Size.fromHeight(48),
+        ),
+        onPressed: () => Navigator.pushNamed<void>(
+          context,
+          AppRoutes.orderDetail,
+          arguments: order,
+        ),
+        child: const I18nText('Lihat pesanan'),
+      ),
+    ),
+  );
+}
+
+class _ReceiptRow extends StatelessWidget {
+  const new({required this.label, required this.value});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    spacing: _receiptSpacing,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      I18nText(
+        label,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: _ink),
+      ),
+      I18nText(
+        value,
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
+      ),
     ],
   );
 }

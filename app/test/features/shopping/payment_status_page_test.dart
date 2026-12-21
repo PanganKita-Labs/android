@@ -23,25 +23,34 @@ void main() {
         theme: PanganKitaTheme.light,
         home: PaymentStatusPage(cart: cart),
         routes: {
-          AppRoutes.home: (context) => const Scaffold(body: Text('Home')),
+          AppRoutes.paymentFailedPreview: (context) =>
+              const Scaffold(body: Text('Declined')),
         },
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Tidak ada tagihan'), findsOneWidget);
-    expect(find.textContaining('Keranjangmu tidak berubah.'), findsOneWidget);
+    expect(find.text('Memeriksa pembayaran'), findsOneWidget);
+    expect(find.textContaining('Menunggu konfirmasi toko'), findsOneWidget);
     expect(find.text('Rp32.000'), findsOneWidget);
     expect(find.text(DemoFood.examples.first.merchant), findsOneWidget);
-    expect(find.text('QRIS · Hanya contoh'), findsOneWidget);
+    expect(find.text('Pembayaran'), findsNWidgets(2));
+    final mark = find.bySemanticsLabel('Logo QRIS');
+    expect(mark, findsOneWidget);
+    expect(
+      tester.getTopRight(mark).dx,
+      tester.getTopRight(find.text('Rp32.000')).dx,
+    );
+    expect(
+      tester.getTopRight(mark).dy,
+      greaterThan(tester.getBottomRight(find.text('Rp32.000')).dy),
+    );
     expect(find.text('Simpan QR'), findsNothing);
     expect(find.text('ID Pesanan'), findsNothing);
-    expect(find.text('Berhasil'), findsOneWidget);
-    expect(find.text('Belum berhasil'), findsOneWidget);
-    await tester.tap(find.byTooltip('Tentang pratinjau pembayaran'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pembayaran belum tersedia'), findsOneWidget);
-    await tester.tap(find.text('Tutup'));
-    await tester.pumpAndSettle();
+    expect(find.text('Rincian pesanan lengkap'), findsOneWidget);
+    expect(find.text('Pembayaran sedang diperiksa'), findsOneWidget);
+    expect(find.text('Periksa status'), findsOneWidget);
+    expect(find.text('Pembayaran berhasil'), findsNothing);
+    expect(find.text('Pembayaran belum berhasil'), findsNothing);
     expect(cart.itemCount, 1);
     expect(cart.subtotal, 32000);
     expect(find.text('Lunas'), findsNothing);
@@ -51,11 +60,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Rp64.000'), findsWidgets);
     expect(cart.itemCount, 2);
-    await tester.scrollUntilVisible(find.text('Kembali ke Beranda'), 150);
+    await tester.longPress(find.text('Periksa status'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Kembali ke Beranda'));
-    await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Declined'), findsOneWidget);
     expect(cart.itemCount, 2);
   });
 
@@ -70,7 +77,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('Keranjang kosong.'), findsOneWidget);
-    expect(find.text('Kembali ke Checkout'), findsNothing);
+    expect(find.text('Periksa status'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -99,8 +106,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.scrollUntilVisible(find.text('Kembali ke Beranda'), 150);
-        expect(find.text('Kembali ke Beranda').hitTestable(), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Menunggu konfirmasi toko'),
+          150,
+        );
+        expect(find.text('Periksa status').hitTestable(), findsOneWidget);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });

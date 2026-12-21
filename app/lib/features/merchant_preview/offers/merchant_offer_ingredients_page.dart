@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_allergen_icon.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_catalog.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_form_values.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_management_page.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_progress.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_data.dart';
 import 'package:pangankita/i18n/i18n.dart';
@@ -23,7 +26,10 @@ const _largerText = 1.25;
 /// The merchant's third offline offer step; this is not a food declaration.
 class MerchantOfferIngredientsPage extends StatefulWidget {
   /// Opens Step 3 using the same app-owned preview draft when available.
-  const new({this.entry, super.key});
+  const new({required this.session, this.entry, super.key});
+
+  /// Store context owning edits and prior publication identity.
+  final MerchantPreviewSession session;
 
   /// Validated local state, never persisted or sent.
   final MerchantOfferIngredientsEntry? entry;
@@ -174,6 +180,10 @@ class _MerchantOfferIngredientsPageState
       arguments: MerchantFinalReview(snapshot),
     );
     if (!mounted || action is! MerchantReviewAction) return;
+    if (action == MerchantReviewAction.publish) {
+      _publish(snapshot);
+      return;
+    }
     if (action == MerchantReviewAction.save) {
       _save();
       return;
@@ -182,6 +192,62 @@ class _MerchantOfferIngredientsPageState
       action: action,
       answers: _current,
     ));
+  }
+
+  void _publish(MerchantOfferReviewData snapshot) {
+    final entry = widget.entry;
+    final session = widget.session;
+    if (entry == null) return;
+    if (session.offline) {
+      setState(
+        () => _feedback = translateDisplayText(
+          context,
+          'Kembali online untuk menerbitkan penawaran.',
+        ),
+      );
+      return;
+    }
+    if (entry.timing.customerNote.trim().isEmpty ||
+        snapshot.ingredients?.crossContact == null) {
+      setState(
+        () => _feedback = translateDisplayText(
+          context,
+          'Lengkapi petunjuk untuk pelanggan dan kontak silang.',
+        ),
+      );
+      return;
+    }
+    final offer = publishMerchantOffer(context, (
+      entry: entry,
+      snapshot: snapshot,
+    ), session);
+    if (offer == null) {
+      setState(
+        () => _feedback = translateDisplayText(
+          context,
+          'Periksa kembali detail penawaran.',
+        ),
+      );
+      return;
+    }
+    _viewOffer(offer.food.id, published: !offer.paused);
+  }
+
+  void _viewOffer(String id, {required bool published}) {
+    Navigator.pushAndRemoveUntil<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => MerchantOfferManagementPage(
+          example: null,
+          listingId: id,
+          session: widget.session,
+          published: published,
+        ),
+      ),
+      (route) =>
+          route.isFirst ||
+          route.settings.name == AppRoutes.merchantSurplusPreview,
+    ).ignore();
   }
 
   String? _reviewFeedback(AppLocalizations copy) {

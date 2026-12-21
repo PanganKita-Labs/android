@@ -4,7 +4,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/shopping/cart/cart_line_card.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+
 import 'package:pangankita/shared/format_rupiah.dart';
 
 const _panelGap = 16.0;
@@ -27,7 +27,7 @@ class CartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: cart,
+    listenable: cart.changes,
     builder: (context, child) => Scaffold(
       appBar: AppBar(
         leading: const BackButton(),
@@ -55,20 +55,9 @@ class CartPage extends StatelessWidget {
                     _PickupCard(cart: cart, merchant: merchant),
                     const SizedBox(height: _cartGap),
                   ],
-                  const _CartNotes(),
+                  _CartNotes(cart: cart),
                   const SizedBox(height: _cartGap),
                   _CartSummary(cart: cart),
-                  const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: I18nText(
-                      'Demo offline. Harga, tambahan, lokasi, dan jadwal '
-                      'adalah contoh. '
-                      'Keranjang hilang saat aplikasi ditutup. '
-                      'Tidak ada stok yang dipesan atau pembayaran dibuat.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 11, color: Colors.black54),
-                    ),
-                  ),
                 ],
               ),
       ),
@@ -126,33 +115,7 @@ class _MerchantCart extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              spacing: _cartGap,
-              children: [
-                CircleAvatar(
-                  backgroundImage: AssetImage(lines.first.food.image),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: _labelGap,
-                    children: [
-                      I18nText(
-                        merchant,
-                        style: const TextStyle(fontWeight: FontWeight.w500),
-                      ),
-                      const I18nText(
-                        'Lokasi toko contoh',
-                        style: TextStyle(fontSize: 12, color: Colors.black54),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          _CartStoreHeader(cart: cart, line: lines.first),
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           for (final line in lines) CartLineCard(line: line, cart: cart),
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
@@ -216,7 +179,7 @@ class _CartTotalLabel extends StatelessWidget {
     children: [
       const I18nText('Total pembayaran', style: TextStyle(fontSize: 12)),
       I18nText(
-        formatRupiah(cart.subtotal),
+        formatRupiah(cart.selectedTotal),
         style: Theme.of(context).textTheme.titleLarge,
       ),
     ],
@@ -229,6 +192,32 @@ class _PickupCard extends StatelessWidget {
   final DemoCart cart;
   final String merchant;
 
+  Future<void> _showPickup(BuildContext context, String pickupTimes) =>
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: I18nText(merchant),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              I18nText(
+                cart.lines
+                    .firstWhere((line) => line.food.merchant == merchant)
+                    .food
+                    .pickupAddress,
+              ),
+              I18nText('Batas pickup: $pickupTimes'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const I18nText('Tutup'),
+            ),
+          ],
+        ),
+      );
   @override
   Widget build(BuildContext context) {
     final pickupTimes = cart.lines
@@ -240,11 +229,7 @@ class _PickupCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
-        onTap: () => DemoNotice.show(
-          context,
-          'Jadwal contoh $merchant: pickup hingga $pickupTimes. '
-          'Jadwal aktual belum tersedia.',
-        ),
+        onTap: () => _showPickup(context, pickupTimes),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(
@@ -279,9 +264,10 @@ class _PickupCard extends StatelessWidget {
   }
 }
 
-/// Collects example instructions without sending them to a merchant.
+/// Keeps instructions scoped to the currently selected store.
 class _CartNotes extends StatelessWidget {
-  const new();
+  const new({required this.cart});
+  final DemoCart cart;
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
@@ -292,7 +278,10 @@ class _CartNotes extends StatelessWidget {
         spacing: _cartGap,
         children: [
           const _CartNoteHeading(),
-          TextField(
+          TextFormField(
+            key: ValueKey(cart.merchant),
+            initialValue: cart.note,
+            onChanged: (value) => cart.note = value,
             minLines: 2,
             maxLines: _notesMaxLines,
             maxLength: _notesLimit,
@@ -309,7 +298,7 @@ class _CartNotes extends StatelessWidget {
               ),
               hintText: translateDisplayText(
                 context,
-                'Contoh: kemasan dipisah, jangan terlalu manis, dll.',
+                'Pisahkan kemasannya, ya.',
               ),
               counterText: '',
               hintStyle: const TextStyle(
@@ -342,14 +331,14 @@ class _CartSummary extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           _SummaryRow(
-            label: 'Subtotal (${cart.itemCount} item)',
-            value: formatRupiah(cart.subtotal),
+            label: 'Subtotal (${cart.selectedCount} item)',
+            value: formatRupiah(cart.selectedTotal),
           ),
-          const _SummaryRow(label: 'Biaya layanan (demo)', value: 'Rp0'),
+          const _SummaryRow(label: 'Biaya layanan', value: 'Rp0'),
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           _SummaryRow(
             label: 'Total pembayaran',
-            value: formatRupiah(cart.subtotal),
+            value: formatRupiah(cart.selectedTotal),
             emphasized: true,
           ),
           const DecoratedBox(
@@ -360,8 +349,7 @@ class _CartSummary extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(12),
               child: I18nText(
-                'Pastikan kamu bisa datang sesuai jadwal. '
-                'Jadwal aktual belum tersedia dalam demo.',
+                'Pastikan kamu bisa datang sesuai jadwal.',
                 style: TextStyle(fontSize: 12),
               ),
             ),
@@ -433,8 +421,10 @@ class _CartFooter extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                onPressed: () =>
-                    Navigator.pushNamed<void>(context, AppRoutes.checkout),
+                onPressed: cart.selectedInStock
+                    ? () =>
+                          Navigator.pushNamed<void>(context, AppRoutes.checkout)
+                    : null,
                 child: const I18nText(
                   'Lanjut Checkout',
                   textAlign: TextAlign.center,
@@ -444,6 +434,45 @@ class _CartFooter extends StatelessWidget {
           ],
         ),
       ),
+    ),
+  );
+}
+
+class _CartStoreHeader extends StatelessWidget {
+  const new({required this.cart, required this.line});
+  final DemoCart cart;
+  final DemoCartLine line;
+  String get merchant => line.food.merchant;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(12),
+    child: Row(
+      spacing: _cartGap,
+      children: [
+        if (cart.merchants.length > 1)
+          Checkbox(
+            value: cart.merchant == merchant,
+            semanticLabel: merchant,
+            onChanged: (_) => cart.select(merchant),
+          ),
+        CircleAvatar(backgroundImage: AssetImage(line.food.image)),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: _labelGap,
+            children: [
+              I18nText(
+                merchant,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              I18nText(
+                line.food.pickupAddress,
+                style: const TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+            ],
+          ),
+        ),
+      ],
     ),
   );
 }

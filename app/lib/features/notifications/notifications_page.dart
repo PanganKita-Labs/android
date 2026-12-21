@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_food.dart';
 
 const Color _ink = PanganKitaColors.inkCool;
 const Color _orderSurface = PanganKitaColors.informationSurface;
@@ -36,7 +38,7 @@ const List<_Notice> _examples = [
   ),
   (
     id: 1,
-    title: 'Pesanan siap diambil!',
+    title: 'Pesanan sedang disiapkan',
     description: 'Soto Kesawan sedang menyiapkan makanan favoritmu.',
     time: '07.10 · Pesanan',
     order: true,
@@ -57,7 +59,7 @@ const List<_Notice> _examples = [
     title: 'Pesanan selesai',
     description:
         'Terima kasih sudah menyelamatkan makanan bersama '
-        'Soto Kesawan.',
+        'Raihan Bakery & Cake.',
     time: '26 Okt · Pesanan',
     order: true,
     today: false,
@@ -83,18 +85,28 @@ class NotificationsPage extends StatefulWidget {
   State<NotificationsPage> createState() => _NotificationsPageState();
 }
 
-/// Owns local notification read markers and filter selection.
-///
-/// Read IDs and category filters are discarded when the page is removed.
-/// Marking one notice as read happens before local route navigation. No
-/// device push notification is received or acknowledged.
+/// Keeps filters local and read markers on the active profile.
 class _NotificationsPageState extends State<NotificationsPage> {
   String _filter = 'Semua';
   final Set<int> _read = {};
 
+  void _markRead(Iterable<int> ids) {
+    final account = DemoSession.read(context)?.account;
+    if (account == null) {
+      setState(() => _read.addAll(ids));
+    } else {
+      account.markRead(ids);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final visible = _examples.where(
+    final account = DemoSession.maybeOf(context)?.account;
+    final notices = _examples.where(
+      (notice) =>
+          !notice.order || account == null || account.identity == 'vincent',
+    );
+    final visible = notices.where(
       (notice) =>
           _filter == 'Semua' ||
           (_filter == 'Pesanan' ? notice.order : !notice.order),
@@ -105,9 +117,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           padding: const EdgeInsets.fromLTRB(23, 24, 23, 32),
           children: [
             _NotificationsHeader(
-              onMarkRead: () => setState(() {
-                _read.addAll(_examples.map((notice) => notice.id));
-              }),
+              onMarkRead: () => _markRead(notices.map((notice) => notice.id)),
             ),
             const SizedBox(height: 18),
             _NotificationFilters(
@@ -115,16 +125,13 @@ class _NotificationsPageState extends State<NotificationsPage> {
               onSelected: (value) => setState(() => _filter = value),
             ),
             const SizedBox(height: 14),
-            const I18nText(
-              'Contoh tampilan · belum ada notifikasi nyata.',
-              style: TextStyle(color: Colors.black54),
-            ),
+            if (visible.isEmpty) const I18nText('Belum ada notifikasi.'),
             for (final today in [true, false])
               _NotificationGroup(
                 today: today,
                 notices: visible,
-                read: _read,
-                onOpened: (id) => setState(() => _read.add(id)),
+                read: account?.readNotices ?? _read,
+                onOpened: (id) => _markRead([id]),
               ),
           ],
         ),
@@ -147,13 +154,28 @@ class _NotificationGroup extends StatelessWidget {
   final Set<int> read;
   final ValueChanged<int> onOpened;
 
-  /// Reports [notice] as read via [onOpened] before navigation.
-  ///
-  /// Order notices route to the active or completed example tab; other
-  /// notices route home. [context] is used only for local navigation.
+  /// Opens the matching receipt, order tab, promotion or store listing.
   void _openNotice(BuildContext context, _Notice notice) {
     onOpened(notice.id);
-    if (notice.order) {
+    if (!notice.order) {
+      final route = notice.today
+          ? AppRoutes.product(DemoFood.garlicBread.id)
+          : AppRoutes.nearbyStores;
+      Navigator.pushNamed<void>(context, route).ignore();
+      return;
+    }
+    final session = DemoSession.read(context);
+    final id = notice.id == 0 ? 'MWR-028' : 'SK-027';
+    final order = session?.buyerOrders
+        .where((order) => order.id == id)
+        .firstOrNull;
+    if (notice.id != _completedNoticeId && order != null) {
+      Navigator.pushNamed<void>(
+        context,
+        AppRoutes.orderDetail,
+        arguments: order,
+      ).ignore();
+    } else {
       Navigator.pushNamed<void>(
         context,
         AppRoutes.orders,
@@ -161,8 +183,6 @@ class _NotificationGroup extends StatelessWidget {
             ? OrdersTab.completed
             : OrdersTab.active,
       ).ignore();
-    } else {
-      Navigator.pushNamed<void>(context, AppRoutes.home).ignore();
     }
   }
 

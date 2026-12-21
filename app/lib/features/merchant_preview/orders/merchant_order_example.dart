@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 /// The complete pickup preparation queue for the merchant preview.
 ///
@@ -7,8 +8,8 @@ import 'package:flutter/material.dart';
 enum MerchantOrderExample {
   /// First synthetic order; the supplied example includes a handling note.
   croissant(
-    reference: 'DEMO-1042',
-    buyer: 'A',
+    reference: 'TRS-1042',
+    buyer: 'Nadia',
     quantity: 2,
     totalRupiah: 30000,
     deadline: TimeOfDay(hour: 19, minute: 0),
@@ -16,8 +17,8 @@ enum MerchantOrderExample {
 
   /// Second synthetic order, with no supplied handling note.
   chocolateBread(
-    reference: 'DEMO-1043',
-    buyer: 'B',
+    reference: 'TRS-1043',
+    buyer: 'Rina',
     quantity: 1,
     totalRupiah: 10000,
     deadline: TimeOfDay(hour: 20, minute: 0),
@@ -50,4 +51,23 @@ enum MerchantOrderExample {
   String deadlineLabel(BuildContext context) =>
       MaterialLocalizations.of(context)
           .formatTimeOfDay(deadline, alwaysUse24HourFormat: true);
+}
+
+/// Sorts matching orders by their earliest pickup deadline.
+List<MockOrder> merchantQueue(Iterable<MockOrder> orders, OrderStage status) =>
+    orders.where((entry) => entry.status == status).toList()
+      ..sort((first, second) => first.deadline.compareTo(second.deadline));
+
+/// Time labels shared between the order tabs and the store dashboard.
+extension MerchantDeadline on MockOrder {
+  /// The seed orders have individually agreed pickup deadlines.
+  String get deadline => id == 'TRS-1042' ? '19.00' : food.pickupTime;
+
+  /// Localized clock for a store pickup window.
+  String deadlineLabel(BuildContext context) {
+    final fixture = MerchantOrderExample.values
+        .where((entry) => entry.reference == id)
+        .firstOrNull;
+    return fixture?.deadlineLabel(context) ?? deadline;
+  }
 }

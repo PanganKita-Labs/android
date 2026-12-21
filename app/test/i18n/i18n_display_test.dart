@@ -53,7 +53,7 @@ void main() {
     expect(translate('unknown-xyz'), 'unknown-xyz');
     expect(translate('Hapus '), 'Hapus ');
     expect(
-      translate('Hapus A dari favorit contoh'),
+      translate('Hapus A dari favorit'),
       strings.uiRemoveValueFromDemoFavorites('A'),
     );
     expect(

@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 
-/// One saved session-only offer snapshot; it is never a live listing.
+/// One local snapshot. A template has no save time until explicitly saved.
 typedef MerchantOfferDraft = ({
   MerchantOfferDetails details,
   MerchantOfferTimingDraft? timing,
   MerchantOfferIngredientsDraft? ingredients,
-  DateTime savedAt,
+  DateTime? savedAt,
 });
 
 /// Current details from the merchant offer form, before or after saving.

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _green = PanganKitaColors.brandPrimary;
 const Color _ink = PanganKitaColors.inkDeep;
@@ -14,7 +17,7 @@ const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
 const _sampleStart = TimeOfDay(hour: 18, minute: 0);
 const _sampleEnd = TimeOfDay(hour: 20, minute: 0);
 const _totalSteps = 3;
-const _exampleCompleted = 2;
+const _profileFieldGap = 18.0;
 const _hoursWidth = 300.0;
 const _largeScale = 1.25;
 const _minimumTapTarget = 48.0;
@@ -45,6 +48,9 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
   final _scroll = ScrollController();
   TimeOfDay _start = _sampleStart;
   TimeOfDay _end = _sampleEnd;
+  String _name = '';
+  String _location = '';
+  String _contact = '';
   var _initialized = false;
   var _saved = false;
   var _invalidRange = false;
@@ -54,6 +60,14 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
+    _name = widget.session?.storeName ?? merchantName(context);
+    _location =
+        widget.session?.location ??
+        context.setupStrings.merchantSetupPickupLocationHelp;
+    _contact =
+        widget.session?.contact ??
+        DemoSession.read(context)?.account.phone ??
+        '';
     final draft = widget.session?.setup;
     _start = draft?.start ?? _sampleStart;
     _end = draft?.end ?? _sampleEnd;
@@ -69,6 +83,11 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
     _instructions.dispose();
     super.dispose();
   }
+
+  bool get _hasProfile => _name.trim().isNotEmpty;
+  bool get _hasLocation => _location.trim().isNotEmpty;
+  int get _completed =>
+      [_hasProfile, _hasLocation, _saved].where((done) => done).length;
 
   Future<void> _pickTime(_PickupBoundary boundary) async {
     final selected = await showTimePicker(
@@ -97,11 +116,25 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
       DemoNotice.show(context, strings.merchantSetupSaveUnavailable);
       return;
     }
+    if (!_hasProfile || !_hasLocation) {
+      DemoNotice.show(
+        context,
+        _hasProfile
+            ? strings.merchantSetupLocationPrompt
+            : strings.merchantSetupProfilePrompt,
+      );
+      return;
+    }
     if (_end.compareTo(_start) <= 0) {
       setState(() => _invalidRange = true);
       DemoNotice.show(context, strings.merchantSetupRangeError);
       return;
     }
+    session
+      ..storeName = _name
+      ..location = _location
+      ..contact = _contact;
+    DemoSession.read(context)?.account.storeName = _name;
     session.setup = (
       start: _start,
       end: _end,
@@ -112,7 +145,79 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
       _scroll.jumpTo(0);
     }
     DemoNotice.show(context, strings.merchantSetupSaved);
-    if (returnToTab) Navigator.maybePop(context).ignore();
+    if (returnToTab) _finish();
+  }
+
+  void _finish() {
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+      return;
+    }
+    Navigator.pushReplacementNamed<void, void>(
+      context,
+      AppRoutes.merchantSurplusPreview,
+      arguments: widget.session,
+    ).ignore();
+  }
+
+  Future<({String value, String contact})?> _storeDialog(bool profile) {
+    final title = profile
+        ? context.setupStrings.merchantSetupProfile
+        : context.setupStrings.merchantSetupPickupLocation;
+    final label = profile ? translateDisplayText(context, 'Nama toko') : title;
+    var value = profile ? _name : _location;
+    var contact = _contact;
+    return showDialog<({String value, String contact})>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(title),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: _profileFieldGap,
+              children: [
+                TextFormField(
+                  initialValue: value,
+                  onChanged: (text) => update(() => value = text.trim()),
+                  decoration: InputDecoration(labelText: label),
+                ),
+                if (profile)
+                  _StoreContact(
+                    value: contact,
+                    onChanged: (text) => contact = text.trim(),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            _DialogActions(
+              onCancel: () => Navigator.pop(dialog),
+              onSave: value.isEmpty
+                  ? null
+                  : () =>
+                        Navigator.pop(dialog, (value: value, contact: contact)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editStore(bool profile) async {
+    final result = await _storeDialog(profile);
+    if (!mounted || result == null) return;
+    final (:value, :contact) = result;
+
+    setState(() {
+      if (profile) {
+        _name = value;
+        _contact = contact;
+      } else {
+        _location = value;
+      }
+      _saved = false;
+    });
   }
 
   void _editInstructions(String _) {
@@ -121,7 +226,6 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = context.setupStrings;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -134,16 +238,15 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.all(_space),
                 children: [
-                  Text(
-                    strings.merchantSetupIntro,
-                    style: const TextStyle(color: _muted),
+                  _StoreSummary(_name),
+                  _SetupProgress(completed: _completed),
+                  _StoreDetails(
+                    hasProfile: _hasProfile,
+                    location: _location.trim(),
+                    onEdit: (profile) => _editStore(profile).ignore(),
                   ),
-                  const SizedBox(height: _space),
-                  const _StoreSummary(),
-                  _SetupProgress(saved: _saved),
-                  const _SamplePrerequisites(),
                   _PickupHours(
-                    hours: (start: _start, end: _end),
+                    hours: (start: _start, end: _end, saved: _saved),
                     onPick: (boundary) => _pickTime(boundary).ignore(),
                     invalid: _invalidRange,
                     instructions: _PickupInstructions(
@@ -151,7 +254,10 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
                       onChanged: _editInstructions,
                     ),
                   ),
-                  _SetupActions(onContinue: () => _save(returnToTab: true)),
+                  _SetupActions(
+                    onLater: _finish,
+                    onContinue: () => _save(returnToTab: true),
+                  ),
                 ],
               ),
             ),
@@ -162,6 +268,42 @@ class _MerchantStoreSetupPageState extends State<MerchantStoreSetupPage> {
   }
 }
 
+class _DialogActions extends StatelessWidget {
+  const new({required this.onCancel, required this.onSave});
+
+  final VoidCallback onCancel;
+  final VoidCallback? onSave;
+
+  @override
+  Widget build(BuildContext context) => PairedActions(
+    child: Row(
+      spacing: _small,
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: onCancel,
+            style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+            child: Text(
+              MaterialLocalizations.of(context).cancelButtonLabel,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        Expanded(
+          child: FilledButton(
+            onPressed: onSave,
+            style: FilledButton.styleFrom(padding: EdgeInsets.zero),
+            child: Text(
+              context.setupStrings.merchantSetupSave,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class _ClockDialog extends StatelessWidget {
   const new({required this.child});
 
@@ -170,7 +312,32 @@ class _ClockDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MediaQuery(
     data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-    child: child ?? const SizedBox.shrink(),
+    child: TimePickerTheme(
+      data: TimePickerTheme.of(context).copyWith(
+        inputDecorationTheme: const InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: EdgeInsets.zero,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: _radius,
+            borderSide: BorderSide(color: _fieldBorder),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: _radius,
+            borderSide: BorderSide(color: _green, width: 2),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: _radius,
+            borderSide: BorderSide(color: PanganKitaColors.danger),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: _radius,
+            borderSide: BorderSide(color: PanganKitaColors.danger, width: 2),
+          ),
+        ),
+      ),
+      child: child ?? const SizedBox.shrink(),
+    ),
   );
 }
 
@@ -208,7 +375,8 @@ class _SetupHeader extends StatelessWidget {
 }
 
 class _StoreSummary extends StatelessWidget {
-  const new();
+  const new(this.name);
+  final String name;
 
   @override
   Widget build(BuildContext context) {
@@ -220,10 +388,7 @@ class _StoreSummary extends StatelessWidget {
           dimension: 48,
           child: CustomPaint(painter: _StorefrontPainter()),
         ),
-        title: Text(
-          strings.merchantSetupStoreName,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        title: Text(name, style: Theme.of(context).textTheme.titleMedium),
         subtitle: Text(strings.merchantSetupRegion),
       ),
     );
@@ -231,13 +396,12 @@ class _StoreSummary extends StatelessWidget {
 }
 
 class _SetupProgress extends StatelessWidget {
-  const new({required this.saved});
+  const new({required this.completed});
 
-  final bool saved;
+  final int completed;
 
   @override
   Widget build(BuildContext context) {
-    final completed = saved ? _totalSteps : _exampleCompleted;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: _space),
       child: Row(
@@ -268,8 +432,15 @@ class _SetupProgress extends StatelessWidget {
   }
 }
 
-class _SamplePrerequisites extends StatelessWidget {
-  const new();
+class _StoreDetails extends StatelessWidget {
+  const new({
+    required this.location,
+    required this.hasProfile,
+    required this.onEdit,
+  });
+  final bool hasProfile;
+  final String location;
+  final ValueChanged<bool> onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -277,30 +448,42 @@ class _SamplePrerequisites extends StatelessWidget {
     final steps = [
       (
         name: strings.merchantSetupProfile,
-        detail: strings.merchantSetupProfileHelp,
+        detail: hasProfile
+            ? strings.merchantSetupProfileHelp
+            : strings.merchantSetupProfilePrompt,
+        completed: hasProfile,
       ),
       (
         name: strings.merchantSetupPickupLocation,
-        detail: strings.merchantSetupPickupLocationHelp,
+        detail: location.trim().isEmpty
+            ? strings.merchantSetupLocationPrompt
+            : location,
+        completed: location.trim().isNotEmpty,
       ),
     ];
     return Column(
       children: [
         const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        for (final (:name, :detail) in steps) ...[
+        for (final (index, step) in steps.indexed) ...[
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const CircleAvatar(
+            leading: CircleAvatar(
               backgroundColor: PanganKitaColors.savingsSurface,
               foregroundColor: _green,
-              child: Icon(Icons.check_circle_outline),
+              child: step.completed
+                  ? const Icon(Icons.check_circle_outline)
+                  : Text('${index + 1}'),
             ),
-            title: Text(name, style: Theme.of(context).textTheme.titleSmall),
-            subtitle: Text(detail),
+            title: Text(
+              '${index + 1}. ${step.name}',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            subtitle: Text(step.detail),
             trailing: TextButton(
-              onPressed: () =>
-                  DemoNotice.show(context, strings.merchantSetupEditHelp),
-              child: Text(strings.uiChange),
+              onPressed: () => onEdit(index == 0),
+              child: Text(
+                step.completed ? strings.uiChange : strings.merchantSetupFill,
+              ),
             ),
           ),
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
@@ -319,7 +502,7 @@ class _PickupHours extends StatelessWidget {
   });
   final _PickupInstructions instructions;
 
-  final ({TimeOfDay start, TimeOfDay end}) hours;
+  final ({TimeOfDay start, TimeOfDay end, bool saved}) hours;
   final ValueChanged<_PickupBoundary> onPick;
   final bool invalid;
 
@@ -335,20 +518,25 @@ class _PickupHours extends StatelessWidget {
           Row(
             spacing: _small,
             children: [
-              const CircleAvatar(
-                backgroundColor: _green,
-                foregroundColor: Colors.white,
-                child: Icon(Icons.schedule_outlined),
+              CircleAvatar(
+                backgroundColor: PanganKitaColors.savingsSurface,
+                foregroundColor: _green,
+                child: hours.saved
+                    ? const Icon(Icons.check_circle_outline)
+                    : const Text('$_totalSteps'),
               ),
               Expanded(
                 child: Text(
-                  strings.merchantSetupHours,
+                  '$_totalSteps. ${strings.merchantSetupHours}',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
             ],
           ),
-          _TimeFields(hours: hours, onPick: onPick),
+          _TimeFields(
+            hours: (start: hours.start, end: hours.end),
+            onPick: onPick,
+          ),
           Text(
             strings.merchantSetupZone,
             style: const TextStyle(color: _muted),
@@ -476,17 +664,14 @@ class _PickupInstructions extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          strings.merchantSetupLocalOnly,
-          style: const TextStyle(color: _muted),
-        ),
       ],
     );
   }
 }
 
 class _SetupActions extends StatelessWidget {
-  const new({required this.onContinue});
+  const new({required this.onContinue, required this.onLater});
+  final VoidCallback onLater;
 
   final VoidCallback onContinue;
 
@@ -495,24 +680,26 @@ class _SetupActions extends StatelessWidget {
     final strings = context.setupStrings;
     return Padding(
       padding: const EdgeInsets.only(top: _space),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          FilledButton(
-            onPressed: onContinue,
-            child: Text(
-              strings.merchantSetupSaveContinue,
-              textAlign: TextAlign.center,
+      child: PairedActions(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FilledButton(
+              onPressed: onContinue,
+              child: Text(
+                strings.merchantSetupSaveContinue,
+                textAlign: TextAlign.center,
+              ),
             ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.maybePop(context).ignore(),
-            child: Text(
-              strings.merchantSetupLater,
-              textAlign: TextAlign.center,
+            TextButton(
+              onPressed: onLater,
+              child: Text(
+                strings.merchantSetupLater,
+                textAlign: TextAlign.center,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -564,4 +751,19 @@ class _StorefrontPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StorefrontPainter oldDelegate) => false;
+}
+
+class _StoreContact extends StatelessWidget {
+  const new({required this.value, required this.onChanged});
+  final String value;
+  final ValueChanged<String> onChanged;
+  @override
+  Widget build(BuildContext context) => TextFormField(
+    initialValue: value,
+    onChanged: onChanged,
+    keyboardType: TextInputType.phone,
+    decoration: InputDecoration(
+      labelText: translateDisplayText(context, 'Kontak toko'),
+    ),
+  );
 }

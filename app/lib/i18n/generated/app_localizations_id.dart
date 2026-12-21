@@ -204,10 +204,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada makanan yang cocok dengan pencarianmu.';
 
   @override
-  String get uiWantToBrowseByStore => 'Mau lihat berdasarkan toko?';
+  String get uiWantToBrowseByStore => 'Toko Terlaris';
 
   @override
-  String get uiExploreNearbyMerchants => 'Jelajahi semua merchant di dekatmu';
+  String get uiExploreNearbyMerchants => 'Temukan toko favorit banyak orang.';
 
   @override
   String get uiChooseLocation => 'Pilih Lokasi';
@@ -449,7 +449,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiHowCanWeHelp => 'Ada yang bisa kami bantu?';
 
   @override
-  String get uiContactCustomerSupport => 'Hubungi Customer Service';
+  String get uiContactCustomerSupport => 'Hubungi CS';
 
   @override
   String get uiOrderIDUnavailable => 'ID pesanan belum tersedia';
@@ -1140,7 +1140,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String uiRemoveValueFromDemoFavorites(String arg0) {
-    return 'Hapus $arg0 dari favorit contoh';
+    return 'Hapus $arg0 dari favorit';
   }
 
   @override
@@ -1505,11 +1505,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiPackOf52 => '(Isi 5 pcs)';
 
   @override
-  String get introTitle => 'Lebih Hemat\ndengan Makanan\nSurplus';
+  String get introTitle => 'Lebih Hemat dengan\nMakanan Surplus';
 
   @override
   String get introBody =>
-      'Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.';
+      'Pilih makanan dari toko sekitar.\nAmbil sendiri sesuai jadwal.';
 
   @override
   String get authWelcome => 'Selamat datang kembali';
@@ -1547,7 +1547,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get authRule => 'Minimal 8 karakter, termasuk huruf dan angka.';
 
   @override
-  String get authFinish => 'Selesaikan simulasi';
+  String get authFinish => 'Simpan kata sandi';
 
   @override
   String get authForgot => 'Lupa kata sandi?';
@@ -1556,7 +1556,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get authSocial => 'Atau lanjutkan dengan';
 
   @override
-  String get authEmailHint => 'nama@contoh.com';
+  String get authEmailHint => 'nama@email.com';
 
   @override
   String get settingsDevice => 'Akun dan perangkat';
@@ -1565,11 +1565,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsRecovery => 'Pulihkan kata sandi';
 
   @override
-  String get settingsExamples => 'Notifikasi contoh';
+  String get settingsExamples => 'Notifikasi';
 
   @override
-  String get settingsReset =>
-      'Pilihan diatur ulang saat halaman ini dibuka kembali.';
+  String get settingsReset => 'Pilih notifikasi yang ingin kamu terima.';
 
   @override
   String get termsDemo =>
@@ -1747,16 +1746,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiTryAnotherSearchTerm => 'Coba kata kunci lain.';
 
   @override
-  String get merchantLoadingEntry => 'Simulasi memuat penawaran';
+  String get merchantLoadingEntry => 'Muat ulang';
 
   @override
-  String get merchantOfflineEntry => 'Simulasi offline';
+  String get merchantOfflineEntry => 'Offline';
 
   @override
   String get merchantOfflineStatus => 'Sedang offline';
 
   @override
-  String get merchantOfflineUpdated => 'Data contoh pukul 18.20 WIB';
+  String get merchantOfflineUpdated => 'Data pukul 18.20 WIB';
 
   @override
   String merchantOfflineStock(int count) {
@@ -1779,7 +1778,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantOfflineDraftHint =>
-      'Draf hanya tersimpan selama sesi ini dan tidak akan diunggah.';
+      'Simpan draf dan lanjutkan saat terhubung kembali.';
 
   @override
   String get merchantOfflineDraft => 'Buat draf offline';
@@ -1855,11 +1854,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantSurplusClosedTab => 'Ditutup';
 
   @override
-  String get merchantSurplusDraftEmpty => '1 draf contoh · belum dapat diedit';
+  String get merchantSurplusDraftEmpty => 'Belum ada draf tersimpan.';
 
   @override
-  String get merchantSurplusClosedEmpty =>
-      'Belum ada penawaran ditutup dalam contoh ini';
+  String get merchantSurplusClosedEmpty => 'Belum ada penawaran ditutup';
 
   @override
   String get merchantSurplusUnavailableNav =>
@@ -1909,20 +1907,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String merchantOrdersTabCount(String label, int count) {
-    return '$label, $count pesanan contoh';
+    return '$label, $count pesanan';
   }
 
   @override
   String get merchantOrdersReadyEmpty =>
-      'Belum ada pesanan siap diambil dalam contoh ini.';
+      'Belum ada pesanan siap diambil saat ini.';
 
   @override
-  String get merchantOrdersCompletedEmpty =>
-      'Belum ada pesanan selesai dalam contoh ini.';
+  String get merchantOrdersCompletedEmpty => 'Belum ada pesanan selesai.';
 
   @override
   String merchantOrdersQueueAlert(int count) {
-    return '$count pesanan perlu disiapkan · contoh';
+    return '$count pesanan perlu disiapkan';
   }
 
   @override
@@ -1943,7 +1940,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String merchantOrdersBuyer(String reference, String buyer) {
-    return '$reference · Pembeli contoh $buyer';
+    return '$reference · $buyer';
   }
 
   @override
@@ -1953,11 +1950,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String merchantOrdersPayment(String amount) {
-    return '$amount · Bayar di toko (contoh)';
+    return '$amount · Bayar di toko';
   }
 
   @override
-  String get merchantOrdersColdNote => 'Contoh catatan: serahkan tetap dingin';
+  String get merchantOrdersColdNote => 'Catatan: serahkan tetap dingin';
 
   @override
   String get merchantOfferTitle => 'Tambah makanan';
@@ -1975,7 +1972,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantOfferChangePhoto => 'Ubah foto';
 
   @override
-  String get merchantOfferPhotoHelp => 'Pilih foto contoh untuk pratinjau ini.';
+  String get merchantOfferPhotoHelp => 'Foto makanan';
 
   @override
   String get merchantOfferCroissant => 'Croissant isi krim';
@@ -2017,7 +2014,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantOfferPackagesHelp =>
-      'Hanya jumlah yang belum dipesan (contoh).';
+      'Hitung hanya paket yang belum dipesan.';
 
   @override
   String get merchantOfferAddPack => 'Tambah satu paket';
@@ -2040,7 +2037,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String merchantOfferSaved(String time) {
-    return 'Draf tersimpan untuk sesi ini · $time';
+    return 'Draf tersimpan · $time';
   }
 
   @override
@@ -2051,8 +2048,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantOfferNext => 'Lanjut ke waktu & penyimpanan';
 
   @override
-  String get merchantOfferNextUnavailable =>
-      'Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.';
+  String get merchantOfferNextUnavailable => 'Buka kembali draf dari Surplus.';
 
   @override
   String get merchantOfferRequired => 'Wajib diisi.';
@@ -2402,7 +2398,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get orderReportDemoRetrySend => 'Simulasikan kirim ulang';
 
   @override
-  String get orderReportDemoKeepDraft => 'Simpan draf di sesi ini';
+  String get orderReportDemoKeepDraft => 'Simpan draf';
 
   @override
   String get orderReportDemoDraftKept =>
@@ -2556,23 +2552,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingPreparedTime => 'Jam dibuat';
 
   @override
-  String get merchantTimingLimit => 'Batas konsumsi dari toko (contoh)';
+  String get merchantTimingLimit => 'Batas konsumsi dari toko';
 
   @override
-  String get merchantTimingLimitDate => 'Tanggal batas contoh';
+  String get merchantTimingLimitDate => 'Tanggal batas';
 
   @override
-  String get merchantTimingLimitTime => 'Jam batas contoh';
+  String get merchantTimingLimitTime => 'Jam batas';
 
   @override
   String get merchantTimingCondition =>
-      'Batas contoh mengikuti kondisi penyimpanan yang diisi.';
+      'Batas mengikuti kondisi penyimpanan yang diisi.';
 
   @override
-  String get merchantTimingPickup => 'Jadwal pengambilan contoh · WIB';
+  String get merchantTimingPickup => 'Pengambilan pada hari yang sama · WIB';
 
   @override
-  String get merchantTimingSameDay => 'Pengambilan contoh pada tanggal dibuat.';
+  String get merchantTimingSameDay => 'Pengambilan pada tanggal dibuat.';
 
   @override
   String get merchantTimingPickupStart => 'Mulai';
@@ -2584,16 +2580,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingStorage => 'Penyimpanan sejak dibuat';
 
   @override
-  String get merchantTimingStorageSelect => 'Pilih kondisi contoh';
+  String get merchantTimingStorageSelect => 'Pilih kondisi';
 
   @override
-  String get merchantTimingChilled => 'Dingin (contoh)';
+  String get merchantTimingChilled => 'Dingin';
 
   @override
-  String get merchantTimingFrozen => 'Beku (contoh)';
+  String get merchantTimingFrozen => 'Beku';
 
   @override
-  String get merchantTimingRoom => 'Suhu ruang (contoh)';
+  String get merchantTimingRoom => 'Suhu ruang';
 
   @override
   String get merchantTimingUnknown => 'Belum diketahui';
@@ -2606,26 +2602,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantTimingCustomerNote =>
-      'Catatan contoh untuk pelanggan (opsional)';
+      'Tulis petunjuk pengambilan (opsional)';
 
   @override
-  String get merchantTimingSaved =>
-      'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
+  String get merchantTimingSaved => 'Detail dan waktu draf tersimpan.';
 
   @override
   String get merchantTimingNext => 'Lanjut ke bahan & alergen';
 
   @override
-  String get merchantTimingNextUnavailable =>
-      'Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.';
+  String get merchantTimingNextUnavailable => 'Buka kembali draf dari Surplus.';
 
   @override
   String get merchantTimingIncomplete =>
-      'Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.';
+      'Lengkapi tanggal, waktu, dan pilihan penyimpanan.';
 
   @override
   String get merchantTimingLimitError =>
-      'Batas contoh harus setelah waktu dibuat.';
+      'Batas konsumsi harus setelah waktu dibuat.';
 
   @override
   String get merchantTimingPickupError =>
@@ -2633,11 +2627,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantTimingBoundsError =>
-      'Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.';
+      'Pengambilan tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas dari toko.';
 
   @override
   String get merchantTimingEndAfterLimit =>
-      'Pengambilan harus selesai sebelum batas contoh dari toko.';
+      'Pengambilan harus selesai sebelum batas dari toko.';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
@@ -2655,33 +2649,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantTimingExampleConsume => 'Konsumsi segera';
 
   @override
-  String get merchantFailureMenu => 'Opsi pratinjau toko';
+  String get merchantFailureMenu => 'Opsi toko';
 
   @override
-  String get merchantFailureEntry => 'Simulasi gagal memuat';
+  String get merchantFailureEntry => 'Gagal memuat';
 
   @override
-  String get merchantFailureBack => 'Kembali ke daftar contoh';
+  String get merchantFailureBack => 'Kembali ke daftar';
 
   @override
   String get merchantFailureTitle => 'Gagal memuat penawaran';
 
   @override
-  String get merchantFailureDescription =>
-      'Ini simulasi gagal memuat. Coba lagi untuk kembali ke daftar contoh tanpa menghubungi server.';
+  String get merchantFailureDescription => 'Periksa koneksi dan coba lagi.';
 
   @override
   String get merchantFailureRetry => 'Coba lagi';
 
   @override
-  String get merchantFailureOpenDraft => 'Buka draf tersimpan';
+  String get merchantFailureOpenDraft => 'Buka draf';
 
   @override
-  String get merchantFailureNoDraft =>
-      'Tidak ada draf yang tersimpan dalam sesi pratinjau ini.';
+  String get merchantFailureNoDraft => 'Tidak ada draf tersimpan.';
 
   @override
-  String get merchantFailureSupport => 'Hubungi kami (demo)';
+  String get merchantFailureSupport => 'Hubungi kami';
 
   @override
   String get merchantFailureNoSupport =>
@@ -2697,53 +2689,50 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantFailureTabClosed => 'Ditutup';
 
   @override
-  String get merchantFailureRetrying =>
-      'Mencoba lagi daftar contoh. Tidak menghubungi server.';
+  String get merchantFailureRetrying => 'Mencoba lagi…';
 
   @override
-  String get merchantFailureSavedDraft => 'Buka draf tersimpan (1)';
+  String get merchantFailureSavedDraft => 'Buka draf (1)';
 
   @override
-  String get merchantEmptyMenu => 'Opsi pratinjau toko';
+  String get merchantEmptyMenu => 'Opsi toko';
 
   @override
-  String get merchantEmptyEntry => 'Simulasi surplus kosong';
+  String get merchantEmptyEntry => 'Surplus kosong';
 
   @override
-  String get merchantEmptyBack => 'Kembali ke daftar contoh';
+  String get merchantEmptyBack => 'Kembali ke daftar';
 
   @override
   String get merchantEmptyTitle => 'Belum ada penawaran aktif';
 
   @override
-  String get merchantEmptyNotice =>
-      'Contoh tab Aktif kosong. Daftar penawaran biasa tidak diubah.';
+  String get merchantEmptyNotice => 'Tambahkan makanan untuk memulai.';
 
   @override
-  String get merchantEmptyChecklist => 'Siapkan 3 hal untuk contoh';
+  String get merchantEmptyChecklist => 'Siapkan 3 hal';
 
   @override
-  String get merchantEmptyPhoto => 'Foto dan deskripsi contoh';
+  String get merchantEmptyPhoto => 'Foto dan deskripsi';
 
   @override
   String get merchantEmptyTiming => 'Waktu pengambilan dan batas konsumsi';
 
   @override
-  String get merchantEmptyPriceQuantity => 'Harga surplus dan jumlah contoh';
+  String get merchantEmptyPriceQuantity => 'Harga surplus dan jumlah';
 
   @override
   String get merchantEmptyAdd => 'Tambah makanan';
 
   @override
-  String get merchantEmptyResume => 'Lanjutkan draf tersimpan (1 draf)';
+  String get merchantEmptyResume => 'Lanjutkan draf (1)';
 
   @override
-  String get merchantEmptyNoDraft =>
-      'Belum ada draf tersimpan di sesi pratinjau ini.';
+  String get merchantEmptyNoDraft => 'Belum ada draf tersimpan.';
 
   @override
   String get merchantEmptyReplacementNote =>
-      'Menyimpan draf baru akan menggantikan draf contoh sesi ini.';
+      'Menyimpan draf baru akan menggantikan draf sebelumnya.';
 
   @override
   String get merchantEmptyTabActive => 'Aktif';
@@ -2762,8 +2751,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Draf baru. Simpan draf untuk mengganti draf sesi sebelumnya.';
 
   @override
-  String get merchantEmptyEditorMissingArtwork =>
-      'Belum memilih ilustrasi contoh';
+  String get merchantEmptyEditorMissingArtwork => 'Belum memilih foto makanan';
 
   @override
   String get merchantCopyTitle => 'Draf Salinan';
@@ -2772,11 +2760,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopyUnpublished => 'Belum diterbitkan';
 
   @override
-  String get merchantCopyNotice =>
-      'Pratinjau toko. Ini salinan contoh, bukan stok atau penawaran nyata.';
+  String get merchantCopyNotice => 'Nama dan harga tidak bisa diubah di sini.';
 
   @override
-  String get merchantCopyBanner => 'Berhasil disalin ke draf contoh';
+  String get merchantCopyBanner => 'Berhasil disalin ke draf';
 
   @override
   String get merchantCopyClosedSample => 'Jadwal berakhir';
@@ -2791,10 +2778,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopySampleName => 'Croissant isi krim';
 
   @override
-  String get merchantCopyNormalPrice => 'Harga normal contoh';
+  String get merchantCopyNormalPrice => 'Harga normal';
 
   @override
-  String get merchantCopyDiscountPrice => 'Harga surplus contoh';
+  String get merchantCopyDiscountPrice => 'Harga surplus';
 
   @override
   String get merchantCopyDiscount => 'Diskon 50%';
@@ -2803,16 +2790,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopyBatch => 'Lengkapi data batch baru';
 
   @override
-  String get merchantCopyQuantity => 'Jumlah paket contoh';
+  String get merchantCopyQuantity => 'Jumlah paket baru';
 
   @override
   String get merchantCopyPrepared => 'Dibuat / dimasak pada';
 
   @override
-  String get merchantCopyLimit => 'Batas konsumsi dari toko (contoh)';
+  String get merchantCopyLimit => 'Batas konsumsi dari toko';
 
   @override
-  String get merchantCopyPickup => 'Jadwal pengambilan contoh · WIB';
+  String get merchantCopyPickup => 'Jadwal pengambilan · WIB';
 
   @override
   String get merchantCopyPreparedDate => 'Tanggal dibuat';
@@ -2821,10 +2808,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopyPreparedTime => 'Jam dibuat';
 
   @override
-  String get merchantCopyLimitDate => 'Tanggal batas contoh';
+  String get merchantCopyLimitDate => 'Tanggal batas';
 
   @override
-  String get merchantCopyLimitTime => 'Jam batas contoh';
+  String get merchantCopyLimitTime => 'Jam batas';
 
   @override
   String get merchantCopyPickupStart => 'Jam mulai pengambilan';
@@ -2845,38 +2832,35 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantCopyChooseTime => 'Pilih jam';
 
   @override
-  String get merchantCopyFresh =>
-      'Hanya nama dan harga contoh yang disalin. Pengambilan mengikuti tanggal dibuat.';
+  String get merchantCopyFresh => 'Pengambilan mengikuti tanggal dibuat.';
 
   @override
-  String get merchantCopySave => 'Simpan Draf Terlebih Dahulu';
+  String get merchantCopySave => 'Simpan draf';
 
   @override
-  String get merchantCopySaved =>
-      'Draf contoh tersimpan untuk sesi pratinjau ini.';
+  String get merchantCopySaved => 'Draf salinan tersimpan.';
 
   @override
   String get merchantCopyIncomplete =>
-      'Isi jumlah paket positif serta tanggal dan jam batch contoh.';
+      'Isi jumlah paket positif serta tanggal dan jam batch.';
 
   @override
   String get merchantCopyLimitOrder =>
-      'Batas contoh harus setelah waktu dibuat.';
+      'Batas konsumsi harus setelah waktu dibuat.';
 
   @override
-  String get merchantCopyPickupOrder =>
-      'Jam selesai contoh harus setelah jam mulai.';
+  String get merchantCopyPickupOrder => 'Jam selesai harus setelah jam mulai.';
 
   @override
   String get merchantCopyPickupBounds =>
-      'Pengambilan dimulai saat atau setelah waktu dibuat dan harus selesai sebelum batas contoh.';
+      'Pengambilan dimulai saat atau setelah waktu dibuat dan harus selesai sebelum batas konsumsi.';
 
   @override
   String get merchantCopyUnavailable =>
       'Penawaran tidak diterbitkan. Tombol ini hanya pratinjau.';
 
   @override
-  String get merchantCopyCheck => 'Periksa draf contoh';
+  String get merchantCopyCheck => 'Periksa draf';
 
   @override
   String get uiMerchantVerificationAction => 'Cek kode';
@@ -3068,10 +3052,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get sellerManage => 'Kelola';
 
   @override
-  String get sellerReceived => 'Diterima (contoh)';
+  String get sellerReceived => 'Diterima';
 
   @override
-  String get sellerStepThree => 'Langkah 3 dari 4 · Draf contoh';
+  String get sellerStepThree => 'Langkah 3 dari 4';
 
   @override
   String get sellerExpand => 'Lihat detail';
@@ -3095,8 +3079,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get sellerMainHint => 'Tulis bahan utama';
 
   @override
-  String get sellerReviewed =>
-      'Isian sudah diperiksa oleh toko dalam contoh ini.';
+  String get sellerReviewed => 'Informasi sudah diperiksa oleh toko.';
 
   @override
   String get sellerDate => 'Tanggal';
@@ -3148,7 +3131,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantOrdersViewCompleted => 'Lihat pesanan selesai';
 
   @override
-  String get pickupSimulateDenied => 'Simulasikan izin ditolak';
+  String get pickupSimulateDenied => 'Bantuan kamera';
 
   @override
   String get pickupPermissionTitle => 'Kamera belum diizinkan';
@@ -3161,17 +3144,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get pickupPermissionSettings => 'Buka pengaturan';
 
   @override
-  String get pickupPermissionDemoTitle => 'Simulasi pengaturan kamera';
+  String get pickupPermissionDemoTitle => 'Akses kamera';
 
   @override
   String get pickupPermissionDemoBody =>
-      'Demo ini tidak membuka pengaturan perangkat atau meminta izin kamera. Masukkan kode contoh untuk melanjutkan.';
+      'Gunakan kode pengambilan untuk melanjutkan tanpa kamera.';
 
   @override
   String get pickupPermissionOrCode => 'Atau masukkan kode';
 
   @override
-  String get pickupPermissionHint => 'Kode contoh bisa digunakan tanpa kamera.';
+  String get pickupPermissionHint => 'Kode bisa digunakan tanpa kamera.';
 
   @override
   String get uiMerchantVerificationManualFallback =>
@@ -3185,7 +3168,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiMerchantVerificationUnpaidStatus => 'Belum dibayar (contoh)';
 
   @override
-  String get merchantDemoCashier => 'Dicatat oleh kasir contoh';
+  String get merchantDemoCashier => 'Dicatat oleh kasir';
 
   @override
   String get merchantReviewTitle => 'Tinjau Penawaran';
@@ -3220,21 +3203,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantReviewAllergens => 'Bahan & alergen';
 
   @override
-  String get merchantReviewMissing => 'Belum tersedia';
+  String get merchantReviewMissing => 'Belum diisi';
 
   @override
   String get merchantReviewPreviewNote =>
-      'Hanya pratinjau. Ubah draf di editor. Penerbitan belum tersedia.';
+      'Ubah draf di editor sebelum menerbitkan penawaran.';
 
   @override
   String get merchantReviewBack => 'Kembali ke draf';
 
   @override
-  String get merchantReviewUnavailable =>
-      'Buka pratinjau ini dari Editor Penawaran.';
+  String get merchantReviewUnavailable => 'Buka dari editor penawaran.';
 
   @override
-  String get merchantReviewOpen => 'Tinjau draf contoh';
+  String get merchantReviewOpen => 'Tinjau draf';
 
   @override
   String get closedSold => 'Stok habis';
@@ -3259,45 +3241,45 @@ class AppLocalizationsId extends AppLocalizations {
   String get closedEnd => 'Berakhir pukul 20.00 WIB · 3 paket tidak terjual';
 
   @override
-  String get closedLimit => 'Batas konsumsi dari toko (contoh) · 21.00 WIB';
+  String get closedLimit => 'Batas konsumsi dari toko · 21.00 WIB';
 
   @override
   String get closedTip =>
       'Berakhirnya jadwal hanya menutup penawaran. Periksa kembali kondisi makanan sebelum menawarkannya lagi.';
 
   @override
-  String get publishedEntry => 'Simulasi penawaran terbit';
+  String get publishedEntry => 'Lihat penawaran';
 
   @override
   String get publishedTitle => 'Penawaran diterbitkan';
 
   @override
-  String get publishedNote => 'Simulasi saja · tidak terlihat oleh pembeli';
+  String get publishedNote => 'Penawaran tampil di beranda pembeli.';
 
   @override
-  String get publishedReset => 'Atur ulang simulasi';
+  String get publishedReset => 'Atur ulang stok';
 
   @override
   String get publishedStock => 'Atur sisa stok';
 
   @override
-  String get publishedLess => 'Kurangi stok contoh';
+  String get publishedLess => 'Kurangi stok';
 
   @override
-  String get publishedMore => 'Tambah stok contoh';
+  String get publishedMore => 'Tambah stok';
 
   @override
-  String get publishedShare => 'Bagikan ke pelanggan';
+  String get publishedShare => 'Bagikan';
 
   @override
-  String get publishedShareNote => 'Pratinjau pesan · tidak ada yang dikirim';
+  String get publishedShareNote => 'Bagikan ke pelanggan';
 
   @override
   String get publishedBuyer => 'Lihat tampilan pembeli';
 
   @override
   String publishedAvailable(int count) {
-    return '$count paket tersedia dalam simulasi';
+    return '$count paket tersedia';
   }
 
   @override
@@ -3317,20 +3299,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantManageDemo => 'Simulasi toko · data dan stok contoh';
 
   @override
-  String get merchantManageActive => 'Aktif (contoh)';
+  String get merchantManageActive => 'Aktif';
 
   @override
-  String get merchantManagePaused => 'Dijeda (contoh)';
+  String get merchantManagePaused => 'Dijeda';
 
   @override
-  String get merchantManageActiveTitle => 'Penawaran contoh aktif';
+  String get merchantManageActiveTitle => 'Penawaran aktif';
 
   @override
-  String get merchantManagePausedTitle => 'Penawaran contoh dijeda';
+  String get merchantManagePausedTitle => 'Penawaran dijeda';
 
   @override
   String get merchantManageActiveDescription =>
-      'Penawaran hanya terlihat di pratinjau.';
+      'Penawaran tampil di beranda pembeli.';
 
   @override
   String get merchantManagePausedDescription =>
@@ -3350,31 +3332,30 @@ class AppLocalizationsId extends AppLocalizations {
       'Jumlah contoh · stok tidak dapat diubah di sini';
 
   @override
-  String get merchantManageDetails => 'Rincian penawaran contoh';
+  String get merchantManageDetails => 'Rincian penawaran';
 
   @override
-  String get merchantManagePickup =>
-      'Jadwal pengambilan contoh · 18.00–20.00 WIB';
+  String get merchantManagePickup => 'Pengambilan 18.00–20.00 WIB';
 
   @override
   String get merchantManageConsume =>
-      'Batas konsumsi tidak ditetapkan dalam simulasi.';
+      'Batas konsumsi dari toko · 14 Des · 21.00 WIB';
 
   @override
-  String get merchantManageStorage => 'Penyimpanan belum tersedia.';
+  String get merchantManageStorage => 'Didinginkan (0–4°C)';
 
   @override
-  String get merchantManagePause => 'Jeda penawaran contoh';
+  String get merchantManagePause => 'Jeda penawaran';
 
   @override
-  String get merchantManageResume => 'Aktifkan kembali contoh';
+  String get merchantManageResume => 'Aktifkan kembali';
 
   @override
-  String get merchantManagePauseQuestion => 'Jeda penawaran contoh?';
+  String get merchantManagePauseQuestion => 'Jeda penawaran?';
 
   @override
   String get merchantManagePauseExplanation =>
-      'Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.';
+      'Penawaran tidak dapat dipesan sampai diaktifkan kembali.';
 
   @override
   String get merchantManageCancel => 'Batal (tetap aktif)';
@@ -3383,16 +3364,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantManageBack => 'Kembali ke surplus';
 
   @override
-  String get merchantManageUnavailable => 'Contoh penawaran tidak tersedia.';
+  String get merchantManageUnavailable => 'Penawaran tidak ditemukan.';
 
   @override
   String merchantManagePauseOrders(int count) {
-    return '$count paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.';
+    return '$count paket sudah dipesan. Pesanan sebelumnya tetap berlaku.';
   }
 
   @override
-  String get merchantManagePauseSchedule =>
-      'Pengambilan tetap berakhir pukul 20.00 WIB.';
+  String merchantManagePauseSchedule(String deadline) {
+    return 'Pengambilan tetap berakhir pukul $deadline WIB.';
+  }
 
   @override
   String get merchantManageCollected => 'Diambil';
@@ -3409,7 +3391,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Pesanan contoh belum terhubung ke penawaran ini.';
 
   @override
-  String get merchantManageHandling => 'Petunjuk penanganan belum tersedia.';
+  String get merchantManageHandling => 'Bawa dengan tas berpendingin.';
 
   @override
   String merchantManageOrders(int count) {
@@ -3436,24 +3418,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantSetupStoreName => 'Toko Roti Sore';
 
   @override
-  String get merchantSetupRegion => 'Medan, Sumatera Utara · contoh';
+  String get merchantSetupRegion => 'Medan, Sumatera Utara';
 
   @override
   String merchantSetupProgress(int completed) {
-    return 'Langkah $completed dari 3 selesai';
+    return '$completed dari 3 bagian selesai';
   }
 
   @override
   String get merchantSetupProfile => 'Profil toko';
 
   @override
-  String get merchantSetupProfileHelp => 'Nama dan kontak hanya contoh';
+  String get merchantSetupProfileHelp => 'Nama dan kontak toko';
 
   @override
   String get merchantSetupPickupLocation => 'Lokasi pengambilan';
 
   @override
-  String get merchantSetupPickupLocationHelp => 'Medan · lokasi contoh';
+  String get merchantSetupPickupLocationHelp => 'Medan, Sumatera Utara';
 
   @override
   String get merchantSetupHours => 'Jam pengambilan';
@@ -3465,7 +3447,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantSetupEnd => 'Selesai';
 
   @override
-  String get merchantSetupZone => 'Zona waktu contoh: WIB (UTC+7).';
+  String get merchantSetupZone => 'Zona waktu toko · WIB (UTC+7)';
 
   @override
   String get merchantSetupDirections => 'Petunjuk untuk pelanggan';
@@ -3483,8 +3465,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Jam selesai harus setelah jam mulai pada hari yang sama.';
 
   @override
-  String get merchantSetupSaved =>
-      'Persiapan disimpan untuk sesi pratinjau ini.';
+  String get merchantSetupSaved => 'Persiapan toko tersimpan.';
 
   @override
   String get merchantSetupSaveContinue => 'Simpan dan lanjutkan';
@@ -3494,7 +3475,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantSetupSaveUnavailable =>
-      'Buka persiapan dari pratinjau toko untuk menyimpan contoh.';
+      'Buka persiapan dari halaman toko.';
 
   @override
   String get merchantSetupEditHelp =>
@@ -3507,7 +3488,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantResultsStore => 'Toko Roti Sore · Medan';
 
   @override
-  String get merchantResultsStoreButton => 'Toko contoh';
+  String get merchantResultsStoreButton => 'Toko';
 
   @override
   String get merchantResultsStoreUnavailable =>
@@ -3526,7 +3507,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantResultsCustom => 'Kustom';
 
   @override
-  String get merchantResultsPeriodExample => 'Periode contoh · pilih rentang';
+  String get merchantResultsPeriodExample => 'Pilih rentang';
 
   @override
   String get merchantResultsRevenue => 'Total pendapatan';
@@ -3563,34 +3544,34 @@ class AppLocalizationsId extends AppLocalizations {
       'Data simulasi. Ini bukan hasil toko yang nyata.';
 
   @override
-  String get merchantResultsWeekAchievements => 'Capaian periode contoh';
+  String get merchantResultsWeekAchievements => 'Capaian periode';
 
   @override
   String get merchantResultsWeekPicked => 'paket surplus diambil';
 
   @override
   String merchantResultsWeekOffered(String collected, String offered) {
-    return '$collected dari $offered paket contoh ditawarkan';
+    return '$collected dari $offered paket diambil';
   }
 
   @override
   String merchantResultsWeekNotPicked(String count) {
-    return '$count paket contoh belum tercatat diambil';
+    return '$count paket belum diambil';
   }
 
   @override
   String get merchantResultsWeekReviewOffers => 'Tinjau penawaran';
 
   @override
-  String get merchantResultsWeekDaily => 'Pengambilan per hari (contoh)';
+  String get merchantResultsWeekDaily => 'Paket diambil per hari';
 
   @override
   String merchantResultsWeekDayValue(String day, String count) {
-    return '$day: $count pengambilan contoh';
+    return '$day: $count pengambilan';
   }
 
   @override
-  String get merchantResultsWeekValue => 'Nilai pengambilan contoh';
+  String get merchantResultsWeekValue => 'Nilai pengambilan';
 
   @override
   String get merchantResultsWeekRate => 'Tingkat pengambilan';
@@ -3624,20 +3605,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantIngredientsMain => 'Bahan utama';
 
   @override
-  String get merchantIngredientsMainHint => 'Tulis bahan utama contoh';
+  String get merchantIngredientsMainHint => 'Tulis bahan utama';
 
   @override
   String get merchantIngredientsSpecial => 'Bahan & penanganan khusus';
 
   @override
-  String get merchantIngredientsSpecialHint => 'Catatan contoh (opsional)';
+  String get merchantIngredientsSpecialHint => 'Catatan (opsional)';
 
   @override
   String get merchantIngredientsAllergens => 'Mengandung alergen';
 
   @override
-  String get merchantIngredientsAllergenHint =>
-      'Pilih semua alergen pada contoh ini (wajib).';
+  String get merchantIngredientsAllergenHint => 'Pilih semua alergen (wajib).';
 
   @override
   String get merchantIngredientsWheat => 'Gandum';
@@ -3658,20 +3638,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantIngredientsSeafood => 'Makanan laut';
 
   @override
-  String get merchantIngredientsNone =>
-      'Tidak ada yang dicantumkan pada contoh';
+  String get merchantIngredientsNone => 'Tidak ada alergen yang dicantumkan';
 
   @override
   String get merchantIngredientsCross => 'Kontak silang';
 
   @override
-  String get merchantIngredientsCrossSelect => 'Status contoh';
+  String get merchantIngredientsCrossSelect => 'Pilih status';
 
   @override
   String get merchantIngredientsCrossUnknown => 'Belum diketahui';
 
   @override
-  String get merchantIngredientsCrossPossible => 'Mungkin terjadi (contoh)';
+  String get merchantIngredientsCrossPossible => 'Mungkin terjadi';
 
   @override
   String get merchantIngredientsAllergenCaution =>
@@ -3679,26 +3658,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get merchantIngredientsConfirmed =>
-      'Saya sudah memeriksa isian contoh ini.';
+      'Saya sudah memeriksa informasi ini.';
 
   @override
   String get merchantIngredientsNext => 'Tinjau penawaran';
 
   @override
-  String get merchantIngredientsSaved =>
-      'Draf bahan tersimpan untuk sesi pratinjau ini.';
+  String get merchantIngredientsSaved => 'Draf bahan tersimpan.';
 
   @override
-  String get merchantIngredientsRequired =>
-      'Isi bahan utama contoh terlebih dahulu.';
+  String get merchantIngredientsRequired => 'Isi bahan utama terlebih dahulu.';
 
   @override
   String get merchantIngredientsAllergenRequired =>
-      'Pilih alergen contoh atau nyatakan tidak ada yang dicantumkan.';
+      'Pilih alergen atau nyatakan tidak ada yang dicantumkan.';
 
   @override
   String get merchantIngredientsReviewRequired =>
-      'Centang bahwa kamu sudah memeriksa isian contoh.';
+      'Centang bahwa kamu sudah memeriksa informasi ini.';
 
   @override
   String get merchantIngredientsNextUnavailable =>
@@ -3715,11 +3692,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantUsedTitle => 'Kode sudah digunakan';
 
   @override
-  String get merchantUsedBody =>
-      'Pesanan contoh ini sudah diambil pukul 18.42 WIB oleh Nadia.';
+  String get merchantUsedBody => 'Pesanan ini sudah diambil.';
 
   @override
-  String get merchantUsedStatus => 'Sudah diambil · 18.42 WIB';
+  String get merchantUsedStatus => 'Sudah diambil';
 
   @override
   String get merchantUsedClear => 'Bersihkan';
@@ -3734,7 +3710,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantModeLabel => 'Mode Toko';
 
   @override
-  String get merchantFinalStep => 'Langkah 4 dari 4 · Tinjau Penawaran';
+  String get merchantFinalStep => 'Langkah 4 dari 4 · Periksa kembali';
 
   @override
   String get merchantFinalPreview => 'Pratinjau Kartu Pelanggan';
@@ -3746,10 +3722,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get merchantFinalTiming => 'Waktu Ambil & Penyimpanan';
 
   @override
-  String get merchantFinalSave => 'Simpan Draf';
+  String get merchantFinalSave => 'Kembali ke draf';
 
   @override
-  String get merchantFinalPublish => 'Terbitkan Penawaran';
+  String get merchantFinalPublish => 'Terbitkan penawaran';
 
   @override
   String get merchantFinalUnavailable =>
@@ -3778,5 +3754,992 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String merchantFinalRemaining(int count) {
     return 'Sisa $count paket';
+  }
+
+  @override
+  String get uiWhoAreYouSigningInAs => 'Masuk sebagai siapa?';
+
+  @override
+  String get uiWhichAccountWouldYouLike => 'Daftar sebagai siapa?';
+
+  @override
+  String get uiChooseHowYouWantToUseTheApp =>
+      'Pilih peran yang ingin kamu gunakan.';
+
+  @override
+  String get uiChooseTheTypeOfAccountToCreate =>
+      'Pilih jenis akun yang ingin kamu buat.';
+
+  @override
+  String get uiRememberMyChoiceOnThisDevice =>
+      'Ingat pilihan saya di perangkat ini';
+
+  @override
+  String get uiBuyer => 'Pembeli';
+
+  @override
+  String get uiStorePartner => 'Mitra Toko';
+
+  @override
+  String get uiFindAndOrderFood => 'Cari dan pesan makanan.';
+
+  @override
+  String get uiManageStockAndOrders => 'Kelola stok dan pesanan.';
+
+  @override
+  String get uiSwitchRolesFromYourProfile =>
+      'Kamu bisa berganti peran lewat Profil.';
+
+  @override
+  String get uiChooseARoleThenEnterYourDetails =>
+      'Isi detail akun setelah memilih peran.';
+
+  @override
+  String get uiSwitchRoles => 'Ganti peran';
+
+  @override
+  String get uiChooseAnAccount => 'Pilih akun';
+
+  @override
+  String get uiChooseAnAccountToContinue => 'Pilih akun untuk melanjutkan.';
+
+  @override
+  String get uiBackToSignInOptions => 'Kembali ke pilihan masuk';
+
+  @override
+  String get uiStoreName => 'Nama toko';
+
+  @override
+  String get uiIncorrectCodeTryAgain => 'Kode tidak cocok. Coba lagi.';
+
+  @override
+  String get uiVerificationCode5102 => 'Kode verifikasi: 5102';
+
+  @override
+  String get uiEmailAlreadyInUse => 'Email sudah digunakan.';
+
+  @override
+  String get uiNoFavoriteStores => 'Tidak ada toko favorit.';
+
+  @override
+  String get uiNoFavoriteFoods => 'Tidak ada makanan favorit.';
+
+  @override
+  String get uiFavoriteStore => 'Toko favorit';
+
+  @override
+  String get uiThankYouForSavingFoodWithRaihanBakeryCake =>
+      'Terima kasih sudah menyelamatkan makanan bersama Raihan Bakery & Cake.';
+
+  @override
+  String get uiPrivacy => 'Privasi';
+
+  @override
+  String get uiDataInTheApp => 'Data di aplikasi';
+
+  @override
+  String get uiHowYourDataIsUsed => 'Ringkasan penggunaan data';
+
+  @override
+  String get uiAccountInformation => 'Informasi akun';
+
+  @override
+  String get uiManageYourNamePhotoAndPhoneNumberInEdit =>
+      'Kelola nama, foto, dan nomor telepon melalui Edit Profil.';
+
+  @override
+  String get uiOnThisDevice => 'Di perangkat';
+
+  @override
+  String get uiThisDeviceCanRememberYourLanguageAndRole =>
+      'Bahasa dan pilihan peran dapat diingat di perangkat ini.';
+
+  @override
+  String get uiAccountSecurity => 'Keamanan akun';
+
+  @override
+  String get uiKeepYourPasswordAndVerificationCodesPrivate =>
+      'Jaga kerahasiaan kata sandi dan kode verifikasi akunmu.';
+
+  @override
+  String get uiTermsOfUse => 'Ketentuan penggunaan';
+
+  @override
+  String get uiAboutTheService => 'Tentang layanan';
+
+  @override
+  String get uiSummaryForUsers => 'Ringkasan untuk pengguna';
+
+  @override
+  String get uiChooseBuyerOrStorePartnerToSuitYourNeeds =>
+      'Pilih Pembeli atau Mitra Toko sesuai kebutuhanmu.';
+
+  @override
+  String get uiOrdersAndPayments => 'Pesanan dan pembayaran';
+
+  @override
+  String get uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline =>
+      'Periksa jumlah, total, metode pembayaran, dan batas pengambilan sebelum memesan.';
+
+  @override
+  String get uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe =>
+      'Periksa bahan, alergen, dan petunjuk penyimpanan dari toko sebelum memesan.';
+
+  @override
+  String get uiNoNotificationsYet => 'Belum ada notifikasi.';
+
+  @override
+  String get uiOrderBeingPrepared => 'Pesanan sedang disiapkan';
+
+  @override
+  String get uiStoreContact => 'Kontak toko';
+
+  @override
+  String get uiNoOrdersToPrepare => 'Tidak ada pesanan yang perlu disiapkan.';
+
+  @override
+  String get uiOrderChat => 'Chat pesanan';
+
+  @override
+  String get uiEnterThe6DigitPickupCode => 'Masukkan 6 digit kode pengambilan.';
+
+  @override
+  String get uiPickupCodeNotFound => 'Kode pengambilan tidak ditemukan.';
+
+  @override
+  String get uiThisOrderIsStillBeingPrepared => 'Pesanan masih disiapkan.';
+
+  @override
+  String get uiVerifyPickup => 'Verifikasi pengambilan';
+
+  @override
+  String get uiVerifyBeforeHandingOverFood =>
+      'Verifikasi sebelum makanan diserahkan';
+
+  @override
+  String get uiScanCode => 'Pindai kode';
+
+  @override
+  String get uiOrEnterTheBuyerSCode => 'atau masukkan kode dari pembeli';
+
+  @override
+  String get uiNoCodeReadyToScan => 'Tidak ada kode yang siap dipindai';
+
+  @override
+  String get uiEnterTheBuyerSCodeManually =>
+      'Masukkan kode pembeli secara manual.';
+
+  @override
+  String get uiCheckAllSixDigits => 'Periksa kembali keenam digit kode.';
+
+  @override
+  String get uiCodeMatchedOrder => 'Kode cocok · Pesanan';
+
+  @override
+  String get uiReadyForPickup => 'Siap diambil';
+
+  @override
+  String get uiQrisPayment => 'Pembayaran QRIS';
+
+  @override
+  String get uiUnpaid => 'Belum dibayar';
+
+  @override
+  String get uiTheFoodAndQuantityMatch => 'Jumlah dan makanan sudah sesuai.';
+
+  @override
+  String get uiPaymentReceived => 'Pembayaran sudah diterima.';
+
+  @override
+  String get uiConfirmHandoff => 'Konfirmasi penyerahan';
+
+  @override
+  String get uiPickupSuccessful => 'Pengambilan berhasil';
+
+  @override
+  String get uiReceivedBy => 'diterima';
+
+  @override
+  String get uiConfirmationTime => 'Waktu konfirmasi';
+
+  @override
+  String get uiOrderCompleteThePickupCodeHasBeenUsed =>
+      'Pesanan selesai. Kode pengambilan sudah digunakan.';
+
+  @override
+  String get uiThisCodeCannotBeReused =>
+      'Kode ini tidak dapat digunakan kembali.';
+
+  @override
+  String get uiCheckTheStatusBeforeTryingAgain =>
+      'Periksa status sebelum mencoba lagi.';
+
+  @override
+  String get uiAwaitingStatusCheck => 'Menunggu pemeriksaan status';
+
+  @override
+  String get uiDraftDetailsAreComplete => 'Draf sudah lengkap.';
+
+  @override
+  String get uiThePricesStockAndFoodInformationAreCorrect =>
+      'Harga, stok dan informasi makanan sudah benar.';
+
+  @override
+  String get uiCompleteCustomerInstructionsAndCrossContactInformation =>
+      'Lengkapi petunjuk untuk pelanggan dan kontak silang.';
+
+  @override
+  String get uiPleaseCheckTheOfferDetailsAgain =>
+      'Periksa kembali detail penawaran.';
+
+  @override
+  String get uiPleasePackSeparately => 'Pisahkan kemasannya, ya.';
+
+  @override
+  String get uiMakeSureYouCanArriveOnTime =>
+      'Pastikan kamu bisa datang sesuai jadwal.';
+
+  @override
+  String get uiPickupTermsLabel => 'Ketentuan pengambilan';
+
+  @override
+  String get uiArriveBeforeThePickupDeadlineAndShowTheCashier =>
+      'Datang ke toko sebelum batas pengambilan dan tunjukkan kode pengambilan di kasir.';
+
+  @override
+  String get uiIAgreeToThePickupTerms =>
+      'Saya setuju dengan ketentuan pengambilan';
+
+  @override
+  String get uiPaymentUnsuccessful => 'Pembayaran belum berhasil';
+
+  @override
+  String get uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry =>
+      'Belum ada pembayaran yang diproses atau dikonfirmasi. Silakan coba lagi.';
+
+  @override
+  String get uiChooseAPaymentMethodForThisOrder =>
+      'Pilih metode untuk pesanan ini.';
+
+  @override
+  String get uiUseQris => 'Gunakan QRIS';
+
+  @override
+  String get uiQrPayment => 'Pembayaran QR';
+
+  @override
+  String get uiCheckingPayment => 'Memeriksa pembayaran';
+
+  @override
+  String get uiOrderDetailsComplete => 'Rincian pesanan lengkap';
+
+  @override
+  String get uiCheckingPaymentStatus => 'Pembayaran sedang diperiksa';
+
+  @override
+  String get uiAwaitingStoreConfirmation => 'Menunggu konfirmasi toko';
+
+  @override
+  String get uiPaymentReceipt => 'Bukti pembayaran';
+
+  @override
+  String get uiPaymentSuccessful => 'Pembayaran berhasil';
+
+  @override
+  String get uiTheStoreIsPreparingYourOrder =>
+      'Toko sedang menyiapkan pesananmu.';
+
+  @override
+  String get uiShowTheCashierYourPickupCode =>
+      'Tunjukkan kode pengambilan di kasir.';
+
+  @override
+  String get uiViewOrder => 'Lihat pesanan';
+
+  @override
+  String get uiTime => 'Waktu';
+
+  @override
+  String get uiPricePerPack => 'Harga per paket';
+
+  @override
+  String get uiNoMatchingOrders => 'Tidak ada pesanan yang cocok.';
+
+  @override
+  String get uiActiveOrders => 'Pesanan aktif';
+
+  @override
+  String get uiSearchByProductOrStore => 'Cari nama produk atau toko';
+
+  @override
+  String get uiCancelOrder => 'Batalkan pesanan';
+
+  @override
+  String get uiCancelThisOrder => 'Batalkan pesanan?';
+
+  @override
+  String get uiShowThisCodeToTheCashier => 'Tunjukkan kode ini di kasir.';
+
+  @override
+  String get uiPickupDeadline => 'Batas pickup';
+
+  @override
+  String get uiPickupTimeLabel => 'Waktu pickup';
+
+  @override
+  String get uiSubtotal => 'Subtotal';
+
+  @override
+  String get uiPickUpBefore => 'Ambil sebelum';
+
+  @override
+  String get uiReasonForCancellationChangeOfPlans =>
+      'Alasan pembatalan: Jadwal berubah';
+
+  @override
+  String get uiPaid => 'Dibayar';
+
+  @override
+  String get uiViewReportStatus => 'Lihat status laporan';
+
+  @override
+  String get uiShowCode => 'Tunjukkan kode';
+
+  @override
+  String get uiAtTheCounterBefore => 'di kasir sebelum';
+
+  @override
+  String get uiCheckYourOrderStatusOrMessageTheStore =>
+      'Periksa status pesanan atau hubungi toko melalui chat.';
+
+  @override
+  String get uiCheckThePickupAddressAndContactTheStore =>
+      'Periksa alamat pengambilan lalu hubungi toko.';
+
+  @override
+  String get uiReportTheIssueAndIncludeYourOrderDetails =>
+      'Laporkan masalah dan sertakan rincian pesanan.';
+
+  @override
+  String get uiCheckYourTransactionHistoryBeforeTryingAgain =>
+      'Periksa riwayat transaksi sebelum mencoba lagi.';
+
+  @override
+  String get ui26October2026 => '26 Oktober 2026';
+
+  @override
+  String get ui14December2026 => '14 Desember 2026';
+
+  @override
+  String get ui14Dec20261915Wib => '14 Des 2026 · 19.15 WIB';
+
+  @override
+  String get uiCollectedAt1948Wib => 'Waktu diambil: 19.48 WIB';
+
+  @override
+  String get uiReviewed => 'Sudah diulas';
+
+  @override
+  String get uiThanksForSavingFood =>
+      'Terima kasih sudah menyelamatkan makanan.';
+
+  @override
+  String get uiUsed => 'Terpakai';
+
+  @override
+  String get uiReviewSubmitted => 'Ulasan terkirim';
+
+  @override
+  String get uiRemovePhoto => 'Hapus foto';
+
+  @override
+  String get uiPhotoReadyToAttach => 'Foto siap dilampirkan.';
+
+  @override
+  String get uiAllFieldsAreComplete => 'Isian sudah lengkap.';
+
+  @override
+  String get uiPhotoOptional => 'Foto · Opsional';
+
+  @override
+  String get uiIReceivedOnlyOneOfTheTwoPacks =>
+      'Saya hanya menerima satu dari dua paket.';
+
+  @override
+  String get uiNoReportForThisOrder => 'Tidak ada laporan untuk pesanan ini.';
+
+  @override
+  String get uiConfirmReceipt => 'Konfirmasi penerimaan';
+
+  @override
+  String get uiHasTheStoreResolvedYourIssue =>
+      'Sudah menerima penyelesaian dari toko?';
+
+  @override
+  String get uiConfirm => 'Konfirmasi';
+
+  @override
+  String get uiAttachment => 'Lampiran';
+
+  @override
+  String get uiReply => 'Balasan';
+
+  @override
+  String get uiCancel => 'Batal';
+
+  @override
+  String get uiSend => 'Kirim';
+
+  @override
+  String get uiReportOptions => 'Opsi laporan';
+
+  @override
+  String get uiRequest => 'Permintaan';
+
+  @override
+  String get ui1Attachment => '1 lampiran';
+
+  @override
+  String get uiPhotoUploadFailed => 'Foto gagal diunggah';
+
+  @override
+  String get uiYouCanContinueWithoutAPhoto =>
+      'Kamu dapat melanjutkan tanpa foto.';
+
+  @override
+  String get uiReplacementReceived => 'Penggantian makanan diterima';
+
+  @override
+  String get uiCustomerConfirmation => 'Konfirmasi pelanggan';
+
+  @override
+  String get uiReturnedDirectlyByTheStore => 'Dikembalikan langsung oleh toko';
+
+  @override
+  String get uiUpToOnePhoto => 'Maksimal satu foto.';
+
+  @override
+  String get uiPackagePhoto => 'Foto kemasan';
+
+  @override
+  String get uiNoPhotoReplyWithTheNumberOfPacksReceived =>
+      'Tidak punya foto? Balas dengan jumlah paket yang diterima.';
+
+  @override
+  String get uiTheStoreRequestedAPhotoOfTheLabelOr =>
+      'Toko meminta foto label atau kemasan produk.';
+
+  @override
+  String get uiResendLabel => 'Kirim ulang';
+
+  @override
+  String get uiSendWithoutPhoto => 'Kirim tanpa foto';
+
+  @override
+  String get uiSubmitReport => 'Kirim laporan';
+
+  @override
+  String get uiPleaseWait => 'Tunggu sebentar.';
+
+  @override
+  String get uiCheckYourDetailsAndTryAgain => 'Periksa isian lalu coba lagi.';
+
+  @override
+  String get uiCheckTheDetailsOfYourReport =>
+      'Periksa kembali rincian laporanmu.';
+
+  @override
+  String get uiSending => 'Mengirim…';
+
+  @override
+  String get uiReportNotSent => 'Laporan belum terkirim';
+
+  @override
+  String get uiPendingSubmission => 'Pengiriman tertunda';
+
+  @override
+  String get uiAttachmentIssue => 'Lampiran bermasalah';
+
+  @override
+  String get uiDetailsAreBeingCheckedWithTheStore =>
+      'Rincian diperiksa bersama toko.';
+
+  @override
+  String get uiAwaitingTheStoreSDecision => 'Menunggu keputusan toko.';
+
+  @override
+  String get uiPacks => 'paket';
+
+  @override
+  String get uiOutOf => 'dari';
+
+  @override
+  String get uiStars => 'bintang';
+
+  @override
+  String get ui14Dec1955Wib => '14 Des · 19.55 WIB';
+
+  @override
+  String get ui14Dec1957Wib => '14 Des · 19.57 WIB';
+
+  @override
+  String get ui14Dec2005Wib => '14 Des · 20.05 WIB';
+
+  @override
+  String get ui14Dec2018Wib => '14 Des · 20.18 WIB';
+
+  @override
+  String get ui14Dec2020Wib => '14 Des · 20.20 WIB';
+
+  @override
+  String get uiAllergens => 'Alergen';
+
+  @override
+  String get uiPickUp => 'Ambil';
+
+  @override
+  String get uiPickUpToday => 'Ambil hari ini';
+
+  @override
+  String get uiPickUpBy => 'Ambil hingga';
+
+  @override
+  String get uiAreaNotFound => 'Area tidak ditemukan.';
+
+  @override
+  String get uiResetFiltersLabel => 'Atur ulang';
+
+  @override
+  String get uiShareInChat => 'Bagikan di chat';
+
+  @override
+  String get uiShareProduct => 'Bagikan produk';
+
+  @override
+  String get uiIngredientsAllergensStorage => 'Bahan, alergen & penyimpanan';
+
+  @override
+  String get uiOpenProfile => 'Buka profil';
+
+  @override
+  String get uiOpenNowLabel => 'Buka sekarang';
+
+  @override
+  String get uiFindAnArea => 'Cari area';
+
+  @override
+  String get uiOrderNote => 'Catatan pesanan';
+
+  @override
+  String get uiStoreChatNotFound => 'Chat toko tidak ditemukan.';
+
+  @override
+  String get uiTryADifferentFoodKeyword =>
+      'Coba kata kunci lain dari makanan yang tersedia.';
+
+  @override
+  String get uiCustomerSupport => 'Customer Service';
+
+  @override
+  String get uiProductDetails => 'Detail produk';
+
+  @override
+  String get uiDrafts => 'Draf';
+
+  @override
+  String get uiChooseEmoji => 'Emoji';
+
+  @override
+  String get uiMatchingResults => 'Hasil yang sesuai';
+
+  @override
+  String get uiInformationFromTheStore => 'Informasi dari toko';
+
+  @override
+  String get uiMaximumDistance => 'Jarak maksimal';
+
+  @override
+  String get uiIfRefrigeratedAsDirectedByTheStore =>
+      'Jika tetap didinginkan sesuai petunjuk toko.';
+
+  @override
+  String get uiNumberOfPacks => 'Jumlah paket';
+
+  @override
+  String get uiReconnectToPublishTheOffer =>
+      'Kembali online untuk menerbitkan penawaran.';
+
+  @override
+  String get uiSendMessage => 'Kirim pesan';
+
+  @override
+  String get uiDecreaseQuantity => 'Kurangi jumlah';
+
+  @override
+  String get uiAttachOrder => 'Lampirkan pesanan';
+
+  @override
+  String get uiAttachProduct => 'Lampirkan produk';
+
+  @override
+  String get uiViewOrderCode => 'Lihat kode pesanan →';
+
+  @override
+  String get uiMyLocationLabel => 'Lokasi saya';
+
+  @override
+  String get uiMin => 'menit';
+
+  @override
+  String get uiNameEmailCom => 'nama@email.com';
+
+  @override
+  String get uiConnected => 'Online';
+
+  @override
+  String get uiOfferOptions => 'Opsi penawaran';
+
+  @override
+  String get uiPopularSearches => 'Pencarian populer';
+
+  @override
+  String get uiPickupNotFound => 'Pengambilan tidak ditemukan.';
+
+  @override
+  String get uiRefund => 'Pengembalian dana';
+
+  @override
+  String get uiFoodReplacement => 'Penggantian makanan';
+
+  @override
+  String get uiMyOrders => 'Pesanan saya';
+
+  @override
+  String get uiOrderNotFound => 'Pesanan tidak ditemukan.';
+
+  @override
+  String get uiActiveProducts => 'produk aktif';
+
+  @override
+  String get uiQrisPaymentLabel => 'QRIS';
+
+  @override
+  String get uiGarlicButterAndCheeseToast =>
+      'Roti panggang dengan garlic butter dan keju';
+
+  @override
+  String get uiGreatBreadAndQuickPickup =>
+      'Rotinya enak dan pengambilannya cepat.';
+
+  @override
+  String get uiSoldOut => 'Stok habis';
+
+  @override
+  String get uiIncreaseQuantity => 'Tambah jumlah';
+
+  @override
+  String get uiAddProductToCart => 'Tambah produk ke keranjang';
+
+  @override
+  String get uiAskTheStore => 'Tanya toko';
+
+  @override
+  String get uiAskTheShop => 'Tanya Toko';
+
+  @override
+  String get uiNoMatchingConversations => 'Tidak ada percakapan yang cocok.';
+
+  @override
+  String get uiNoMatchingStores => 'Tidak ada toko yang cocok.';
+
+  @override
+  String get uiTotalAmount => 'Total';
+
+  @override
+  String get uiShowYourOrderCodeAtTheCounter =>
+      'Tunjukkan kode pesanan di kasir.';
+
+  @override
+  String get uiReviewNotFound => 'Ulasan tidak ditemukan.';
+
+  @override
+  String get uiSortByLabel => 'Urutkan berdasarkan';
+
+  @override
+  String get uiVincent5Stars => 'Vincent · 5 bintang';
+
+  @override
+  String uiResultsForArg0(String arg0) {
+    return 'Hasil untuk “$arg0”';
+  }
+
+  @override
+  String uiShowArg0Offers(String arg0) {
+    return 'Tampilkan $arg0 penawaran';
+  }
+
+  @override
+  String uiArg0Offers(String arg0) {
+    return '$arg0 penawaran';
+  }
+
+  @override
+  String uiArg0PacksLeft(String arg0) {
+    return 'Sisa $arg0 paket';
+  }
+
+  @override
+  String uiArg0Stores(String arg0) {
+    return '$arg0 toko';
+  }
+
+  @override
+  String uiPickUpArg0(String arg0) {
+    return 'Ambil $arg0';
+  }
+
+  @override
+  String uiArg0Reviews(String arg0) {
+    return '$arg0 ulasan';
+  }
+
+  @override
+  String uiArg0PacksArg1(String arg0, String arg1) {
+    return '$arg0 paket · $arg1';
+  }
+
+  @override
+  String get uiNearby => 'Di dekatmu';
+
+  @override
+  String get uiAddToFavorites => 'Favoritkan';
+
+  @override
+  String get uiRemoveFromFavorites => 'Hapus favorit';
+
+  @override
+  String get uiOpen => 'Buka';
+
+  @override
+  String get uiCopyFailedTryAgain => 'Gagal menyalin. Coba lagi.';
+
+  @override
+  String get uiProductInformationCopied => 'Informasi produk disalin.';
+
+  @override
+  String get uiStoreNameCopied => 'Nama toko disalin.';
+
+  @override
+  String get uiProductAddedToCart => 'Produk ditambahkan ke keranjang.';
+
+  @override
+  String get uiCartQuantityLimitReached =>
+      'Batas jumlah dalam keranjang sudah tercapai.';
+
+  @override
+  String get uiQuantityExceedsAvailableStock =>
+      'Jumlah melebihi stok yang tersedia.';
+
+  @override
+  String get uiHiYourOrderIsReady => 'Halo, Kak! Pesananmu sudah siap.';
+
+  @override
+  String get uiIVeArrived => 'Saya sudah tiba.';
+
+  @override
+  String get uiPleaseShowYourOrderCodeAtTheCounter =>
+      'Tunjukkan kode pesanan ke kasir, ya.';
+
+  @override
+  String get uiHiAnyQuestionsAboutThisProduct =>
+      'Halo! Ada yang ingin ditanyakan tentang produk ini?';
+
+  @override
+  String get uiThankYouWeLlCheckOnThat =>
+      'Terima kasih, Kak. Kami akan memeriksanya.';
+
+  @override
+  String get uiIsThisCroissantPreparedInAnAreaThatAlso =>
+      'Apakah croissant ini dibuat di area yang juga digunakan untuk mengolah kacang?';
+
+  @override
+  String get uiIsThisProductPreparedInAnAreaThatAlso =>
+      'Apakah produk ini dibuat di area yang juga digunakan untuk mengolah kacang?';
+
+  @override
+  String get uiCrossContactIsPossible => 'Kontak silang mungkin terjadi.';
+
+  @override
+  String get uiWheatMilkEggs => 'Gandum, susu, telur';
+
+  @override
+  String get uiInASealedPackage => 'Dalam kemasan tertutup';
+
+  @override
+  String get uiFollowTheInstructionsOnTheStoreSPackaging =>
+      'Ikuti petunjuk pada kemasan toko.';
+
+  @override
+  String get uiHiHowCanWeHelpWithYourOrder =>
+      'Halo! Ada yang bisa kami bantu terkait pesananmu?';
+
+  @override
+  String get uiIMAtTheStoreButTheOrderIsn =>
+      'Saya sudah di toko, tetapi pesanan belum siap.';
+
+  @override
+  String uiPickupLocationArg0(String arg0) {
+    return 'Lokasi pickup: $arg0';
+  }
+
+  @override
+  String uiPickUpByArg0(String arg0) {
+    return 'Ambil hingga $arg0';
+  }
+
+  @override
+  String get uiProducts => 'produk';
+
+  @override
+  String get ui2Products => '2 produk';
+
+  @override
+  String get ui1Product => '1 produk';
+
+  @override
+  String get uiPickUp19302030 => 'Ambil 19.30–20.30';
+
+  @override
+  String get uiLimitOf10PerSelectionChangeTheQuantityIn =>
+      'Batas 10 item per pilihan. Ubah jumlah di keranjang.';
+
+  @override
+  String get uiChicken => 'Ayam';
+
+  @override
+  String get uiBread => 'Roti';
+
+  @override
+  String get uiSotoSoup => 'Soto';
+
+  @override
+  String merchantOfferSavingsAmount(String amount) {
+    return 'Hemat $amount per paket';
+  }
+
+  @override
+  String get uiMawarCoconutBunsPackOf5 => 'Mawar Coconut Buns (Isi 5 pcs)';
+
+  @override
+  String get ui1PackMissing => '1 paket kurang';
+
+  @override
+  String get uiWheatMilk => 'Gandum, susu';
+
+  @override
+  String get uiWheatEgg => 'Gandum, telur';
+
+  @override
+  String get uiSoy => 'Kedelai';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarYeastCream =>
+      'Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarChocolate =>
+      'Tepung terigu, susu, telur, mentega, gula, cokelat.';
+
+  @override
+  String get uiWheatFlourCoconutMilkEggsSugar =>
+      'Tepung terigu, kelapa, susu, telur, gula.';
+
+  @override
+  String get uiWheatFlourGarlicCheeseButter =>
+      'Tepung terigu, bawang putih, keju, mentega.';
+
+  @override
+  String get uiWheatFlourEggsChickenFlossMilk =>
+      'Tepung terigu, telur, abon ayam, susu.';
+
+  @override
+  String get uiRiceOffalSotoBrothSoySauce => 'Nasi, jeroan, kuah soto, kecap.';
+
+  @override
+  String get uiChickenWheatFlourEggs => 'Ayam, tepung terigu, telur.';
+
+  @override
+  String get uiRiceChickenBeefCoconutMilkSoySauce =>
+      'Nasi, ayam, daging sapi, santan, kecap.';
+
+  @override
+  String get uiUseACoolerBagAndRefrigeratePromptly =>
+      'Bawa dengan tas berpendingin, segera simpan di kulkas.';
+
+  @override
+  String get uiKeepTheCreamFillingChilled =>
+      'Isian krim susu perlu tetap dingin.';
+
+  @override
+  String get uiChilled04C => 'Didinginkan (0–4°C)';
+
+  @override
+  String get uiChocolateBread => 'Roti isi cokelat';
+
+  @override
+  String ui14DecArg0Wib(String arg0) {
+    return '14 Des · $arg0 WIB';
+  }
+
+  @override
+  String get buyerOrderLabel => 'Pesanan';
+
+  @override
+  String get merchantSetupFill => 'Isi';
+
+  @override
+  String get merchantSetupLocationPrompt => 'Pilih lokasi pengambilan';
+
+  @override
+  String get merchantSetupProfilePrompt => 'Isi nama dan kontak toko';
+
+  @override
+  String get uiBankTransfer => 'Transfer bank';
+
+  @override
+  String get uiSelectThisPayment => 'Gunakan metode ini';
+
+  @override
+  String get uiConfirmCancel => 'Batalkan';
+
+  @override
+  String get uiNoActiveOrders => 'Belum ada pesanan aktif';
+
+  @override
+  String get uiActiveOrdersHint =>
+      'Pesanan yang sedang diproses akan muncul di sini.';
+
+  @override
+  String get uiNoCompletedOrders => 'Belum ada pesanan yang selesai.';
+
+  @override
+  String get uiNoChats => 'Belum ada percakapan';
+
+  @override
+  String get uiChatsHint => 'Buka produk lalu pilih Tanya Toko.';
+
+  @override
+  String get uiReadAllChats => 'Semua pesan sudah dibaca.';
+
+  @override
+  String get uiFindFood => 'Cari makanan';
+
+  @override
+  String get uiHandoffHint =>
+      'Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan.';
+
+  @override
+  String uiDistanceUpTo(String arg0) {
+    return 'Jarak ≤ $arg0';
   }
 }

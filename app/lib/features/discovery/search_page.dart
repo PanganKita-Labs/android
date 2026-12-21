@@ -1,14 +1,16 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/paired_actions.dart';
+
+const _matchPhotoWidth = 66.0;
 
 const _pageInset = 18.0;
-const _cardPhotoWidth = 108.0;
-const _cardPhotoHeight = 142.0;
+const _cardPhotoWidth = 106.0;
+const _cardPhotoHeight = 128.0;
 const _resultGap = 11.0;
 const _chipGap = 8.0;
 const _sheetTopInset = 8.0;
@@ -17,7 +19,7 @@ const _bottomInset = 24.0;
 const _badgeInset = 5.0;
 const _badgeTopInset = 6.0;
 const _favoriteIconSize = 20.0;
-const _merchantAvatarRadius = 10.0;
+
 const _priceGap = 4.0;
 const _recommendationCount = 2;
 const _recommendationImageSize = 48.0;
@@ -36,11 +38,11 @@ class SearchPage extends StatefulWidget {
   State<SearchPage> createState() => _SearchPageState();
 }
 
-/// Owns local search text, filters, and temporary favorites.
+/// Owns local search text and filters.
 ///
 /// Creates and disposes its text controller and search focus node.
 /// Results are derived from [DemoFood] fixtures, without remote search;
-/// favorites and filters are discarded when this state is removed.
+/// favorites are shared with the active profile.
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController _controller = TextEditingController();
   final _favorites = <String>{};
@@ -49,7 +51,9 @@ class _SearchPageState extends State<SearchPage> {
   String _category = 'Semua';
   int? _minimum;
   int? _maximum;
-  bool _lowestPriceFirst = false;
+  String _sort = 'Terdekat';
+  bool _openOnly = false;
+  int? _radius;
 
   @override
   void initState() {
@@ -65,43 +69,36 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
-  /// Returns fixture results matching the active text, category, and price
-  /// filters. Both non-null price bounds are inclusive.
-  ///
-  /// The optional lowest-price-first sort reorders this local list only.
-  List<DemoFood> get _results {
-    final minimum = _minimum;
-    final maximum = _maximum;
-    final foods = [DemoFood.garlicBread, ...DemoFood.examples]
-        .where(
-          (food) =>
-              food.matches(_query, _category) &&
-              (minimum == null || food.priceRupiah >= minimum) &&
-              (maximum == null || food.priceRupiah <= maximum),
-        )
-        .toList();
-    if (_lowestPriceFirst) {
-      foods.sort((a, b) => a.priceRupiah.compareTo(b.priceRupiah));
-    }
-    return foods;
-  }
+  List<DemoFood> get _foods =>
+      DemoSession.maybeOf(context)?.catalog ??
+      [DemoFood.garlicBread, ...DemoFood.examples];
 
-  /// Opens a modal with a temporary copy of the current search filters.
+  List<DemoFood> get _results => _matches(_foods, (
+    query: _query,
+    category: _category,
+    minimum: _minimum,
+    maximum: _maximum,
+    openOnly: _openOnly,
+    radius: _radius,
+    sort: _sort,
+  ));
+
+  /// Opens a filter page with a temporary copy of the active filters.
   void _openFilters() {
-    unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        showDragHandle: true,
-        backgroundColor: PanganKitaColors.surfaceWarm,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
+    _searchFocus.unfocus();
+    final foods = _foods;
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
         builder: (context) => _SearchFilters(
+          query: _query,
+          foods: foods,
           category: _category,
           minimum: _minimum,
           maximum: _maximum,
-          lowestPriceFirst: _lowestPriceFirst,
+          sort: _sort,
+          openOnly: _openOnly,
+          radius: _radius,
           onApply: _applyFilters,
         ),
       ),
@@ -113,40 +110,69 @@ class _SearchPageState extends State<SearchPage> {
   /// Nullable price bounds are inclusive; the sorting flag affects only
   /// local ordering. The filter sheet is then dismissed without persistence.
   void _applyFilters(
-    ({String category, int? minimum, int? maximum, bool lowestPriceFirst})
+    ({
+      String category,
+      int? minimum,
+      int? maximum,
+      String sort,
+      bool openOnly,
+      int? radius,
+    })
     filters,
   ) {
     setState(() {
       _category = filters.category;
       _minimum = filters.minimum;
       _maximum = filters.maximum;
-      _lowestPriceFirst = filters.lowestPriceFirst;
+      _sort = filters.sort;
+      _openOnly = filters.openOnly;
+      _radius = filters.radius;
     });
     Navigator.pop(context);
   }
+
+  bool get _hasFilters =>
+      _category != 'Semua' ||
+      _minimum != null ||
+      _maximum != null ||
+      _sort != 'Terdekat' ||
+      _openOnly ||
+      _radius != null;
 
   /// Restores the default category, price bounds, and sort order.
   void _resetFilters() => setState(() {
     _category = 'Semua';
     _minimum = null;
     _maximum = null;
-    _lowestPriceFirst = false;
+    _sort = 'Terdekat';
+    _openOnly = false;
+    _radius = null;
   });
 
   /// Copies a suggested query into the text field and updates local results.
   void _acceptSuggestion(String query) {
+    _searchFocus.unfocus();
     _controller.text = query;
     setState(() => _query = query);
   }
 
   void _editSearch() => _searchFocus.requestFocus();
 
-  /// Toggles the fixture favorite [id] only in this search screen.
-  ///
-  /// No favorites list, profile data, or storage is updated elsewhere.
-  void _toggleFavorite(String id) => setState(
-    () => _favorites.contains(id) ? _favorites.remove(id) : _favorites.add(id),
-  );
+  void _toggleFavorite(String id) {
+    final owner = DemoSession.read(context);
+    if (owner != null) {
+      owner.account.toggleFavorite(id);
+      return;
+    }
+    setState(
+      () =>
+          _favorites.contains(id) ? _favorites.remove(id) : _favorites.add(id),
+    );
+  }
+
+  bool _isFavorite(String id) =>
+      DemoSession.maybeOf(context)?.account.isFavorite(id) ??
+      _favorites.contains(id);
 
   @override
   Widget build(BuildContext context) {
@@ -158,34 +184,34 @@ class _SearchPageState extends State<SearchPage> {
           padding: const EdgeInsets.symmetric(horizontal: _pageInset)
               .copyWith(top: _topInset, bottom: _bottomInset),
           children: [
-            _SearchBar(
+            _SearchControls(
               controller: _controller,
-              focusNode: _searchFocus,
+              searchFocus: _searchFocus,
               onChanged: (value) => setState(() => _query = value.trim()),
-              onFilter: _openFilters,
+              filters: _openFilters,
+              category: _category,
+              selectCategory: (value) => setState(() => _category = value),
             ),
-            const SizedBox(height: 12),
-            const _SearchLocation(),
-            const SizedBox(height: 24),
-            _QuickFilters(
-              selected: _category,
-              onSelected: (category) => setState(() => _category = category),
-              onDiscount: _openFilters,
-            ),
-            const SizedBox(height: 24),
+            if (_query.isEmpty)
+              _PopularSearches(onSuggestion: _acceptSuggestion),
+            if (results.isEmpty && _radius != null)
+              _DistanceBadge(label: _distances[_radius]!),
             if (results.isEmpty)
               _EmptySearch(
                 onEditSearch: _editSearch,
-                onResetFilters: _resetFilters,
+                onResetFilters: _hasFilters ? _resetFilters : null,
                 onSuggestion: _acceptSuggestion,
               )
             else ...[
-              _ResultHeading(query: _query, count: results.length),
-              const SizedBox(height: 14),
+              _ResultHeading(
+                query: _query,
+                count: results.length,
+                onSort: _openFilters,
+              ),
               for (final food in results) ...[
                 _SearchResultCard(
                   food: food,
-                  favorite: _favorites.contains(food.id),
+                  favorite: _isFavorite(food.id),
                   onFavorite: () => _toggleFavorite(food.id),
                 ),
                 const SizedBox(height: _resultGap),
@@ -198,36 +224,74 @@ class _SearchPageState extends State<SearchPage> {
   }
 }
 
+class _DistanceBadge extends StatelessWidget {
+  const new({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: DecoratedBox(
+      decoration: const ShapeDecoration(
+        color: PanganKitaColors.savingsSurface,
+        shape: StadiumBorder(),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: I18nText('Jarak ≤ $label'),
+      ),
+    ),
+  );
+}
+
 /// Shows the fixed illustrative area used by the search preview.
 class _SearchLocation extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => const Row(
+  Widget build(BuildContext context) => Row(
     children: [
-      Icon(Icons.location_on, color: PanganKitaColors.brandPrimary),
-      SizedBox(width: 8),
-      Expanded(child: I18nText('Mandala by Pass, Medan · contoh lokasi')),
+      const Icon(
+        Icons.location_on_outlined,
+        color: PanganKitaColors.brandPrimary,
+        size: 18,
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(
+          DemoSession.maybeOf(context)?.area ?? 'Mandala by Pass, Medan',
+        ),
+      ),
     ],
   );
 }
 
-/// Displays the active search query and matching fixture count.
 class _ResultHeading extends StatelessWidget {
-  const new({required this.query, required this.count});
-
+  const new({required this.query, required this.count, required this.onSort});
   final String query;
   final int count;
-
+  final VoidCallback onSort;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      I18nText(
-        query.isEmpty ? 'Makanan contoh' : 'Hasil untuk “$query”',
-        style: Theme.of(context).textTheme.headlineSmall,
+      if (query.isNotEmpty)
+        I18nText(
+          'Hasil untuk “$query”',
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+      Row(
+        children: [
+          Expanded(
+            child: I18nText(
+              query.isEmpty ? 'Di dekatmu' : '$count penawaran',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          TextButton(onPressed: onSort, child: const I18nText('Urutkan')),
+        ],
       ),
-      I18nText('$count makanan contoh ditemukan'),
     ],
   );
 }
@@ -253,17 +317,22 @@ class _SearchTitle extends StatelessWidget {
           food.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleSmall,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
       IconButton(
-        tooltip: favorite ? 'Hapus favorit sementara' : 'Favoritkan sementara',
+        tooltip: translateDisplayText(
+          context,
+          favorite ? 'Hapus favorit' : 'Favoritkan',
+        ),
         onPressed: onFavorite,
         visualDensity: VisualDensity.compact,
         icon: Icon(
           favorite ? Icons.favorite : Icons.favorite_border,
           size: _favoriteIconSize,
-          color: PanganKitaColors.textPrimary,
+          color: favorite
+              ? PanganKitaColors.danger
+              : PanganKitaColors.textPrimary,
         ),
       ),
     ],
@@ -279,11 +348,6 @@ class _SearchMerchant extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      CircleAvatar(
-        radius: _merchantAvatarRadius,
-        backgroundImage: AssetImage(food.image),
-      ),
-      const SizedBox(width: 5),
       const Icon(
         Icons.storefront_outlined,
         size: 14,
@@ -325,22 +389,24 @@ class _EmptySearchButtons extends StatelessWidget {
   const new({required this.onEdit, required this.onReset});
 
   final VoidCallback onEdit;
-  final VoidCallback onReset;
+  final VoidCallback? onReset;
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Expanded(
-        child: OutlinedButton(
-          onPressed: onEdit,
-          child: const I18nText('Ubah Pencarian'),
+      if (onReset != null) ...[
+        Expanded(
+          child: OutlinedButton(
+            onPressed: onReset,
+            child: const I18nText('Reset Filter', textAlign: TextAlign.center),
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
+        const SizedBox(width: 8),
+      ],
       Expanded(
-        child: TextButton(
-          onPressed: onReset,
-          child: const I18nText('Reset Filter'),
+        child: FilledButton(
+          onPressed: onEdit,
+          child: const I18nText('Ubah Pencarian', textAlign: TextAlign.center),
         ),
       ),
     ],
@@ -348,26 +414,6 @@ class _EmptySearchButtons extends StatelessWidget {
 }
 
 /// Displays the filter sheet heading and its reset control.
-class _FilterHeading extends StatelessWidget {
-  const new({required this.onReset});
-
-  final VoidCallback onReset;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: I18nText(
-          'Filter Pencarian',
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-      ),
-      TextButton(onPressed: onReset, child: const I18nText('Reset')),
-    ],
-  );
-}
-
-/// Displays local search-price validation feedback.
 class _FilterError extends StatelessWidget {
   const new({required this.error});
 
@@ -379,23 +425,6 @@ class _FilterError extends StatelessWidget {
 }
 
 /// Invokes the filter sheet's validated apply callback.
-class _FilterApply extends StatelessWidget {
-  const new({required this.onApply});
-
-  final VoidCallback onApply;
-
-  @override
-  Widget build(BuildContext context) => FilledButton(
-    style: FilledButton.styleFrom(
-      backgroundColor: PanganKitaColors.brandPrimaryStrong,
-      foregroundColor: Colors.white,
-    ),
-    onPressed: onApply,
-    child: const I18nText('Tampilkan Hasil'),
-  );
-}
-
-/// Collects search input and exposes the filter sheet action.
 class _SearchBar extends StatelessWidget {
   const new({
     required this.controller,
@@ -425,6 +454,7 @@ class _SearchBar extends StatelessWidget {
       Expanded(
         child: TextField(
           controller: controller,
+          autofocus: controller.text.isEmpty,
           focusNode: focusNode,
           onChanged: onChanged,
           textInputAction: TextInputAction.search,
@@ -435,6 +465,7 @@ class _SearchBar extends StatelessWidget {
               tooltip: translateDisplayText(context, 'Hapus pencarian'),
               onPressed: () {
                 controller.clear();
+                focusNode.requestFocus();
                 onChanged('');
               },
               icon: const Icon(Icons.close),
@@ -458,15 +489,10 @@ class _SearchBar extends StatelessWidget {
 
 /// Shows predefined filters for the local result set.
 class _QuickFilters extends StatelessWidget {
-  const new({
-    required this.selected,
-    required this.onSelected,
-    required this.onDiscount,
-  });
+  const new({required this.selected, required this.onSelected});
 
   final String selected;
   final ValueChanged<String> onSelected;
-  final VoidCallback onDiscount;
 
   @override
   Widget build(BuildContext context) => Wrap(
@@ -474,6 +500,7 @@ class _QuickFilters extends StatelessWidget {
     children: [
       for (final category in ['Semua', 'Roti & Pastry'])
         ChoiceChip(
+          shape: const StadiumBorder(),
           label: I18nText(category),
           selected: selected == category,
           showCheckmark: false,
@@ -487,12 +514,6 @@ class _QuickFilters extends StatelessWidget {
           ),
           onSelected: (_) => onSelected(category),
         ),
-      ActionChip(
-        label: const I18nText('Filter'),
-        backgroundColor: Colors.white,
-        side: const BorderSide(color: PanganKitaColors.borderNeutral),
-        onPressed: onDiscount,
-      ),
     ],
   );
 }
@@ -553,12 +574,18 @@ class _SearchResultPhoto extends StatelessWidget {
           fit: BoxFit.cover,
         ),
       ),
+      if (food.flash)
+        const Positioned(
+          left: _badgeInset,
+          bottom: _badgeTopInset,
+          child: _FlashLabel(),
+        ),
       Positioned(
         left: _badgeInset,
         top: _badgeTopInset,
         child: DecoratedBox(
           decoration: const BoxDecoration(
-            color: PanganKitaColors.brandAccent,
+            color: Color(0xFFA84700),
             borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
           child: Padding(
@@ -601,7 +628,7 @@ class _SearchResultInfo extends StatelessWidget {
         children: [
           I18nText(
             food.price,
-            style: Theme.of(context).textTheme.titleMedium
+            style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(color: PanganKitaColors.brandPrimaryStrong),
           ),
           I18nText(
@@ -612,41 +639,37 @@ class _SearchResultInfo extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 8),
-      _SearchPickupMeta(pickupTime: food.pickupTime),
+      _SearchPickupMeta(food: food),
     ],
   );
 }
 
 /// Shows static pickup and stock captions for a fixture.
 class _SearchPickupMeta extends StatelessWidget {
-  const new({required this.pickupTime});
+  const new({required this.food});
 
-  final String pickupTime;
+  final DemoFood food;
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => Wrap(
+    spacing: _priceGap,
+    crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      const Row(
-        children: [
-          Icon(Icons.location_on_outlined, size: 14),
-          Expanded(child: I18nText('Jarak belum tersedia')),
-        ],
+      const Icon(
+        Icons.location_on_outlined,
+        size: 14,
+        color: PanganKitaColors.brandPrimary,
       ),
-      Row(
-        children: [
-          const Icon(
-            Icons.schedule,
-            size: 14,
-            color: PanganKitaColors.brandAccent,
-          ),
-          Expanded(child: I18nText('Ambil $pickupTime (contoh)')),
-        ],
+      Text('${food.metres} m ·', style: Theme.of(context).textTheme.bodySmall),
+      const Icon(Icons.schedule, size: 14),
+      I18nText(
+        'Ambil ${food.pickupTime}',
+        style: Theme.of(context).textTheme.bodySmall,
       ),
     ],
   );
 }
 
-/// Shows an empty result state with filter reset actions.
 class _EmptySearch extends StatelessWidget {
   const new({
     required this.onSuggestion,
@@ -656,7 +679,7 @@ class _EmptySearch extends StatelessWidget {
 
   final ValueChanged<String> onSuggestion;
   final VoidCallback onEditSearch;
-  final VoidCallback onResetFilters;
+  final VoidCallback? onResetFilters;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -671,51 +694,94 @@ class _EmptySearch extends StatelessWidget {
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const I18nText(
-        'Coba kata kunci lain dari contoh makanan yang tersedia.',
+        'Coba kata kunci lain dari makanan yang tersedia.',
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 16),
-      _EmptySearchButtons(onEdit: onEditSearch, onReset: onResetFilters),
+      PairedActions(
+        child: _EmptySearchButtons(
+          onEdit: onEditSearch,
+          onReset: onResetFilters,
+        ),
+      ),
       const SizedBox(height: 18),
       I18nText(
         'Mungkin Kamu Suka',
         style: Theme.of(context).textTheme.titleLarge,
       ),
       for (final food in DemoFood.examples.take(_recommendationCount))
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: SizedBox.square(
-            dimension: _recommendationImageSize,
-            child: Image.asset(food.image, fit: BoxFit.cover),
-          ),
-          title: I18nText(
-            food.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          subtitle: I18nText(food.price),
-          onTap: () => onSuggestion(food.title),
-        ),
+        _Recommendation(food: food, onSuggestion: onSuggestion),
     ],
   );
 }
 
 /// Collects temporary search filters before notifying its parent.
+typedef _Options = ({
+  String query,
+  String category,
+  int? minimum,
+  int? maximum,
+  bool openOnly,
+  int? radius,
+  String sort,
+});
+
+bool _includes(DemoFood food, _Options options) {
+  if (!food.matches(options.query, options.category)) return false;
+  if (options.openOnly && !food.openNow) return false;
+  if (options.radius case final int radius when food.metres > radius) {
+    return false;
+  }
+  if (options.minimum case final int min when food.priceRupiah < min) {
+    return false;
+  }
+  if (options.maximum case final int max when food.priceRupiah > max) {
+    return false;
+  }
+  return true;
+}
+
+List<DemoFood> _matches(List<DemoFood> catalog, _Options options) {
+  final results = catalog.where((food) => _includes(food, options)).toList();
+  return results..sort(
+    (a, b) => switch (options.sort) {
+      'Harga terendah' => a.priceRupiah.compareTo(b.priceRupiah),
+      'Rating' => b.rating.compareTo(a.rating),
+      _ => a.metres.compareTo(b.metres),
+    },
+  );
+}
+
 class _SearchFilters extends StatefulWidget {
   const new({
     required this.category,
+    required this.query,
+    required this.foods,
     required this.minimum,
     required this.maximum,
-    required this.lowestPriceFirst,
+    required this.sort,
+    required this.openOnly,
+    required this.radius,
     required this.onApply,
   });
 
+  final String query;
+  final List<DemoFood> foods;
   final String category;
   final int? minimum;
   final int? maximum;
-  final bool lowestPriceFirst;
+  final String sort;
+  final bool openOnly;
+  final int? radius;
   final ValueChanged<
-    ({String category, int? minimum, int? maximum, bool lowestPriceFirst})
+    ({
+      String category,
+      int? minimum,
+      int? maximum,
+      String sort,
+      bool openOnly,
+      int? radius,
+    })
   >
   onApply;
 
@@ -756,7 +822,9 @@ bool _isValidPriceBound(String raw, int? parsed) {
 /// Invalid price ranges are not submitted to the owning search page.
 class _SearchFiltersState extends State<_SearchFilters> {
   String _category = 'Semua';
-  bool _lowestPriceFirst = false;
+  String _sort = 'Terdekat';
+  bool _openOnly = false;
+  int? _radius;
   final TextEditingController _minimum = TextEditingController();
   final TextEditingController _maximum = TextEditingController();
   String? _error;
@@ -765,9 +833,13 @@ class _SearchFiltersState extends State<_SearchFilters> {
   void initState() {
     super.initState();
     _category = widget.category;
-    _lowestPriceFirst = widget.lowestPriceFirst;
+    _sort = widget.sort;
+    _openOnly = widget.openOnly;
+    _radius = widget.radius;
     _minimum.text = widget.minimum?.toString() ?? '';
     _maximum.text = widget.maximum?.toString() ?? '';
+    _minimum.addListener(_priceChanged);
+    _maximum.addListener(_priceChanged);
   }
 
   @override
@@ -788,7 +860,9 @@ class _SearchFiltersState extends State<_SearchFilters> {
       category: _category,
       minimum: range.minimum,
       maximum: range.maximum,
-      lowestPriceFirst: _lowestPriceFirst,
+      sort: _sort,
+      openOnly: _openOnly,
+      radius: _radius,
     ));
   }
 
@@ -796,61 +870,204 @@ class _SearchFiltersState extends State<_SearchFilters> {
   void _reset() {
     setState(() {
       _category = 'Semua';
-      _lowestPriceFirst = false;
+      _sort = 'Terdekat';
+      _openOnly = false;
+      _radius = null;
       _minimum.clear();
       _maximum.clear();
       _error = null;
     });
   }
 
+  void _priceChanged() => setState(() => _error = null);
+
+  List<DemoFood> get _matching => _matches(widget.foods, (
+    query: widget.query,
+    category: _category,
+    radius: _radius,
+    sort: _sort,
+    openOnly: _openOnly,
+    minimum: int.tryParse(_minimum.text),
+    maximum: int.tryParse(_maximum.text),
+  ));
+
+  @override
+  Widget build(BuildContext context) {
+    final results = _matching;
+    final title = Theme.of(context).textTheme.titleLarge;
+    return Scaffold(
+      appBar: AppBar(title: const I18nText('Filter')),
+      body: ListView(
+        padding: const EdgeInsets.all(_pageInset),
+        children: [
+          _RadiusOptions(
+            radius: _radius,
+            onSelect: (value) => setState(() => _radius = value),
+          ),
+          _SortOptions(
+            sort: _sort,
+            openOnly: _openOnly,
+            select: (value) => setState(() => _sort = value),
+            toggle: (value) => setState(() => _openOnly = value),
+          ),
+          I18nText('Hasil yang sesuai', style: title),
+          if (results.isNotEmpty)
+            _FilterMatch(food: results.first)
+          else
+            const I18nText('Belum ketemu makananmu'),
+          const SizedBox(height: _chipGap),
+          _PriceAndCategory(
+            minimum: _minimum,
+            maximum: _maximum,
+            category: _category,
+            onSelected: (value) => setState(() => _category = value),
+          ),
+          if (_error case final String error) _FilterError(error: error),
+        ],
+      ),
+      bottomNavigationBar: _ApplyFilters(
+        count: results.length,
+        apply: _apply,
+        reset: _reset,
+      ),
+    );
+  }
+}
+
+class _PriceAndCategory extends StatelessWidget {
+  const new({
+    required this.minimum,
+    required this.maximum,
+    required this.category,
+    required this.onSelected,
+  });
+
+  final TextEditingController minimum;
+  final TextEditingController maximum;
+  final String category;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = Theme.of(context).textTheme.titleLarge;
+    return ExpansionTile(
+      shape: const Border(),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      title: I18nText('Rentang harga (Rp)', style: title),
+      initiallyExpanded: minimum.text.isNotEmpty || maximum.text.isNotEmpty,
+      children: [
+        _SearchPriceFields(minimum: minimum, maximum: maximum),
+        const SizedBox(height: PanganKitaSpacing.md),
+        I18nText('Kategori', style: title),
+        _SearchCategoryChoices(selected: category, onSelected: onSelected),
+      ],
+    );
+  }
+}
+
+class _ApplyFilters extends StatelessWidget {
+  const new({required this.count, required this.apply, required this.reset});
+  final int count;
+  final VoidCallback apply;
+  final VoidCallback reset;
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: _pageInset).copyWith(
-        top: _sheetTopInset,
-        bottom: MediaQuery.viewInsetsOf(context).bottom + _pageInset,
+      padding: const EdgeInsets.symmetric(
+        horizontal: _pageInset,
+        vertical: _sheetTopInset,
       ),
-      child: ListView(
-        shrinkWrap: true,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _FilterHeading(onReset: _reset),
-          const Divider(),
-          I18nText('Kategori', style: Theme.of(context).textTheme.titleMedium),
-          _SearchCategoryChoices(
-            selected: _category,
-            onSelected: (category) => setState(() => _category = category),
+          FilledButton(
+            onPressed: apply,
+            style: FilledButton.styleFrom(shape: const StadiumBorder()),
+            child: I18nText('Tampilkan $count penawaran'),
           ),
-          const Divider(),
-          I18nText(
-            'Rentang harga (Rp)',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          _SearchPriceFields(minimum: _minimum, maximum: _maximum),
-          const Divider(),
-          I18nText('Jarak', style: Theme.of(context).textTheme.titleMedium),
-          const I18nText('Filter jarak belum tersedia pada data contoh.'),
-          const Divider(),
-          I18nText('Urutkan', style: Theme.of(context).textTheme.titleMedium),
-          _SearchSortChoices(
-            lowestPriceFirst: _lowestPriceFirst,
-            onSelected: (value) => setState(() => _lowestPriceFirst = value),
-          ),
-          const Divider(),
-          I18nText(
-            'Hanya toko buka',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const I18nText('Status buka belum tersedia pada data contoh.'),
-          if (_error case final String error) _FilterError(error: error),
-          const SizedBox(height: 16),
-          _FilterApply(onApply: _apply),
+          TextButton(onPressed: reset, child: const I18nText('Atur ulang')),
         ],
       ),
     ),
   );
 }
 
-/// Displays local fixture categories in the filter sheet.
+const _distances = <int?, String>{
+  250: '250 m',
+  500: '500 m',
+  1000: '1 km',
+  null: 'Semua',
+};
+
+const _matchPrice = TextStyle(
+  color: PanganKitaColors.brandPrimary,
+  fontWeight: FontWeight.bold,
+);
+
+class _FilterMatch extends StatelessWidget {
+  const new({required this.food});
+  final DemoFood food;
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Column(
+      children: [
+        ListTile(
+          leading: Image.asset(
+            food.image,
+            width: _matchPhotoWidth,
+            fit: BoxFit.cover,
+          ),
+          title: Text(
+            '${food.merchant} · ${food.metres} m',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              I18nText(
+                food.title,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(food.price, style: _matchPrice),
+            ],
+          ),
+        ),
+        const Divider(),
+        _FilterStock(food: food),
+      ],
+    ),
+  );
+}
+
+// Keep the two columns aligned, stacking at larger text sizes.
+class _FilterGrid extends StatelessWidget {
+  const new({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      const minimumWidth = 132.0;
+      const labelSize = 16.0;
+      final half = (constraints.maxWidth - _chipGap) / 2;
+      final scale =
+          MediaQuery.textScalerOf(context).scale(labelSize) / labelSize;
+      final stack = half < minimumWidth * scale;
+      return Wrap(
+        spacing: _chipGap,
+        runSpacing: PanganKitaSpacing.sm,
+        children: [
+          for (final child in children)
+            SizedBox(width: stack ? constraints.maxWidth : half, child: child),
+        ],
+      );
+    },
+  );
+}
+
 class _SearchCategoryChoices extends StatelessWidget {
   const new({required this.selected, required this.onSelected});
 
@@ -858,12 +1075,12 @@ class _SearchCategoryChoices extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: _chipGap,
+  Widget build(BuildContext context) => _FilterGrid(
     children: [
       for (final category in DemoFood.categories)
         ChoiceChip(
-          label: I18nText(category),
+          shape: const StadiumBorder(),
+          label: Center(child: I18nText(category, textAlign: TextAlign.center)),
           selected: selected == category,
           showCheckmark: false,
           selectedColor: PanganKitaColors.brandPrimaryStrong,
@@ -888,65 +1105,262 @@ class _SearchPriceFields extends StatelessWidget {
   final TextEditingController maximum;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => _FilterGrid(
     children: [
-      Expanded(
-        child: TextField(
-          controller: minimum,
+      for (final field in [
+        (controller: minimum, label: translateDisplayText(context, 'Minimum')),
+        (controller: maximum, label: translateDisplayText(context, 'Maksimum')),
+      ])
+        TextField(
+          controller: field.controller,
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            labelText: translateDisplayText(context, 'Minimum'),
+            labelText: field.label,
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(PanganKitaRadii.control),
+              ),
+              borderSide: BorderSide(color: PanganKitaColors.borderNeutral),
+            ),
           ),
         ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: TextField(
-          controller: maximum,
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: translateDisplayText(context, 'Maksimum'),
-          ),
-        ),
-      ),
     ],
   );
 }
 
-/// Selects whether local results are ordered by lowest price.
-class _SearchSortChoices extends StatelessWidget {
-  const new({required this.lowestPriceFirst, required this.onSelected});
+class _SearchControls extends StatelessWidget {
+  const new({
+    required this.controller,
+    required this.searchFocus,
+    required this.onChanged,
+    required this.filters,
+    required this.category,
+    required this.selectCategory,
+  });
+  final TextEditingController controller;
+  final FocusNode searchFocus;
+  final ValueChanged<String> onChanged;
+  final VoidCallback filters;
+  final String category;
+  final ValueChanged<String> selectCategory;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _SearchBar(
+        controller: controller,
+        focusNode: searchFocus,
+        onChanged: onChanged,
+        onFilter: filters,
+      ),
+      const SizedBox(height: 12),
+      const _SearchLocation(),
+      const SizedBox(height: 12),
+      _QuickFilters(selected: category, onSelected: selectCategory),
+      const SizedBox(height: 12),
+    ],
+  );
+}
 
-  final bool lowestPriceFirst;
-  final ValueChanged<bool> onSelected;
+class _PopularSearches extends StatelessWidget {
+  const new({required this.onSuggestion});
+  final ValueChanged<String> onSuggestion;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      I18nText(
+        'Pencarian populer',
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      Wrap(
+        spacing: _chipGap,
+        children: [
+          for (final word in const ['Ayam', 'Roti', 'Soto'])
+            ActionChip(
+              label: I18nText(word),
+              onPressed: () => onSuggestion(word),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+    ],
+  );
+}
+
+class _Recommendation extends StatelessWidget {
+  const new({required this.food, required this.onSuggestion});
+  final DemoFood food;
+  final ValueChanged<String> onSuggestion;
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: SizedBox.square(
+      dimension: _recommendationImageSize,
+      child: Image.asset(food.image, fit: BoxFit.cover),
+    ),
+    title: I18nText(food.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+    subtitle: Wrap(
+      spacing: _badgeInset,
+      children: [
+        Text(food.price),
+        Text(
+          food.original,
+          style: const TextStyle(decoration: TextDecoration.lineThrough),
+        ),
+        I18nText(
+          food.saving,
+          style: const TextStyle(color: PanganKitaColors.brandPrimary),
+        ),
+        if (food.flash)
+          const I18nText(
+            'Flash Sale',
+            style: TextStyle(color: Color(0xFFA84700)),
+          ),
+      ],
+    ),
+    onTap: () => onSuggestion(food.title),
+  );
+}
+
+class _FlashLabel extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) => const DecoratedBox(
+    decoration: BoxDecoration(
+      color: PanganKitaColors.urgencySurface,
+      borderRadius: BorderRadius.all(Radius.circular(8)),
+    ),
+    child: Padding(
+      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      child: I18nText(
+        'Flash Sale',
+        style: TextStyle(
+          color: Color(0xFFA84700),
+          fontWeight: FontWeight.bold,
+          fontSize: 11,
+        ),
+      ),
+    ),
+  );
+}
+
+class _RadiusOptions extends StatelessWidget {
+  const new({required this.radius, required this.onSelect});
+  final int? radius;
+  final ValueChanged<int?> onSelect;
 
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      ListTile(
-        dense: true,
-        contentPadding: EdgeInsets.zero,
-        leading: Icon(
-          lowestPriceFirst
-              ? Icons.radio_button_unchecked
-              : Icons.radio_button_checked,
-          color: PanganKitaColors.brandPrimaryStrong,
-        ),
-        title: const I18nText('Urutan contoh'),
-        onTap: () => onSelected(false),
+      Row(
+        children: [
+          Expanded(
+            child: I18nText(
+              'Jarak maksimal',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          I18nText(_distances[radius]!),
+        ],
       ),
-      ListTile(
-        dense: true,
-        contentPadding: EdgeInsets.zero,
-        leading: Icon(
-          lowestPriceFirst
-              ? Icons.radio_button_checked
-              : Icons.radio_button_unchecked,
-          color: PanganKitaColors.brandPrimaryStrong,
-        ),
-        title: const I18nText('Harga terendah'),
-        onTap: () => onSelected(true),
+      Wrap(
+        spacing: _chipGap,
+        children: [
+          for (final option in _distances.entries)
+            ChoiceChip(
+              label: I18nText(option.value),
+              selected: radius == option.key,
+              labelStyle: TextStyle(
+                color: radius == option.key
+                    ? Colors.white
+                    : PanganKitaColors.textPrimary,
+              ),
+              backgroundColor: Colors.white,
+              selectedColor: PanganKitaColors.brandPrimaryStrong,
+              shape: const StadiumBorder(),
+              side: const BorderSide(color: PanganKitaColors.borderNeutral),
+              showCheckmark: false,
+              onSelected: (_) => onSelect(option.key),
+            ),
+        ],
       ),
+      const Divider(),
     ],
+  );
+}
+
+class _SortOptions extends StatelessWidget {
+  const new({
+    required this.sort,
+    required this.openOnly,
+    required this.select,
+    required this.toggle,
+  });
+  final String sort;
+  final bool openOnly;
+  final ValueChanged<String> select;
+  final ValueChanged<bool> toggle;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const I18nText('Buka sekarang'),
+        value: openOnly,
+        onChanged: toggle,
+      ),
+      const Divider(),
+      I18nText(
+        'Urutkan berdasarkan',
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      Wrap(
+        spacing: _chipGap,
+        children: [
+          for (final sort in const ['Terdekat', 'Harga terendah', 'Rating'])
+            ChoiceChip(
+              label: I18nText(sort),
+              selected: this.sort == sort,
+              labelStyle: TextStyle(
+                color: this.sort == sort
+                    ? Colors.white
+                    : PanganKitaColors.textPrimary,
+              ),
+              backgroundColor: Colors.white,
+              selectedColor: PanganKitaColors.brandPrimaryStrong,
+              shape: const StadiumBorder(),
+              side: const BorderSide(color: PanganKitaColors.borderNeutral),
+              showCheckmark: false,
+              onSelected: (_) => select(sort),
+            ),
+        ],
+      ),
+      const Divider(),
+    ],
+  );
+}
+
+class _FilterStock extends StatelessWidget {
+  const new({required this.food});
+  final DemoFood food;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(12),
+    child: Row(
+      children: [
+        const Icon(Icons.schedule, size: 16),
+        const SizedBox(width: 4),
+        Expanded(child: I18nText('Ambil hingga ${food.pickupTime}')),
+        Flexible(
+          child: I18nText(
+            DemoSession.maybeOf(context)?.stockLabel(food) ?? food.stock,
+            style: const TextStyle(color: PanganKitaColors.brandPrimary),
+          ),
+        ),
+      ],
+    ),
   );
 }

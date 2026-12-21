@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 
+const _photoRadius = 72.0;
 const Color _profileGreen = PanganKitaColors.brandPrimaryStrong;
 const Color _profileInk = PanganKitaColors.inkDeep;
 
@@ -16,7 +18,7 @@ void _ignoreAreaChange(String area) {
 
 String _defaultLocation() => 'Mandala by Pass, Medan';
 
-/// Display-only profile based on the first panel of the account reference.
+/// Profile and actions for the current local account.
 class ProfilePage extends StatelessWidget {
   /// Creates an example profile with optional area-reader callbacks.
   ///
@@ -50,6 +52,15 @@ class ProfilePage extends StatelessWidget {
     }
   }
 
+  void _signOut(BuildContext context) {
+    DemoSession.read(context)?.account.signOut();
+    Navigator.pushNamedAndRemoveUntil<void>(
+      context,
+      AppRoutes.login,
+      (_) => false,
+    ).ignore();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: PanganKitaColors.surfaceWarm,
@@ -72,7 +83,7 @@ class ProfilePage extends StatelessWidget {
               _ProfileItem(
                 Icons.logout,
                 'Keluar',
-                () => DemoNotice.unavailable(context),
+                () => _signOut(context),
                 color: PanganKitaColors.danger,
               ),
             ],
@@ -113,44 +124,47 @@ class _ProfileHeader extends StatelessWidget {
   );
 }
 
-/// Displays static demonstration identity and edit navigation.
+/// Displays session contact details and edit navigation.
 class _ProfileIdentity extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Center(
-        child: CircleAvatar(
-          radius: 72,
-          backgroundImage: AssetImage('assets/prototype/avatar.webp'),
+  Widget build(BuildContext context) {
+    final account = DemoSession.maybeOf(context)?.account;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: CircleAvatar(
+            radius: _photoRadius,
+            backgroundImage: AssetImage(
+              account?.avatar ?? DemoAccount.defaultAvatar,
+            ),
+          ),
         ),
-      ),
-      const SizedBox(height: 12),
-      I18nText(
-        'Vincent',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headlineMedium
-            ?.copyWith(color: _profileInk),
-      ),
-      I18nText(
-        'vincent@example.com • contoh',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
-      const SizedBox(height: 14),
-      Center(
-        child: OutlinedButton.icon(
+        const SizedBox(height: 12),
+        Text(
+          account?.name ?? 'Vincent',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: _profileInk),
+        ),
+        Text(
+          account?.email ?? 'vincent@example.com',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 14),
+        OutlinedButton.icon(
           onPressed: () =>
               Navigator.pushNamed(context, AppRoutes.editProfile).ignore(),
           icon: const Icon(Icons.edit_outlined),
           label: const I18nText('Edit Profil'),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 /// Shows illustrative food-rescue appreciation, not impact metrics.
@@ -208,6 +222,12 @@ class _ProfileNavigation extends StatelessWidget {
         'Pengaturan',
         () => Navigator.pushNamed(context, AppRoutes.settings).ignore(),
       ),
+      if (DemoSession.maybeOf(context)?.account.canSwitch ?? false)
+        _ProfileItem(
+          Icons.swap_horiz,
+          'Ganti peran',
+          () => Navigator.pushNamed(context, AppRoutes.chooseRole).ignore(),
+        ),
       _ProfileItem(
         Icons.help_outline,
         'Pusat Bantuan',

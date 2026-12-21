@@ -1,9 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'report_attachment_failure.dart';
@@ -14,7 +19,8 @@ const double _gap = PanganKitaSpacing.sm;
 const double _gutter = PanganKitaSpacing.md;
 const _minDetailsLength = 10;
 const _detailsMinLines = 2;
-const _sampleOrderQuantity = 1;
+const _firstReference = 241;
+const _referenceLength = 4;
 const _sampleProductSize = 60.0;
 const _choiceLabelSize = 14.0;
 const Color _ink = PanganKitaColors.inkDeep;
@@ -32,16 +38,16 @@ enum _ReportSimulation { none, ready, sending, sendFailed, attachmentFailed }
 
 enum _ReportDemoChoice { normal, send, attachment }
 
-/// Shows the customer report form for a local order example only.
-///
-/// Input and the optional illustration are temporary. This page cannot
-/// submit a case, access files, or request a replacement or refund.
+/// Form for a local issue. No device file or remote service is accessed.
 class OrderReportPreviewPage extends StatefulWidget {
-  /// Keeps [food] as context for the example while this route is open.
-  const new({required this.food, super.key});
+  /// Retains the order when opened from history.
+  const new({required this.food, this.order, super.key});
 
-  /// Existing product fixture associated with the example order.
+  /// First listing from the order.
   final DemoFood food;
+
+  /// Specific purchase being reported.
+  final MockOrder? order;
 
   @override
   State<OrderReportPreviewPage> createState() => _OrderReportPreviewPageState();
@@ -53,6 +59,8 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
   _ReportSimulation _simulation = _ReportSimulation.none;
   bool _hasIllustration = false;
   Timer? _attempt;
+  final _draft = _Draft();
+  bool _failAttempt = false;
 
   @override
   void dispose() {
@@ -64,58 +72,45 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
   @override
   Widget build(BuildContext context) {
     final sending = _simulation == _ReportSimulation.sending;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            _ReportHeader(
-              title: _labels(context).orderReportTitle,
-              contextLabel: _sampleReference(context),
-              menu: _ReportDemoMenu(
-                enabled: !sending,
-                onSelected: _choosePreview,
-              ),
-            ),
-            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-            Expanded(
-              child: Form(
-                key: _form,
-                child: SingleChildScrollView(
-                  controller: _scroll,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: _gutter,
-                    vertical: PanganKitaSpacing.xs,
-                  ),
-                  child: _ReportFields(
-                    food: widget.food,
-                    simulation: _simulation,
-                    attachment: _SampleAttachment(
-                      added: _hasIllustration,
-                      simulation: _simulation,
-                      onChange: _changeIllustration,
-                      onRetry: _retryIllustration,
-                    ),
-                    actions: _ReportSimulationFooter(
-                      simulation: _simulation,
-                      onPrimary: _checkForm,
-                      onDraft: _keepDraft,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+    final receipt = currentOrder(context, widget.food, widget.order);
+    if (receipt == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: I18nText('Tidak ada pesanan yang cocok.')),
+      );
+    }
+    final footer = _ReportSimulationFooter(
+      simulation: _simulation,
+      onPrimary: _checkForm,
+      onDraft: _keepDraft,
+    );
+    return _ReportLayout(
+      footer: footer,
+      header: _ReportHeader(
+        title: _labels(context).orderReportTitle,
+        contextLabel: '${receipt.id} · ${receipt.food.merchant}',
+        menu: _ReportDemoMenu(enabled: !sending, onSelected: _choosePreview),
+      ),
+      formKey: _form,
+      scroll: _scroll,
+      fields: _ReportFields(
+        order: receipt,
+        draft: _draft,
+        simulation: _simulation,
+        attachment: _SampleAttachment(
+          added: _hasIllustration,
+          simulation: _simulation,
+          onChange: _changeIllustration,
+          onRetry: _retryIllustration,
         ),
       ),
     );
   }
 
-  String _sampleReference(BuildContext context) =>
-      _labels(context).reportLocal('DEMO-${widget.food.id.toUpperCase()}');
-
   void _choosePreview(_ReportDemoChoice choice) {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
+      _failAttempt = choice != _ReportDemoChoice.normal;
       _simulation = switch (choice) {
         _ReportDemoChoice.normal => _ReportSimulation.none,
         _ReportDemoChoice.send => _ReportSimulation.ready,
@@ -136,7 +131,8 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
 
   void _retryIllustration() {
     _changeIllustration(true);
-    _notice(_labels(context).orderReportDemoPhotoReady);
+    _failAttempt = false;
+    _notice(translateDisplayText(context, 'Foto siap dilampirkan.'));
   }
 
   void _keepDraft() {
@@ -158,10 +154,52 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
       return;
     }
     if (_simulation == _ReportSimulation.none) {
-      _notice(_labels(context).orderReportChecked);
+      setState(() => _simulation = _ReportSimulation.ready);
+      _notice(translateDisplayText(context, 'Isian sudah lengkap.'));
       return;
     }
-    _simulateSend();
+    if (_failAttempt) {
+      _simulateSend();
+      return;
+    }
+    _submit().ignore();
+  }
+
+  Future<void> _submit() async {
+    final session = DemoSession.read(context);
+    final order = currentOrder(context, widget.food, widget.order);
+    if (session == null ||
+        order == null ||
+        ModalRoute.isCurrentOf(context) != true) {
+      _showSendFailure();
+      return;
+    }
+    _form.currentState?.save();
+    if (!session.reports.containsKey(order.id)) {
+      final number = _firstReference + session.reports.length;
+      session.saveReport(order.id, (
+        id: 'LP-${number.toString().padLeft(_referenceLength, '0')}',
+        details: _draft.details,
+        issue: _draft.issue,
+        refund: _draft.refund,
+        photo: _hasIllustration,
+        reply: null,
+        closed: false,
+      ));
+    }
+    if (!session.reports.containsKey(order.id)) {
+      _showSendFailure();
+      return;
+    }
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final result = await Navigator.pushNamed<Object?>(
+      context,
+      AppRoutes.orderReportStatusPreview,
+      arguments: order,
+    );
+    if (mounted && ModalRoute.isCurrentOf(context) == true) {
+      Navigator.pop(context, result);
+    }
   }
 
   void _simulateSend() {
@@ -179,6 +217,7 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
     if (!mounted) {
       return;
     }
+    _failAttempt = false;
     setState(() => _simulation = _ReportSimulation.sendFailed);
     if (_scroll.hasClients) {
       _scroll.jumpTo(0);
@@ -192,25 +231,90 @@ class _OrderReportPreviewPageState extends State<OrderReportPreviewPage> {
   }
 }
 
+class _ReportLayout extends StatelessWidget {
+  const new({
+    required this.header,
+    required this.footer,
+    required this.formKey,
+    required this.scroll,
+    required this.fields,
+  });
+  static const _minRecoveryHeight = 460.0;
+  final Widget header;
+  final _ReportSimulationFooter footer;
+  final GlobalKey<FormState> formKey;
+  final ScrollController scroll;
+  final Widget fields;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Column(
+        children: [
+          header,
+          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+          Expanded(child: LayoutBuilder(builder: _formBody)),
+        ],
+      ),
+    ),
+  );
+  Widget _formBody(BuildContext context, BoxConstraints constraints) {
+    final pin =
+        footer.hasRecoveryActions &&
+        constraints.maxHeight >=
+            MediaQuery.textScalerOf(context).scale(_minRecoveryHeight);
+    return Column(
+      children: [
+        Expanded(
+          child: Form(
+            key: formKey,
+            child: SingleChildScrollView(
+              controller: scroll,
+              padding: const EdgeInsets.symmetric(
+                horizontal: _gutter,
+                vertical: PanganKitaSpacing.xs,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: PanganKitaSpacing.md,
+                children: [fields, if (!pin) footer],
+              ),
+            ),
+          ),
+        ),
+        if (pin)
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: _gutter,
+              vertical: _gap,
+            ),
+            child: footer,
+          ),
+      ],
+    );
+  }
+}
+
+class _Draft {
+  String issue = '';
+  String details = '';
+  bool refund = false;
+}
+
 class _ReportFields extends StatelessWidget {
   const new({
-    required this.food,
+    required this.order,
+    required this.draft,
     required this.simulation,
     required this.attachment,
-    required this.actions,
   });
 
-  final DemoFood food;
+  final MockOrder order;
+  final _Draft draft;
   final _ReportSimulation simulation;
   final Widget attachment;
-  final Widget actions;
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
-    final editing =
-        simulation == _ReportSimulation.none ||
-        simulation == _ReportSimulation.ready;
     final sending = simulation == _ReportSimulation.sending;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -219,39 +323,24 @@ class _ReportFields extends StatelessWidget {
           const _ReportSendFailure()
         else
           const SizedBox.shrink(),
-        _SampleOrder(food: food),
+        for (final line in order.lines) _SampleOrder(line: line),
         const SizedBox(height: _gap),
         ExcludeFocus(
           key: const ValueKey('report-inputs'),
           excluding: sending,
           child: AbsorbPointer(
             absorbing: sending,
-            child: _ReportInputs(
-              attachment: attachment,
-              compact: simulation != _ReportSimulation.none,
-            ),
+            child: _ReportInputs(draft: draft, attachment: attachment),
           ),
         ),
-        const SizedBox(height: PanganKitaSpacing.xs),
-        if (editing) ...[
-          Text(
-            simulation == _ReportSimulation.none
-                ? labels.reportLocalHint
-                : labels.orderReportDemoOffline,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: _muted),
-          ),
-          const SizedBox(height: 12),
-        ],
-        actions,
       ],
     );
   }
 }
 
 class _ReportInputs extends StatelessWidget {
-  const new({required this.attachment, required this.compact});
-  final bool compact;
+  const new({required this.attachment, required this.draft});
+  final _Draft draft;
 
   final Widget attachment;
 
@@ -262,6 +351,11 @@ class _ReportInputs extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _ReportChoices<_Issue>(
+          onSaved: (issue) => draft.issue = switch (issue) {
+            _Issue.quality => 'Kualitas makanan',
+            _Issue.pickup => 'Masalah pengambilan',
+            _ => 'Pesanan tidak sesuai',
+          },
           title: labels.orderReportIssue,
           options: {
             _Issue.quality: labels.orderReportQuality,
@@ -270,12 +364,13 @@ class _ReportInputs extends StatelessWidget {
           },
           missing: labels.orderReportChooseIssue,
         ),
-        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
-        const _ReportDetails(),
-        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
+        const SizedBox(height: PanganKitaSpacing.lg),
+        _ReportDetails(draft: draft),
+        const SizedBox(height: PanganKitaSpacing.lg),
         attachment,
-        SizedBox(height: compact ? PanganKitaSpacing.xs : PanganKitaSpacing.md),
+        const SizedBox(height: PanganKitaSpacing.lg),
         _ReportChoices<_Resolution>(
+          onSaved: (value) => draft.refund = value == _Resolution.refund,
           title: labels.orderReportResolution,
           options: {
             _Resolution.replacement: labels.orderReportReplacement,
@@ -336,9 +431,9 @@ class _ReportHeader extends StatelessWidget {
 }
 
 class _SampleOrder extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
+  const new({required this.line});
+  final MockLine line;
+  DemoFood get food => line.food;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -372,8 +467,7 @@ class _SampleOrder extends StatelessWidget {
 
   String _sampleTitle(BuildContext context) {
     final title = translateDisplayText(context, food.title);
-    return _labels(context)
-        .orderReportQuantityTitle(_sampleOrderQuantity, title);
+    return _labels(context).orderReportQuantityTitle(line.quantity, title);
   }
 }
 
@@ -398,14 +492,17 @@ class _ReportChoices<T> extends StatelessWidget {
     required this.title,
     required this.options,
     required this.missing,
+    required this.onSaved,
   });
 
   final String title;
   final Map<T, String> options;
   final String missing;
+  final FormFieldSetter<T> onSaved;
 
   @override
   Widget build(BuildContext context) => FormField<T>(
+    onSaved: onSaved,
     validator: (value) => value == null ? missing : null,
     autovalidateMode: AutovalidateMode.onUserInteraction,
     builder: (field) => Column(
@@ -452,7 +549,8 @@ class _ReportChoices<T> extends StatelessWidget {
 }
 
 class _ReportDetails extends StatelessWidget {
-  const new();
+  const new({required this.draft});
+  final _Draft draft;
 
   @override
   Widget build(BuildContext context) {
@@ -466,6 +564,7 @@ class _ReportDetails extends StatelessWidget {
         Semantics(
           label: labels.reportDetailsTitle,
           child: TextFormField(
+            onSaved: (value) => draft.details = value?.trim() ?? '',
             style: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(color: _ink),
             minLines: _detailsMinLines,
@@ -513,13 +612,11 @@ class _SampleAttachment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
-
     return Column(
       key: const ValueKey('order-report-attachment'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ReportHeading(labels.reportPhotoTitle),
+        _ReportHeading(translateDisplayText(context, 'Foto · Opsional')),
         const SizedBox(height: PanganKitaSpacing.xs),
         if (simulation == _ReportSimulation.attachmentFailed)
           _ReportAttachmentFailure(

@@ -5,6 +5,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/history/pickup_page.dart';
 import 'package:pangankita/features/orders/orders_page.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 import '../../helpers/font_test_utils.dart';
 
@@ -22,9 +23,12 @@ void main() {
         routes: {
           AppRoutes.pickup: (context) {
             final example =
-                ModalRoute.of(context)!.settings.arguments!
-                    as ({DemoFood food, int quantity});
-            return PickupPage(food: example.food, quantity: example.quantity);
+                ModalRoute.of(context)!.settings.arguments! as MockOrder;
+            return PickupPage(
+              food: example.food,
+              quantity: example.quantity,
+              order: example,
+            );
           },
         },
       ),
@@ -49,8 +53,11 @@ void main() {
       review.style?.backgroundColor?.resolve({}),
       PanganKitaColors.brandPrimary,
     );
-    expect(find.textContaining('Belum ada pengambilan nyata'), findsOneWidget);
-    expect(find.text('Belum tersedia'), findsWidgets);
+    expect(
+      find.textContaining('Terima kasih sudah menyelamatkan makanan.'),
+      findsOneWidget,
+    );
+    expect(find.text('482 631 · Terpakai'), findsOneWidget);
     expect(find.text('MWR-028'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();

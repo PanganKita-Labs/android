@@ -8,17 +8,34 @@ class _PromotionArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (food.id == 'croissant') {
+      const photoSize = Size(145, 112);
+      return Positioned(
+        right: 0,
+        bottom: 0,
+        width: stacked ? photoSize.height : photoSize.width,
+        height: photoSize.height,
+        child: ClipRRect(
+          borderRadius: const BorderRadius.only(topLeft: Radius.circular(70)),
+          child: Image.asset(
+            'assets/prototype/hero.png',
+            fit: BoxFit.contain,
+            alignment: Alignment.bottomRight,
+            excludeFromSemantics: true,
+          ),
+        ),
+      );
+    }
     final crop = switch (food.id) {
-      'buns' => (width: 224.0, top: -15.0, right: -30.0),
-      'soto' => (width: 185.0, top: -32.0, right: -30.0),
-      _ => (width: 235.0, top: -53.0, right: -48.0),
+      'buns' => (width: 162.0, bottom: -8.0, right: -12.0),
+      'soto' => (width: 156.0, bottom: 0.0, right: -14.0),
+      _ => (width: 183.0, bottom: 0.0, right: -16.0),
     };
-    const topInset = 3.0;
-    const rightInset = -12.0;
+    const rightInset = -23.0;
     const compact = 143.0;
     final extent = stacked ? compact : crop.width;
     return Positioned(
-      top: stacked ? topInset : crop.top,
+      bottom: crop.bottom,
       right: stacked ? rightInset : crop.right,
       child: SizedBox.square(
         dimension: extent,

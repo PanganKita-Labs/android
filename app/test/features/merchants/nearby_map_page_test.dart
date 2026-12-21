@@ -44,6 +44,33 @@ void main() {
     expect(find.byType(HomePage, skipOffstage: false), findsNothing);
     expect(find.byTooltip('Kembali ke daftar toko'), findsNothing);
     expect(
+      tester.getBottomLeft(find.text('Lihat daftar')).dy,
+      lessThan(tester.getTopLeft(find.byIcon(Icons.my_location)).dy),
+    );
+    expect(find.byTooltip('Filter'), findsNothing);
+    expect(find.byIcon(Icons.tune), findsNothing);
+    final open = find.widgetWithText(FilterChip, 'Buka sekarang');
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(open).selected, isTrue);
+    final discount = find.widgetWithText(FilterChip, 'Diskon');
+    await tester.tap(discount);
+    await tester.pumpAndSettle();
+    final chip = tester.widget<FilterChip>(discount);
+    expect(chip.selected, isTrue);
+    expect(chip.showCheckmark, isFalse);
+    expect(find.byIcon(Icons.local_offer_outlined), findsOneWidget);
+    tester.view.physicalSize = const Size(320, 720);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(find.text('Mawar Bakery & Cake').first).dy,
+      lessThan(tester.getTopLeft(find.text('Lihat daftar')).dy),
+    );
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    await tester.tap(discount);
+    await tester.pumpAndSettle();
+    expect(
       tester
           .widget<AppBottomNavigation>(find.byType(AppBottomNavigation))
           .selectedIndex,
@@ -51,7 +78,7 @@ void main() {
     );
     await tester.tap(find.text('Soto Kesawan').first);
     await tester.pumpAndSettle();
-    expect(find.text('1 produk contoh'), findsOneWidget);
+    expect(find.text('1 produk'), findsOneWidget);
     await tester.tap(find.text('Lihat daftar'));
     await tester.pumpAndSettle();
     expect(find.byType(NearbyStoresPage), findsOneWidget);
@@ -107,10 +134,10 @@ void main() {
     expect(find.byType(NearbyStoresPage), findsOneWidget);
     await tester.tap(find.text('Lihat Peta'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Peta ilustrasi'), findsOneWidget);
+    expect(find.text('Medan'), findsOneWidget);
     await tester.tap(find.text('Soto Kesawan').first);
     await tester.pumpAndSettle();
-    expect(find.text('1 produk contoh'), findsOneWidget);
+    expect(find.text('1 produk'), findsOneWidget);
     await tester.tap(find.text('Lihat Toko'));
     await tester.pumpAndSettle();
     expect(find.byType(StoreDetailPage), findsOneWidget);

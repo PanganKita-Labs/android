@@ -15,7 +15,6 @@ const double _gap = PanganKitaSpacing.sm;
 const double _gutter = PanganKitaSpacing.md;
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
-const Color _muted = PanganKitaColors.textSecondaryCool;
 const _wideFields = 344.0;
 const _wideHeader = 350.0;
 const _largerText = 1.25;

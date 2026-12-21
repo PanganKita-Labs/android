@@ -13,16 +13,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  testWidgets('Profile opens favorites and local removal resets on reopen', (
+  testWidgets('Profile opens favorites and removals survive reopening', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const ProfilePage(),
-        routes: {AppRoutes.favorites: (_) => const FavoritesPage()},
-      ),
-    );
+    await tester.pumpWidget(const PanganKitaApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .pushNamed<void>(AppRoutes.profile)
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfilePage), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Favorit Saya'),
       180,
@@ -31,10 +33,14 @@ void main() {
     await tester.tap(find.text('Favorit Saya'));
     await tester.pumpAndSettle();
     expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsOneWidget);
+    expect(find.text('Hemat 51%'), findsWidgets);
+    expect(find.text('Flash Sale'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text('Rp65.000')).style?.decoration,
+      TextDecoration.lineThrough,
+    );
     await tester.tap(
-      find.byTooltip(
-        'Hapus Mawar Coconut Buns (Isi 5 pcs) dari favorit contoh',
-      ),
+      find.byTooltip('Hapus Mawar Coconut Buns (Isi 5 pcs) dari favorit'),
     );
     await tester.pumpAndSettle();
     expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsNothing);
@@ -42,7 +48,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Favorit Saya'));
     await tester.pumpAndSettle();
-    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsOneWidget);
+    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsNothing);
+    expect(find.text('Best Cheesy Garlic Bread'), findsOneWidget);
+    expect(find.text('Flash Sale'), findsNothing);
   });
 
   testWidgets('Makanan and Toko tabs show local examples', (tester) async {
@@ -53,7 +61,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Toko'));
     await tester.pumpAndSettle();
-    expect(find.text('Toko favorit contoh'), findsOneWidget);
+    expect(find.text('Toko favorit'), findsOneWidget);
     await tester.tap(find.text('Mawar Bakery & Cake'));
     await tester.pumpAndSettle();
     final store = find.byType(StoreDetailPage);
@@ -64,11 +72,9 @@ void main() {
     );
     nav.pop();
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byTooltip('Hapus Mawar Bakery & Cake dari favorit contoh'),
-    );
+    await tester.tap(find.byTooltip('Hapus Mawar Bakery & Cake dari favorit'));
     await tester.pumpAndSettle();
-    expect(find.text('Tidak ada toko favorit contoh.'), findsOneWidget);
+    expect(find.text('Tidak ada toko favorit.'), findsOneWidget);
     await tester.tap(find.text('Makanan'));
     await tester.pumpAndSettle();
     expect(find.text('Roti Abon Ayam'), findsOneWidget);

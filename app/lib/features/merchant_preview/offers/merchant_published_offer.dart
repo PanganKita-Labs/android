@@ -1,11 +1,12 @@
 part of 'merchant_offer_management_page.dart';
 
-/// A newly published example is separate from the managed offer's counters.
-/// Adjustments exist only while this preview route remains open.
+/// Tracks stock edits against the original total. Later reservations and
+/// pickups must still count against that total if the merchant resets stock.
 class _MerchantPublishedOffer extends StatefulWidget {
-  const new({required this.example});
+  const new({required this.example, required this.session});
+  final MerchantPreviewSession? session;
 
-  final MerchantOfferExample example;
+  final MockListing example;
 
   @override
   State<_MerchantPublishedOffer> createState() =>
@@ -13,65 +14,82 @@ class _MerchantPublishedOffer extends StatefulWidget {
 }
 
 class _MerchantPublishedOfferState extends State<_MerchantPublishedOffer> {
-  late int _available = widget.example.available;
+  late final int _initial =
+      widget.example.available +
+      widget.example.reserved +
+      widget.example.collected;
+  late int _localAvailable = widget.example.available;
   bool _noticeVisible = true;
 
-  void _reset() => setState(() {
-    _available = widget.example.available;
-    _noticeVisible = true;
-  });
+  void _update(MockListing item, int value) {
+    final session = DemoSession.read(context);
+    if (session == null) {
+      setState(() => _localAvailable = value);
+    } else if (identical(session.listingFor(item.food.id), item)) {
+      final _ = session.setStock(item.food.id, value);
+    }
+  }
 
   void _showPreview({required bool sharing}) {
-    showModalBottomSheet<void>(
-      context: context,
-      useSafeArea: true,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (context) => _CustomerPreview(
-        sharing: sharing,
-        available: _available,
-        example: widget.example,
-      ),
+    final id = widget.example.food.id;
+    final route = sharing ? AppRoutes.share(id) : AppRoutes.product(id);
+    Navigator.pushNamed<void>(
+      context,
+      route,
+      arguments: widget.example.food,
     ).ignore();
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Column(
-        children: [
-          _PublishedHeader(onReset: _reset),
-          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(PanganKitaSpacing.md),
-              children: [
-                if (_noticeVisible)
-                  _OfferNotice(
-                    status: _OfferStatus.published,
-                    onDismiss: () => setState(() => _noticeVisible = false),
-                  ),
-                const SizedBox(height: PanganKitaSpacing.sm),
-                _OfferSummary(example: widget.example, paused: false),
-                const SizedBox(height: PanganKitaSpacing.sm),
-                _PublishedStock(
-                  available: _available,
-                  onChanged: (value) => setState(() => _available = value),
-                ),
-                const SizedBox(height: PanganKitaSpacing.md),
-                const _MerchantOfferManagementDetails(),
-                const SizedBox(height: PanganKitaSpacing.lg),
-                _PublishedActions(
-                  onShare: () => _showPreview(sharing: true),
-                  onPreview: () => _showPreview(sharing: false),
-                ),
-              ],
+  Widget build(BuildContext context) {
+    final item =
+        DemoSession.maybeOf(context)?.listingFor(widget.example.food.id) ??
+        widget.example.withStock(available: _localAvailable);
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            _PublishedHeader(
+              onReset: () {
+                final balance = _initial - item.reserved - item.collected;
+                _update(item, balance < 0 ? 0 : balance);
+                setState(() => _noticeVisible = true);
+              },
             ),
-          ),
-        ],
+            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(PanganKitaSpacing.md),
+                children: [
+                  if (_noticeVisible)
+                    _OfferNotice(
+                      status: _OfferStatus.published,
+                      onDismiss: () => setState(() => _noticeVisible = false),
+                    ),
+                  const SizedBox(height: PanganKitaSpacing.sm),
+                  _OfferSummary(example: item, paused: item.paused),
+                  const SizedBox(height: PanganKitaSpacing.sm),
+                  _PublishedStock(
+                    available: item.available,
+                    listing: item,
+                    onChanged: (value) => _update(item, value),
+                  ),
+                  const SizedBox(height: PanganKitaSpacing.md),
+                  _MerchantOfferManagementDetails(item),
+                  const SizedBox(height: PanganKitaSpacing.lg),
+                  _PublishedActions(
+                    onEdit: () => _editOffer(context, widget.session, item),
+                    onShare: () => _showPreview(sharing: true),
+                    onPreview: () => _showPreview(sharing: false),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _PublishedHeader extends StatelessWidget {
@@ -98,7 +116,7 @@ class _PublishedHeader extends StatelessWidget {
                     style: type.titleLarge,
                   ),
                 ),
-                Text(labels.merchantManageMerchant, style: type.bodyMedium),
+                Text(merchantSubtitle(context), style: type.bodyMedium),
               ],
             ),
           ),
@@ -115,7 +133,12 @@ class _PublishedHeader extends StatelessWidget {
 }
 
 class _PublishedStock extends StatelessWidget {
-  const new({required this.available, required this.onChanged});
+  const new({
+    required this.listing,
+    required this.available,
+    required this.onChanged,
+  });
+  final MockListing listing;
   final int available;
   final ValueChanged<int> onChanged;
 
@@ -131,7 +154,11 @@ class _PublishedStock extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _OfferCounters(available: available, reserved: 0, collected: 0),
+            _OfferCounters(
+              available: available,
+              reserved: listing.reserved,
+              collected: listing.collected,
+            ),
             const Divider(color: PanganKitaColors.borderNeutral),
             Wrap(
               alignment: WrapAlignment.spaceBetween,
@@ -196,74 +223,39 @@ class _StockStepper extends StatelessWidget {
 }
 
 class _PublishedActions extends StatelessWidget {
-  const new({required this.onShare, required this.onPreview});
+  const new({
+    required this.onEdit,
+    required this.onShare,
+    required this.onPreview,
+  });
+  final VoidCallback onEdit;
   final VoidCallback onShare;
   final VoidCallback onPreview;
 
   @override
   Widget build(BuildContext context) {
     final labels = context._offerLabels;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: PanganKitaSpacing.sm,
-      children: [
-        FilledButton.icon(
-          onPressed: onShare,
-          icon: const Icon(Icons.share_outlined),
-          label: Text(labels.publishedShare, textAlign: TextAlign.center),
-        ),
-        OutlinedButton(
-          onPressed: () =>
-              DemoNotice.show(context, labels.merchantManageEditHint),
-          child: Text(labels.merchantManageEdit, textAlign: TextAlign.center),
-        ),
-        TextButton.icon(
-          onPressed: onPreview,
-          icon: const Icon(Icons.arrow_forward, size: 18),
-          iconAlignment: IconAlignment.end,
-          label: Text(labels.publishedBuyer, textAlign: TextAlign.center),
-        ),
-      ],
-    );
-  }
-}
-
-class _CustomerPreview extends StatelessWidget {
-  const new({
-    required this.sharing,
-    required this.available,
-    required this.example,
-  });
-
-  final bool sharing;
-  final int available;
-  final MerchantOfferExample example;
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = context._offerLabels;
-    return SafeArea(
-      top: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(PanganKitaSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: PanganKitaSpacing.sm,
-          children: [
-            Text(
-              sharing ? labels.publishedShareNote : labels.publishedBuyer,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            Text(labels.merchantManageMerchant),
-            _OfferSummary(example: example, paused: false),
-            Text(labels.publishedAvailable(available)),
-            Text(labels.merchantManagePickup),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(MaterialLocalizations.of(context).closeButtonLabel),
-            ),
-          ],
-        ),
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: PanganKitaSpacing.sm,
+        children: [
+          FilledButton.icon(
+            onPressed: onShare,
+            icon: const Icon(Icons.share_outlined),
+            label: Text(labels.publishedShare, textAlign: TextAlign.center),
+          ),
+          OutlinedButton(
+            onPressed: onEdit,
+            child: Text(labels.merchantManageEdit, textAlign: TextAlign.center),
+          ),
+          TextButton.icon(
+            onPressed: onPreview,
+            icon: const Icon(Icons.arrow_forward, size: 18),
+            iconAlignment: IconAlignment.end,
+            label: Text(labels.publishedBuyer, textAlign: TextAlign.center),
+          ),
+        ],
       ),
     );
   }

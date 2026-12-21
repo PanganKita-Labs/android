@@ -3,6 +3,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'merchant_offer_copy_draft_fields.dart';
@@ -114,7 +115,7 @@ class _MerchantOfferCopyDraftPageState
       MerchantCopyIssue.limit => copy.merchantCopyLimitOrder,
       MerchantCopyIssue.pickupOrder => copy.merchantCopyPickupOrder,
       MerchantCopyIssue.pickupBounds => copy.merchantCopyPickupBounds,
-      null => copy.merchantCopyUnavailable,
+      null => translateDisplayText(context, 'Draf sudah lengkap.'),
     };
     setState(() => _feedback = feedback);
   }
@@ -191,23 +192,28 @@ class _CopyActions extends StatelessWidget {
     final copy = _copy(context);
     final message = feedback;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (message != null) ...[
-          Semantics(liveRegion: true, child: Text(message)),
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (message != null) ...[
+            Semantics(liveRegion: true, child: Text(message)),
+            const SizedBox(height: _gap),
+          ],
+          FilledButton(
+            onPressed: onCheck,
+            child: Text(copy.sellerCheckDraft, textAlign: TextAlign.center),
+          ),
           const SizedBox(height: _gap),
+          OutlinedButton(
+            onPressed: onSave,
+            child: Text(
+              copy.merchantOfferSaveDraft,
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
-        FilledButton(
-          onPressed: onCheck,
-          child: Text(copy.sellerCheckDraft, textAlign: TextAlign.center),
-        ),
-        const SizedBox(height: _gap),
-        TextButton(
-          onPressed: onSave,
-          child: Text(copy.merchantOfferSaveDraft, textAlign: TextAlign.center),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -10,11 +10,12 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timin
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const _entry = 'Lanjut ke waktu & penyimpanan';
 const _next = 'Lanjut ke bahan & alergen';
 const _save = 'Simpan draf';
-const _saved = 'Detail dan waktu draf tersimpan untuk sesi pratinjau ini.';
+const _saved = 'Detail dan waktu draf tersimpan.';
 Finder _storeNote() => find.descendant(
   of: find.byWidgetPredicate(
     (widget) =>
@@ -265,37 +266,40 @@ void main() {
     });
   }
 
-  testWidgets('example instruction buttons are optional and save only on tap', (
-    tester,
-  ) async {
-    _viewport(tester, 320);
-    final draft = _draft(_example());
-    addTearDown(draft.dispose);
-    await _pumpTiming(tester, draft: draft, scale: 1.6);
-    final labels = lookupAppLocalizations(const Locale('id'));
-    final sample = labels.merchantTimingExampleRefrigerate;
-    final control = find.widgetWithText(OutlinedButton, sample);
-    await _show(tester, control);
-    expect(find.text(labels.merchantTimingExampleInstructions), findsOneWidget);
-    for (var tap = 0; tap < 2; tap++) {
-      await tester.tap(control);
+  testWidgets(
+    'optional instructions use a hint and save only on explicit save',
+    (tester) async {
+      _viewport(tester, 320);
+      final draft = _draft(_example());
+      addTearDown(draft.dispose);
+      await _pumpTiming(tester, draft: draft, scale: 1.6);
+      final labels = lookupAppLocalizations(const Locale('id'));
+      final field = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.hintText == labels.merchantTimingCustomerNote,
+      );
+      await _show(tester, field);
+      expect(find.text(labels.merchantTimingExampleInstructions), findsNothing);
+      expect(find.text(labels.merchantTimingExampleConsume), findsNothing);
+      expect(find.text(labels.merchantTimingExampleRefrigerate), findsNothing);
+      expect(field.hitTestable(), findsOneWidget);
+      expect(
+        tester.widget<TextField>(field).controller?.text,
+        'Catatan pembeli contoh',
+      );
+      await tester.enterText(field, '');
       await tester.pumpAndSettle();
-    }
-    expect(control.hitTestable(), findsOneWidget);
-    expect(
-      tester
-          .getRect(control)
-          .contains(tester.getCenter(find.text(sample).first)),
-      isTrue,
-    );
-    expect(draft.value?.timing?.customerNote, 'Catatan pembeli contoh');
-    await _tapText(tester, _save);
-    expect(
-      draft.value?.timing?.customerNote,
-      'Catatan pembeli contoh\n$sample',
-    );
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.text(labels.merchantTimingCustomerNote), findsOneWidget);
+      const instructions = 'Sebutkan kode pesanan di kasir.';
+      await tester.enterText(field, instructions);
+      await tester.pumpAndSettle();
+      expect(draft.value?.timing?.customerNote, 'Catatan pembeli contoh');
+      await _tapText(tester, _save);
+      expect(draft.value?.timing?.customerNote, instructions);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('shows the error without a suggestion if no earlier time fits', (
     tester,
@@ -344,16 +348,13 @@ void main() {
         .ignore();
     await tester.pumpAndSettle();
 
-    await _tapText(tester, 'Lihat pratinjau untuk toko');
+    await openMerchantDashboard(tester);
     await _tapText(tester, 'Tambah makanan');
     final title = find.byType(TextFormField).first;
     await _show(tester, title);
     await tester.enterText(title, 'Nama lama contoh');
     await _tapText(tester, _save);
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     await _show(tester, title);
     await tester.enterText(title, 'Perubahan dibatalkan');
     await _tapText(tester, _entry);
@@ -442,13 +443,13 @@ void main() {
     await _pumpTiming(tester);
     await _tapText(tester, _next);
     expect(
-      find.text('Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.'),
+      find.text('Lengkapi tanggal, waktu, dan pilihan penyimpanan.'),
       findsOneWidget,
     );
-    expect(find.textContaining('Penawaran tidak diterbitkan'), findsNothing);
+    expect(find.text('Buka kembali draf dari Surplus.'), findsNothing);
   });
 
-  testWidgets('valid timing with a detached owner reports Step 3 unavailable', (
+  testWidgets('valid timing with a detached owner points back to the draft', (
     tester,
   ) async {
     final data = _draft(_example());
@@ -457,10 +458,7 @@ void main() {
     await _pumpTiming(tester, draft: data);
     await _pumpTiming(tester);
     await _tapText(tester, _next);
-    expect(
-      find.text('Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.'),
-      findsOneWidget,
-    );
+    expect(find.text('Buka kembali draf dari Surplus.'), findsOneWidget);
     expect(data.value, same(prior));
   });
 
@@ -534,7 +532,7 @@ void main() {
         DropdownButtonFormField<MerchantOfferStorageExample>,
       );
       final note = _storeNote();
-      final examples = find.text(copy.merchantTimingExampleInstructions);
+      final examples = find.text(copy.sellerInstructions);
       await _show(tester, heading);
       expect(
         tester.getRect(field).top - tester.getRect(heading).bottom,
@@ -563,7 +561,7 @@ void main() {
   ) async {
     _viewport(tester, 390);
     await _pumpTiming(tester);
-    final prompt = find.text('Pilih kondisi contoh');
+    final prompt = find.text('Pilih kondisi');
     await _show(tester, prompt);
     final field = find.byType(
       DropdownButtonFormField<MerchantOfferStorageExample>,
@@ -572,9 +570,9 @@ void main() {
     expect(tester.getRect(field).contains(tester.getCenter(prompt)), isTrue);
     await tester.tap(field);
     await tester.pumpAndSettle();
-    await _tapText(tester, 'Dingin (contoh)');
+    await _tapText(tester, 'Dingin');
     expect(prompt, findsNothing);
-    expect(find.text('Dingin (contoh)').hitTestable(), findsOneWidget);
+    expect(find.text('Dingin').hitTestable(), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {

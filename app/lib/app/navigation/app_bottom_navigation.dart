@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/reference_icon.dart';
 
 const _navigationHeight = 54.0;
@@ -26,7 +25,7 @@ class AppBottomNavigation extends StatelessWidget {
 
   /// Replaces the current route for a different tab.
   ///
-  /// An invalid tab index displays a local unavailable-feature notice.
+  /// Ignores invalid indices.
   void _selectDestination(BuildContext context, int index) {
     if (index == selectedIndex) return;
     switch (index) {
@@ -43,7 +42,7 @@ class AppBottomNavigation extends StatelessWidget {
           arguments: NearbyOrigin.bottomNavigation,
         ).ignore();
       default:
-        DemoNotice.unavailable(context);
+        return;
     }
   }
 
@@ -75,7 +74,7 @@ class AppBottomNavigation extends StatelessWidget {
           label: i18n?.navHome ?? 'Beranda',
         ),
         NavigationDestination(
-          icon: const ReferenceIcon('bag'),
+          icon: const Icon(Icons.shopping_bag_outlined),
           label: i18n?.navOrders ?? 'Pesanan',
         ),
         NavigationDestination(

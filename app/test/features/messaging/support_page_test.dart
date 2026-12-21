@@ -36,18 +36,21 @@ void main() {
     await tester.tap(find.text('Pusat Bantuan'));
     await tester.pumpAndSettle();
     expect(find.text('Bantuan PanganKita'), findsOneWidget);
-    expect(find.text('Customer Service • contoh'), findsOneWidget);
-    expect(find.text('Siap diambil • contoh'), findsOneWidget);
-    expect(find.text('19.42 • contoh'), findsOneWidget);
+    expect(find.text('Customer Service'), findsOneWidget);
+    expect(find.text('Siap diambil'), findsOneWidget);
+    expect(find.text('19.42'), findsOneWidget);
     await tester.tap(find.text('Pesanan belum siap'));
     expect(find.byType(TextField), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       'Pesanan belum siap',
     );
-    await tester.tap(find.byTooltip('Kirim pesan contoh'));
+    await tester.tap(find.byTooltip('Kirim pesan'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Pesan tidak dikirim'), findsOneWidget);
+    expect(
+      find.text('Terima kasih, Kak. Kami akan memeriksanya.'),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('Kembali ke Profil Saya'));
     await tester.pumpAndSettle();
     expect(find.text('Profil Saya'), findsOneWidget);

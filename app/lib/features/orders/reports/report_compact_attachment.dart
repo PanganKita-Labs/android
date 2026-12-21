@@ -17,7 +17,6 @@ class _ReportCompactAttachment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
     final sending = simulation == _ReportSimulation.sending;
     final submitted = sending || simulation == _ReportSimulation.sendFailed;
     if (added && submitted) {
@@ -41,7 +40,7 @@ class _ReportCompactAttachment extends StatelessWidget {
               onPressed: added ? null : () => onChange(true),
               icon: const Icon(Icons.add),
               label: Text(
-                labels.orderReportAddPhoto,
+                translateDisplayText(context, 'Tambah foto'),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -49,7 +48,7 @@ class _ReportCompactAttachment extends StatelessWidget {
         ),
         if (!submitted)
           Text(
-            labels.orderReportAttachmentLimit,
+            translateDisplayText(context, 'Maksimal satu foto.'),
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: _muted),
           ),
@@ -76,7 +75,6 @@ class _ReportAttachmentSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
     final remove = onRemove;
     return Row(
       spacing: _gap,
@@ -84,7 +82,7 @@ class _ReportAttachmentSummary extends StatelessWidget {
         if (remove == null)
           Semantics(
             image: true,
-            label: labels.orderReportSamplePhoto,
+            label: translateDisplayText(context, 'Foto kemasan'),
             child: const PreviewThumbnail(
               PreviewPhoto.package,
               size: _sampleAttachmentHeight,
@@ -98,7 +96,7 @@ class _ReportAttachmentSummary extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            labels.uiOrderReportStatusSampleAttachment,
+            translateDisplayText(context, '1 lampiran'),
             style: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(color: _ink),
           ),
@@ -115,7 +113,6 @@ class _ReportAttachmentThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
     return SizedBox(
       width: _sampleAttachmentWidth,
       height: _sampleAttachmentHeight,
@@ -131,7 +128,7 @@ class _ReportAttachmentThumbnail extends StatelessWidget {
             Expanded(
               child: Semantics(
                 image: true,
-                label: labels.orderReportSamplePhoto,
+                label: translateDisplayText(context, 'Foto kemasan'),
                 child: const PreviewThumbnail(
                   PreviewPhoto.package,
                   size: _sampleAttachmentHeight,
@@ -139,7 +136,7 @@ class _ReportAttachmentThumbnail extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: labels.orderReportRemovePhoto,
+              tooltip: translateDisplayText(context, 'Hapus foto'),
               style: IconButton.styleFrom(
                 minimumSize: const Size.square(_sampleAttachmentTouchSize),
               ),

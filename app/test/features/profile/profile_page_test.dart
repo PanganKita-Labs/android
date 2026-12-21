@@ -5,7 +5,11 @@ import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
+import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
+import 'package:pangankita/features/onboarding/auth_page.dart';
+import 'package:pangankita/features/onboarding/role_page.dart';
 import 'package:pangankita/features/profile/profile_page.dart';
+import 'package:pangankita/shared/demo_session.dart';
 
 import '../../helpers/font_test_utils.dart';
 
@@ -23,7 +27,7 @@ void main() {
         routes: {AppRoutes.profile: (_) => const ProfilePage()},
       ),
     );
-    await tester.tap(find.byTooltip('Buka profil contoh'));
+    await tester.tap(find.byTooltip('Buka profil'));
     await tester.pumpAndSettle();
     expect(find.text('Profil Saya'), findsOneWidget);
     expect(find.text('Riwayat Pesanan'), findsOneWidget);
@@ -43,7 +47,7 @@ void main() {
         .pushReplacementNamed(AppRoutes.home)
         .ignore();
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Buka profil contoh'));
+    await tester.tap(find.byTooltip('Buka profil'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Lokasi Saya'),
@@ -108,6 +112,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Medan Kota'), findsOneWidget);
   });
+
+  testWidgets(
+    'profile cancels role change, logs out then opens merchant home',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(const PanganKitaApp());
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      final nav = tester.state<NavigatorState>(find.byType(Navigator));
+      nav.pushNamed<void>(AppRoutes.profile).ignore();
+      await tester.pumpAndSettle();
+      final account = DemoSession.of(tester.element(find.byType(ProfilePage)))
+          .account;
+      await tester.scrollUntilVisible(find.text('Ganti peran'), 150);
+      await tester.tap(find.text('Ganti peran'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RolePage), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(account.identity, 'vincent');
+      await tester.scrollUntilVisible(find.text('Keluar'), 150);
+      await tester.ensureVisible(find.text('Keluar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keluar'));
+      await tester.pumpAndSettle();
+      expect(account.identity, isEmpty);
+      expect(nav.canPop(), isFalse);
+      expect(find.byType(AuthPage), findsOneWidget);
+      await tester.tap(find.byType(OutlinedButton).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vincent'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Mitra Toko'));
+      await tester.pumpAndSettle();
+      expect(account.isMerchant, isTrue);
+      expect(nav.canPop(), isFalse);
+      expect(find.byType(SurplusPage), findsOneWidget);
+    },
+  );
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
     for (final scale in [1.0, 1.6]) {

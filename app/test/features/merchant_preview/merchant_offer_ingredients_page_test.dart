@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_allergen_icon.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_editor_page.dart';
@@ -19,14 +20,15 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timin
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const _next = 'Tinjau penawaran';
 const _save = 'Simpan draf';
-const _none = 'Tidak ada yang dicantumkan pada contoh';
-const _confirmed = 'Saya sudah memeriksa isian contoh ini.';
+const _none = 'Tidak ada alergen yang dicantumkan';
+const _confirmed = 'Saya sudah memeriksa informasi ini.';
 const _entry = 'Lanjut ke waktu & penyimpanan';
 const _timingNext = 'Lanjut ke bahan & alergen';
-const _cross = 'Status contoh';
+const _cross = 'Pilih status';
 const _captureKey = ValueKey<String>('ingredients-route-capture');
 
 void main() {
@@ -45,7 +47,7 @@ void main() {
           .pushNamed<void>(AppRoutes.home)
           .ignore();
       await tester.pumpAndSettle();
-      await _tap(tester, find.text('Lihat pratinjau untuk toko'));
+      await openMerchantDashboard(tester);
       await _tap(tester, find.text('Tambah makanan'));
       await _tap(tester, find.text(_entry));
       final timing = find.byType(MerchantOfferTimingPage);
@@ -67,7 +69,7 @@ void main() {
         ModalRoute.of(tester.element(page))?.settings.name,
         AppRoutes.merchantOfferIngredientsPreview,
       );
-      expect(find.text('Langkah 3 dari 4 · Draf contoh'), findsOneWidget);
+      expect(find.text('Langkah 3 dari 4'), findsOneWidget);
       expect(owner.value, same(seeded));
       final main = find.byType(TextFormField).first;
       await _show(tester, main);
@@ -93,10 +95,7 @@ void main() {
       await _tap(tester, find.text(_entry));
       await _tap(tester, find.text(_timingNext));
       await _show(tester, find.text('Daftar bahan simulasi'));
-      expect(
-        find.text('Draf bahan tersimpan untuk sesi pratinjau ini.'),
-        findsOneWidget,
-      );
+      expect(find.text('Draf bahan tersimpan.'), findsOneWidget);
       expect(owner.value, same(saved));
     },
   );
@@ -151,10 +150,7 @@ void main() {
     expect(page.entry, isNull);
     await _tap(tester, find.text(_save));
     expect(foreign.value, isNull);
-    expect(
-      find.text('Draf bahan tersimpan untuk sesi pratinjau ini.'),
-      findsNothing,
-    );
+    expect(find.text('Draf bahan tersimpan.'), findsNothing);
   });
 
   testWidgets(
@@ -196,25 +192,20 @@ void main() {
       await _pumpIngredients(tester);
       final button = find.widgetWithText(FilledButton, _next);
       await _tap(tester, button);
-      expect(
-        find.text('Isi bahan utama contoh terlebih dahulu.'),
-        findsOneWidget,
-      );
+      expect(find.text('Isi bahan utama terlebih dahulu.'), findsOneWidget);
 
       final main = find.byType(TextFormField).first;
       await _show(tester, main);
       await tester.enterText(main, 'Contoh saja');
       await _tap(tester, button);
       expect(
-        find.text(
-          'Pilih alergen contoh atau nyatakan tidak ada yang dicantumkan.',
-        ),
+        find.text('Pilih alergen atau nyatakan tidak ada yang dicantumkan.'),
         findsOneWidget,
       );
       await _tap(tester, find.text(_none));
       await _tap(tester, button);
       expect(
-        find.text('Centang bahwa kamu sudah memeriksa isian contoh.'),
+        find.text('Centang bahwa kamu sudah memeriksa informasi ini.'),
         findsOneWidget,
       );
 
@@ -360,7 +351,7 @@ void main() {
         .owner;
     await _choosePossible(tester);
     final text = tester.renderObject<RenderParagraph>(
-      find.text('Mungkin terjadi (contoh)'),
+      find.text('Mungkin terjadi'),
     );
     expect(
       text.size.height,
@@ -484,6 +475,7 @@ Future<void> _pumpIngredients(
       child: child ?? const SizedBox.shrink(),
     ),
     home: MerchantOfferIngredientsPage(
+      session: MerchantPreviewSession(),
       entry: draft == null
           ? null
           : (
@@ -518,7 +510,7 @@ Future<void> _openCaptureRoute(
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await _tap(tester, find.text('Lihat pratinjau untuk toko'));
+  await openMerchantDashboard(tester);
   await _tap(tester, find.text('Tambah makanan'));
   if (captures != null) {
     await _capture(tester, captures, large ? 'editor-large-text' : 'editor');
@@ -632,5 +624,5 @@ Future<void> _choosePossible(WidgetTester tester) async {
     tester,
     find.byType(DropdownButtonFormField<MerchantOfferCrossContact>),
   );
-  await _tap(tester, find.text('Mungkin terjadi (contoh)').last);
+  await _tap(tester, find.text('Mungkin terjadi').last);
 }

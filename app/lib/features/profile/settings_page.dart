@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _orange = PanganKitaColors.brandAccent;
@@ -10,7 +11,7 @@ const Color _green = PanganKitaColors.brandPrimaryStrong;
 const _compactWidth = 360.0;
 const _largeTextScale = 1.5;
 
-/// Account-settings preview with local, non-persistent switches.
+/// Preferences for this device, managed without any push service.
 class SettingsPage extends StatelessWidget {
   /// Creates a settings preview with an optional [onLocaleChanged] callback.
   ///
@@ -74,7 +75,6 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final i18n = context.i18n;
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
       body: SafeArea(
@@ -97,12 +97,6 @@ class SettingsPage extends StatelessWidget {
             const _NotificationCard(),
             const SizedBox(height: 21),
             const _SettingsAboutSection(),
-            const SizedBox(height: 22),
-            I18nText(
-              i18n?.settingsFooter ?? 'PanganKita • Pengaturan contoh',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
           ],
         ),
       ),
@@ -266,18 +260,41 @@ class _MessagesSwitch extends StatelessWidget {
   }
 }
 
-/// Owns three in-memory notification preference toggles.
-///
-/// Orders and messages start enabled while promotions start disabled.
-/// Changes are discarded with the widget, and no device push service is used.
+/// Updates a session preference immediately while the device write completes.
 class _NotificationCardState extends State<_NotificationCard> {
-  bool _orders = true;
-  bool _messages = true;
-  bool _promos = false;
+  DemoAccount? _standalone;
+
+  DemoAccount get _account =>
+      DemoSession.read(context)?.account ?? (_standalone ??= DemoAccount());
+
+  @override
+  void initState() {
+    super.initState();
+    _restore().ignore();
+  }
+
+  Future<void> _restore() async {
+    final account = _account;
+    await account.restoreChannels();
+    if (mounted) setState(() => _restored = account);
+  }
+
+  DemoAccount? _restored;
+
+  @override
+  void dispose() {
+    _standalone?.dispose();
+    super.dispose();
+  }
+
+  void _set(NoticeChannel channel, bool value) {
+    setState(() => _account.setEnabled(channel, enabled: value).ignore());
+  }
 
   @override
   Widget build(BuildContext context) {
     final i18n = context.i18n;
+    final account = _restored ?? _account;
     return Card(
       color: Colors.white,
       margin: EdgeInsets.zero,
@@ -294,14 +311,14 @@ class _NotificationCardState extends State<_NotificationCard> {
               i18n?.ordersUpdateDescription ??
                   'Dapatkan notifikasi status pesanan kamu.',
             ),
-            value: _orders,
+            value: account.enabled(NoticeChannel.orders),
             activeTrackColor: _green,
-            onChanged: (value) => setState(() => _orders = value),
+            onChanged: (value) => _set(NoticeChannel.orders, value),
           ),
           const Divider(height: 1, indent: 16, endIndent: 16),
           _MessagesSwitch(
-            value: _messages,
-            onChanged: (value) => setState(() => _messages = value),
+            value: account.enabled(NoticeChannel.messages),
+            onChanged: (value) => _set(NoticeChannel.messages, value),
           ),
           const Divider(height: 1, indent: 16, endIndent: 16),
           SwitchListTile(
@@ -315,9 +332,9 @@ class _NotificationCardState extends State<_NotificationCard> {
               i18n?.promotionsDescription ??
                   'Dapatkan info promo, diskon dan penawaran menarik.',
             ),
-            value: _promos,
+            value: account.enabled(NoticeChannel.promotions),
             activeTrackColor: _green,
-            onChanged: (value) => setState(() => _promos = value),
+            onChanged: (value) => _set(NoticeChannel.promotions, value),
           ),
         ],
       ),
@@ -345,14 +362,12 @@ class _SettingsCard extends StatelessWidget {
   /// Opens the selected [row] action using [context].
   ///
   /// A supplied callback wins over a named route. When neither exists, a
-  /// local unavailable-feature notice is shown instead.
+  /// row is informational.
   void _openRow(BuildContext context, _SettingsRow row) {
     if (row.onTap case final tap?) {
       tap();
     } else if (row.route case final route?) {
       Navigator.pushNamed(context, route).ignore();
-    } else {
-      DemoNotice.unavailable(context);
     }
   }
 

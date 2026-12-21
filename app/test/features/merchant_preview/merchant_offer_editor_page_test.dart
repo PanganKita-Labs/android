@@ -8,6 +8,7 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 void main() {
   testWidgets('Home opens the merchant Editor and can reopen its local draft', (
@@ -19,10 +20,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).first, 'Roti draf UI');
     await tester.tap(find.text('Simpan draf'));
     await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -43,10 +41,7 @@ void main() {
     await _openSurplusFromHome(tester);
     await _openFromSurplus(tester);
     expect(find.text('Roti draf UI'), findsOneWidget);
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -77,10 +72,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(
-        find.textContaining('Draf tersimpan untuk sesi ini'),
-        findsNothing,
-      );
+      expect(find.textContaining('Draf tersimpan'), findsNothing);
 
       ScaffoldMessenger.of(tester.element(find.byType(MerchantOfferEditorPage)))
           .removeCurrentSnackBar();
@@ -93,7 +85,7 @@ void main() {
     });
   }
 
-  testWidgets('saved editor fits the contents and helper above the footer', (
+  testWidgets('saved contents fit above the footer without sample text', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -110,25 +102,26 @@ void main() {
     await tester.pumpAndSettle();
 
     final editor = find.byType(MerchantOfferEditorPage);
-    final helper = find.descendant(
-      of: editor,
-      matching: find.text('Misal: 1 croissant, 2 roti, dll.'),
-    );
+    final contents = find
+        .descendant(of: editor, matching: find.byType(TextField))
+        .last;
+    final field = tester.widget<TextField>(contents);
+    expect(field.controller?.text, '1 croissant');
+    expect(field.textInputAction, TextInputAction.done);
+    expect(field.decoration?.helperText, isNull);
+    expect(find.textContaining('Misal:'), findsNothing);
     final footer = find.descendant(of: editor, matching: find.byType(Divider));
     expect(find.text('Isi per paket'), findsOneWidget);
     expect(
-      tester.getBottomLeft(helper).dy,
+      tester.getBottomLeft(contents).dy,
       lessThan(tester.getTopLeft(footer).dy),
     );
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets(
-    'accepts a built-in illustration only and labels publishing unavailable',
+    'allows a bundled photo and links detached forms back to Surplus',
     (tester) async {
       await _pumpEditor(tester);
       await tester.tap(find.text('Ubah foto'));
@@ -139,14 +132,8 @@ void main() {
 
       await tester.tap(find.text('Lanjut ke waktu & penyimpanan'));
       await tester.pump();
-      expect(
-        find.textContaining('Penawaran tidak diterbitkan'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('Draf tersimpan untuk sesi ini'),
-        findsNothing,
-      );
+      expect(find.text('Buka kembali draf dari Surplus.'), findsOneWidget);
+      expect(find.textContaining('Draf tersimpan'), findsNothing);
     },
   );
 
@@ -181,7 +168,7 @@ void main() {
       await _openSurplusFromHome(tester);
       await _openFromSurplus(tester);
       final name = find.byType(TextFormField).first;
-      final notice = find.textContaining('Draf tersimpan untuk sesi ini');
+      final notice = find.textContaining('Draf tersimpan');
       await tester.enterText(name, 'Roti A');
       await tester.tap(find.text('Simpan draf'));
       await tester.pumpAndSettle();
@@ -200,11 +187,13 @@ void main() {
   testWidgets('discount rejects decimals and inverted prices', (tester) async {
     await _pumpEditor(tester);
     expect(find.text('Hemat 50%'), findsOneWidget);
+    expect(find.text('Hemat Rp15.000 per paket'), findsOneWidget);
     final surplus = find.byType(TextFormField).at(2);
     await tester.ensureVisible(surplus);
     await tester.enterText(surplus, '12000');
     await tester.pumpAndSettle();
     expect(find.text('Hemat 60%'), findsOneWidget);
+    expect(find.text('Hemat Rp18.000 per paket'), findsOneWidget);
 
     await tester.enterText(surplus, '12,5');
     await tester.pumpAndSettle();
@@ -240,7 +229,7 @@ void main() {
       await tester.tap(find.text('Lanjut ke waktu & penyimpanan'));
       await tester.pumpAndSettle();
       expect(find.text('Wajib diisi.'), findsOneWidget);
-      expect(find.textContaining('Penawaran tidak diterbitkan'), findsNothing);
+      expect(find.text('Buka kembali draf dari Surplus.'), findsNothing);
     },
   );
 
@@ -302,16 +291,16 @@ void main() {
       const Locale('en'),
       'Add food',
       'Save draft',
-      'Timing and storage are not available yet. No offer was published.',
+      'Reopen the draft from Surplus.',
     ),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
       '添加食品',
       '保存草稿',
-      '暂未提供时间和储存设置。优惠未发布。',
+      '请从剩余食品页面重新打开草稿。',
     ),
   ]) {
-    testWidgets('editor content and unavailable notice localize to $locale', (
+    testWidgets('editor and draft recovery localize to $locale', (
       tester,
     ) async {
       await _pumpEditor(tester, locale: locale);
@@ -338,19 +327,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
 }
 
 Future<void> _openSurplusFromHome(WidgetTester tester) async {
-  final link = find.text('Lihat pratinjau untuk toko');
-  if (link.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(
-      link,
-      180,
-      scrollable: find.byType(Scrollable).first,
-    );
-  }
-  await tester.ensureVisible(link);
-  await tester.pumpAndSettle();
-  expect(link.hitTestable(), findsOneWidget);
-  await tester.tap(link);
-  await tester.pumpAndSettle();
+  await openMerchantDashboard(tester);
 }
 
 Future<void> _openFromSurplus(WidgetTester tester) async {

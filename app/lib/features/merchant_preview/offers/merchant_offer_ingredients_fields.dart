@@ -188,8 +188,8 @@ class _AllergenChip extends StatelessWidget {
       onSelected: onSelected,
       side: BorderSide(color: selected ? _green : const Color(0xFF949D9F)),
       shape: const StadiumBorder(),
-      checkmarkColor: _green,
-      selectedColor: PanganKitaColors.positiveSurface,
+      checkmarkColor: selected ? Colors.white : null,
+      selectedColor: _green,
       backgroundColor: Colors.white,
       padding: const EdgeInsets.symmetric(horizontal: _gap),
       labelPadding: EdgeInsets.zero,
@@ -197,11 +197,20 @@ class _AllergenChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: PanganKitaSpacing.xs,
         children: [
-          MerchantAllergenIcon(item),
+          if (selected)
+            ColorFiltered(
+              colorFilter: const ColorFilter.mode(
+                Colors.white,
+                BlendMode.srcIn,
+              ),
+              child: MerchantAllergenIcon(item),
+            )
+          else
+            MerchantAllergenIcon(item),
           Flexible(
             child: Text(
               label,
-              style: TextStyle(color: selected ? _green : _muted),
+              style: TextStyle(color: selected ? Colors.white : _muted),
             ),
           ),
         ],

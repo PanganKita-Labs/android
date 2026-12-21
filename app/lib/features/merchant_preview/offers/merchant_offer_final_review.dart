@@ -3,9 +3,8 @@ part of 'merchant_offer_review_page.dart';
 const _cardInset = 14.0;
 const _smallView = 360.0;
 const _bigText = 1.2;
-const _imageSize = 88.0;
+const _imageSize = 72.0;
 const _cardSpacing = 12.0;
-const _publishFlex = 3;
 
 bool _stackReview(BuildContext context) =>
     MediaQuery.sizeOf(context).width < _smallView ||
@@ -23,33 +22,31 @@ class _MerchantOfferFinalReview extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            MerchantModeHeader(title: copy.merchantReviewTitle),
-            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+            const _FinalReviewHeader(),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: _gutter),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: _gutter),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: _compact,
-                      children: [
-                        const MerchantOfferProgress(MerchantOfferStep.review),
-                        Text(
-                          copy.merchantFinalStep,
-                          style: const TextStyle(color: _muted),
-                        ),
-                      ],
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: _gutter),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: _cardSpacing,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: _gutter),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: _compact,
+                        children: [
+                          Text(
+                            copy.merchantFinalStep,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const MerchantOfferProgress(MerchantOfferStep.review),
+                        ],
+                      ),
                     ),
-                  ),
-                  const Divider(
-                    height: 24,
-                    thickness: 1,
-                    color: PanganKitaColors.borderNeutral,
-                  ),
-                  _FinalCards(offer),
-                ],
+                    _FinalCards(offer),
+                  ],
+                ),
               ),
             ),
           ],
@@ -69,7 +66,7 @@ class _FinalCards extends StatefulWidget {
 }
 
 class _FinalCardsState extends State<_FinalCards> {
-  bool _expanded = false;
+  bool _expanded = true;
 
   @override
   Widget build(BuildContext context) {
@@ -80,18 +77,10 @@ class _FinalCardsState extends State<_FinalCards> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _DetailToggle(
-            expanded: _expanded,
-            onPressed: () => setState(() => _expanded = !_expanded),
-          ),
           _CustomerCard(offer),
           const SizedBox(height: _gutter),
-          _EditCard(
-            title: copy.merchantFinalDetails,
-            action: MerchantReviewAction.details,
-            child: _expanded ? _DetailedStock(offer) : _FinalStock(offer),
-          ),
-          const SizedBox(height: _cardSpacing),
+          if (_expanded) _DetailedStock(offer) else _FinalStock(offer),
+          const SizedBox(height: _compact),
           _EditCard(
             title: copy.merchantFinalTiming,
             action: MerchantReviewAction.timing,
@@ -104,6 +93,10 @@ class _FinalCardsState extends State<_FinalCards> {
             child: _expanded
                 ? _DetailedIngredients(offer.ingredients)
                 : _FinalIngredients(offer.ingredients),
+          ),
+          _DetailToggle(
+            expanded: _expanded,
+            onPressed: () => setState(() => _expanded = !_expanded),
           ),
         ],
       ),
@@ -160,6 +153,7 @@ class _FinalStock extends StatelessWidget {
           '${copy.merchantFinalNormal} $normal',
         ),
         Text('${copy.merchantFinalStock}: $stock'),
+        Text(copy.merchantFinalRemaining(offer.packages)),
         Text(
           '${offer.category} · ${offer.contents}',
           style: const TextStyle(color: _muted),
@@ -176,36 +170,19 @@ class _CustomerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final image = _CustomerPhoto(offer);
     final summary = _CustomerSummary(offer);
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: _radius,
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x17000000),
-            offset: Offset(0, 3),
-            blurRadius: 9,
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(_cardInset),
-        child: _stackReview(context)
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: _compact,
-                children: [image, summary],
-              )
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: _cardInset,
-                children: [
-                  image,
-                  Expanded(child: summary),
-                ],
-              ),
-      ),
-    );
+    return _stackReview(context)
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: _compact,
+            children: [image, summary],
+          )
+        : Row(
+            spacing: _cardInset,
+            children: [
+              image,
+              Expanded(child: summary),
+            ],
+          );
   }
 }
 
@@ -215,32 +192,13 @@ class _CustomerSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copy = context.reviewStrings;
-    final timing = offer.timing;
-    final start = timing?.pickupStart;
-    final end = timing?.pickupEnd;
-    final format = MaterialLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _lineGap,
       children: [
         Text(offer.name, style: Theme.of(context).textTheme.titleMedium),
-        Text(
-          copy.merchantSetupStoreName,
-          style: const TextStyle(color: _muted),
-        ),
-        _PriceSummary(offer: offer, showSavings: false),
-        if (start != null && end != null)
-          Text(
-            '${copy.merchantFinalPickup} · '
-            '${_clock(format, start)}–${_clock(format, end)} WIB',
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: _muted),
-          ),
-        _FinalPill(
-          text: copy.merchantFinalRemaining(offer.packages),
-          stock: true,
-        ),
+        Text(merchantSubtitle(context), style: const TextStyle(color: _muted)),
+        _PriceSummary(offer: offer),
       ],
     );
   }
@@ -253,8 +211,7 @@ class _CustomerPhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = context.reviewStrings;
-    final savings = _discount(offer);
-    final photo = Semantics(
+    return Semantics(
       image: true,
       label: offer.alternatePhoto
           ? copy.merchantOfferChocolateBread
@@ -264,49 +221,17 @@ class _CustomerPhoto extends StatelessWidget {
         size: _imageSize,
       ),
     );
-    if (savings == 0) return photo;
-    final badge = DecoratedBox(
-      decoration: const BoxDecoration(
-        color: PanganKitaColors.attentionText,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(PanganKitaRadii.control),
-          bottomRight: Radius.circular(PanganKitaSpacing.sm),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: _compact,
-          vertical: _lineGap,
-        ),
-        child: Text(
-          copy.merchantOfferSavings(savings),
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-        ),
-      ),
-    );
-    if (_stackReview(context)) {
-      return Wrap(
-        spacing: _compact,
-        runSpacing: _lineGap,
-        children: [photo, badge],
-      );
-    }
-    return Stack(children: [photo, badge]);
   }
 }
 
 class _FinalPill extends StatelessWidget {
-  const new({required this.text, this.stock = false});
+  const new({required this.text});
   final String text;
-  final bool stock;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: stock
-          ? PanganKitaColors.urgencySurface
-          : PanganKitaColors.positiveSurface,
+    decoration: const BoxDecoration(
+      color: PanganKitaColors.positiveSurface,
       borderRadius: _radius,
     ),
     child: Padding(
@@ -316,11 +241,8 @@ class _FinalPill extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: stock
-              ? PanganKitaColors.attentionText
-              : PanganKitaColors.brandPrimaryStrong,
-        ),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: PanganKitaColors.brandPrimaryStrong),
       ),
     ),
   );
@@ -335,43 +257,35 @@ class _EditCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final edit = context.reviewStrings.merchantFinalEdit;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: _radius,
-        border: Border.all(color: PanganKitaColors.borderNeutral),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: _cardInset)
-            .copyWith(bottom: _cardSpacing),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: _lineGap),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context, action),
-                  style: TextButton.styleFrom(
-                    alignment: Alignment.centerRight,
-                    padding: EdgeInsets.zero,
-                    minimumSize: const Size.square(kMinInteractiveDimension),
-                  ),
-                  child: Text(edit, semanticsLabel: '$edit $title'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, action),
+                style: TextButton.styleFrom(
+                  alignment: Alignment.centerRight,
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size.square(kMinInteractiveDimension),
                 ),
-              ],
-            ),
-            child,
-          ],
-        ),
+                child: Text(edit, semanticsLabel: '$edit $title'),
+              ),
+            ],
+          ),
+          child,
+        ],
       ),
     );
   }
@@ -399,11 +313,6 @@ class _FinalTiming extends StatelessWidget {
             copy.merchantReviewStorage,
             storage ?? copy.merchantReviewMissing,
           ),
-          _ReviewLine(
-            copy.merchantFinalPickup,
-            pickup ?? copy.merchantReviewMissing,
-          ),
-          _TimingBounds(data, expanded: true),
         ] else
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
@@ -487,87 +396,60 @@ class _FinalIngredients extends StatelessWidget {
   }
 }
 
-class _FinalActions extends StatelessWidget {
+class _FinalActions extends StatefulWidget {
   const new();
+
+  @override
+  State<_FinalActions> createState() => _FinalActionsState();
+}
+
+class _FinalActionsState extends State<_FinalActions> {
+  bool _confirmed = false;
+
   @override
   Widget build(BuildContext context) {
     final copy = context.reviewStrings;
-    return ColoredBox(
-      color: Colors.white,
-      child: SafeArea(
-        top: false,
-        minimum: const EdgeInsets.symmetric(
-          horizontal: _gutter,
-          vertical: _compact,
-        ),
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.symmetric(
+        horizontal: _gutter,
+        vertical: _compact,
+      ),
+      child: PairedActions(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: _compact,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              copy.merchantFinalUnavailable,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: _muted),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _confirmed,
+              onChanged: (checked) =>
+                  setState(() => _confirmed = checked ?? false),
+              horizontalTitleGap: _compact,
+              title: I18nText(
+                'Harga, stok dan informasi makanan sudah benar.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ),
-            const _ReviewButtons(),
+            FilledButton(
+              style: FilledButton.styleFrom(shape: const StadiumBorder()),
+              onPressed: _confirmed
+                  ? () => Navigator.pop(context, MerchantReviewAction.publish)
+                  : null,
+              child: Text(
+                copy.merchantFinalPublish,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.pop(context, MerchantReviewAction.save),
+              child: Text(copy.merchantFinalSave, textAlign: TextAlign.center),
+            ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _ReviewButtons extends StatelessWidget {
-  const new();
-  @override
-  Widget build(BuildContext context) {
-    final copy = context.reviewStrings;
-    final style = Theme.of(context).textTheme.titleMedium;
-    final save = OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        shape: const StadiumBorder(),
-        side: const BorderSide(color: _green),
-        textStyle: style,
-        padding: const EdgeInsets.symmetric(horizontal: _compact),
-      ),
-      onPressed: () => Navigator.pop(context, MerchantReviewAction.save),
-      child: Text(copy.merchantFinalSave, textAlign: TextAlign.center),
-    );
-    final publish = FilledButton(
-      style: FilledButton.styleFrom(
-        shape: const StadiumBorder(),
-        textStyle: style,
-        padding: const EdgeInsets.symmetric(horizontal: _compact),
-        disabledBackgroundColor: const Color(0xFF466654),
-        disabledForegroundColor: Colors.white,
-      ),
-      onPressed: null,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: _lineGap,
-        children: [
-          const Icon(Icons.lock_outline, size: _gutter),
-          Flexible(
-            child: Text(copy.merchantFinalPublish, textAlign: TextAlign.center),
-          ),
-        ],
-      ),
-    );
-
-    if (_stackReview(context)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: _compact,
-        children: [save, publish],
-      );
-    }
-    return Row(
-      spacing: _compact,
-      children: [
-        Expanded(flex: 2, child: save),
-        Expanded(flex: _publishFlex, child: publish),
-      ],
     );
   }
 }
@@ -579,19 +461,51 @@ class _DetailedStock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = context.reviewStrings;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _lineGap,
-      children: [
-        _ReviewLine(copy.merchantOfferCategory, offer.category),
-        _ReviewLine(copy.merchantOfferContents, offer.contents),
-        _ReviewLine(
-          copy.merchantFinalStock,
-          copy.merchantFinalPackages(offer.packages),
+    final format = MaterialLocalizations.of(context);
+    final qty = copy.merchantFinalRemaining(offer.packages);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: _radius,
+        border: Border.all(color: PanganKitaColors.borderNeutral),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(_cardInset),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: _lineGap,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: _compact,
+              children: [Text(offer.category), Text(qty), Text(offer.contents)],
+            ),
+            Wrap(
+              spacing: _compact,
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                Text(copy.sellerOriginal),
+                Text(
+                  formatRupiah(offer.originalPrice),
+                  style: const TextStyle(
+                    decoration: TextDecoration.lineThrough,
+                  ),
+                ),
+                Text(copy.merchantFinalPrice),
+                Text(
+                  formatRupiah(offer.surplusPrice),
+                  style: const TextStyle(color: _green),
+                ),
+              ],
+            ),
+            _TimingBounds(offer.timing, expanded: true),
+            _ReviewLine(
+              copy.merchantFinalPickup,
+              _pickup(format, offer.timing) ?? copy.merchantReviewMissing,
+            ),
+          ],
         ),
-        _ReviewLine(copy.sellerOriginal, formatRupiah(offer.originalPrice)),
-        _ReviewLine(copy.merchantFinalPrice, formatRupiah(offer.surplusPrice)),
-      ],
+      ),
     );
   }
 }
@@ -619,7 +533,7 @@ class _ReviewLine extends StatelessWidget {
       spacing: _compact,
       children: [
         Expanded(child: caption),
-        Expanded(child: content),
+        Expanded(flex: 2, child: content),
       ],
     );
   }
@@ -638,27 +552,56 @@ class _DetailedIngredients extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _lineGap,
       children: [
-        _ReviewLine(
-          copy.merchantIngredientsMain,
-          ingredients.isEmpty ? copy.merchantReviewMissing : ingredients,
-        ),
+        Text(ingredients.isEmpty ? copy.merchantReviewMissing : ingredients),
         _ReviewLine(
           copy.merchantIngredientsAllergens,
           _allergens(copy, answers),
         ),
         _ReviewLine(
           copy.merchantIngredientsCross,
-          contact ?? copy.merchantReviewMissing,
+          contact ?? copy.merchantIngredientsCrossUnknown,
         ),
-        _ReviewLine(
-          copy.sellerHandling,
-          notes.isEmpty ? copy.merchantReviewMissing : notes,
-        ),
+        if (notes.isNotEmpty)
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: Color(0xFFE1F4FD),
+              borderRadius: _radius,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(_compact),
+              child: _ReviewLine(copy.sellerHandling, notes),
+            ),
+          )
+        else
+          _ReviewLine(copy.sellerHandling, copy.sellerOptional),
         if (answers?.reviewed ?? false)
           Text(
             copy.sellerReviewed,
             style: Theme.of(context).textTheme.bodySmall,
           ),
+      ],
+    );
+  }
+}
+
+class _FinalReviewHeader extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) {
+    final copy = context.reviewStrings;
+    return Row(
+      children: [
+        const BackButton(),
+        Expanded(
+          child: Text(
+            copy.merchantReviewTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, MerchantReviewAction.details),
+          child: Text(copy.merchantFinalEdit),
+        ),
       ],
     );
   }

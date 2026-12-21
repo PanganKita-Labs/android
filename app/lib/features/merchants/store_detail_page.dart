@@ -1,14 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/copy_text.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+
+const _bunsStock = 5;
+const _badgeGap = 4.0;
+const _reviewPhotoHeight = 70.0;
+const _badgeFontSize = 10.0;
 
 const _inset = 16.0;
 const _heroHeight = 185.0;
@@ -49,19 +54,39 @@ class StoreDetailPage extends StatefulWidget {
 class _StoreDetailPageState extends State<StoreDetailPage> {
   bool _favorite = false;
   int _tab = 0;
+  Iterable<DemoFood> get _products {
+    final merchant = widget.food.merchant;
+    final foods =
+        DemoSession.maybeOf(context)?.storeProducts(merchant) ??
+        [
+          ...DemoFood.examples,
+          DemoFood.garlicBread,
+        ].where((item) => item.merchant == merchant);
+    return [
+      for (final item in foods)
+        if (item.id == widget.food.id) item,
+      for (final item in foods)
+        if (item.id != widget.food.id) item,
+    ];
+  }
 
   /// Attempts to add [food] to the session cart and reports the outcome.
   ///
   /// A successful addition notifies the cart's listeners. When its
   /// quantity limit is reached, feedback appears without modifying the cart.
   void _add(DemoFood food) {
-    final added = widget.cart.add(food);
+    final max =
+        DemoSession.read(context)?.available(food) ?? DemoCart.quantityLimit;
+    final inCart = widget.cart.lines
+        .where((line) => line.food.id == food.id)
+        .fold<int>(0, (n, line) => n + line.quantity);
+    final added = inCart < max && widget.cart.add(food);
     final notice = ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: I18nText(
           added
-              ? 'Produk contoh ditambahkan ke keranjang lokal.'
-              : 'Batas jumlah contoh dalam keranjang sudah tercapai.',
+              ? 'Produk ditambahkan ke keranjang.'
+              : 'Batas jumlah dalam keranjang sudah tercapai.',
         ),
       ),
     );
@@ -71,12 +96,20 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
   /// Requests copying the fixture merchant name to the clipboard.
   ///
   /// Copy completion is not awaited before a local notice appears.
-  void _copyMerchant() {
-    unawaited(Clipboard.setData(ClipboardData(text: widget.food.merchant)));
-    final notice = ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: I18nText('Nama toko contoh disalin.')),
-    );
-    unawaited(notice.closed);
+  void _copyMerchant() =>
+      copyText(context, widget.food.merchant, 'Nama toko disalin.').ignore();
+
+  bool get _saved =>
+      DemoSession.maybeOf(context)?.account
+          .isFavoriteStore(widget.food.merchant) ??
+      _favorite;
+  void _toggle() {
+    final owner = DemoSession.read(context);
+    if (owner == null) {
+      setState(() => _favorite = !_favorite);
+      return;
+    }
+    owner.account.toggleFavoriteStore(widget.food.merchant);
   }
 
   @override
@@ -87,11 +120,15 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
       title: const I18nText('Detail Toko'),
       actions: [
         IconButton(
-          tooltip: _favorite
-              ? 'Hapus favorit sementara'
-              : 'Favoritkan sementara',
-          onPressed: () => setState(() => _favorite = !_favorite),
-          icon: Icon(_favorite ? Icons.favorite : Icons.favorite_border),
+          tooltip: translateDisplayText(
+            context,
+            _saved ? 'Hapus favorit' : 'Favoritkan',
+          ),
+          onPressed: _toggle,
+          icon: Icon(
+            _saved ? Icons.favorite : Icons.favorite_border,
+            color: _saved ? PanganKitaColors.danger : null,
+          ),
         ),
         IconButton(
           tooltip: translateDisplayText(context, 'Salin nama toko'),
@@ -111,12 +148,9 @@ class _StoreDetailPageState extends State<StoreDetailPage> {
             onSelected: (tab) => setState(() => _tab = tab),
           ),
           if (_tab == 0) ...[
-            _StoreProduct(food: widget.food, onAdd: () => _add(widget.food)),
-            if (widget.food.id == 'buns')
-              _StoreProduct(
-                food: DemoFood.garlicBread,
-                onAdd: () => _add(DemoFood.garlicBread),
-              ),
+            for (final food in _products)
+              _StoreEntry(food: food, onAdd: () => _add(food)),
+            if (_products.isEmpty) const Center(child: I18nText('Stok habis')),
           ] else if (_tab == 1)
             _StoreReviews(food: widget.food)
           else
@@ -200,18 +234,18 @@ class _MerchantSummary extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             I18nText(
-              '${_storeCategory(food)} · contoh',
+              _storeCategory(food),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             _StoreRating(food: food),
-            I18nText(
-              'Jarak belum tersedia',
+            Text(
+              '${food.metres} m',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),
       ),
-      const _StoreDemoBadge(),
+      _StoreStatus(open: food.openNow),
     ],
   );
 }
@@ -229,7 +263,7 @@ class _StoreRating extends StatelessWidget {
       const SizedBox(width: 3),
       Flexible(
         child: I18nText(
-          '${food.rating} · contoh',
+          food.rating,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodySmall,
@@ -239,19 +273,20 @@ class _StoreRating extends StatelessWidget {
   );
 }
 
-/// Marks merchant information as illustrative.
-class _StoreDemoBadge extends StatelessWidget {
-  const new();
+/// Shows the store’s current availability.
+class _StoreStatus extends StatelessWidget {
+  const new({required this.open});
+  final bool open;
 
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
       color: PanganKitaColors.savingsSurface,
       borderRadius: BorderRadius.all(Radius.circular(20)),
     ),
     child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      child: I18nText('Contoh'),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      child: I18nText(open ? 'Buka' : 'Tutup'),
     ),
   );
 }
@@ -260,53 +295,70 @@ class _StoreDemoBadge extends StatelessWidget {
 class _PickupSummary extends StatelessWidget {
   const new({required this.food});
 
+  static const _rowGap = 5.0;
   final DemoFood food;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: const BoxDecoration(
       border: Border.fromBorderSide(
         BorderSide(color: PanganKitaColors.borderNeutral),
       ),
       borderRadius: BorderRadius.all(Radius.circular(12)),
     ),
-    child: Column(
+    child: Row(
       children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.location_on_outlined,
-              size: 18,
-              color: PanganKitaColors.brandPrimary,
-            ),
-            const SizedBox(width: 7),
-            Expanded(child: I18nText('${food.pickupAddress} · contoh')),
-            TextButton(
-              onPressed: () => DemoNotice.unavailable(context),
-              child: const I18nText('Lihat peta ›'),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            const Icon(
-              Icons.access_time,
-              size: 18,
-              color: PanganKitaColors.brandAccent,
-            ),
-            const SizedBox(width: 7),
-            Expanded(
-              child: I18nText(
-                food.id == 'buns'
-                    ? 'Ambil 19.30–20.30 · contoh'
-                    : 'Batas pickup contoh: ${food.pickupTime}',
+        Expanded(
+          child: Column(
+            spacing: _rowGap,
+            children: [
+              _PickupRow(
+                icon: const Icon(
+                  Icons.location_on_outlined,
+                  size: 18,
+                  color: PanganKitaColors.brandPrimary,
+                ),
+                label: food.pickupAddress,
               ),
-            ),
-          ],
+              _PickupRow(
+                icon: const Icon(
+                  Icons.access_time,
+                  size: 18,
+                  color: PanganKitaColors.brandAccent,
+                ),
+                label: food.id == 'buns'
+                    ? 'Ambil 19.30–20.30'
+                    : 'Batas pickup: ${food.pickupTime}',
+              ),
+            ],
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pushNamed(
+            context,
+            AppRoutes.directions(food.id),
+          ).ignore(),
+          child: const I18nText('Lihat peta ›'),
         ),
       ],
     ),
+  );
+}
+
+class _PickupRow extends StatelessWidget {
+  const new({required this.icon, required this.label});
+
+  final Icon icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      icon,
+      const SizedBox(width: 7),
+      Expanded(child: I18nText(label)),
+    ],
   );
 }
 
@@ -386,7 +438,7 @@ class _StoreProduct extends StatelessWidget {
           IconButton.filled(
             tooltip: translateDisplayText(
               context,
-              'Tambah produk contoh ke keranjang',
+              'Tambah produk ke keranjang',
             ),
             onPressed: onAdd,
             icon: const Icon(Icons.add),
@@ -400,6 +452,8 @@ class _StoreProduct extends StatelessWidget {
 /// Renders food name, price, and stock preview metadata.
 class _ProductText extends StatelessWidget {
   const new({required this.food});
+  int _available(BuildContext context) =>
+      DemoSession.maybeOf(context)?.available(food) ?? _bunsStock;
 
   final DemoFood food;
 
@@ -414,43 +468,35 @@ class _ProductText extends StatelessWidget {
         style: Theme.of(context).textTheme.titleSmall,
       ),
       if (food.id == 'buns')
-        const I18nText('Isi 5 pcs', style: TextStyle(color: Colors.black54))
+        Wrap(
+          spacing: PanganKitaSpacing.sm,
+          runSpacing: _badgeGap,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            const I18nText(
+              'Isi 5 pcs',
+              style: TextStyle(color: Colors.black54),
+            ),
+            _ProductBadge('Sisa ${_available(context)} paket', warm: true),
+          ],
+        )
       else if (food.id == 'garlic-bread')
         const I18nText(
-          'Roti panggang dengan garlic butter dan keju · contoh',
+          'Roti panggang dengan garlic butter dan keju',
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: Colors.black54),
         ),
+      _StorePrice(food: food),
+      const SizedBox(height: _badgeGap),
       Wrap(
-        spacing: _priceGap,
+        spacing: _badgeGap,
+        runSpacing: 2,
         children: [
-          I18nText(
-            food.price,
-            style: Theme.of(context).textTheme.titleSmall
-                ?.copyWith(color: PanganKitaColors.brandPrimaryStrong),
-          ),
-          if (food.id == 'buns')
-            I18nText(
-              food.original,
-              style: const TextStyle(
-                color: Colors.black45,
-                decoration: TextDecoration.lineThrough,
-              ),
-            ),
+          _ProductBadge(food.saving),
+          if (food.flash) const _ProductBadge('Flash Sale', warm: true),
         ],
       ),
-      if (food.id == 'buns')
-        DecoratedBox(
-          decoration: const BoxDecoration(
-            color: PanganKitaColors.urgencySurface,
-            borderRadius: BorderRadius.all(Radius.circular(12)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-            child: I18nText('${food.stock} · contoh'),
-          ),
-        ),
     ],
   );
 }
@@ -482,9 +528,18 @@ class _StoreReviews extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          const I18nText('Rating contoh, belum diverifikasi.'),
+          for (final review
+              in DemoSession.maybeOf(context)?.reviewsFor(food.merchant) ??
+                  const <StoreReview>[]) ...[
+            Text('${review.author} · ${review.stars} ★'),
+            Text(review.text),
+            if (review.photo case final photo?)
+              Image.asset(photo, height: _reviewPhotoHeight),
+            const Divider(),
+          ],
+          const I18nText('Vincent · 5 bintang'),
           const SizedBox(height: 8),
-          const I18nText('Belum ada ulasan toko dalam demo offline.'),
+          const I18nText('Rotinya enak dan pengambilannya cepat.'),
         ],
       ),
     ),
@@ -517,13 +572,11 @@ class _StoreAbout extends StatelessWidget {
           const SizedBox(height: 8),
           I18nText('Kategori: ${_storeCategory(food)}'),
           const SizedBox(height: 8),
-          I18nText('Lokasi pickup contoh: ${food.pickupAddress}'),
+          I18nText('Lokasi pickup: ${food.pickupAddress}'),
           const SizedBox(height: 8),
-          I18nText('Batas pickup contoh: ${food.pickupTime}'),
+          I18nText('Batas pickup: ${food.pickupTime}'),
           const SizedBox(height: 16),
-          const I18nText(
-            'Informasi toko ini berasal dari data contoh demo offline.',
-          ),
+          const I18nText('Tunjukkan kode pesanan di kasir.'),
         ],
       ),
     ),
@@ -548,6 +601,7 @@ class _CartFooter extends StatelessWidget {
           child: SizedBox(
             height: _navHeight,
             child: FilledButton(
+              style: FilledButton.styleFrom(shape: const StadiumBorder()),
               onPressed: () =>
                   Navigator.pushNamed(context, AppRoutes.cart).ignore(),
               child: Row(
@@ -568,5 +622,64 @@ class _CartFooter extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+class _ProductBadge extends StatelessWidget {
+  const new(this.text, {this.warm = false});
+  final String text;
+  final bool warm;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    decoration: BoxDecoration(
+      color: warm
+          ? PanganKitaColors.urgencySurface
+          : PanganKitaColors.savingsSurface,
+      borderRadius: const BorderRadius.all(Radius.circular(12)),
+    ),
+    child: I18nText(
+      text,
+      style: TextStyle(
+        fontSize: _badgeFontSize,
+        fontWeight: FontWeight.bold,
+        color: warm ? const Color(0xFF994200) : PanganKitaColors.brandPrimary,
+      ),
+    ),
+  );
+}
+
+class _StoreEntry extends StatelessWidget {
+  const new({required this.food, required this.onAdd});
+  final DemoFood food;
+  final VoidCallback onAdd;
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: () =>
+        Navigator.pushNamed<void>(context, AppRoutes.product(food.id)).ignore(),
+    child: _StoreProduct(food: food, onAdd: onAdd),
+  );
+}
+
+class _StorePrice extends StatelessWidget {
+  const new({required this.food});
+  final DemoFood food;
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: _priceGap,
+    children: [
+      I18nText(
+        food.price,
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: PanganKitaColors.brandPrimaryStrong),
+      ),
+      I18nText(
+        food.original,
+        style: const TextStyle(
+          color: Colors.black45,
+          decoration: TextDecoration.lineThrough,
+        ),
+      ),
+    ],
   );
 }

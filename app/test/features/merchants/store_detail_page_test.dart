@@ -33,29 +33,42 @@ void main() {
     await tester.tap(find.text('Mawar Bakery & Cake'));
     await tester.pumpAndSettle();
     expect(find.text('Detail Toko'), findsOneWidget);
-    expect(find.text('Contoh'), findsOneWidget);
+    await tester.tap(find.byTooltip('Favoritkan'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Icon>(find.byIcon(Icons.favorite)).color,
+      PanganKitaColors.danger,
+    );
+    await tester.tap(find.byTooltip('Hapus favorit'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(
+      tester.getCenter(find.text('Isi 5 pcs')).dy,
+      closeTo(tester.getCenter(find.text('Sisa 5 paket')).dy, 1),
+    );
+    final address = find.text('Mandala by Pass, Medan');
+    final pickup = find.text('Ambil 19.30–20.30');
+    final separation =
+        tester.getTopLeft(pickup).dy - tester.getBottomLeft(address).dy;
+    expect(separation, inInclusiveRange(0, 8));
+    expect(find.text('Lihat peta ›').hitTestable(), findsOneWidget);
+    expect(find.text('Buka'), findsOneWidget);
     expect(find.text('Mawar Coconut Buns'), findsOneWidget);
     await tester.drag(find.byType(ListView).last, const Offset(0, -260));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Tambah produk contoh ke keranjang').first);
+    await tester.tap(find.byTooltip('Tambah produk ke keranjang').first);
     await tester.pumpAndSettle();
     expect(cart.itemCount, 1);
     await tester.tap(find.text('Ulasan'));
     await tester.pumpAndSettle();
     expect(find.text('Ulasan toko'), findsOneWidget);
-    expect(find.text('Rating contoh, belum diverifikasi.'), findsOneWidget);
-    expect(
-      find.text('Belum ada ulasan toko dalam demo offline.'),
-      findsOneWidget,
-    );
+    expect(find.text('Vincent · 5 bintang'), findsOneWidget);
+    expect(find.text('Rotinya enak dan pengambilannya cepat.'), findsOneWidget);
     await tester.tap(find.text('Tentang'));
     await tester.pumpAndSettle();
     expect(find.text('Tentang toko'), findsOneWidget);
     expect(find.text('Kategori: Roti & Pastry'), findsOneWidget);
-    expect(
-      find.text('Lokasi pickup contoh: Mandala by Pass, Medan'),
-      findsOneWidget,
-    );
+    expect(find.text('Lokasi pickup: Mandala by Pass, Medan'), findsOneWidget);
     await tester.tap(find.text('Produk'));
     await tester.pumpAndSettle();
     expect(find.text('Mawar Coconut Buns'), findsOneWidget);

@@ -3,6 +3,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 const Color _ink = PanganKitaColors.inkCool;
@@ -13,37 +14,37 @@ const _unreadBadgeRadius = 12.0;
 const _trailingWidth = 48.0;
 
 typedef _Conversation = ({
-  int food,
+  DemoFood food,
   String message,
   String time,
   int unreadCount,
   bool designMark,
 });
 
-const List<_Conversation> _conversations = [
+final List<_Conversation> _conversations = [
   (
-    food: 0,
+    food: DemoFood.examples[0],
     message: 'Pesanan Kakak sudah siap diambil, ya',
     time: '10.42',
     unreadCount: 2,
     designMark: true,
   ),
   (
-    food: 1,
+    food: DemoFood.examples[1],
     message: 'Baik, kak. Pesanan sedang kami siapkan.',
     time: '10.42',
     unreadCount: 1,
     designMark: false,
   ),
   (
-    food: 2,
+    food: DemoFood.examples[2],
     message: 'Terima kasih sudah berbelanja, kak!',
     time: 'Kemarin',
     unreadCount: 0,
     designMark: true,
   ),
   (
-    food: 3,
+    food: DemoFood.examples[3],
     message: 'Siap, kak. Terima kasih!',
     time: '22 Okt',
     unreadCount: 0,
@@ -51,10 +52,37 @@ const List<_Conversation> _conversations = [
   ),
 ];
 
-int get _unreadConversationCount =>
-    _conversations.where((item) => item.unreadCount > 0).length;
+List<_Conversation> _threads(BuildContext context) {
+  final session = DemoSession.maybeOf(context);
+  if (session == null) return _conversations;
+  final catalog = <String, _Conversation>{
+    if (session.account.identity == 'vincent')
+      for (final c in _conversations) c.food.merchant: c,
+    for (final food in session.contacts)
+      food.merchant: (
+        food: food,
+        message: '',
+        time: '',
+        unreadCount: 0,
+        designMark: false,
+      ),
+  };
+  return [for (final c in catalog.values) _updated(session, c)];
+}
 
-/// Searchable visual preview of the supplied chat list design.
+_Conversation _updated(DemoSession session, _Conversation c) {
+  final name = c.food.merchant;
+  final last = session.messages(name).lastOrNull;
+  return (
+    food: c.food,
+    designMark: c.designMark,
+    message: last?.message ?? c.message,
+    time: last?.time ?? c.time,
+    unreadCount: session.opened(name) ? 0 : c.unreadCount,
+  );
+}
+
+/// Search, unread filters and conversations for the current account.
 class ChatPage extends StatefulWidget {
   /// Creates the preview without live conversations.
   const new({super.key});
@@ -73,8 +101,8 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
-    final visible = _conversations.where((conversation) {
-      final merchant = DemoFood.examples[conversation.food].merchant;
+    final visible = _threads(context).where((conversation) {
+      final merchant = conversation.food.merchant;
       return (!_unreadOnly || conversation.unreadCount > 0) &&
           '$merchant ${conversation.message}'.toLowerCase().contains(
             _query.trim().toLowerCase(),
@@ -100,12 +128,13 @@ class _ChatPageState extends State<ChatPage> {
               onSelected: (value) => setState(() => _unreadOnly = value),
             ),
             const SizedBox(height: 12),
-            const I18nText(
-              'Contoh tampilan · belum ada percakapan nyata.',
-              style: TextStyle(color: Colors.black54),
-            ),
-            const SizedBox(height: 12),
-            _ConversationList(conversations: visible),
+            if (visible.isEmpty)
+              _EmptyChats(
+                searching: _query.trim().isNotEmpty,
+                unread: _unreadOnly,
+              )
+            else
+              _ConversationList(conversations: visible),
           ],
         ),
       ),
@@ -125,18 +154,68 @@ class _ConversationList extends StatelessWidget {
     children: [
       for (final conversation in conversations)
         _ConversationRow(
-          food: DemoFood.examples[conversation.food],
+          food: conversation.food,
           message: conversation.message,
           time: conversation.time,
           unreadCount: conversation.unreadCount,
           designMark: conversation.designMark,
         ),
-      if (conversations.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 36),
-          child: Center(child: I18nText('Tidak ada contoh yang cocok.')),
-        ),
     ],
+  );
+}
+
+class _EmptyChats extends StatelessWidget {
+  const new({required this.searching, required this.unread});
+
+  final bool searching;
+  final bool unread;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 36),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: PanganKitaSpacing.md,
+      children: [
+        if (searching)
+          const I18nText(
+            'Tidak ada percakapan yang cocok.',
+            textAlign: TextAlign.center,
+          )
+        else if (unread)
+          const I18nText(
+            'Semua pesan sudah dibaca.',
+            textAlign: TextAlign.center,
+          )
+        else ...[
+          const Center(
+            child: CircleAvatar(
+              backgroundColor: PanganKitaColors.savingsSurface,
+              radius: 30,
+              child: Icon(
+                Icons.chat_outlined,
+                color: PanganKitaColors.brandPrimary,
+              ),
+            ),
+          ),
+          I18nText(
+            'Belum ada percakapan',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const I18nText(
+            'Buka produk lalu pilih Tanya Toko.',
+            textAlign: TextAlign.center,
+          ),
+          OutlinedButton.icon(
+            onPressed: () =>
+                Navigator.pushNamed<void>(context, AppRoutes.search).ignore(),
+            icon: const Icon(Icons.search),
+            label: const I18nText('Cari makanan'),
+          ),
+        ],
+      ],
+    ),
   );
 }
 
@@ -167,45 +246,44 @@ class _ChatFilters extends StatelessWidget {
   final ValueChanged<bool> onSelected;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: _chipSpacing,
-    children: [
-      for (final unread in [false, true])
-        ChoiceChip(
-          label: unread
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const I18nText('Belum dibaca'),
-                    const SizedBox(width: 8),
-                    CircleAvatar(
-                      radius: _unreadBadgeRadius,
-                      backgroundColor: Colors.red,
-                      child: I18nText(
-                        '$_unreadConversationCount',
-                        style: const TextStyle(color: Colors.white),
-                      ),
+  Widget build(BuildContext context) => IntrinsicHeight(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: _chipSpacing,
+      children: [
+        for (final unread in [false, true])
+          Expanded(
+            child: Semantics(
+              selected: unreadOnly == unread,
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: unreadOnly == unread ? Colors.white : _ink,
+                  backgroundColor: unreadOnly == unread
+                      ? PanganKitaColors.brandPrimaryStrong
+                      : Colors.white,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(PanganKitaSpacing.sm),
                     ),
-                  ],
-                )
-              : const I18nText('Semua'),
-          selected: unreadOnly == unread,
-          showCheckmark: false,
-          selectedColor: PanganKitaColors.brandPrimaryStrong,
-          backgroundColor: Colors.white,
-          labelStyle: TextStyle(
-            fontFamily: PanganKitaTheme.emphasisFontFamily,
-            fontWeight: FontWeight.w600,
-            color: unreadOnly == unread ? Colors.white : _ink,
+                  ),
+                  padding: const EdgeInsets.all(PanganKitaSpacing.sm),
+                ),
+                onPressed: () => onSelected(unread),
+                child: unread
+                    ? const I18nText(
+                        'Belum dibaca',
+                        textAlign: TextAlign.center,
+                      )
+                    : const I18nText('Semua', textAlign: TextAlign.center),
+              ),
+            ),
           ),
-          side: BorderSide.none,
-          onSelected: (_) => onSelected(unread),
-        ),
-    ],
+      ],
+    ),
   );
 }
 
-/// Displays the example timestamp and unread counter.
+/// Per-conversation time and unread count.
 class _ConversationMeta extends StatelessWidget {
   const new({required this.time, required this.unreadCount});
 
@@ -289,7 +367,7 @@ class _ConversationRow extends StatelessWidget {
         onTap: () => Navigator.pushNamed<void>(
           context,
           AppRoutes.merchantChat,
-          arguments: (food: food, message: message),
+          arguments: (food: food, message: null),
         ),
       ),
       const Divider(height: 1),

@@ -3,7 +3,6 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/onboarding/auth_validation.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 
@@ -27,17 +26,10 @@ class _RecoveryPageState extends State<RecoveryPage> {
     super.dispose();
   }
 
-  /// Validates the entered email before opening the offline OTP preview.
-  ///
-  /// Invalid input leaves navigation unchanged. A valid form shows an
-  /// explanatory notice, then opens a route without sending an email or code.
+  /// Validates the recovery address without sending data.
   void _continue() {
     if (!(_form.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
-    DemoNotice.show(
-      context,
-      'Mode demo. Tidak ada email atau kode yang dikirim.',
-    );
     Navigator.pushNamed<void>(context, AppRoutes.recoverOtp).ignore();
   }
 
@@ -91,22 +83,22 @@ class _RecoveryForm extends StatelessWidget {
         const SizedBox(height: 8),
         TextFormField(
           controller: email,
-          validator: AuthValidation.email,
+          validator: (value) {
+            final error = AuthValidation.email(value);
+            return error == null ? null : translateDisplayText(context, error);
+          },
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.email],
           onFieldSubmitted: (_) => onContinue(),
-          decoration: const InputDecoration(
-            hintText: 'nama@contoh.com',
-            prefixIcon: Icon(Icons.mail_outline),
+          decoration: InputDecoration(
+            hintText:
+                (context.i18n ?? lookupAppLocalizations(const Locale('id')))
+                    .authEmailHint,
+            prefixIcon: const Icon(Icons.mail_outline),
           ),
         ),
-        const SizedBox(height: 10),
-        I18nText(
-          'Mode demo: tidak ada email atau kode yang dikirim.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: 54),
+        const SizedBox(height: 80),
         FilledButton(
           onPressed: onContinue,
           style: FilledButton.styleFrom(shape: const StadiumBorder()),

@@ -97,6 +97,11 @@ class _CopyPrices extends StatelessWidget {
           ),
           semanticsLabel: '${copy.sellerOriginal} $original',
         ),
+        const Chip(
+          label: I18nText('Hemat 50%'),
+          backgroundColor: PanganKitaColors.positiveSurface,
+          side: BorderSide.none,
+        ),
       ],
     );
   }

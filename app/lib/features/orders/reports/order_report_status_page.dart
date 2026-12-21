@@ -2,9 +2,16 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
+import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'report_closed.dart';
 part 'report_needs_information.dart';
@@ -17,21 +24,14 @@ const Color _ink = PanganKitaColors.inkDeep;
 const Color _muted = PanganKitaColors.textSecondaryCool;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const _attachmentIconSize = 72.0;
-const _cannotSendReportInformation =
-    'Informasi dan foto tidak dapat dikirim dalam pratinjau offline.';
-const _helpUnavailable =
-    'Bantuan langsung tidak terhubung dalam pratinjau offline.';
 
-/// A customer's illustrative report status, separate from merchant results.
-///
-/// Every entry is fixed sample data. No report, upload, refund or message is
-/// submitted, and the example is not linked to the order that opened it.
+/// Report details for the current buyer's local order.
 class OrderReportStatusPage extends StatefulWidget {
-  /// Creates the read-only report status examples.
-  ///
-  /// The route returns true when the customer explicitly chooses to close help
-  /// and go back to the preview order, or null on ordinary back navigation.
-  const new({super.key});
+  /// Opens a submitted report, or a standalone reference for isolated views.
+  const new({super.key, this.order});
+
+  /// Receipt this report covers.
+  final MockOrder? order;
 
   @override
   State<OrderReportStatusPage> createState() => _OrderReportStatusPageState();
@@ -40,40 +40,139 @@ class OrderReportStatusPage extends StatefulWidget {
 enum _ReportView { review, moreInfo, closed }
 
 class _OrderReportStatusPageState extends State<OrderReportStatusPage> {
-  _ReportView _view = _ReportView.review;
+  _ReportView? _selected;
+  BuyerReport _standalone = (
+    id: 'LP-0241',
+    details: 'Saya hanya menerima satu dari dua paket.',
+    issue: '1 paket kurang',
+    refund: true,
+    photo: true,
+    reply: null,
+    closed: false,
+  );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: ListView(
-        key: ValueKey(_view),
-        padding: const EdgeInsets.only(bottom: _section),
-        children: [
-          _ReportHeader(
-            view: _view,
-            onSelected: (view) => setState(() => _view = view),
-          ),
-          const Divider(color: PanganKitaColors.borderNeutral, height: 1),
-          Padding(
-            padding: const EdgeInsets.all(_gutter),
-            child: switch (_view) {
-              _ReportView.review => _ReviewContent(
-                onPreview: () => _showExampleAttachment(context),
+  Widget build(BuildContext context) {
+    final session = DemoSession.maybeOf(context);
+    final order = widget.order ?? sampleOrder(DemoFood.buns);
+    final report = session == null
+        ? _standalone
+        : session.reports[widget.order?.id];
+    if (report == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(
+          child: I18nText('Tidak ada laporan untuk pesanan ini.'),
+        ),
+      );
+    }
+    final initial = !report.photo && report.reply == null
+        ? _ReportView.moreInfo
+        : _ReportView.review;
+    final view = report.closed ? _ReportView.closed : _selected ?? initial;
+    return _Case(
+      order: order,
+      report: report,
+      onReply: (photo) => _reply(photo).ignore(),
+      onSelected: (stage) => _select(stage).ignore(),
+      child: Scaffold(
+        body: SafeArea(
+          child: ListView(
+            key: ValueKey(view),
+            padding: const EdgeInsets.only(bottom: _section),
+            children: [
+              _ReportHeader(view: view),
+              const Divider(color: PanganKitaColors.borderNeutral, height: 1),
+              Padding(
+                padding: const EdgeInsets.all(_gutter),
+                child: switch (view) {
+                  _ReportView.review => _ReviewContent(
+                    onPreview: () => _showExampleAttachment(context),
+                  ),
+                  _ReportView.moreInfo => const _ReportNeedsInformation(),
+                  _ReportView.closed => const _ReportClosed(),
+                },
               ),
-              _ReportView.moreInfo => const _ReportNeedsInformation(),
-              _ReportView.closed => const _ReportClosed(),
-            },
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _save(BuyerReport report) {
+    if (widget.order case final order?) {
+      DemoSession.read(context)?.saveReport(order.id, report);
+    } else {
+      _standalone = report;
+    }
+    setState(() => _selected = _ReportView.review);
+  }
+
+  BuyerReport? get _report => widget.order == null
+      ? _standalone
+      : DemoSession.read(context)?.reports[widget.order?.id];
+
+  Future<void> _select(_ReportView view) async {
+    if (view != _ReportView.closed) {
+      setState(() => _selected = view);
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const I18nText('Konfirmasi penerimaan'),
+        content: const I18nText('Sudah menerima penyelesaian dari toko?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const I18nText('Kembali'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const I18nText('Konfirmasi'),
           ),
         ],
       ),
-    ),
-  );
+    );
+    if (!mounted || confirmed != true) return;
+    final report = _report;
+    if (report == null || report.closed) return;
+    _save((
+      id: report.id,
+      details: report.details,
+      issue: report.issue,
+      refund: report.refund,
+      photo: report.photo,
+      reply: report.reply,
+      closed: true,
+    ));
+  }
+
+  Future<void> _reply(bool photo) async {
+    final reply = await showDialog<String>(
+      context: context,
+      builder: (context) => _ReplyDialog(photo: photo),
+    );
+    if (!mounted || reply == null) return;
+    final report = _report;
+    if (report == null || report.closed) return;
+    _save((
+      id: report.id,
+      details: report.details,
+      issue: report.issue,
+      refund: report.refund,
+      photo: photo || report.photo,
+      reply: reply.isEmpty ? report.reply : reply,
+      closed: false,
+    ));
+  }
 
   void _showExampleAttachment(BuildContext context) {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const I18nText('Lampiran contoh'),
+        title: const I18nText('Lampiran'),
         content: const SingleChildScrollView(child: _AttachmentIllustration()),
         actions: [
           TextButton(
@@ -107,10 +206,9 @@ class _ReviewContent extends StatelessWidget {
 }
 
 class _ReportHeader extends StatelessWidget {
-  const new({required this.view, required this.onSelected});
+  const new({required this.view});
 
   final _ReportView view;
-  final ValueChanged<_ReportView> onSelected;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -136,48 +234,119 @@ class _ReportHeader extends StatelessWidget {
             ],
           ),
         ),
-        _ReportPreviewMenu(view: view, onSelected: onSelected),
+        if (view != _ReportView.closed) _ReportPreviewMenu(view: view),
       ],
     ),
   );
 }
 
-class _ExampleReportIdentity extends StatelessWidget {
-  const new();
-
+class _Case extends InheritedWidget {
+  const new({
+    required this.order,
+    required this.report,
+    required this.onReply,
+    required this.onSelected,
+    required super.child,
+  });
+  final MockOrder order;
+  final BuyerReport report;
+  final ValueChanged<bool> onReply;
+  final ValueChanged<_ReportView> onSelected;
+  static _Case of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Case>() ??
+      (throw StateError('Report context missing'));
+  String get amount => formatRupiah(order.lines.first.unitPrice);
+  String request(BuildContext context) => report.refund
+      ? '${translateDisplayText(context, 'Pengembalian dana')} · $amount'
+      : translateDisplayText(context, 'Penggantian makanan');
   @override
-  Widget build(BuildContext context) => const Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      I18nText(
-        '#LP-DEMO-0241 · Pesanan #PK-DEMO-1042',
-        style: TextStyle(color: _muted, fontSize: 12),
+  bool updateShouldNotify(_Case oldWidget) =>
+      report != oldWidget.report || order != oldWidget.order;
+}
+
+class _ReplyDialog extends StatefulWidget {
+  const new({required this.photo});
+  final bool photo;
+  @override
+  State<_ReplyDialog> createState() => _ReplyDialogState();
+}
+
+class _ReplyDialogState extends State<_ReplyDialog> {
+  String _text = '';
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const I18nText('Tambahkan informasi'),
+    content: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.photo) const _AttachmentIllustration(),
+          TextField(
+            autofocus: !widget.photo,
+            enableIMEPersonalizedLearning: false,
+            onChanged: (value) => setState(() => _text = value.trim()),
+            decoration: InputDecoration(
+              labelText: translateDisplayText(context, 'Balasan'),
+            ),
+          ),
+        ],
       ),
-      SizedBox(height: PanganKitaSpacing.xs),
-      I18nText(
-        'Pratinjau offline · bukan laporan nyata',
-        style: TextStyle(color: _green, fontSize: 12),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const I18nText('Batal'),
+      ),
+      FilledButton(
+        onPressed: widget.photo || _text.isNotEmpty
+            ? () => Navigator.pop(context, _text)
+            : null,
+        child: const I18nText('Kirim'),
       ),
     ],
   );
+}
+
+class _ExampleReportIdentity extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) {
+    final data = _Case.of(context);
+    final name = data.order.food.title.replaceFirst(' (Isi 5 pcs)', '');
+    final label = context.i18n?.buyerOrderLabel ?? 'Pesanan';
+    final issue = translateDisplayText(context, data.report.issue);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${data.report.id} · $label ${data.order.id}',
+          style: const TextStyle(color: _muted, fontSize: 12),
+        ),
+        const SizedBox(height: PanganKitaSpacing.xs),
+        Text(
+          '$name · $issue',
+          style: const TextStyle(color: _green, fontSize: 12),
+        ),
+      ],
+    );
+  }
 }
 
 AppLocalizations _reportStrings(BuildContext context) =>
     context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
 class _ReportPreviewMenu extends StatelessWidget {
-  const new({required this.view, required this.onSelected});
+  const new({required this.view});
 
   final _ReportView view;
-  final ValueChanged<_ReportView> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final strings = _reportStrings(context);
     return PopupMenuButton<_ReportView>(
-      tooltip: strings.reportStatusPreviewOptions,
+      tooltip: translateDisplayText(context, 'Opsi laporan'),
       initialValue: view,
-      onSelected: onSelected,
+      onSelected: _Case.of(context).onSelected,
       itemBuilder: (context) => [
         const PopupMenuItem(
           value: _ReportView.review,
@@ -187,9 +356,9 @@ class _ReportPreviewMenu extends StatelessWidget {
           value: _ReportView.moreInfo,
           child: Text(strings.reportStatusNeedsInfo),
         ),
-        PopupMenuItem(
+        const PopupMenuItem(
           value: _ReportView.closed,
-          child: Text(strings.reportStatusClosed),
+          child: I18nText('Konfirmasi penerimaan'),
         ),
       ],
     );
@@ -219,9 +388,8 @@ class _ReviewSummary extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: PanganKitaSpacing.xs),
-              const I18nText(
-                'Contoh saat laporan diterima dan sedang diproses.',
-              ),
+              I18nText(_Case.of(context).report.details),
+              if (_Case.of(context).report.reply case final reply?) Text(reply),
             ],
           ),
         ),
@@ -242,7 +410,7 @@ class _RequestSummary extends StatelessWidget {
       Semantics(
         header: true,
         child: I18nText(
-          'Permintaan contoh',
+          'Permintaan',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _ink),
         ),
       ),
@@ -256,27 +424,29 @@ class _RequestSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             I18nText(
-              'Pengembalian dana · Rp30.000',
+              _Case.of(context).request(context),
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: _ink),
             ),
             const SizedBox(height: PanganKitaSpacing.xs),
             const _PendingDecisionBadge(compact: true),
-            const Divider(
-              color: PanganKitaColors.borderNeutral,
-              height: _space,
-            ),
-            Row(
-              children: [
-                const Icon(Icons.attach_file, color: _ink),
-                const SizedBox(width: _space),
-                const Expanded(child: I18nText('1 lampiran contoh')),
-                TextButton(
-                  onPressed: onPreview,
-                  child: const I18nText('Lihat'),
-                ),
-              ],
-            ),
+            if (_Case.of(context).report.photo)
+              const Divider(
+                color: PanganKitaColors.borderNeutral,
+                height: _space,
+              ),
+            if (_Case.of(context).report.photo)
+              Row(
+                children: [
+                  const Icon(Icons.attach_file, color: _ink),
+                  const SizedBox(width: _space),
+                  const Expanded(child: I18nText('1 lampiran')),
+                  TextButton(
+                    onPressed: onPreview,
+                    child: const I18nText('Lihat'),
+                  ),
+                ],
+              ),
           ],
         ),
       ),
@@ -314,46 +484,36 @@ class _ReportActions extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const I18nText(
-        'Ada informasi tambahan?',
-        style: TextStyle(color: _muted),
-      ),
-      const SizedBox(height: _space),
-      OutlinedButton.icon(
-        icon: const Icon(Icons.chat_bubble_outline),
-        onPressed: () => DemoNotice.show(context, _cannotSendReportInformation),
-        label: const I18nText('Tambahkan informasi'),
-      ),
-      const SizedBox(height: _space),
-      TextButton(
-        onPressed: () => DemoNotice.show(context, _helpUnavailable),
-        child: const I18nText('Hubungi bantuan'),
-      ),
-    ],
+  Widget build(BuildContext context) => PairedActions(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const I18nText(
+          'Ada informasi tambahan?',
+          style: TextStyle(color: _muted),
+        ),
+        const SizedBox(height: _space),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.chat_bubble_outline),
+          onPressed: () => _Case.of(context).onSelected(_ReportView.moreInfo),
+          label: const I18nText('Tambahkan informasi'),
+        ),
+        const SizedBox(height: _space),
+        TextButton(
+          onPressed: () =>
+              Navigator.pushNamed<void>(context, AppRoutes.support),
+          child: const I18nText('Hubungi bantuan'),
+        ),
+      ],
+    ),
   );
 }
 
 class _AttachmentIllustration extends StatelessWidget {
   const new();
-
   @override
-  Widget build(BuildContext context) => const Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Center(
-        child: Icon(
-          Icons.bakery_dining_outlined,
-          size: _attachmentIconSize,
-          color: _green,
-        ),
-      ),
-      SizedBox(height: _space),
-      I18nText('Hanya ilustrasi. Tidak ada foto yang diunggah.'),
-    ],
+  Widget build(BuildContext context) => const Center(
+    child: PreviewThumbnail(PreviewPhoto.package, size: _attachmentIconSize),
   );
 }
 

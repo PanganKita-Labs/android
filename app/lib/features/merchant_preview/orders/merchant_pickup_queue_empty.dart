@@ -10,49 +10,50 @@ class _MerchantPickupQueueEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = _labels(context);
     final typography = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: PanganKitaSpacing.lg),
-        const _CheckedBag(),
-        const SizedBox(height: PanganKitaSpacing.md),
-        Semantics(
-          header: true,
-          child: Text(
-            copy.merchantOrdersHandledTitle,
-            textAlign: TextAlign.center,
-            style: typography.headlineMedium?.copyWith(
-              color: _ink,
-              fontWeight: FontWeight.w700,
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: PanganKitaSpacing.lg),
+          const _CheckedBag(),
+          const SizedBox(height: PanganKitaSpacing.md),
+          Semantics(
+            header: true,
+            child: Text(
+              copy.merchantOrdersHandledTitle,
+              textAlign: TextAlign.center,
+              style: typography.headlineMedium?.copyWith(
+                color: _ink,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.sm),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: PanganKitaSpacing.md),
-          child: Text(
-            copy.merchantOrdersReadyEmpty,
-            textAlign: TextAlign.center,
-            style: typography.bodyLarge?.copyWith(color: _ink),
+          const SizedBox(height: PanganKitaSpacing.sm),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: PanganKitaSpacing.md,
+            ),
+            child: Text(
+              copy.merchantOrdersReadyEmpty,
+              textAlign: TextAlign.center,
+              style: typography.bodyLarge?.copyWith(color: _ink),
+            ),
           ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.lg),
-
-        OutlinedButton(
-          onPressed: onCompleted,
-          style: OutlinedButton.styleFrom(textStyle: typography.titleMedium),
-          child: Text(
-            copy.merchantOrdersViewCompleted,
-            textAlign: TextAlign.center,
+          const SizedBox(height: PanganKitaSpacing.lg),
+          OutlinedButton(
+            onPressed: onCompleted,
+            child: Text(
+              copy.merchantOrdersViewCompleted,
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.xs),
-        TextButton(
-          onPressed: onOffers,
-          style: TextButton.styleFrom(textStyle: typography.titleMedium),
-          child: Text(copy.merchantManageTitle, textAlign: TextAlign.center),
-        ),
-      ],
+          const SizedBox(height: PanganKitaSpacing.xs),
+          TextButton(
+            onPressed: onOffers,
+            child: Text(copy.merchantManageTitle, textAlign: TextAlign.center),
+          ),
+        ],
+      ),
     );
   }
 }

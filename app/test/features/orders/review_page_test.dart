@@ -5,6 +5,7 @@ import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/history/pickup_page.dart';
 import 'package:pangankita/features/orders/history/review_page.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 import '../../helpers/font_test_utils.dart';
@@ -34,6 +35,30 @@ void main() {
     expect(find.text('Contoh ulasan tidak tersedia.'), findsNothing);
     expect(find.text('Pesanan'), findsNothing);
     expect(find.byType(ReviewPage), findsOneWidget);
+    final session = DemoSession.read(tester.element(find.byType(ReviewPage)))!;
+    final order = tester.widget<ReviewPage>(find.byType(ReviewPage)).order!;
+    await tester.tap(find.byTooltip('Beri rating 5 bintang'));
+    await tester.tap(find.text('Rasa enak'));
+    await tester.enterText(find.byType(TextField), 'Mantap');
+    await tester.ensureVisible(find.text('Tambah foto'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tambah foto'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hapus foto'), findsOneWidget);
+    await tester.ensureVisible(find.byType(Checkbox));
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Kirim Ulasan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kirim Ulasan'));
+    await tester.pumpAndSettle();
+    expect(session.reviewed(order.id), isTrue);
+    final review = session.reviewsFor(order.food.merchant).single;
+    expect(review.author, 'Anonim');
+    expect(review.stars, 5);
+    expect(review.photo, order.food.image);
+    expect(review.text, 'Rasa enak · Mantap');
+    expect(find.text('Sudah diulas'), findsOneWidget);
   });
 
   testWidgets('pickup opens a local review form without submitting', (
@@ -63,17 +88,14 @@ void main() {
     expect(find.byType(ReviewPage), findsOneWidget);
     await tester.tap(find.byTooltip('Beri rating 5 bintang'));
     await tester.pump();
-    expect(find.text('5 dari 5 bintang · contoh'), findsOneWidget);
+    expect(find.text('5 dari 5 bintang'), findsOneWidget);
     await tester.tap(find.text('Rasa enak'));
     await tester.pump();
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kirim Ulasan'));
     await tester.pump();
-    expect(
-      find.text('Fitur ini belum tersedia dalam demo offline.'),
-      findsOneWidget,
-    );
+    expect(find.text('Ulasan terkirim'), findsNothing);
   });
 
   testWidgets('review tags form two equal columns', (tester) async {

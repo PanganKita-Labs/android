@@ -458,13 +458,13 @@ abstract class AppLocalizations {
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:
-  /// **'Want to browse by store?'**
+  /// **'Best-selling stores'**
   String get uiWantToBrowseByStore;
 
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:
-  /// **'Explore nearby merchants'**
+  /// **'Discover local customer favorites.'**
   String get uiExploreNearbyMerchants;
 
   /// Localizes a previously hard-coded UI message.
@@ -898,7 +898,7 @@ abstract class AppLocalizations {
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:
-  /// **'Contact Customer Support'**
+  /// **'Contact support'**
   String get uiContactCustomerSupport;
 
   /// Localizes a previously hard-coded UI message.
@@ -2133,7 +2133,7 @@ abstract class AppLocalizations {
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:
-  /// **'Remove {arg0} from demo favorites'**
+  /// **'Remove {arg0} from favorites'**
   String uiRemoveValueFromDemoFavorites(String arg0);
 
   /// Localizes a previously hard-coded UI message.
@@ -2769,13 +2769,13 @@ abstract class AppLocalizations {
   /// No description provided for @introTitle.
   ///
   /// In en, this message translates to:
-  /// **'Save more\nwith surplus\nfood'**
+  /// **'Save more with\nsurplus food'**
   String get introTitle;
 
   /// No description provided for @introBody.
   ///
   /// In en, this message translates to:
-  /// **'Choose unsold food from nearby shops. Collect your order at the time shown.'**
+  /// **'Find food at nearby stores.\nPick it up at the scheduled time.'**
   String get introBody;
 
   /// No description provided for @authWelcome.
@@ -2847,7 +2847,7 @@ abstract class AppLocalizations {
   /// No description provided for @authFinish.
   ///
   /// In en, this message translates to:
-  /// **'Finish demo'**
+  /// **'Save password'**
   String get authFinish;
 
   /// No description provided for @authForgot.
@@ -2865,7 +2865,7 @@ abstract class AppLocalizations {
   /// No description provided for @authEmailHint.
   ///
   /// In en, this message translates to:
-  /// **'name@example.com'**
+  /// **'name@email.com'**
   String get authEmailHint;
 
   /// No description provided for @settingsDevice.
@@ -2883,13 +2883,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExamples.
   ///
   /// In en, this message translates to:
-  /// **'Sample notifications'**
+  /// **'Notifications'**
   String get settingsExamples;
 
   /// No description provided for @settingsReset.
   ///
   /// In en, this message translates to:
-  /// **'These preferences reset when you reopen this page.'**
+  /// **'Choose the notifications you want to receive.'**
   String get settingsReset;
 
   /// No description provided for @termsDemo.
@@ -3207,13 +3207,13 @@ abstract class AppLocalizations {
   /// No description provided for @merchantLoadingEntry.
   ///
   /// In en, this message translates to:
-  /// **'Simulate loading offers'**
+  /// **'Reload'**
   String get merchantLoadingEntry;
 
   /// No description provided for @merchantOfflineEntry.
   ///
   /// In en, this message translates to:
-  /// **'Simulate offline mode'**
+  /// **'Disconnected'**
   String get merchantOfflineEntry;
 
   /// No description provided for @merchantOfflineStatus.
@@ -3225,7 +3225,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantOfflineUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Sample data from 18:20 WIB'**
+  /// **'Updated at 18:20 WIB'**
   String get merchantOfflineUpdated;
 
   /// Stock in a read-only example from the offline preview.
@@ -3261,7 +3261,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantOfflineDraftHint.
   ///
   /// In en, this message translates to:
-  /// **'Drafts stay in this session and will not be uploaded.'**
+  /// **'Save a draft and continue once reconnected.'**
   String get merchantOfflineDraftHint;
 
   /// No description provided for @merchantOfflineDraft.
@@ -3411,13 +3411,13 @@ abstract class AppLocalizations {
   /// Localized text for the merchant Surplus fixture, not live data.
   ///
   /// In en, this message translates to:
-  /// **'1 sample draft · editing unavailable'**
+  /// **'No saved drafts yet.'**
   String get merchantSurplusDraftEmpty;
 
   /// Localized text for the merchant Surplus fixture, not live data.
   ///
   /// In en, this message translates to:
-  /// **'No closed offers in this preview'**
+  /// **'No closed offers yet'**
   String get merchantSurplusClosedEmpty;
 
   /// Localized text for the merchant Surplus fixture, not live data.
@@ -3507,25 +3507,25 @@ abstract class AppLocalizations {
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'{label}, {count} sample orders'**
+  /// **'{label}, {count} orders'**
   String merchantOrdersTabCount(String label, int count);
 
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'No orders are ready for pickup in this preview.'**
+  /// **'No orders are ready for pickup yet.'**
   String get merchantOrdersReadyEmpty;
 
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'No completed orders in this preview.'**
+  /// **'No completed orders yet.'**
   String get merchantOrdersCompletedEmpty;
 
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'{count} orders to prepare · example'**
+  /// **'{count} orders to prepare'**
   String merchantOrdersQueueAlert(int count);
 
   /// Text for the local merchant order queue, not real transactions.
@@ -3555,7 +3555,7 @@ abstract class AppLocalizations {
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'{reference} · Sample buyer {buyer}'**
+  /// **'{reference} • {buyer}'**
   String merchantOrdersBuyer(String reference, String buyer);
 
   /// Text for the local merchant order queue, not real transactions.
@@ -3567,13 +3567,13 @@ abstract class AppLocalizations {
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'{amount} · Pay at store (example)'**
+  /// **'{amount} · Pay at store'**
   String merchantOrdersPayment(String amount);
 
   /// Text for the local merchant order queue, not real transactions.
   ///
   /// In en, this message translates to:
-  /// **'Example note: hand over chilled'**
+  /// **'Note: keep chilled for handoff'**
   String get merchantOrdersColdNote;
 
   /// Merchant offer editor preview: Title.
@@ -3609,7 +3609,7 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: PhotoHelp.
   ///
   /// In en, this message translates to:
-  /// **'Select a sample photo for this preview.'**
+  /// **'Food photo'**
   String get merchantOfferPhotoHelp;
 
   /// Merchant offer editor preview: Croissant.
@@ -3687,7 +3687,7 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: PackagesHelp.
   ///
   /// In en, this message translates to:
-  /// **'Unreserved packs only (example).'**
+  /// **'Count only unreserved packages.'**
   String get merchantOfferPackagesHelp;
 
   /// Merchant offer editor preview: AddPack.
@@ -3729,7 +3729,7 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: Saved.
   ///
   /// In en, this message translates to:
-  /// **'Draft saved for this session · {time}'**
+  /// **'Draft saved · {time}'**
   String merchantOfferSaved(String time);
 
   /// Merchant offer editor preview: LocalOnly.
@@ -3747,7 +3747,7 @@ abstract class AppLocalizations {
   /// Merchant offer editor preview: NextUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Timing and storage are not available yet. No offer was published.'**
+  /// **'Reopen the draft from Surplus.'**
   String get merchantOfferNextUnavailable;
 
   /// Merchant offer editor preview: Required.
@@ -4383,7 +4383,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderReportDemoKeepDraft.
   ///
   /// In en, this message translates to:
-  /// **'Keep draft in this session'**
+  /// **'Save draft'**
   String get orderReportDemoKeepDraft;
 
   /// No description provided for @orderReportDemoDraftKept.
@@ -4671,37 +4671,37 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Store use-by limit (example)'**
+  /// **'Store\'s consumption deadline'**
   String get merchantTimingLimit;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example limit date'**
+  /// **'Deadline date'**
   String get merchantTimingLimitDate;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example limit time'**
+  /// **'Deadline time'**
   String get merchantTimingLimitTime;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'The example limit refers to the selected storage condition.'**
+  /// **'Deadline is based on the stated storage conditions.'**
   String get merchantTimingCondition;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example pickup window · WIB'**
+  /// **'Same-day pickup · WIB'**
   String get merchantTimingPickup;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example pickup is on the preparation date.'**
+  /// **'Pickup on the preparation date.'**
   String get merchantTimingSameDay;
 
   /// Merchant time and storage demo form text.
@@ -4725,25 +4725,25 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Choose an example condition'**
+  /// **'Select a condition'**
   String get merchantTimingStorageSelect;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Chilled (example)'**
+  /// **'Chilled'**
   String get merchantTimingChilled;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Frozen (example)'**
+  /// **'Frozen'**
   String get merchantTimingFrozen;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Room temperature (example)'**
+  /// **'Room temperature'**
   String get merchantTimingRoom;
 
   /// Merchant time and storage demo form text.
@@ -4767,13 +4767,13 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example notes for customers (optional)'**
+  /// **'Enter pickup instructions (optional)'**
   String get merchantTimingCustomerNote;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Offer details and timing saved for this preview session.'**
+  /// **'Details and times saved.'**
   String get merchantTimingSaved;
 
   /// Merchant time and storage demo form text.
@@ -4785,19 +4785,19 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Ingredients and allergens are not available yet. The offer was not published.'**
+  /// **'Reopen the draft from Surplus.'**
   String get merchantTimingNextUnavailable;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Complete the example dates, times, and storage choice.'**
+  /// **'Complete the date, time and storage fields.'**
   String get merchantTimingIncomplete;
 
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'The example limit must be after preparation.'**
+  /// **'The deadline must be after preparation.'**
   String get merchantTimingLimitError;
 
   /// Merchant time and storage demo form text.
@@ -4809,13 +4809,13 @@ abstract class AppLocalizations {
   /// Merchant time and storage demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example pickup cannot start before preparation and must end before the store’s example limit.'**
+  /// **'Pickup must start at or after preparation and end before the store deadline.'**
   String get merchantTimingBoundsError;
 
   /// Inline error when pickup ends at or after the entered example limit.
   ///
   /// In en, this message translates to:
-  /// **'Pickup must end before the store’s example limit.'**
+  /// **'Pickup must end before the store deadline.'**
   String get merchantTimingEndAfterLimit;
 
   /// Applies an earlier example pickup end on explicit tap, not food guidance.
@@ -4845,19 +4845,19 @@ abstract class AppLocalizations {
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'Merchant preview options'**
+  /// **'Store options'**
   String get merchantFailureMenu;
 
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'Simulate loading failure'**
+  /// **'Loading error'**
   String get merchantFailureEntry;
 
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'Back to sample offers'**
+  /// **'Back to list'**
   String get merchantFailureBack;
 
   /// Text for the explicitly simulated Surplus loading failure.
@@ -4869,7 +4869,7 @@ abstract class AppLocalizations {
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'This is a simulated loading failure. Retry returns to the sample list without contacting a server.'**
+  /// **'Check your connection and try again.'**
   String get merchantFailureDescription;
 
   /// Text for the explicitly simulated Surplus loading failure.
@@ -4881,19 +4881,19 @@ abstract class AppLocalizations {
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'Open saved drafts'**
+  /// **'Open draft'**
   String get merchantFailureOpenDraft;
 
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'No drafts are saved in this preview session.'**
+  /// **'No saved drafts.'**
   String get merchantFailureNoDraft;
 
   /// Text for the explicitly simulated Surplus loading failure.
   ///
   /// In en, this message translates to:
-  /// **'Contact us (demo)'**
+  /// **'Contact us'**
   String get merchantFailureSupport;
 
   /// Text for the explicitly simulated Surplus loading failure.
@@ -4923,31 +4923,31 @@ abstract class AppLocalizations {
   /// Local wait announcement while the retry simulation restores the example list.
   ///
   /// In en, this message translates to:
-  /// **'Retrying the sample list. No server is contacted.'**
+  /// **'Retrying…'**
   String get merchantFailureRetrying;
 
   /// Opens the one offer draft explicitly saved in this app session.
   ///
   /// In en, this message translates to:
-  /// **'Open saved draft (1)'**
+  /// **'Open draft (1)'**
   String get merchantFailureSavedDraft;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Merchant preview options'**
+  /// **'Store options'**
   String get merchantEmptyMenu;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Simulate empty surplus'**
+  /// **'Empty surplus'**
   String get merchantEmptyEntry;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Back to sample offers'**
+  /// **'Back to list'**
   String get merchantEmptyBack;
 
   /// Merchant preview copy for the intentional empty Active state.
@@ -4959,19 +4959,19 @@ abstract class AppLocalizations {
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'An empty Active tab example. The regular offer list is unchanged.'**
+  /// **'Add food to get started.'**
   String get merchantEmptyNotice;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Three things to prepare for the example'**
+  /// **'Prepare 3 things'**
   String get merchantEmptyChecklist;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Sample photo and description'**
+  /// **'Photo and description'**
   String get merchantEmptyPhoto;
 
   /// Merchant preview copy for the intentional empty Active state.
@@ -4983,7 +4983,7 @@ abstract class AppLocalizations {
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Sample surplus price and quantity'**
+  /// **'Surplus price and quantity'**
   String get merchantEmptyPriceQuantity;
 
   /// Merchant preview copy for the intentional empty Active state.
@@ -4995,19 +4995,19 @@ abstract class AppLocalizations {
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Resume saved draft (1 draft)'**
+  /// **'Resume draft (1)'**
   String get merchantEmptyResume;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'No drafts are saved in this preview session.'**
+  /// **'No saved drafts yet.'**
   String get merchantEmptyNoDraft;
 
   /// Merchant preview copy for the intentional empty Active state.
   ///
   /// In en, this message translates to:
-  /// **'Saving a new draft replaces the sample draft in this session.'**
+  /// **'Saving a new draft replaces the previous draft.'**
   String get merchantEmptyReplacementNote;
 
   /// Merchant preview copy for the intentional empty Active state.
@@ -5043,7 +5043,7 @@ abstract class AppLocalizations {
   /// Accessible placeholder for an unselected sample illustration.
   ///
   /// In en, this message translates to:
-  /// **'No sample illustration selected'**
+  /// **'Choose a food photo'**
   String get merchantEmptyEditorMissingArtwork;
 
   /// Merchant copied draft preview form text.
@@ -5061,13 +5061,13 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Merchant preview. This is a sample copy, not real stock or an actual offer.'**
+  /// **'The name and prices cannot be changed here.'**
   String get merchantCopyNotice;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Copied to the sample draft'**
+  /// **'Copied to draft'**
   String get merchantCopyBanner;
 
   /// Merchant copied draft preview form text.
@@ -5097,13 +5097,13 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample regular price'**
+  /// **'Regular price'**
   String get merchantCopyNormalPrice;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample surplus price'**
+  /// **'Surplus price'**
   String get merchantCopyDiscountPrice;
 
   /// Merchant copied draft preview form text.
@@ -5121,7 +5121,7 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample pack quantity'**
+  /// **'New package count'**
   String get merchantCopyQuantity;
 
   /// Merchant copied draft preview form text.
@@ -5133,13 +5133,13 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Store\'s consumption limit (sample)'**
+  /// **'Store\'s consumption deadline'**
   String get merchantCopyLimit;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample pickup window · WIB'**
+  /// **'Pickup schedule · WIB'**
   String get merchantCopyPickup;
 
   /// Merchant copied draft preview form text.
@@ -5157,13 +5157,13 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample limit date'**
+  /// **'Deadline date'**
   String get merchantCopyLimitDate;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample limit time'**
+  /// **'Deadline time'**
   String get merchantCopyLimitTime;
 
   /// Merchant copied draft preview form text.
@@ -5205,43 +5205,43 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Only the sample name and prices are copied. Pickup is on the preparation date.'**
+  /// **'Pickup is on the preparation date.'**
   String get merchantCopyFresh;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Save Draft First'**
+  /// **'Save draft'**
   String get merchantCopySave;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample draft saved for this preview session.'**
+  /// **'Copied draft saved.'**
   String get merchantCopySaved;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Enter a positive pack quantity and the sample batch dates and times.'**
+  /// **'Enter a positive package count and batch dates and times.'**
   String get merchantCopyIncomplete;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'The sample limit must be after preparation.'**
+  /// **'The deadline must be after preparation.'**
   String get merchantCopyLimitOrder;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'The sample pickup end must be after its start.'**
+  /// **'The end must be after the start.'**
   String get merchantCopyPickupOrder;
 
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Pickup must start at or after preparation and end before the sample limit.'**
+  /// **'Pickup must begin at or after preparation and end before the consumption deadline.'**
   String get merchantCopyPickupBounds;
 
   /// Merchant copied draft preview form text.
@@ -5253,7 +5253,7 @@ abstract class AppLocalizations {
   /// Merchant copied draft preview form text.
   ///
   /// In en, this message translates to:
-  /// **'Check sample draft'**
+  /// **'Check draft'**
   String get merchantCopyCheck;
 
   /// Offline merchant pickup verification sample label.
@@ -5589,13 +5589,13 @@ abstract class AppLocalizations {
   /// No description provided for @sellerReceived.
   ///
   /// In en, this message translates to:
-  /// **'Received (example)'**
+  /// **'Received'**
   String get sellerReceived;
 
   /// No description provided for @sellerStepThree.
   ///
   /// In en, this message translates to:
-  /// **'Step 3 of 4 · Sample draft'**
+  /// **'Step 3 of 4'**
   String get sellerStepThree;
 
   /// No description provided for @sellerExpand.
@@ -5643,7 +5643,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerReviewed.
   ///
   /// In en, this message translates to:
-  /// **'The store reviewed these entries in this example.'**
+  /// **'Information reviewed by the store.'**
   String get sellerReviewed;
 
   /// No description provided for @sellerDate.
@@ -5739,7 +5739,7 @@ abstract class AppLocalizations {
   /// Local merchant pickup preview. No device settings or camera access.
   ///
   /// In en, this message translates to:
-  /// **'Simulate denied permission'**
+  /// **'Camera help'**
   String get pickupSimulateDenied;
 
   /// Local merchant pickup preview. No device settings or camera access.
@@ -5763,13 +5763,13 @@ abstract class AppLocalizations {
   /// Local merchant pickup preview. No device settings or camera access.
   ///
   /// In en, this message translates to:
-  /// **'Camera settings preview'**
+  /// **'Camera access'**
   String get pickupPermissionDemoTitle;
 
   /// Local merchant pickup preview. No device settings or camera access.
   ///
   /// In en, this message translates to:
-  /// **'This demo does not open your device settings or request camera access. Enter a sample code to continue.'**
+  /// **'Use a pickup code to continue without the camera.'**
   String get pickupPermissionDemoBody;
 
   /// Local merchant pickup preview. No device settings or camera access.
@@ -5781,7 +5781,7 @@ abstract class AppLocalizations {
   /// Local merchant pickup preview. No device settings or camera access.
   ///
   /// In en, this message translates to:
-  /// **'You can still enter a sample code without the camera.'**
+  /// **'You can use a code without a camera.'**
   String get pickupPermissionHint;
 
   /// Offline merchant pickup verification sample label.
@@ -5805,7 +5805,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantDemoCashier.
   ///
   /// In en, this message translates to:
-  /// **'Recorded by the sample cashier'**
+  /// **'Recorded by cashier'**
   String get merchantDemoCashier;
 
   /// Merchant offer review preview: Title.
@@ -5871,13 +5871,13 @@ abstract class AppLocalizations {
   /// Merchant offer review preview: Missing.
   ///
   /// In en, this message translates to:
-  /// **'Unavailable'**
+  /// **'Not entered'**
   String get merchantReviewMissing;
 
   /// Merchant offer review preview: PreviewNote.
   ///
   /// In en, this message translates to:
-  /// **'Preview only. Edit the draft in the editor. Publishing is unavailable.'**
+  /// **'Edit your draft in the editor before publishing.'**
   String get merchantReviewPreviewNote;
 
   /// Merchant offer review preview: Back.
@@ -5889,13 +5889,13 @@ abstract class AppLocalizations {
   /// Merchant offer review preview: Unavailable.
   ///
   /// In en, this message translates to:
-  /// **'Open this preview from the offer editor.'**
+  /// **'Open from the offer editor.'**
   String get merchantReviewUnavailable;
 
   /// Open a read-only preview of the current merchant Editor form.
   ///
   /// In en, this message translates to:
-  /// **'Review sample draft'**
+  /// **'Review draft'**
   String get merchantReviewOpen;
 
   /// No description provided for @closedSold.
@@ -5937,7 +5937,7 @@ abstract class AppLocalizations {
   /// No description provided for @closedLimit.
   ///
   /// In en, this message translates to:
-  /// **'Sample consumption deadline from the store · 21:00 WIB'**
+  /// **'Store consumption deadline · 21:00 WIB'**
   String get closedLimit;
 
   /// No description provided for @closedTip.
@@ -5949,7 +5949,7 @@ abstract class AppLocalizations {
   /// No description provided for @publishedEntry.
   ///
   /// In en, this message translates to:
-  /// **'Preview a published offer'**
+  /// **'View offer'**
   String get publishedEntry;
 
   /// No description provided for @publishedTitle.
@@ -5961,13 +5961,13 @@ abstract class AppLocalizations {
   /// No description provided for @publishedNote.
   ///
   /// In en, this message translates to:
-  /// **'Simulation only · hidden from buyers'**
+  /// **'This offer appears on the buyer home page.'**
   String get publishedNote;
 
   /// No description provided for @publishedReset.
   ///
   /// In en, this message translates to:
-  /// **'Reset preview'**
+  /// **'Reset stock'**
   String get publishedReset;
 
   /// No description provided for @publishedStock.
@@ -5979,25 +5979,25 @@ abstract class AppLocalizations {
   /// No description provided for @publishedLess.
   ///
   /// In en, this message translates to:
-  /// **'Decrease sample stock'**
+  /// **'Decrease stock'**
   String get publishedLess;
 
   /// No description provided for @publishedMore.
   ///
   /// In en, this message translates to:
-  /// **'Increase sample stock'**
+  /// **'Increase stock'**
   String get publishedMore;
 
   /// No description provided for @publishedShare.
   ///
   /// In en, this message translates to:
-  /// **'Share with customers'**
+  /// **'Share'**
   String get publishedShare;
 
   /// No description provided for @publishedShareNote.
   ///
   /// In en, this message translates to:
-  /// **'Message preview · nothing was sent'**
+  /// **'Share with customers'**
   String get publishedShareNote;
 
   /// No description provided for @publishedBuyer.
@@ -6009,7 +6009,7 @@ abstract class AppLocalizations {
   /// Illustrative merchant preview count.
   ///
   /// In en, this message translates to:
-  /// **'Available packs in preview · {count}'**
+  /// **'{count} packages available'**
   String publishedAvailable(int count);
 
   /// No description provided for @merchantReviewPublish.
@@ -6045,31 +6045,31 @@ abstract class AppLocalizations {
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Active (sample)'**
+  /// **'Active'**
   String get merchantManageActive;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Paused (sample)'**
+  /// **'Paused'**
   String get merchantManagePaused;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Sample offer active'**
+  /// **'Active offer'**
   String get merchantManageActiveTitle;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Sample offer paused'**
+  /// **'Offer paused'**
   String get merchantManagePausedTitle;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Visible only in this preview.'**
+  /// **'This offer appears on the buyer home page.'**
   String get merchantManageActiveDescription;
 
   /// Localized label for the merchant offer management simulation.
@@ -6105,49 +6105,49 @@ abstract class AppLocalizations {
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Sample offer details'**
+  /// **'Offer details'**
   String get merchantManageDetails;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Sample pickup window · 18:00–20:00 WIB'**
+  /// **'Pickup 18:00–20:00 WIB'**
   String get merchantManagePickup;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'No consumption deadline is set in this simulation.'**
+  /// **'Store deadline · 14 Dec · 21:00 WIB'**
   String get merchantManageConsume;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Storage unavailable.'**
+  /// **'Chilled (0–4°C)'**
   String get merchantManageStorage;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Pause sample offer'**
+  /// **'Pause offer'**
   String get merchantManagePause;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Resume sample offer'**
+  /// **'Resume offer'**
   String get merchantManageResume;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Pause the sample offer?'**
+  /// **'Pause offer?'**
   String get merchantManagePauseQuestion;
 
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'This preview pauses only the sample offer. No real orders or stock change.'**
+  /// **'New orders will be blocked until this offer resumes.'**
   String get merchantManagePauseExplanation;
 
   /// Localized label for the merchant offer management simulation.
@@ -6165,20 +6165,20 @@ abstract class AppLocalizations {
   /// Localized label for the merchant offer management simulation.
   ///
   /// In en, this message translates to:
-  /// **'Offer example unavailable.'**
+  /// **'Offer not found.'**
   String get merchantManageUnavailable;
 
   /// What stays unchanged when pausing an illustrative offer on the merchant preview.
   ///
   /// In en, this message translates to:
-  /// **'{count} packages reserved. Existing sample orders remain unchanged.'**
+  /// **'{count} packages are reserved. Existing orders remain valid.'**
   String merchantManagePauseOrders(int count);
 
   /// What stays unchanged when pausing an illustrative offer on the merchant preview.
   ///
   /// In en, this message translates to:
-  /// **'Pickup still ends at 20:00 WIB.'**
-  String get merchantManagePauseSchedule;
+  /// **'Pickup still ends at {deadline} WIB.'**
+  String merchantManagePauseSchedule(String deadline);
 
   /// No description provided for @merchantManageCollected.
   ///
@@ -6207,7 +6207,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantManageHandling.
   ///
   /// In en, this message translates to:
-  /// **'Handling instructions unavailable.'**
+  /// **'Carry in an insulated bag.'**
   String get merchantManageHandling;
 
   /// No description provided for @merchantManageOrders.
@@ -6255,13 +6255,13 @@ abstract class AppLocalizations {
   /// Merchant-only store setup preview: Region.
   ///
   /// In en, this message translates to:
-  /// **'Medan, North Sumatra · example'**
+  /// **'Medan, North Sumatra'**
   String get merchantSetupRegion;
 
   /// Merchant-only store setup preview: Progress.
   ///
   /// In en, this message translates to:
-  /// **'{completed} of 3 steps complete'**
+  /// **'{completed} of 3 sections complete'**
   String merchantSetupProgress(int completed);
 
   /// Merchant-only store setup preview: Profile.
@@ -6273,7 +6273,7 @@ abstract class AppLocalizations {
   /// Merchant-only store setup preview: ProfileHelp.
   ///
   /// In en, this message translates to:
-  /// **'Name and contact are examples only'**
+  /// **'Store name and contact'**
   String get merchantSetupProfileHelp;
 
   /// Merchant-only store setup preview: PickupLocation.
@@ -6285,7 +6285,7 @@ abstract class AppLocalizations {
   /// Merchant-only store setup preview: PickupLocationHelp.
   ///
   /// In en, this message translates to:
-  /// **'Medan · sample location'**
+  /// **'Medan, North Sumatra'**
   String get merchantSetupPickupLocationHelp;
 
   /// Merchant-only store setup preview: Hours.
@@ -6309,7 +6309,7 @@ abstract class AppLocalizations {
   /// Merchant-only store setup preview: Zone.
   ///
   /// In en, this message translates to:
-  /// **'Sample time zone: WIB (UTC+7).'**
+  /// **'Store time zone · WIB (UTC+7)'**
   String get merchantSetupZone;
 
   /// Merchant-only store setup preview: Directions.
@@ -6339,7 +6339,7 @@ abstract class AppLocalizations {
   /// Merchant-only store setup preview: Saved.
   ///
   /// In en, this message translates to:
-  /// **'Setup saved for this preview session.'**
+  /// **'Store setup saved.'**
   String get merchantSetupSaved;
 
   /// Merchant-only store setup preview: SaveContinue.
@@ -6357,7 +6357,7 @@ abstract class AppLocalizations {
   /// Message when the local store setup is opened without its session draft.
   ///
   /// In en, this message translates to:
-  /// **'Open this setup from the store preview to save an example.'**
+  /// **'Open setup from the store page.'**
   String get merchantSetupSaveUnavailable;
 
   /// No description provided for @merchantSetupEditHelp.
@@ -6381,7 +6381,7 @@ abstract class AppLocalizations {
   /// Merchant results preview label.
   ///
   /// In en, this message translates to:
-  /// **'Sample store'**
+  /// **'Store'**
   String get merchantResultsStoreButton;
 
   /// Merchant results preview label.
@@ -6417,7 +6417,7 @@ abstract class AppLocalizations {
   /// Merchant results preview label.
   ///
   /// In en, this message translates to:
-  /// **'Sample period · choose range'**
+  /// **'Select date range'**
   String get merchantResultsPeriodExample;
 
   /// Merchant results preview label.
@@ -6483,7 +6483,7 @@ abstract class AppLocalizations {
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'Example results this period'**
+  /// **'Period results'**
   String get merchantResultsWeekAchievements;
 
   /// Merchant weekly result preview only, with synthetic data.
@@ -6495,13 +6495,13 @@ abstract class AppLocalizations {
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'{collected} of {offered} example packages offered'**
+  /// **'{collected} of {offered} packages picked up'**
   String merchantResultsWeekOffered(String collected, String offered);
 
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'{count} example packages not marked picked up'**
+  /// **'{count} packages not picked up'**
   String merchantResultsWeekNotPicked(String count);
 
   /// Merchant weekly result preview only, with synthetic data.
@@ -6513,19 +6513,19 @@ abstract class AppLocalizations {
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'Example pickups by day'**
+  /// **'Packages picked up per day'**
   String get merchantResultsWeekDaily;
 
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'{day}: {count} example pickups'**
+  /// **'{day}: {count} pickups'**
   String merchantResultsWeekDayValue(String day, String count);
 
   /// Merchant weekly result preview only, with synthetic data.
   ///
   /// In en, this message translates to:
-  /// **'Example pickup value'**
+  /// **'Pickup value'**
   String get merchantResultsWeekValue;
 
   /// Merchant weekly result preview only, with synthetic data.
@@ -6585,7 +6585,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Enter sample main ingredients'**
+  /// **'Enter the main ingredients'**
   String get merchantIngredientsMainHint;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6597,7 +6597,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Sample notes (optional)'**
+  /// **'Note (optional)'**
   String get merchantIngredientsSpecialHint;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6609,7 +6609,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Select all allergens in this example (required).'**
+  /// **'Select all allergens (required).'**
   String get merchantIngredientsAllergenHint;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6651,7 +6651,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'List none in the example'**
+  /// **'No allergens listed'**
   String get merchantIngredientsNone;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6663,7 +6663,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Example status'**
+  /// **'Select status'**
   String get merchantIngredientsCrossSelect;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6675,7 +6675,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Possible (example)'**
+  /// **'Possible'**
   String get merchantIngredientsCrossPossible;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6687,7 +6687,7 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'I have reviewed these sample entries.'**
+  /// **'I have reviewed this information.'**
   String get merchantIngredientsConfirmed;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6699,25 +6699,25 @@ abstract class AppLocalizations {
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Ingredient draft saved for this preview session.'**
+  /// **'Ingredient draft saved.'**
   String get merchantIngredientsSaved;
 
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Enter the sample main ingredients first.'**
+  /// **'Enter the main ingredients first.'**
   String get merchantIngredientsRequired;
 
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Select sample allergens or explicitly choose to list none.'**
+  /// **'Select allergens or indicate that none are listed.'**
   String get merchantIngredientsAllergenRequired;
 
   /// Merchant ingredients and allergens demo form text.
   ///
   /// In en, this message translates to:
-  /// **'Confirm that you have reviewed the sample entries.'**
+  /// **'Confirm you have reviewed this information.'**
   String get merchantIngredientsReviewRequired;
 
   /// Merchant ingredients and allergens demo form text.
@@ -6747,13 +6747,13 @@ abstract class AppLocalizations {
   /// No description provided for @merchantUsedBody.
   ///
   /// In en, this message translates to:
-  /// **'Nadia collected this sample order at 18:42 WIB.'**
+  /// **'This order was already collected.'**
   String get merchantUsedBody;
 
   /// No description provided for @merchantUsedStatus.
   ///
   /// In en, this message translates to:
-  /// **'Collected · 18:42 WIB'**
+  /// **'Collected'**
   String get merchantUsedStatus;
 
   /// No description provided for @merchantUsedClear.
@@ -6783,7 +6783,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantFinalStep.
   ///
   /// In en, this message translates to:
-  /// **'Step 4 of 4 · Review offer'**
+  /// **'Step 4 of 4 · Check again'**
   String get merchantFinalStep;
 
   /// No description provided for @merchantFinalPreview.
@@ -6807,7 +6807,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchantFinalSave.
   ///
   /// In en, this message translates to:
-  /// **'Save draft'**
+  /// **'Back to draft'**
   String get merchantFinalSave;
 
   /// No description provided for @merchantFinalPublish.
@@ -6863,6 +6863,1794 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} left'**
   String merchantFinalRemaining(int count);
+
+  /// No description provided for @uiWhoAreYouSigningInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you signing in as?'**
+  String get uiWhoAreYouSigningInAs;
+
+  /// No description provided for @uiWhichAccountWouldYouLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Which account would you like?'**
+  String get uiWhichAccountWouldYouLike;
+
+  /// No description provided for @uiChooseHowYouWantToUseTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to use the app.'**
+  String get uiChooseHowYouWantToUseTheApp;
+
+  /// No description provided for @uiChooseTheTypeOfAccountToCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the type of account to create.'**
+  String get uiChooseTheTypeOfAccountToCreate;
+
+  /// No description provided for @uiRememberMyChoiceOnThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember my choice on this device'**
+  String get uiRememberMyChoiceOnThisDevice;
+
+  /// No description provided for @uiBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get uiBuyer;
+
+  /// No description provided for @uiStorePartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Store partner'**
+  String get uiStorePartner;
+
+  /// No description provided for @uiFindAndOrderFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and order food.'**
+  String get uiFindAndOrderFood;
+
+  /// No description provided for @uiManageStockAndOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage stock and orders.'**
+  String get uiManageStockAndOrders;
+
+  /// No description provided for @uiSwitchRolesFromYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch roles from your profile.'**
+  String get uiSwitchRolesFromYourProfile;
+
+  /// No description provided for @uiChooseARoleThenEnterYourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a role, then enter your details.'**
+  String get uiChooseARoleThenEnterYourDetails;
+
+  /// No description provided for @uiSwitchRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch roles'**
+  String get uiSwitchRoles;
+
+  /// No description provided for @uiChooseAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get uiChooseAnAccount;
+
+  /// No description provided for @uiChooseAnAccountToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account to continue.'**
+  String get uiChooseAnAccountToContinue;
+
+  /// No description provided for @uiBackToSignInOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign-in options'**
+  String get uiBackToSignInOptions;
+
+  /// No description provided for @uiStoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name'**
+  String get uiStoreName;
+
+  /// No description provided for @uiIncorrectCodeTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect code. Try again.'**
+  String get uiIncorrectCodeTryAgain;
+
+  /// No description provided for @uiVerificationCode5102.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code: 5102'**
+  String get uiVerificationCode5102;
+
+  /// No description provided for @uiEmailAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Email already in use.'**
+  String get uiEmailAlreadyInUse;
+
+  /// No description provided for @uiNoFavoriteStores.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite stores.'**
+  String get uiNoFavoriteStores;
+
+  /// No description provided for @uiNoFavoriteFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite foods.'**
+  String get uiNoFavoriteFoods;
+
+  /// No description provided for @uiFavoriteStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite store'**
+  String get uiFavoriteStore;
+
+  /// No description provided for @uiThankYouForSavingFoodWithRaihanBakeryCake.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for saving food with Raihan Bakery & Cake.'**
+  String get uiThankYouForSavingFoodWithRaihanBakeryCake;
+
+  /// No description provided for @uiPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get uiPrivacy;
+
+  /// No description provided for @uiDataInTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in the app'**
+  String get uiDataInTheApp;
+
+  /// No description provided for @uiHowYourDataIsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'How your data is used'**
+  String get uiHowYourDataIsUsed;
+
+  /// No description provided for @uiAccountInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Account information'**
+  String get uiAccountInformation;
+
+  /// No description provided for @uiManageYourNamePhotoAndPhoneNumberInEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your name, photo and phone number in Edit profile.'**
+  String get uiManageYourNamePhotoAndPhoneNumberInEdit;
+
+  /// No description provided for @uiOnThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get uiOnThisDevice;
+
+  /// No description provided for @uiThisDeviceCanRememberYourLanguageAndRole.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can remember your language and role.'**
+  String get uiThisDeviceCanRememberYourLanguageAndRole;
+
+  /// No description provided for @uiAccountSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account security'**
+  String get uiAccountSecurity;
+
+  /// No description provided for @uiKeepYourPasswordAndVerificationCodesPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your password and verification codes private.'**
+  String get uiKeepYourPasswordAndVerificationCodesPrivate;
+
+  /// No description provided for @uiTermsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get uiTermsOfUse;
+
+  /// No description provided for @uiAboutTheService.
+  ///
+  /// In en, this message translates to:
+  /// **'About the service'**
+  String get uiAboutTheService;
+
+  /// No description provided for @uiSummaryForUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary for users'**
+  String get uiSummaryForUsers;
+
+  /// No description provided for @uiChooseBuyerOrStorePartnerToSuitYourNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Buyer or Store partner to suit your needs.'**
+  String get uiChooseBuyerOrStorePartnerToSuitYourNeeds;
+
+  /// No description provided for @uiOrdersAndPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders and payments'**
+  String get uiOrdersAndPayments;
+
+  /// No description provided for @uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the quantity, total, payment method and pickup deadline before ordering.'**
+  String get uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline;
+
+  /// No description provided for @uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the ingredients, allergens and storage instructions from the store before ordering.'**
+  String get uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe;
+
+  /// No description provided for @uiNoNotificationsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get uiNoNotificationsYet;
+
+  /// No description provided for @uiOrderBeingPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Order being prepared'**
+  String get uiOrderBeingPrepared;
+
+  /// No description provided for @uiStoreContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Store contact'**
+  String get uiStoreContact;
+
+  /// No description provided for @uiNoOrdersToPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders to prepare.'**
+  String get uiNoOrdersToPrepare;
+
+  /// No description provided for @uiOrderChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Order chat'**
+  String get uiOrderChat;
+
+  /// No description provided for @uiEnterThe6DigitPickupCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit pickup code.'**
+  String get uiEnterThe6DigitPickupCode;
+
+  /// No description provided for @uiPickupCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup code not found.'**
+  String get uiPickupCodeNotFound;
+
+  /// No description provided for @uiThisOrderIsStillBeingPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is still being prepared.'**
+  String get uiThisOrderIsStillBeingPrepared;
+
+  /// No description provided for @uiVerifyPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify pickup'**
+  String get uiVerifyPickup;
+
+  /// No description provided for @uiVerifyBeforeHandingOverFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify before handing over food'**
+  String get uiVerifyBeforeHandingOverFood;
+
+  /// No description provided for @uiScanCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get uiScanCode;
+
+  /// No description provided for @uiOrEnterTheBuyerSCode.
+  ///
+  /// In en, this message translates to:
+  /// **'or enter the buyer\'s code'**
+  String get uiOrEnterTheBuyerSCode;
+
+  /// No description provided for @uiNoCodeReadyToScan.
+  ///
+  /// In en, this message translates to:
+  /// **'No code ready to scan'**
+  String get uiNoCodeReadyToScan;
+
+  /// No description provided for @uiEnterTheBuyerSCodeManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the buyer\'s code manually.'**
+  String get uiEnterTheBuyerSCodeManually;
+
+  /// No description provided for @uiCheckAllSixDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all six digits.'**
+  String get uiCheckAllSixDigits;
+
+  /// No description provided for @uiCodeMatchedOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Code matched · Order'**
+  String get uiCodeMatchedOrder;
+
+  /// No description provided for @uiReadyForPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup'**
+  String get uiReadyForPickup;
+
+  /// No description provided for @uiQrisPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'QRIS payment'**
+  String get uiQrisPayment;
+
+  /// No description provided for @uiUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get uiUnpaid;
+
+  /// No description provided for @uiTheFoodAndQuantityMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The food and quantity match.'**
+  String get uiTheFoodAndQuantityMatch;
+
+  /// No description provided for @uiPaymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received.'**
+  String get uiPaymentReceived;
+
+  /// No description provided for @uiConfirmHandoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm handoff'**
+  String get uiConfirmHandoff;
+
+  /// No description provided for @uiPickupSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup successful'**
+  String get uiPickupSuccessful;
+
+  /// No description provided for @uiReceivedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'received by'**
+  String get uiReceivedBy;
+
+  /// No description provided for @uiConfirmationTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation time'**
+  String get uiConfirmationTime;
+
+  /// No description provided for @uiOrderCompleteThePickupCodeHasBeenUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Order complete. The pickup code has been used.'**
+  String get uiOrderCompleteThePickupCodeHasBeenUsed;
+
+  /// No description provided for @uiThisCodeCannotBeReused.
+  ///
+  /// In en, this message translates to:
+  /// **'This code cannot be reused.'**
+  String get uiThisCodeCannotBeReused;
+
+  /// No description provided for @uiCheckTheStatusBeforeTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the status before trying again.'**
+  String get uiCheckTheStatusBeforeTryingAgain;
+
+  /// No description provided for @uiAwaitingStatusCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting status check'**
+  String get uiAwaitingStatusCheck;
+
+  /// No description provided for @uiDraftDetailsAreComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft details are complete.'**
+  String get uiDraftDetailsAreComplete;
+
+  /// No description provided for @uiThePricesStockAndFoodInformationAreCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'The prices, stock and food information are correct.'**
+  String get uiThePricesStockAndFoodInformationAreCorrect;
+
+  /// No description provided for @uiCompleteCustomerInstructionsAndCrossContactInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete customer instructions and cross-contact information.'**
+  String get uiCompleteCustomerInstructionsAndCrossContactInformation;
+
+  /// No description provided for @uiPleaseCheckTheOfferDetailsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the offer details again.'**
+  String get uiPleaseCheckTheOfferDetailsAgain;
+
+  /// No description provided for @uiPleasePackSeparately.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pack separately.'**
+  String get uiPleasePackSeparately;
+
+  /// No description provided for @uiMakeSureYouCanArriveOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure you can arrive on time.'**
+  String get uiMakeSureYouCanArriveOnTime;
+
+  /// No description provided for @uiPickupTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup terms'**
+  String get uiPickupTermsLabel;
+
+  /// No description provided for @uiArriveBeforeThePickupDeadlineAndShowTheCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive before the pickup deadline and show the cashier your code.'**
+  String get uiArriveBeforeThePickupDeadlineAndShowTheCashier;
+
+  /// No description provided for @uiIAgreeToThePickupTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the pickup terms'**
+  String get uiIAgreeToThePickupTerms;
+
+  /// No description provided for @uiPaymentUnsuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment unsuccessful'**
+  String get uiPaymentUnsuccessful;
+
+  /// No description provided for @uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has not been processed or confirmed. Please try again.'**
+  String get uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry;
+
+  /// No description provided for @uiChooseAPaymentMethodForThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a payment method for this order.'**
+  String get uiChooseAPaymentMethodForThisOrder;
+
+  /// No description provided for @uiUseQris.
+  ///
+  /// In en, this message translates to:
+  /// **'Use QRIS'**
+  String get uiUseQris;
+
+  /// No description provided for @uiQrPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'QR payment'**
+  String get uiQrPayment;
+
+  /// No description provided for @uiCheckingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking payment'**
+  String get uiCheckingPayment;
+
+  /// No description provided for @uiOrderDetailsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details complete'**
+  String get uiOrderDetailsComplete;
+
+  /// No description provided for @uiCheckingPaymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking payment status'**
+  String get uiCheckingPaymentStatus;
+
+  /// No description provided for @uiAwaitingStoreConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting store confirmation'**
+  String get uiAwaitingStoreConfirmation;
+
+  /// No description provided for @uiPaymentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt'**
+  String get uiPaymentReceipt;
+
+  /// No description provided for @uiPaymentSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment successful'**
+  String get uiPaymentSuccessful;
+
+  /// No description provided for @uiTheStoreIsPreparingYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is preparing your order.'**
+  String get uiTheStoreIsPreparingYourOrder;
+
+  /// No description provided for @uiShowTheCashierYourPickupCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the cashier your pickup code.'**
+  String get uiShowTheCashierYourPickupCode;
+
+  /// No description provided for @uiViewOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'View order'**
+  String get uiViewOrder;
+
+  /// No description provided for @uiTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get uiTime;
+
+  /// No description provided for @uiPricePerPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per pack'**
+  String get uiPricePerPack;
+
+  /// No description provided for @uiNoMatchingOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching orders.'**
+  String get uiNoMatchingOrders;
+
+  /// No description provided for @uiActiveOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Active orders'**
+  String get uiActiveOrders;
+
+  /// No description provided for @uiSearchByProductOrStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by product or store'**
+  String get uiSearchByProductOrStore;
+
+  /// No description provided for @uiCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get uiCancelOrder;
+
+  /// No description provided for @uiCancelThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get uiCancelThisOrder;
+
+  /// No description provided for @uiShowThisCodeToTheCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code to the cashier.'**
+  String get uiShowThisCodeToTheCashier;
+
+  /// No description provided for @uiPickupDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup deadline'**
+  String get uiPickupDeadline;
+
+  /// No description provided for @uiPickupTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup time'**
+  String get uiPickupTimeLabel;
+
+  /// No description provided for @uiSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order subtotal'**
+  String get uiSubtotal;
+
+  /// No description provided for @uiPickUpBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up before'**
+  String get uiPickUpBefore;
+
+  /// No description provided for @uiReasonForCancellationChangeOfPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for cancellation: Change of plans'**
+  String get uiReasonForCancellationChangeOfPlans;
+
+  /// No description provided for @uiPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get uiPaid;
+
+  /// No description provided for @uiViewReportStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'View report status'**
+  String get uiViewReportStatus;
+
+  /// No description provided for @uiShowCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show code'**
+  String get uiShowCode;
+
+  /// No description provided for @uiAtTheCounterBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'at the counter before'**
+  String get uiAtTheCounterBefore;
+
+  /// No description provided for @uiCheckYourOrderStatusOrMessageTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your order status or message the store.'**
+  String get uiCheckYourOrderStatusOrMessageTheStore;
+
+  /// No description provided for @uiCheckThePickupAddressAndContactTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the pickup address and contact the store.'**
+  String get uiCheckThePickupAddressAndContactTheStore;
+
+  /// No description provided for @uiReportTheIssueAndIncludeYourOrderDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Report the issue and include your order details.'**
+  String get uiReportTheIssueAndIncludeYourOrderDetails;
+
+  /// No description provided for @uiCheckYourTransactionHistoryBeforeTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your transaction history before trying again.'**
+  String get uiCheckYourTransactionHistoryBeforeTryingAgain;
+
+  /// No description provided for @ui26October2026.
+  ///
+  /// In en, this message translates to:
+  /// **'26 October 2026'**
+  String get ui26October2026;
+
+  /// No description provided for @ui14December2026.
+  ///
+  /// In en, this message translates to:
+  /// **'14 December 2026'**
+  String get ui14December2026;
+
+  /// No description provided for @ui14Dec20261915Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec 2026 · 19:15 WIB'**
+  String get ui14Dec20261915Wib;
+
+  /// No description provided for @uiCollectedAt1948Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected at 19:48 WIB'**
+  String get uiCollectedAt1948Wib;
+
+  /// No description provided for @uiReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get uiReviewed;
+
+  /// No description provided for @uiThanksForSavingFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for saving food.'**
+  String get uiThanksForSavingFood;
+
+  /// No description provided for @uiUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get uiUsed;
+
+  /// No description provided for @uiReviewSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submitted'**
+  String get uiReviewSubmitted;
+
+  /// No description provided for @uiRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get uiRemovePhoto;
+
+  /// No description provided for @uiPhotoReadyToAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo ready to attach.'**
+  String get uiPhotoReadyToAttach;
+
+  /// No description provided for @uiAllFieldsAreComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All fields are complete.'**
+  String get uiAllFieldsAreComplete;
+
+  /// No description provided for @uiPhotoOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo · Optional'**
+  String get uiPhotoOptional;
+
+  /// No description provided for @uiIReceivedOnlyOneOfTheTwoPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'I received only one of the two packs.'**
+  String get uiIReceivedOnlyOneOfTheTwoPacks;
+
+  /// No description provided for @uiNoReportForThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'No report for this order.'**
+  String get uiNoReportForThisOrder;
+
+  /// No description provided for @uiConfirmReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm receipt'**
+  String get uiConfirmReceipt;
+
+  /// No description provided for @uiHasTheStoreResolvedYourIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Has the store resolved your issue?'**
+  String get uiHasTheStoreResolvedYourIssue;
+
+  /// No description provided for @uiConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get uiConfirm;
+
+  /// No description provided for @uiAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get uiAttachment;
+
+  /// No description provided for @uiReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get uiReply;
+
+  /// No description provided for @uiCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get uiCancel;
+
+  /// No description provided for @uiSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get uiSend;
+
+  /// No description provided for @uiReportOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Report options'**
+  String get uiReportOptions;
+
+  /// No description provided for @uiRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get uiRequest;
+
+  /// No description provided for @ui1Attachment.
+  ///
+  /// In en, this message translates to:
+  /// **'1 attachment'**
+  String get ui1Attachment;
+
+  /// No description provided for @uiPhotoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo upload failed'**
+  String get uiPhotoUploadFailed;
+
+  /// No description provided for @uiYouCanContinueWithoutAPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue without a photo.'**
+  String get uiYouCanContinueWithoutAPhoto;
+
+  /// No description provided for @uiReplacementReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement received'**
+  String get uiReplacementReceived;
+
+  /// No description provided for @uiCustomerConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer confirmation'**
+  String get uiCustomerConfirmation;
+
+  /// No description provided for @uiReturnedDirectlyByTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned directly by the store'**
+  String get uiReturnedDirectlyByTheStore;
+
+  /// No description provided for @uiUpToOnePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to one photo.'**
+  String get uiUpToOnePhoto;
+
+  /// No description provided for @uiPackagePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Package photo'**
+  String get uiPackagePhoto;
+
+  /// No description provided for @uiNoPhotoReplyWithTheNumberOfPacksReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo? Reply with the number of packs received.'**
+  String get uiNoPhotoReplyWithTheNumberOfPacksReceived;
+
+  /// No description provided for @uiTheStoreRequestedAPhotoOfTheLabelOr.
+  ///
+  /// In en, this message translates to:
+  /// **'The store requested a photo of the label or packaging.'**
+  String get uiTheStoreRequestedAPhotoOfTheLabelOr;
+
+  /// No description provided for @uiResendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get uiResendLabel;
+
+  /// No description provided for @uiSendWithoutPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send without photo'**
+  String get uiSendWithoutPhoto;
+
+  /// No description provided for @uiSubmitReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get uiSubmitReport;
+
+  /// No description provided for @uiPleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait.'**
+  String get uiPleaseWait;
+
+  /// No description provided for @uiCheckYourDetailsAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your details and try again.'**
+  String get uiCheckYourDetailsAndTryAgain;
+
+  /// No description provided for @uiCheckTheDetailsOfYourReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details of your report.'**
+  String get uiCheckTheDetailsOfYourReport;
+
+  /// No description provided for @uiSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get uiSending;
+
+  /// No description provided for @uiReportNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report not sent'**
+  String get uiReportNotSent;
+
+  /// No description provided for @uiPendingSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending submission'**
+  String get uiPendingSubmission;
+
+  /// No description provided for @uiAttachmentIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment issue'**
+  String get uiAttachmentIssue;
+
+  /// No description provided for @uiDetailsAreBeingCheckedWithTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Details are being checked with the store.'**
+  String get uiDetailsAreBeingCheckedWithTheStore;
+
+  /// No description provided for @uiAwaitingTheStoreSDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting the store’s decision.'**
+  String get uiAwaitingTheStoreSDecision;
+
+  /// No description provided for @uiPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'packs'**
+  String get uiPacks;
+
+  /// No description provided for @uiOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of'**
+  String get uiOutOf;
+
+  /// No description provided for @uiStars.
+  ///
+  /// In en, this message translates to:
+  /// **'stars'**
+  String get uiStars;
+
+  /// No description provided for @ui14Dec1955Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:55 WIB'**
+  String get ui14Dec1955Wib;
+
+  /// No description provided for @ui14Dec1957Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 19:57 WIB'**
+  String get ui14Dec1957Wib;
+
+  /// No description provided for @ui14Dec2005Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 20:05 WIB'**
+  String get ui14Dec2005Wib;
+
+  /// No description provided for @ui14Dec2018Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 20:18 WIB'**
+  String get ui14Dec2018Wib;
+
+  /// No description provided for @ui14Dec2020Wib.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · 20:20 WIB'**
+  String get ui14Dec2020Wib;
+
+  /// No description provided for @uiAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get uiAllergens;
+
+  /// No description provided for @uiPickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up'**
+  String get uiPickUp;
+
+  /// No description provided for @uiPickUpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up today'**
+  String get uiPickUpToday;
+
+  /// No description provided for @uiPickUpBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up by'**
+  String get uiPickUpBy;
+
+  /// No description provided for @uiAreaNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Area not found.'**
+  String get uiAreaNotFound;
+
+  /// No description provided for @uiResetFiltersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get uiResetFiltersLabel;
+
+  /// No description provided for @uiShareInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Share in chat'**
+  String get uiShareInChat;
+
+  /// No description provided for @uiShareProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Share product'**
+  String get uiShareProduct;
+
+  /// No description provided for @uiIngredientsAllergensStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients, allergens & storage'**
+  String get uiIngredientsAllergensStorage;
+
+  /// No description provided for @uiOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open profile'**
+  String get uiOpenProfile;
+
+  /// No description provided for @uiOpenNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get uiOpenNowLabel;
+
+  /// No description provided for @uiFindAnArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an area'**
+  String get uiFindAnArea;
+
+  /// No description provided for @uiOrderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Order note'**
+  String get uiOrderNote;
+
+  /// No description provided for @uiStoreChatNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Store chat not found.'**
+  String get uiStoreChatNotFound;
+
+  /// No description provided for @uiTryADifferentFoodKeyword.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different food keyword.'**
+  String get uiTryADifferentFoodKeyword;
+
+  /// No description provided for @uiCustomerSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer support'**
+  String get uiCustomerSupport;
+
+  /// No description provided for @uiProductDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get uiProductDetails;
+
+  /// No description provided for @uiDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get uiDrafts;
+
+  /// No description provided for @uiChooseEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose emoji'**
+  String get uiChooseEmoji;
+
+  /// No description provided for @uiMatchingResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching results'**
+  String get uiMatchingResults;
+
+  /// No description provided for @uiInformationFromTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Information from the store'**
+  String get uiInformationFromTheStore;
+
+  /// No description provided for @uiMaximumDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum distance'**
+  String get uiMaximumDistance;
+
+  /// No description provided for @uiIfRefrigeratedAsDirectedByTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'If refrigerated as directed by the store.'**
+  String get uiIfRefrigeratedAsDirectedByTheStore;
+
+  /// No description provided for @uiNumberOfPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of packs'**
+  String get uiNumberOfPacks;
+
+  /// No description provided for @uiReconnectToPublishTheOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect to publish the offer.'**
+  String get uiReconnectToPublishTheOffer;
+
+  /// No description provided for @uiSendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get uiSendMessage;
+
+  /// No description provided for @uiDecreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get uiDecreaseQuantity;
+
+  /// No description provided for @uiAttachOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach order'**
+  String get uiAttachOrder;
+
+  /// No description provided for @uiAttachProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach product'**
+  String get uiAttachProduct;
+
+  /// No description provided for @uiViewOrderCode.
+  ///
+  /// In en, this message translates to:
+  /// **'View order code →'**
+  String get uiViewOrderCode;
+
+  /// No description provided for @uiMyLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get uiMyLocationLabel;
+
+  /// No description provided for @uiMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get uiMin;
+
+  /// No description provided for @uiNameEmailCom.
+  ///
+  /// In en, this message translates to:
+  /// **'name@email.com'**
+  String get uiNameEmailCom;
+
+  /// No description provided for @uiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get uiConnected;
+
+  /// No description provided for @uiOfferOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer options'**
+  String get uiOfferOptions;
+
+  /// No description provided for @uiPopularSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular searches'**
+  String get uiPopularSearches;
+
+  /// No description provided for @uiPickupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup not found.'**
+  String get uiPickupNotFound;
+
+  /// No description provided for @uiRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get uiRefund;
+
+  /// No description provided for @uiFoodReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Food replacement'**
+  String get uiFoodReplacement;
+
+  /// No description provided for @uiMyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'My orders'**
+  String get uiMyOrders;
+
+  /// No description provided for @uiOrderNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not found.'**
+  String get uiOrderNotFound;
+
+  /// No description provided for @uiActiveProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'active products'**
+  String get uiActiveProducts;
+
+  /// No description provided for @uiQrisPaymentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'QRIS payment'**
+  String get uiQrisPaymentLabel;
+
+  /// No description provided for @uiGarlicButterAndCheeseToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Garlic butter and cheese toast'**
+  String get uiGarlicButterAndCheeseToast;
+
+  /// No description provided for @uiGreatBreadAndQuickPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Great bread and quick pickup.'**
+  String get uiGreatBreadAndQuickPickup;
+
+  /// No description provided for @uiSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get uiSoldOut;
+
+  /// No description provided for @uiIncreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get uiIncreaseQuantity;
+
+  /// No description provided for @uiAddProductToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product to cart'**
+  String get uiAddProductToCart;
+
+  /// No description provided for @uiAskTheStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the store'**
+  String get uiAskTheStore;
+
+  /// No description provided for @uiAskTheShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the shop'**
+  String get uiAskTheShop;
+
+  /// No description provided for @uiNoMatchingConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching conversations.'**
+  String get uiNoMatchingConversations;
+
+  /// No description provided for @uiNoMatchingStores.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching stores.'**
+  String get uiNoMatchingStores;
+
+  /// No description provided for @uiTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get uiTotalAmount;
+
+  /// No description provided for @uiShowYourOrderCodeAtTheCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your order code at the counter.'**
+  String get uiShowYourOrderCodeAtTheCounter;
+
+  /// No description provided for @uiReviewNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Review not found.'**
+  String get uiReviewNotFound;
+
+  /// No description provided for @uiSortByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get uiSortByLabel;
+
+  /// No description provided for @uiVincent5Stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Vincent · 5 stars'**
+  String get uiVincent5Stars;
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for “{arg0}”'**
+  String uiResultsForArg0(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {arg0} offers'**
+  String uiShowArg0Offers(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} offers'**
+  String uiArg0Offers(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} packs left'**
+  String uiArg0PacksLeft(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} stores'**
+  String uiArg0Stores(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up {arg0}'**
+  String uiPickUpArg0(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} reviews'**
+  String uiArg0Reviews(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} packs · {arg1}'**
+  String uiArg0PacksArg1(String arg0, String arg1);
+
+  /// No description provided for @uiNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get uiNearby;
+
+  /// No description provided for @uiAddToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get uiAddToFavorites;
+
+  /// No description provided for @uiRemoveFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get uiRemoveFromFavorites;
+
+  /// No description provided for @uiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get uiOpen;
+
+  /// No description provided for @uiCopyFailedTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy failed. Try again.'**
+  String get uiCopyFailedTryAgain;
+
+  /// No description provided for @uiProductInformationCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Product information copied.'**
+  String get uiProductInformationCopied;
+
+  /// No description provided for @uiStoreNameCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name copied.'**
+  String get uiStoreNameCopied;
+
+  /// No description provided for @uiProductAddedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Product added to cart.'**
+  String get uiProductAddedToCart;
+
+  /// No description provided for @uiCartQuantityLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart quantity limit reached.'**
+  String get uiCartQuantityLimitReached;
+
+  /// No description provided for @uiQuantityExceedsAvailableStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity exceeds available stock.'**
+  String get uiQuantityExceedsAvailableStock;
+
+  /// No description provided for @uiHiYourOrderIsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Your order is ready.'**
+  String get uiHiYourOrderIsReady;
+
+  /// No description provided for @uiIVeArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve arrived.'**
+  String get uiIVeArrived;
+
+  /// No description provided for @uiPleaseShowYourOrderCodeAtTheCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Please show your order code at the counter.'**
+  String get uiPleaseShowYourOrderCodeAtTheCounter;
+
+  /// No description provided for @uiHiAnyQuestionsAboutThisProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Any questions about this product?'**
+  String get uiHiAnyQuestionsAboutThisProduct;
+
+  /// No description provided for @uiThankYouWeLlCheckOnThat.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We’ll check on that.'**
+  String get uiThankYouWeLlCheckOnThat;
+
+  /// No description provided for @uiIsThisCroissantPreparedInAnAreaThatAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this croissant prepared in an area that also handles nuts?'**
+  String get uiIsThisCroissantPreparedInAnAreaThatAlso;
+
+  /// No description provided for @uiIsThisProductPreparedInAnAreaThatAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this product prepared in an area that also handles nuts?'**
+  String get uiIsThisProductPreparedInAnAreaThatAlso;
+
+  /// No description provided for @uiCrossContactIsPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-contact is possible.'**
+  String get uiCrossContactIsPossible;
+
+  /// No description provided for @uiWheatMilkEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat, milk, eggs'**
+  String get uiWheatMilkEggs;
+
+  /// No description provided for @uiInASealedPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'In a sealed package'**
+  String get uiInASealedPackage;
+
+  /// No description provided for @uiFollowTheInstructionsOnTheStoreSPackaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the instructions on the store’s packaging.'**
+  String get uiFollowTheInstructionsOnTheStoreSPackaging;
+
+  /// No description provided for @uiHiHowCanWeHelpWithYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! How can we help with your order?'**
+  String get uiHiHowCanWeHelpWithYourOrder;
+
+  /// No description provided for @uiIMAtTheStoreButTheOrderIsn.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m at the store, but the order isn’t ready.'**
+  String get uiIMAtTheStoreButTheOrderIsn;
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location: {arg0}'**
+  String uiPickupLocationArg0(String arg0);
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up by {arg0}'**
+  String uiPickUpByArg0(String arg0);
+
+  /// No description provided for @uiProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'products'**
+  String get uiProducts;
+
+  /// No description provided for @ui2Products.
+  ///
+  /// In en, this message translates to:
+  /// **'2 products'**
+  String get ui2Products;
+
+  /// No description provided for @ui1Product.
+  ///
+  /// In en, this message translates to:
+  /// **'1 product'**
+  String get ui1Product;
+
+  /// No description provided for @uiPickUp19302030.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up 19:30–20:30'**
+  String get uiPickUp19302030;
+
+  /// No description provided for @uiLimitOf10PerSelectionChangeTheQuantityIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit of 10 per selection. Change the quantity in your cart.'**
+  String get uiLimitOf10PerSelectionChangeTheQuantityIn;
+
+  /// No description provided for @uiChicken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get uiChicken;
+
+  /// No description provided for @uiBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get uiBread;
+
+  /// No description provided for @uiSotoSoup.
+  ///
+  /// In en, this message translates to:
+  /// **'Soto soup'**
+  String get uiSotoSoup;
+
+  /// Difference between the original and offer price per pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} per pack'**
+  String merchantOfferSavingsAmount(String amount);
+
+  /// No description provided for @uiMawarCoconutBunsPackOf5.
+  ///
+  /// In en, this message translates to:
+  /// **'Mawar Coconut Buns (Pack of 5)'**
+  String get uiMawarCoconutBunsPackOf5;
+
+  /// No description provided for @ui1PackMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'1 pack missing'**
+  String get ui1PackMissing;
+
+  /// No description provided for @uiWheatMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat, milk'**
+  String get uiWheatMilk;
+
+  /// No description provided for @uiWheatEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat, egg'**
+  String get uiWheatEgg;
+
+  /// No description provided for @uiSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy'**
+  String get uiSoy;
+
+  /// No description provided for @uiWheatFlourMilkEggsButterSugarYeastCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, milk, eggs, butter, sugar, yeast, cream.'**
+  String get uiWheatFlourMilkEggsButterSugarYeastCream;
+
+  /// No description provided for @uiWheatFlourMilkEggsButterSugarChocolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, milk, eggs, butter, sugar, chocolate.'**
+  String get uiWheatFlourMilkEggsButterSugarChocolate;
+
+  /// No description provided for @uiWheatFlourCoconutMilkEggsSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, coconut, milk, eggs, sugar.'**
+  String get uiWheatFlourCoconutMilkEggsSugar;
+
+  /// No description provided for @uiWheatFlourGarlicCheeseButter.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, garlic, cheese, butter.'**
+  String get uiWheatFlourGarlicCheeseButter;
+
+  /// No description provided for @uiWheatFlourEggsChickenFlossMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat flour, eggs, chicken floss, milk.'**
+  String get uiWheatFlourEggsChickenFlossMilk;
+
+  /// No description provided for @uiRiceOffalSotoBrothSoySauce.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice, offal, soto broth, soy sauce.'**
+  String get uiRiceOffalSotoBrothSoySauce;
+
+  /// No description provided for @uiChickenWheatFlourEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken, wheat flour, eggs.'**
+  String get uiChickenWheatFlourEggs;
+
+  /// No description provided for @uiRiceChickenBeefCoconutMilkSoySauce.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice, chicken, beef, coconut milk, soy sauce.'**
+  String get uiRiceChickenBeefCoconutMilkSoySauce;
+
+  /// No description provided for @uiUseACoolerBagAndRefrigeratePromptly.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a cooler bag and refrigerate promptly.'**
+  String get uiUseACoolerBagAndRefrigeratePromptly;
+
+  /// No description provided for @uiKeepTheCreamFillingChilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the cream filling chilled.'**
+  String get uiKeepTheCreamFillingChilled;
+
+  /// No description provided for @uiChilled04C.
+  ///
+  /// In en, this message translates to:
+  /// **'Chilled (0–4°C)'**
+  String get uiChilled04C;
+
+  /// No description provided for @uiChocolateBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate bread'**
+  String get uiChocolateBread;
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Dec · {arg0} WIB'**
+  String ui14DecArg0Wib(String arg0);
+
+  /// No description provided for @buyerOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get buyerOrderLabel;
+
+  /// No description provided for @merchantSetupFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in'**
+  String get merchantSetupFill;
+
+  /// No description provided for @merchantSetupLocationPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup location'**
+  String get merchantSetupLocationPrompt;
+
+  /// No description provided for @merchantSetupProfilePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter store name and contact details'**
+  String get merchantSetupProfilePrompt;
+
+  /// No description provided for @uiBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get uiBankTransfer;
+
+  /// No description provided for @uiSelectThisPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this method'**
+  String get uiSelectThisPayment;
+
+  /// No description provided for @uiConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get uiConfirmCancel;
+
+  /// No description provided for @uiNoActiveOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No active orders yet'**
+  String get uiNoActiveOrders;
+
+  /// No description provided for @uiActiveOrdersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders in progress will appear here.'**
+  String get uiActiveOrdersHint;
+
+  /// No description provided for @uiNoCompletedOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed orders yet.'**
+  String get uiNoCompletedOrders;
+
+  /// No description provided for @uiNoChats.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get uiNoChats;
+
+  /// No description provided for @uiChatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a product and select Ask the store.'**
+  String get uiChatsHint;
+
+  /// No description provided for @uiReadAllChats.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re all caught up.'**
+  String get uiReadAllChats;
+
+  /// No description provided for @uiFindFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Find food'**
+  String get uiFindFood;
+
+  /// No description provided for @uiHandoffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is complete once the store checks your code and hands it over.'**
+  String get uiHandoffHint;
+
+  /// Localized text with values supplied by the current screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance ≤ {arg0}'**
+  String uiDistanceUpTo(String arg0);
 }
 
 class _AppLocalizationsDelegate

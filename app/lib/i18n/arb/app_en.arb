@@ -168,11 +168,11 @@
   "@uiNoFoodsMatchYourSearch": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiWantToBrowseByStore": "Want to browse by store?",
+  "uiWantToBrowseByStore": "Best-selling stores",
   "@uiWantToBrowseByStore": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiExploreNearbyMerchants": "Explore nearby merchants",
+  "uiExploreNearbyMerchants": "Discover local customer favorites.",
   "@uiExploreNearbyMerchants": {
     "description": "Localizes a previously hard-coded UI message."
   },
@@ -457,7 +457,7 @@
   "@uiHowCanWeHelp": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiContactCustomerSupport": "Contact Customer Support",
+  "uiContactCustomerSupport": "Contact support",
   "@uiContactCustomerSupport": {
     "description": "Localizes a previously hard-coded UI message."
   },
@@ -1286,7 +1286,7 @@
   "@uiNoSampleFavoriteFoods": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiRemoveValueFromDemoFavorites": "Remove {arg0} from demo favorites",
+  "uiRemoveValueFromDemoFavorites": "Remove {arg0} from favorites",
   "@uiRemoveValueFromDemoFavorites": {
     "description": "Localizes a previously hard-coded UI message.",
     "placeholders": {
@@ -1793,8 +1793,8 @@
   "@uiPackOf52": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "introTitle": "Save more\nwith surplus\nfood",
-  "introBody": "Choose unsold food from nearby shops. Collect your order at the time shown.",
+  "introTitle": "Save more with\nsurplus food",
+  "introBody": "Find food at nearby stores.\nPick it up at the scheduled time.",
   "authWelcome": "Welcome back",
   "authCreate": "Create an account",
   "authReset": "Set a new password",
@@ -1806,14 +1806,14 @@
   "authConfirm": "Confirm password",
   "authMismatch": "Passwords do not match.",
   "authRule": "At least 8 characters, including letters and numbers.",
-  "authFinish": "Finish demo",
+  "authFinish": "Save password",
   "authForgot": "Forgot password?",
   "authSocial": "Or continue with",
-  "authEmailHint": "name@example.com",
+  "authEmailHint": "name@email.com",
   "settingsDevice": "Account and device",
   "settingsRecovery": "Reset password",
-  "settingsExamples": "Sample notifications",
-  "settingsReset": "These preferences reset when you reopen this page.",
+  "settingsExamples": "Notifications",
+  "settingsReset": "Choose the notifications you want to receive.",
   "termsDemo": "Official terms are unavailable. This page explains the limits of the demo.",
   "termsAccount": "Registration and password recovery are simulated. No account is created.",
   "termsFood": "Food, prices, stock and orders are examples. The cart does not reserve items.",
@@ -2018,10 +2018,10 @@
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "merchantLoadingEntry": "Simulate loading offers",
-  "merchantOfflineEntry": "Simulate offline mode",
+  "merchantLoadingEntry": "Reload",
+  "merchantOfflineEntry": "Disconnected",
   "merchantOfflineStatus": "Offline",
-  "merchantOfflineUpdated": "Sample data from 18:20 WIB",
+  "merchantOfflineUpdated": "Updated at 18:20 WIB",
   "merchantOfflineStock": "{count} available as of 18:20 WIB",
   "@merchantOfflineStock": {
     "description": "Stock in a read-only example from the offline preview.",
@@ -2043,7 +2043,7 @@
     }
   },
   "merchantOfflineDraftTitle": "Create a draft offline",
-  "merchantOfflineDraftHint": "Drafts stay in this session and will not be uploaded.",
+  "merchantOfflineDraftHint": "Save a draft and continue once reconnected.",
   "merchantOfflineDraft": "Create offline draft",
   "merchantOfflineRetry": "Retrying…",
   "uiMerchantPreviewLink": "View merchant preview",
@@ -2134,11 +2134,11 @@
   "@merchantSurplusClosedTab": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
-  "merchantSurplusDraftEmpty": "1 sample draft · editing unavailable",
+  "merchantSurplusDraftEmpty": "No saved drafts yet.",
   "@merchantSurplusDraftEmpty": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
-  "merchantSurplusClosedEmpty": "No closed offers in this preview",
+  "merchantSurplusClosedEmpty": "No closed offers yet",
   "@merchantSurplusClosedEmpty": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
@@ -2208,7 +2208,7 @@
   "@merchantOrdersCompletedTab": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersTabCount": "{label}, {count} sample orders",
+  "merchantOrdersTabCount": "{label}, {count} orders",
   "@merchantOrdersTabCount": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2222,15 +2222,15 @@
       }
     }
   },
-  "merchantOrdersReadyEmpty": "No orders are ready for pickup in this preview.",
+  "merchantOrdersReadyEmpty": "No orders are ready for pickup yet.",
   "@merchantOrdersReadyEmpty": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersCompletedEmpty": "No completed orders in this preview.",
+  "merchantOrdersCompletedEmpty": "No completed orders yet.",
   "@merchantOrdersCompletedEmpty": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersQueueAlert": "{count} orders to prepare · example",
+  "merchantOrdersQueueAlert": "{count} orders to prepare",
   "@merchantOrdersQueueAlert": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2268,7 +2268,7 @@
   "@merchantOrdersChocolateBread": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersBuyer": "{reference} · Sample buyer {buyer}",
+  "merchantOrdersBuyer": "{reference} • {buyer}",
   "@merchantOrdersBuyer": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2296,7 +2296,7 @@
       }
     }
   },
-  "merchantOrdersPayment": "{amount} · Pay at store (example)",
+  "merchantOrdersPayment": "{amount} · Pay at store",
   "@merchantOrdersPayment": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2306,7 +2306,7 @@
       }
     }
   },
-  "merchantOrdersColdNote": "Example note: hand over chilled",
+  "merchantOrdersColdNote": "Note: keep chilled for handoff",
   "@merchantOrdersColdNote": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
@@ -2330,7 +2330,7 @@
   "@merchantOfferChangePhoto": {
     "description": "Merchant offer editor preview: ChangePhoto."
   },
-  "merchantOfferPhotoHelp": "Select a sample photo for this preview.",
+  "merchantOfferPhotoHelp": "Food photo",
   "@merchantOfferPhotoHelp": {
     "description": "Merchant offer editor preview: PhotoHelp."
   },
@@ -2387,7 +2387,7 @@
   "@merchantOfferPackages": {
     "description": "Merchant offer editor preview: Packages."
   },
-  "merchantOfferPackagesHelp": "Unreserved packs only (example).",
+  "merchantOfferPackagesHelp": "Count only unreserved packages.",
   "@merchantOfferPackagesHelp": {
     "description": "Merchant offer editor preview: PackagesHelp."
   },
@@ -2415,7 +2415,7 @@
   "@merchantOfferSaveUnavailable": {
     "description": "Draft saving is unavailable outside the normal merchant preview entry."
   },
-  "merchantOfferSaved": "Draft saved for this session · {time}",
+  "merchantOfferSaved": "Draft saved · {time}",
   "@merchantOfferSaved": {
     "description": "Merchant offer editor preview: Saved.",
     "placeholders": {
@@ -2432,7 +2432,7 @@
   "@merchantOfferNext": {
     "description": "Merchant offer editor preview: Next."
   },
-  "merchantOfferNextUnavailable": "Timing and storage are not available yet. No offer was published.",
+  "merchantOfferNextUnavailable": "Reopen the draft from Surplus.",
   "@merchantOfferNextUnavailable": {
     "description": "Merchant offer editor preview: NextUnavailable."
   },
@@ -2763,7 +2763,7 @@
   "orderReportDemoFailureRetains": "Your entries remain while this page is open.",
   "orderReportDemoRetryHint": "Retry the simulation without sending data.",
   "orderReportDemoRetrySend": "Simulate sending again",
-  "orderReportDemoKeepDraft": "Keep draft in this session",
+  "orderReportDemoKeepDraft": "Save draft",
   "orderReportDemoDraftKept": "Your entries stay in this form until the page closes.",
   "orderReportDemoPhotoFailed": "Photo upload failed · simulation",
   "orderReportDemoRetryPhoto": "Try again",
@@ -2928,27 +2928,27 @@
   "@merchantTimingPreparedTime": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimit": "Store use-by limit (example)",
+  "merchantTimingLimit": "Store's consumption deadline",
   "@merchantTimingLimit": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitDate": "Example limit date",
+  "merchantTimingLimitDate": "Deadline date",
   "@merchantTimingLimitDate": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitTime": "Example limit time",
+  "merchantTimingLimitTime": "Deadline time",
   "@merchantTimingLimitTime": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingCondition": "The example limit refers to the selected storage condition.",
+  "merchantTimingCondition": "Deadline is based on the stated storage conditions.",
   "@merchantTimingCondition": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickup": "Example pickup window · WIB",
+  "merchantTimingPickup": "Same-day pickup · WIB",
   "@merchantTimingPickup": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSameDay": "Example pickup is on the preparation date.",
+  "merchantTimingSameDay": "Pickup on the preparation date.",
   "@merchantTimingSameDay": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2964,19 +2964,19 @@
   "@merchantTimingStorage": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStorageSelect": "Choose an example condition",
+  "merchantTimingStorageSelect": "Select a condition",
   "@merchantTimingStorageSelect": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingChilled": "Chilled (example)",
+  "merchantTimingChilled": "Chilled",
   "@merchantTimingChilled": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingFrozen": "Frozen (example)",
+  "merchantTimingFrozen": "Frozen",
   "@merchantTimingFrozen": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingRoom": "Room temperature (example)",
+  "merchantTimingRoom": "Room temperature",
   "@merchantTimingRoom": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2992,11 +2992,11 @@
   "@merchantTimingAfterPickup": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingCustomerNote": "Example notes for customers (optional)",
+  "merchantTimingCustomerNote": "Enter pickup instructions (optional)",
   "@merchantTimingCustomerNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSaved": "Offer details and timing saved for this preview session.",
+  "merchantTimingSaved": "Details and times saved.",
   "@merchantTimingSaved": {
     "description": "Merchant time and storage demo form text."
   },
@@ -3004,15 +3004,15 @@
   "@merchantTimingNext": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingNextUnavailable": "Ingredients and allergens are not available yet. The offer was not published.",
+  "merchantTimingNextUnavailable": "Reopen the draft from Surplus.",
   "@merchantTimingNextUnavailable": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingIncomplete": "Complete the example dates, times, and storage choice.",
+  "merchantTimingIncomplete": "Complete the date, time and storage fields.",
   "@merchantTimingIncomplete": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitError": "The example limit must be after preparation.",
+  "merchantTimingLimitError": "The deadline must be after preparation.",
   "@merchantTimingLimitError": {
     "description": "Merchant time and storage demo form text."
   },
@@ -3020,11 +3020,11 @@
   "@merchantTimingPickupError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingBoundsError": "Example pickup cannot start before preparation and must end before the store’s example limit.",
+  "merchantTimingBoundsError": "Pickup must start at or after preparation and end before the store deadline.",
   "@merchantTimingBoundsError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingEndAfterLimit": "Pickup must end before the store’s example limit.",
+  "merchantTimingEndAfterLimit": "Pickup must end before the store deadline.",
   "merchantTimingUseSuggestedEnd": "Use {time} WIB (suggested)",
   "@merchantTimingEndAfterLimit": {
     "description": "Inline error when pickup ends at or after the entered example limit."
@@ -3050,15 +3050,15 @@
   "@merchantTimingExampleConsume": {
     "description": "Demo-only post-pickup note text, never checked or sent."
   },
-  "merchantFailureMenu": "Merchant preview options",
+  "merchantFailureMenu": "Store options",
   "@merchantFailureMenu": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureEntry": "Simulate loading failure",
+  "merchantFailureEntry": "Loading error",
   "@merchantFailureEntry": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureBack": "Back to sample offers",
+  "merchantFailureBack": "Back to list",
   "@merchantFailureBack": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -3066,7 +3066,7 @@
   "@merchantFailureTitle": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureDescription": "This is a simulated loading failure. Retry returns to the sample list without contacting a server.",
+  "merchantFailureDescription": "Check your connection and try again.",
   "@merchantFailureDescription": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -3074,15 +3074,15 @@
   "@merchantFailureRetry": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureOpenDraft": "Open saved drafts",
+  "merchantFailureOpenDraft": "Open draft",
   "@merchantFailureOpenDraft": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureNoDraft": "No drafts are saved in this preview session.",
+  "merchantFailureNoDraft": "No saved drafts.",
   "@merchantFailureNoDraft": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureSupport": "Contact us (demo)",
+  "merchantFailureSupport": "Contact us",
   "@merchantFailureSupport": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -3102,23 +3102,23 @@
   "@merchantFailureTabClosed": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureRetrying": "Retrying the sample list. No server is contacted.",
-  "merchantFailureSavedDraft": "Open saved draft (1)",
+  "merchantFailureRetrying": "Retrying…",
+  "merchantFailureSavedDraft": "Open draft (1)",
   "@merchantFailureRetrying": {
     "description": "Local wait announcement while the retry simulation restores the example list."
   },
   "@merchantFailureSavedDraft": {
     "description": "Opens the one offer draft explicitly saved in this app session."
   },
-  "merchantEmptyMenu": "Merchant preview options",
+  "merchantEmptyMenu": "Store options",
   "@merchantEmptyMenu": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyEntry": "Simulate empty surplus",
+  "merchantEmptyEntry": "Empty surplus",
   "@merchantEmptyEntry": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyBack": "Back to sample offers",
+  "merchantEmptyBack": "Back to list",
   "@merchantEmptyBack": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -3126,15 +3126,15 @@
   "@merchantEmptyTitle": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyNotice": "An empty Active tab example. The regular offer list is unchanged.",
+  "merchantEmptyNotice": "Add food to get started.",
   "@merchantEmptyNotice": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyChecklist": "Three things to prepare for the example",
+  "merchantEmptyChecklist": "Prepare 3 things",
   "@merchantEmptyChecklist": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyPhoto": "Sample photo and description",
+  "merchantEmptyPhoto": "Photo and description",
   "@merchantEmptyPhoto": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -3142,7 +3142,7 @@
   "@merchantEmptyTiming": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyPriceQuantity": "Sample surplus price and quantity",
+  "merchantEmptyPriceQuantity": "Surplus price and quantity",
   "@merchantEmptyPriceQuantity": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -3150,15 +3150,15 @@
   "@merchantEmptyAdd": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyResume": "Resume saved draft (1 draft)",
+  "merchantEmptyResume": "Resume draft (1)",
   "@merchantEmptyResume": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyNoDraft": "No drafts are saved in this preview session.",
+  "merchantEmptyNoDraft": "No saved drafts yet.",
   "@merchantEmptyNoDraft": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyReplacementNote": "Saving a new draft replaces the sample draft in this session.",
+  "merchantEmptyReplacementNote": "Saving a new draft replaces the previous draft.",
   "@merchantEmptyReplacementNote": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -3176,7 +3176,7 @@
   },
   "merchantEmptyTabSaved": "Drafts (1)",
   "merchantEmptyEditorFresh": "New draft. Saving replaces your previous session draft.",
-  "merchantEmptyEditorMissingArtwork": "No sample illustration selected",
+  "merchantEmptyEditorMissingArtwork": "Choose a food photo",
   "@merchantEmptyTabSaved": {
     "description": "Draft tab when there is one saved app-session draft."
   },
@@ -3194,11 +3194,11 @@
   "@merchantCopyUnpublished": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyNotice": "Merchant preview. This is a sample copy, not real stock or an actual offer.",
+  "merchantCopyNotice": "The name and prices cannot be changed here.",
   "@merchantCopyNotice": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyBanner": "Copied to the sample draft",
+  "merchantCopyBanner": "Copied to draft",
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3218,11 +3218,11 @@
   "@merchantCopySampleName": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyNormalPrice": "Sample regular price",
+  "merchantCopyNormalPrice": "Regular price",
   "@merchantCopyNormalPrice": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyDiscountPrice": "Sample surplus price",
+  "merchantCopyDiscountPrice": "Surplus price",
   "@merchantCopyDiscountPrice": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3234,7 +3234,7 @@
   "@merchantCopyBatch": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyQuantity": "Sample pack quantity",
+  "merchantCopyQuantity": "New package count",
   "@merchantCopyQuantity": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3242,11 +3242,11 @@
   "@merchantCopyPrepared": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimit": "Store's consumption limit (sample)",
+  "merchantCopyLimit": "Store's consumption deadline",
   "@merchantCopyLimit": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickup": "Sample pickup window · WIB",
+  "merchantCopyPickup": "Pickup schedule · WIB",
   "@merchantCopyPickup": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3258,11 +3258,11 @@
   "@merchantCopyPreparedTime": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitDate": "Sample limit date",
+  "merchantCopyLimitDate": "Deadline date",
   "@merchantCopyLimitDate": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitTime": "Sample limit time",
+  "merchantCopyLimitTime": "Deadline time",
   "@merchantCopyLimitTime": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3290,31 +3290,31 @@
   "@merchantCopyChooseTime": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyFresh": "Only the sample name and prices are copied. Pickup is on the preparation date.",
+  "merchantCopyFresh": "Pickup is on the preparation date.",
   "@merchantCopyFresh": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopySave": "Save Draft First",
+  "merchantCopySave": "Save draft",
   "@merchantCopySave": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopySaved": "Sample draft saved for this preview session.",
+  "merchantCopySaved": "Copied draft saved.",
   "@merchantCopySaved": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyIncomplete": "Enter a positive pack quantity and the sample batch dates and times.",
+  "merchantCopyIncomplete": "Enter a positive package count and batch dates and times.",
   "@merchantCopyIncomplete": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitOrder": "The sample limit must be after preparation.",
+  "merchantCopyLimitOrder": "The deadline must be after preparation.",
   "@merchantCopyLimitOrder": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickupOrder": "The sample pickup end must be after its start.",
+  "merchantCopyPickupOrder": "The end must be after the start.",
   "@merchantCopyPickupOrder": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickupBounds": "Pickup must start at or after preparation and end before the sample limit.",
+  "merchantCopyPickupBounds": "Pickup must begin at or after preparation and end before the consumption deadline.",
   "@merchantCopyPickupBounds": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3322,7 +3322,7 @@
   "@merchantCopyUnavailable": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyCheck": "Check sample draft",
+  "merchantCopyCheck": "Check draft",
   "@merchantCopyCheck": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3547,8 +3547,8 @@
     }
   },
   "sellerManage": "Manage",
-  "sellerReceived": "Received (example)",
-  "sellerStepThree": "Step 3 of 4 · Sample draft",
+  "sellerReceived": "Received",
+  "sellerStepThree": "Step 3 of 4",
   "sellerExpand": "Show details",
   "sellerCollapse": "Show less",
   "sellerBuyerPreview": "Buyer preview",
@@ -3556,7 +3556,7 @@
   "sellerHandling": "Special handling",
   "sellerOptional": "Optional",
   "sellerMainHint": "Enter main ingredients",
-  "sellerReviewed": "The store reviewed these entries in this example.",
+  "sellerReviewed": "Information reviewed by the store.",
   "sellerDate": "Date",
   "sellerHour": "Time",
   "sellerMade": "Prepared or cooked",
@@ -3587,7 +3587,7 @@
   "@merchantOrdersViewCompleted": {
     "description": "Sample pickup queue with no real order data."
   },
-  "pickupSimulateDenied": "Simulate denied permission",
+  "pickupSimulateDenied": "Camera help",
   "@pickupSimulateDenied": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3603,11 +3603,11 @@
   "@pickupPermissionSettings": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionDemoTitle": "Camera settings preview",
+  "pickupPermissionDemoTitle": "Camera access",
   "@pickupPermissionDemoTitle": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionDemoBody": "This demo does not open your device settings or request camera access. Enter a sample code to continue.",
+  "pickupPermissionDemoBody": "Use a pickup code to continue without the camera.",
   "@pickupPermissionDemoBody": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3615,7 +3615,7 @@
   "@pickupPermissionOrCode": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionHint": "You can still enter a sample code without the camera.",
+  "pickupPermissionHint": "You can use a code without a camera.",
   "@pickupPermissionHint": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3631,7 +3631,7 @@
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
   },
-  "merchantDemoCashier": "Recorded by the sample cashier",
+  "merchantDemoCashier": "Recorded by cashier",
   "merchantReviewTitle": "Review offer",
   "@merchantReviewTitle": {
     "description": "Merchant offer review preview: Title."
@@ -3677,11 +3677,11 @@
   "@merchantReviewAllergens": {
     "description": "Merchant offer review preview: Allergens."
   },
-  "merchantReviewMissing": "Unavailable",
+  "merchantReviewMissing": "Not entered",
   "@merchantReviewMissing": {
     "description": "Merchant offer review preview: Missing."
   },
-  "merchantReviewPreviewNote": "Preview only. Edit the draft in the editor. Publishing is unavailable.",
+  "merchantReviewPreviewNote": "Edit your draft in the editor before publishing.",
   "@merchantReviewPreviewNote": {
     "description": "Merchant offer review preview: PreviewNote."
   },
@@ -3689,11 +3689,11 @@
   "@merchantReviewBack": {
     "description": "Merchant offer review preview: Back."
   },
-  "merchantReviewUnavailable": "Open this preview from the offer editor.",
+  "merchantReviewUnavailable": "Open from the offer editor.",
   "@merchantReviewUnavailable": {
     "description": "Merchant offer review preview: Unavailable."
   },
-  "merchantReviewOpen": "Review sample draft",
+  "merchantReviewOpen": "Review draft",
   "@merchantReviewOpen": {
     "description": "Open a read-only preview of the current merchant Editor form."
   },
@@ -3719,19 +3719,19 @@
   },
   "closedRepeatBread": "Offer bread again",
   "closedEnd": "Ended at 20:00 WIB · 3 packs unsold",
-  "closedLimit": "Sample consumption deadline from the store · 21:00 WIB",
+  "closedLimit": "Store consumption deadline · 21:00 WIB",
   "closedTip": "The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.",
-  "publishedEntry": "Preview a published offer",
+  "publishedEntry": "View offer",
   "publishedTitle": "Offer published",
-  "publishedNote": "Simulation only · hidden from buyers",
-  "publishedReset": "Reset preview",
+  "publishedNote": "This offer appears on the buyer home page.",
+  "publishedReset": "Reset stock",
   "publishedStock": "Adjust remaining stock",
-  "publishedLess": "Decrease sample stock",
-  "publishedMore": "Increase sample stock",
-  "publishedShare": "Share with customers",
-  "publishedShareNote": "Message preview · nothing was sent",
+  "publishedLess": "Decrease stock",
+  "publishedMore": "Increase stock",
+  "publishedShare": "Share",
+  "publishedShareNote": "Share with customers",
   "publishedBuyer": "Preview buyer view",
-  "publishedAvailable": "Available packs in preview · {count}",
+  "publishedAvailable": "{count} packages available",
   "@publishedAvailable": {
     "description": "Illustrative merchant preview count.",
     "placeholders": {
@@ -3754,23 +3754,23 @@
   "@merchantManageDemo": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageActive": "Active (sample)",
+  "merchantManageActive": "Active",
   "@merchantManageActive": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePaused": "Paused (sample)",
+  "merchantManagePaused": "Paused",
   "@merchantManagePaused": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageActiveTitle": "Sample offer active",
+  "merchantManageActiveTitle": "Active offer",
   "@merchantManageActiveTitle": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePausedTitle": "Sample offer paused",
+  "merchantManagePausedTitle": "Offer paused",
   "@merchantManagePausedTitle": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageActiveDescription": "Visible only in this preview.",
+  "merchantManageActiveDescription": "This offer appears on the buyer home page.",
   "@merchantManageActiveDescription": {
     "description": "Localized label for the merchant offer management simulation."
   },
@@ -3794,35 +3794,35 @@
   "@merchantManageSampleStats": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageDetails": "Sample offer details",
+  "merchantManageDetails": "Offer details",
   "@merchantManageDetails": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePickup": "Sample pickup window · 18:00–20:00 WIB",
+  "merchantManagePickup": "Pickup 18:00–20:00 WIB",
   "@merchantManagePickup": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageConsume": "No consumption deadline is set in this simulation.",
+  "merchantManageConsume": "Store deadline · 14 Dec · 21:00 WIB",
   "@merchantManageConsume": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageStorage": "Storage unavailable.",
+  "merchantManageStorage": "Chilled (0–4°C)",
   "@merchantManageStorage": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePause": "Pause sample offer",
+  "merchantManagePause": "Pause offer",
   "@merchantManagePause": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageResume": "Resume sample offer",
+  "merchantManageResume": "Resume offer",
   "@merchantManageResume": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePauseQuestion": "Pause the sample offer?",
+  "merchantManagePauseQuestion": "Pause offer?",
   "@merchantManagePauseQuestion": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePauseExplanation": "This preview pauses only the sample offer. No real orders or stock change.",
+  "merchantManagePauseExplanation": "New orders will be blocked until this offer resumes.",
   "@merchantManagePauseExplanation": {
     "description": "Localized label for the merchant offer management simulation."
   },
@@ -3834,11 +3834,11 @@
   "@merchantManageBack": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManageUnavailable": "Offer example unavailable.",
+  "merchantManageUnavailable": "Offer not found.",
   "@merchantManageUnavailable": {
     "description": "Localized label for the merchant offer management simulation."
   },
-  "merchantManagePauseOrders": "{count} packages reserved. Existing sample orders remain unchanged.",
+  "merchantManagePauseOrders": "{count} packages are reserved. Existing orders remain valid.",
   "@merchantManagePauseOrders": {
     "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
     "placeholders": {
@@ -3847,15 +3847,20 @@
       }
     }
   },
-  "merchantManagePauseSchedule": "Pickup still ends at 20:00 WIB.",
+  "merchantManagePauseSchedule": "Pickup still ends at {deadline} WIB.",
   "@merchantManagePauseSchedule": {
-    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
   },
   "merchantManageCollected": "Collected",
   "merchantManageEdit": "Edit offer",
   "merchantManageEditHint": "This sample offer cannot be edited.",
   "merchantManageOrdersHint": "Sample orders are not linked to this offer.",
-  "merchantManageHandling": "Handling instructions unavailable.",
+  "merchantManageHandling": "Carry in an insulated bag.",
   "merchantManageOrders": "View orders ({count})",
   "@merchantManageOrders": {
     "placeholders": {
@@ -3882,11 +3887,11 @@
   "@merchantSetupStoreName": {
     "description": "Merchant-only store setup preview: StoreName."
   },
-  "merchantSetupRegion": "Medan, North Sumatra · example",
+  "merchantSetupRegion": "Medan, North Sumatra",
   "@merchantSetupRegion": {
     "description": "Merchant-only store setup preview: Region."
   },
-  "merchantSetupProgress": "{completed} of 3 steps complete",
+  "merchantSetupProgress": "{completed} of 3 sections complete",
   "@merchantSetupProgress": {
     "description": "Merchant-only store setup preview: Progress.",
     "placeholders": {
@@ -3899,7 +3904,7 @@
   "@merchantSetupProfile": {
     "description": "Merchant-only store setup preview: Profile."
   },
-  "merchantSetupProfileHelp": "Name and contact are examples only",
+  "merchantSetupProfileHelp": "Store name and contact",
   "@merchantSetupProfileHelp": {
     "description": "Merchant-only store setup preview: ProfileHelp."
   },
@@ -3907,7 +3912,7 @@
   "@merchantSetupPickupLocation": {
     "description": "Merchant-only store setup preview: PickupLocation."
   },
-  "merchantSetupPickupLocationHelp": "Medan · sample location",
+  "merchantSetupPickupLocationHelp": "Medan, North Sumatra",
   "@merchantSetupPickupLocationHelp": {
     "description": "Merchant-only store setup preview: PickupLocationHelp."
   },
@@ -3923,7 +3928,7 @@
   "@merchantSetupEnd": {
     "description": "Merchant-only store setup preview: End."
   },
-  "merchantSetupZone": "Sample time zone: WIB (UTC+7).",
+  "merchantSetupZone": "Store time zone · WIB (UTC+7)",
   "@merchantSetupZone": {
     "description": "Merchant-only store setup preview: Zone."
   },
@@ -3943,7 +3948,7 @@
   "@merchantSetupRangeError": {
     "description": "Merchant-only store setup preview: RangeError."
   },
-  "merchantSetupSaved": "Setup saved for this preview session.",
+  "merchantSetupSaved": "Store setup saved.",
   "@merchantSetupSaved": {
     "description": "Merchant-only store setup preview: Saved."
   },
@@ -3955,7 +3960,7 @@
   "@merchantSetupLater": {
     "description": "Merchant-only store setup preview: Later."
   },
-  "merchantSetupSaveUnavailable": "Open this setup from the store preview to save an example.",
+  "merchantSetupSaveUnavailable": "Open setup from the store page.",
   "@merchantSetupSaveUnavailable": {
     "description": "Message when the local store setup is opened without its session draft."
   },
@@ -3968,7 +3973,7 @@
   "@merchantResultsStore": {
     "description": "Merchant results preview label."
   },
-  "merchantResultsStoreButton": "Sample store",
+  "merchantResultsStoreButton": "Store",
   "@merchantResultsStoreButton": {
     "description": "Merchant results preview label."
   },
@@ -3992,7 +3997,7 @@
   "@merchantResultsCustom": {
     "description": "Merchant results preview label."
   },
-  "merchantResultsPeriodExample": "Sample period · choose range",
+  "merchantResultsPeriodExample": "Select date range",
   "@merchantResultsPeriodExample": {
     "description": "Merchant results preview label."
   },
@@ -4036,7 +4041,7 @@
   "@merchantResultsWeekDemo": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekAchievements": "Example results this period",
+  "merchantResultsWeekAchievements": "Period results",
   "@merchantResultsWeekAchievements": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
@@ -4044,7 +4049,7 @@
   "@merchantResultsWeekPicked": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekOffered": "{collected} of {offered} example packages offered",
+  "merchantResultsWeekOffered": "{collected} of {offered} packages picked up",
   "@merchantResultsWeekOffered": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -4058,7 +4063,7 @@
       }
     }
   },
-  "merchantResultsWeekNotPicked": "{count} example packages not marked picked up",
+  "merchantResultsWeekNotPicked": "{count} packages not picked up",
   "@merchantResultsWeekNotPicked": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -4072,11 +4077,11 @@
   "@merchantResultsWeekReviewOffers": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekDaily": "Example pickups by day",
+  "merchantResultsWeekDaily": "Packages picked up per day",
   "@merchantResultsWeekDaily": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekDayValue": "{day}: {count} example pickups",
+  "merchantResultsWeekDayValue": "{day}: {count} pickups",
   "@merchantResultsWeekDayValue": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -4090,7 +4095,7 @@
       }
     }
   },
-  "merchantResultsWeekValue": "Example pickup value",
+  "merchantResultsWeekValue": "Pickup value",
   "@merchantResultsWeekValue": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
@@ -4140,7 +4145,7 @@
   "@merchantIngredientsMain": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsMainHint": "Enter sample main ingredients",
+  "merchantIngredientsMainHint": "Enter the main ingredients",
   "@merchantIngredientsMainHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4148,7 +4153,7 @@
   "@merchantIngredientsSpecial": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsSpecialHint": "Sample notes (optional)",
+  "merchantIngredientsSpecialHint": "Note (optional)",
   "@merchantIngredientsSpecialHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4156,7 +4161,7 @@
   "@merchantIngredientsAllergens": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenHint": "Select all allergens in this example (required).",
+  "merchantIngredientsAllergenHint": "Select all allergens (required).",
   "@merchantIngredientsAllergenHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4184,7 +4189,7 @@
   "@merchantIngredientsSeafood": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNone": "List none in the example",
+  "merchantIngredientsNone": "No allergens listed",
   "@merchantIngredientsNone": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4192,7 +4197,7 @@
   "@merchantIngredientsCross": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsCrossSelect": "Example status",
+  "merchantIngredientsCrossSelect": "Select status",
   "@merchantIngredientsCrossSelect": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4200,7 +4205,7 @@
   "@merchantIngredientsCrossUnknown": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsCrossPossible": "Possible (example)",
+  "merchantIngredientsCrossPossible": "Possible",
   "@merchantIngredientsCrossPossible": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4208,7 +4213,7 @@
   "@merchantIngredientsAllergenCaution": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsConfirmed": "I have reviewed these sample entries.",
+  "merchantIngredientsConfirmed": "I have reviewed this information.",
   "@merchantIngredientsConfirmed": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4216,19 +4221,19 @@
   "@merchantIngredientsNext": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsSaved": "Ingredient draft saved for this preview session.",
+  "merchantIngredientsSaved": "Ingredient draft saved.",
   "@merchantIngredientsSaved": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsRequired": "Enter the sample main ingredients first.",
+  "merchantIngredientsRequired": "Enter the main ingredients first.",
   "@merchantIngredientsRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenRequired": "Select sample allergens or explicitly choose to list none.",
+  "merchantIngredientsAllergenRequired": "Select allergens or indicate that none are listed.",
   "@merchantIngredientsAllergenRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsReviewRequired": "Confirm that you have reviewed the sample entries.",
+  "merchantIngredientsReviewRequired": "Confirm you have reviewed this information.",
   "@merchantIngredientsReviewRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -4239,17 +4244,17 @@
   "merchantIngredientsClear": "Clear selection",
   "merchantIngredientsCrossHint": "Possible unintended allergen exposure",
   "merchantUsedTitle": "Code already used",
-  "merchantUsedBody": "Nadia collected this sample order at 18:42 WIB.",
-  "merchantUsedStatus": "Collected · 18:42 WIB",
+  "merchantUsedBody": "This order was already collected.",
+  "merchantUsedStatus": "Collected",
   "merchantUsedClear": "Clear",
   "merchantUsedScan": "Scan QR",
   "merchantCheckTitle": "Check Code",
   "merchantModeLabel": "Store mode",
-  "merchantFinalStep": "Step 4 of 4 · Review offer",
+  "merchantFinalStep": "Step 4 of 4 · Check again",
   "merchantFinalPreview": "Customer card preview",
   "merchantFinalDetails": "Details & stock",
   "merchantFinalTiming": "Pickup & storage",
-  "merchantFinalSave": "Save draft",
+  "merchantFinalSave": "Back to draft",
   "merchantFinalPublish": "Publish offer",
   "merchantFinalUnavailable": "Store preview · Publishing is unavailable.",
   "merchantFinalEdit": "Change",
@@ -4272,6 +4277,411 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "uiWhoAreYouSigningInAs": "Who are you signing in as?",
+  "uiWhichAccountWouldYouLike": "Which account would you like?",
+  "uiChooseHowYouWantToUseTheApp": "Choose how you want to use the app.",
+  "uiChooseTheTypeOfAccountToCreate": "Choose the type of account to create.",
+  "uiRememberMyChoiceOnThisDevice": "Remember my choice on this device",
+  "uiBuyer": "Buyer",
+  "uiStorePartner": "Store partner",
+  "uiFindAndOrderFood": "Find and order food.",
+  "uiManageStockAndOrders": "Manage stock and orders.",
+  "uiSwitchRolesFromYourProfile": "Switch roles from your profile.",
+  "uiChooseARoleThenEnterYourDetails": "Choose a role, then enter your details.",
+  "uiSwitchRoles": "Switch roles",
+  "uiChooseAnAccount": "Choose an account",
+  "uiChooseAnAccountToContinue": "Choose an account to continue.",
+  "uiBackToSignInOptions": "Back to sign-in options",
+  "uiStoreName": "Store name",
+  "uiIncorrectCodeTryAgain": "Incorrect code. Try again.",
+  "uiVerificationCode5102": "Verification code: 5102",
+  "uiEmailAlreadyInUse": "Email already in use.",
+  "uiNoFavoriteStores": "No favorite stores.",
+  "uiNoFavoriteFoods": "No favorite foods.",
+  "uiFavoriteStore": "Favorite store",
+  "uiThankYouForSavingFoodWithRaihanBakeryCake": "Thank you for saving food with Raihan Bakery & Cake.",
+  "uiPrivacy": "Privacy",
+  "uiDataInTheApp": "Data in the app",
+  "uiHowYourDataIsUsed": "How your data is used",
+  "uiAccountInformation": "Account information",
+  "uiManageYourNamePhotoAndPhoneNumberInEdit": "Manage your name, photo and phone number in Edit profile.",
+  "uiOnThisDevice": "On this device",
+  "uiThisDeviceCanRememberYourLanguageAndRole": "This device can remember your language and role.",
+  "uiAccountSecurity": "Account security",
+  "uiKeepYourPasswordAndVerificationCodesPrivate": "Keep your password and verification codes private.",
+  "uiTermsOfUse": "Terms of use",
+  "uiAboutTheService": "About the service",
+  "uiSummaryForUsers": "Summary for users",
+  "uiChooseBuyerOrStorePartnerToSuitYourNeeds": "Choose Buyer or Store partner to suit your needs.",
+  "uiOrdersAndPayments": "Orders and payments",
+  "uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline": "Check the quantity, total, payment method and pickup deadline before ordering.",
+  "uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe": "Check the ingredients, allergens and storage instructions from the store before ordering.",
+  "uiNoNotificationsYet": "No notifications yet.",
+  "uiOrderBeingPrepared": "Order being prepared",
+  "uiStoreContact": "Store contact",
+  "uiNoOrdersToPrepare": "No orders to prepare.",
+  "uiOrderChat": "Order chat",
+  "uiEnterThe6DigitPickupCode": "Enter the 6-digit pickup code.",
+  "uiPickupCodeNotFound": "Pickup code not found.",
+  "uiThisOrderIsStillBeingPrepared": "This order is still being prepared.",
+  "uiVerifyPickup": "Verify pickup",
+  "uiVerifyBeforeHandingOverFood": "Verify before handing over food",
+  "uiScanCode": "Scan code",
+  "uiOrEnterTheBuyerSCode": "or enter the buyer's code",
+  "uiNoCodeReadyToScan": "No code ready to scan",
+  "uiEnterTheBuyerSCodeManually": "Enter the buyer's code manually.",
+  "uiCheckAllSixDigits": "Check all six digits.",
+  "uiCodeMatchedOrder": "Code matched · Order",
+  "uiReadyForPickup": "Ready for pickup",
+  "uiQrisPayment": "QRIS payment",
+  "uiUnpaid": "Unpaid",
+  "uiTheFoodAndQuantityMatch": "The food and quantity match.",
+  "uiPaymentReceived": "Payment received.",
+  "uiConfirmHandoff": "Confirm handoff",
+  "uiPickupSuccessful": "Pickup successful",
+  "uiReceivedBy": "received by",
+  "uiConfirmationTime": "Confirmation time",
+  "uiOrderCompleteThePickupCodeHasBeenUsed": "Order complete. The pickup code has been used.",
+  "uiThisCodeCannotBeReused": "This code cannot be reused.",
+  "uiCheckTheStatusBeforeTryingAgain": "Check the status before trying again.",
+  "uiAwaitingStatusCheck": "Awaiting status check",
+  "uiDraftDetailsAreComplete": "Draft details are complete.",
+  "uiThePricesStockAndFoodInformationAreCorrect": "The prices, stock and food information are correct.",
+  "uiCompleteCustomerInstructionsAndCrossContactInformation": "Complete customer instructions and cross-contact information.",
+  "uiPleaseCheckTheOfferDetailsAgain": "Please check the offer details again.",
+  "uiPleasePackSeparately": "Please pack separately.",
+  "uiMakeSureYouCanArriveOnTime": "Make sure you can arrive on time.",
+  "uiPickupTermsLabel": "Pickup terms",
+  "uiArriveBeforeThePickupDeadlineAndShowTheCashier": "Arrive before the pickup deadline and show the cashier your code.",
+  "uiIAgreeToThePickupTerms": "I agree to the pickup terms",
+  "uiPaymentUnsuccessful": "Payment unsuccessful",
+  "uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry": "Payment has not been processed or confirmed. Please try again.",
+  "uiChooseAPaymentMethodForThisOrder": "Choose a payment method for this order.",
+  "uiUseQris": "Use QRIS",
+  "uiQrPayment": "QR payment",
+  "uiCheckingPayment": "Checking payment",
+  "uiOrderDetailsComplete": "Order details complete",
+  "uiCheckingPaymentStatus": "Checking payment status",
+  "uiAwaitingStoreConfirmation": "Awaiting store confirmation",
+  "uiPaymentReceipt": "Payment receipt",
+  "uiPaymentSuccessful": "Payment successful",
+  "uiTheStoreIsPreparingYourOrder": "The store is preparing your order.",
+  "uiShowTheCashierYourPickupCode": "Show the cashier your pickup code.",
+  "uiViewOrder": "View order",
+  "uiTime": "Time",
+  "uiPricePerPack": "Price per pack",
+  "uiNoMatchingOrders": "No matching orders.",
+  "uiActiveOrders": "Active orders",
+  "uiSearchByProductOrStore": "Search by product or store",
+  "uiCancelOrder": "Cancel order",
+  "uiCancelThisOrder": "Cancel this order?",
+  "uiShowThisCodeToTheCashier": "Show this code to the cashier.",
+  "uiPickupDeadline": "Pickup deadline",
+  "uiPickupTimeLabel": "Pickup time",
+  "uiSubtotal": "Order subtotal",
+  "uiPickUpBefore": "Pick up before",
+  "uiReasonForCancellationChangeOfPlans": "Reason for cancellation: Change of plans",
+  "uiPaid": "Paid",
+  "uiViewReportStatus": "View report status",
+  "uiShowCode": "Show code",
+  "uiAtTheCounterBefore": "at the counter before",
+  "uiCheckYourOrderStatusOrMessageTheStore": "Check your order status or message the store.",
+  "uiCheckThePickupAddressAndContactTheStore": "Check the pickup address and contact the store.",
+  "uiReportTheIssueAndIncludeYourOrderDetails": "Report the issue and include your order details.",
+  "uiCheckYourTransactionHistoryBeforeTryingAgain": "Check your transaction history before trying again.",
+  "ui26October2026": "26 October 2026",
+  "ui14December2026": "14 December 2026",
+  "ui14Dec20261915Wib": "14 Dec 2026 · 19:15 WIB",
+  "uiCollectedAt1948Wib": "Collected at 19:48 WIB",
+  "uiReviewed": "Reviewed",
+  "uiThanksForSavingFood": "Thanks for saving food.",
+  "uiUsed": "Used",
+  "uiReviewSubmitted": "Review submitted",
+  "uiRemovePhoto": "Remove photo",
+  "uiPhotoReadyToAttach": "Photo ready to attach.",
+  "uiAllFieldsAreComplete": "All fields are complete.",
+  "uiPhotoOptional": "Photo · Optional",
+  "uiIReceivedOnlyOneOfTheTwoPacks": "I received only one of the two packs.",
+  "uiNoReportForThisOrder": "No report for this order.",
+  "uiConfirmReceipt": "Confirm receipt",
+  "uiHasTheStoreResolvedYourIssue": "Has the store resolved your issue?",
+  "uiConfirm": "Confirm",
+  "uiAttachment": "Attachment",
+  "uiReply": "Reply",
+  "uiCancel": "Cancel",
+  "uiSend": "Send",
+  "uiReportOptions": "Report options",
+  "uiRequest": "Request",
+  "ui1Attachment": "1 attachment",
+  "uiPhotoUploadFailed": "Photo upload failed",
+  "uiYouCanContinueWithoutAPhoto": "You can continue without a photo.",
+  "uiReplacementReceived": "Replacement received",
+  "uiCustomerConfirmation": "Customer confirmation",
+  "uiReturnedDirectlyByTheStore": "Returned directly by the store",
+  "uiUpToOnePhoto": "Up to one photo.",
+  "uiPackagePhoto": "Package photo",
+  "uiNoPhotoReplyWithTheNumberOfPacksReceived": "No photo? Reply with the number of packs received.",
+  "uiTheStoreRequestedAPhotoOfTheLabelOr": "The store requested a photo of the label or packaging.",
+  "uiResendLabel": "Resend",
+  "uiSendWithoutPhoto": "Send without photo",
+  "uiSubmitReport": "Submit report",
+  "uiPleaseWait": "Please wait.",
+  "uiCheckYourDetailsAndTryAgain": "Check your details and try again.",
+  "uiCheckTheDetailsOfYourReport": "Check the details of your report.",
+  "uiSending": "Sending…",
+  "uiReportNotSent": "Report not sent",
+  "uiPendingSubmission": "Pending submission",
+  "uiAttachmentIssue": "Attachment issue",
+  "uiDetailsAreBeingCheckedWithTheStore": "Details are being checked with the store.",
+  "uiAwaitingTheStoreSDecision": "Awaiting the store’s decision.",
+  "uiPacks": "packs",
+  "uiOutOf": "out of",
+  "uiStars": "stars",
+  "ui14Dec1955Wib": "14 Dec · 19:55 WIB",
+  "ui14Dec1957Wib": "14 Dec · 19:57 WIB",
+  "ui14Dec2005Wib": "14 Dec · 20:05 WIB",
+  "ui14Dec2018Wib": "14 Dec · 20:18 WIB",
+  "ui14Dec2020Wib": "14 Dec · 20:20 WIB",
+  "uiAllergens": "Allergens",
+  "uiPickUp": "Pick up",
+  "uiPickUpToday": "Pick up today",
+  "uiPickUpBy": "Pick up by",
+  "uiAreaNotFound": "Area not found.",
+  "uiResetFiltersLabel": "Reset filters",
+  "uiShareInChat": "Share in chat",
+  "uiShareProduct": "Share product",
+  "uiIngredientsAllergensStorage": "Ingredients, allergens & storage",
+  "uiOpenProfile": "Open profile",
+  "uiOpenNowLabel": "Open now",
+  "uiFindAnArea": "Find an area",
+  "uiOrderNote": "Order note",
+  "uiStoreChatNotFound": "Store chat not found.",
+  "uiTryADifferentFoodKeyword": "Try a different food keyword.",
+  "uiCustomerSupport": "Customer support",
+  "uiProductDetails": "Product details",
+  "uiDrafts": "Drafts",
+  "uiChooseEmoji": "Choose emoji",
+  "uiMatchingResults": "Matching results",
+  "uiInformationFromTheStore": "Information from the store",
+  "uiMaximumDistance": "Maximum distance",
+  "uiIfRefrigeratedAsDirectedByTheStore": "If refrigerated as directed by the store.",
+  "uiNumberOfPacks": "Number of packs",
+  "uiReconnectToPublishTheOffer": "Reconnect to publish the offer.",
+  "uiSendMessage": "Send message",
+  "uiDecreaseQuantity": "Decrease quantity",
+  "uiAttachOrder": "Attach order",
+  "uiAttachProduct": "Attach product",
+  "uiViewOrderCode": "View order code →",
+  "uiMyLocationLabel": "My location",
+  "uiMin": "min",
+  "uiNameEmailCom": "name@email.com",
+  "uiConnected": "Connected",
+  "uiOfferOptions": "Offer options",
+  "uiPopularSearches": "Popular searches",
+  "uiPickupNotFound": "Pickup not found.",
+  "uiRefund": "Refund",
+  "uiFoodReplacement": "Food replacement",
+  "uiMyOrders": "My orders",
+  "uiOrderNotFound": "Order not found.",
+  "uiActiveProducts": "active products",
+  "uiQrisPaymentLabel": "QRIS payment",
+  "uiGarlicButterAndCheeseToast": "Garlic butter and cheese toast",
+  "uiGreatBreadAndQuickPickup": "Great bread and quick pickup.",
+  "uiSoldOut": "Sold out",
+  "uiIncreaseQuantity": "Increase quantity",
+  "uiAddProductToCart": "Add product to cart",
+  "uiAskTheStore": "Ask the store",
+  "uiAskTheShop": "Ask the shop",
+  "uiNoMatchingConversations": "No matching conversations.",
+  "uiNoMatchingStores": "No matching stores.",
+  "uiTotalAmount": "Total amount",
+  "uiShowYourOrderCodeAtTheCounter": "Show your order code at the counter.",
+  "uiReviewNotFound": "Review not found.",
+  "uiSortByLabel": "Sort by",
+  "uiVincent5Stars": "Vincent · 5 stars",
+  "uiResultsForArg0": "Results for “{arg0}”",
+  "@uiResultsForArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiShowArg0Offers": "Show {arg0} offers",
+  "@uiShowArg0Offers": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Offers": "{arg0} offers",
+  "@uiArg0Offers": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0PacksLeft": "{arg0} packs left",
+  "@uiArg0PacksLeft": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Stores": "{arg0} stores",
+  "@uiArg0Stores": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPickUpArg0": "Pick up {arg0}",
+  "@uiPickUpArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Reviews": "{arg0} reviews",
+  "@uiArg0Reviews": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0PacksArg1": "{arg0} packs · {arg1}",
+  "@uiArg0PacksArg1": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "uiNearby": "Nearby",
+  "uiAddToFavorites": "Add to favorites",
+  "uiRemoveFromFavorites": "Remove from favorites",
+  "uiOpen": "Open",
+  "uiCopyFailedTryAgain": "Copy failed. Try again.",
+  "uiProductInformationCopied": "Product information copied.",
+  "uiStoreNameCopied": "Store name copied.",
+  "uiProductAddedToCart": "Product added to cart.",
+  "uiCartQuantityLimitReached": "Cart quantity limit reached.",
+  "uiQuantityExceedsAvailableStock": "Quantity exceeds available stock.",
+  "uiHiYourOrderIsReady": "Hi! Your order is ready.",
+  "uiIVeArrived": "I've arrived.",
+  "uiPleaseShowYourOrderCodeAtTheCounter": "Please show your order code at the counter.",
+  "uiHiAnyQuestionsAboutThisProduct": "Hi! Any questions about this product?",
+  "uiThankYouWeLlCheckOnThat": "Thank you. We’ll check on that.",
+  "uiIsThisCroissantPreparedInAnAreaThatAlso": "Is this croissant prepared in an area that also handles nuts?",
+  "uiIsThisProductPreparedInAnAreaThatAlso": "Is this product prepared in an area that also handles nuts?",
+  "uiCrossContactIsPossible": "Cross-contact is possible.",
+  "uiWheatMilkEggs": "Wheat, milk, eggs",
+  "uiInASealedPackage": "In a sealed package",
+  "uiFollowTheInstructionsOnTheStoreSPackaging": "Follow the instructions on the store’s packaging.",
+  "uiHiHowCanWeHelpWithYourOrder": "Hi! How can we help with your order?",
+  "uiIMAtTheStoreButTheOrderIsn": "I’m at the store, but the order isn’t ready.",
+  "uiPickupLocationArg0": "Pickup location: {arg0}",
+  "@uiPickupLocationArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPickUpByArg0": "Pick up by {arg0}",
+  "@uiPickUpByArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiProducts": "products",
+  "ui2Products": "2 products",
+  "ui1Product": "1 product",
+  "uiPickUp19302030": "Pick up 19:30–20:30",
+  "uiLimitOf10PerSelectionChangeTheQuantityIn": "Limit of 10 per selection. Change the quantity in your cart.",
+  "uiChicken": "Chicken",
+  "uiBread": "Bread",
+  "uiSotoSoup": "Soto soup",
+  "@merchantOfferSavingsAmount": {
+    "description": "Difference between the original and offer price per pack.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantOfferSavingsAmount": "Save {amount} per pack",
+  "uiMawarCoconutBunsPackOf5": "Mawar Coconut Buns (Pack of 5)",
+  "ui1PackMissing": "1 pack missing",
+  "uiWheatMilk": "Wheat, milk",
+  "uiWheatEgg": "Wheat, egg",
+  "uiSoy": "Soy",
+  "uiWheatFlourMilkEggsButterSugarYeastCream": "Wheat flour, milk, eggs, butter, sugar, yeast, cream.",
+  "uiWheatFlourMilkEggsButterSugarChocolate": "Wheat flour, milk, eggs, butter, sugar, chocolate.",
+  "uiWheatFlourCoconutMilkEggsSugar": "Wheat flour, coconut, milk, eggs, sugar.",
+  "uiWheatFlourGarlicCheeseButter": "Wheat flour, garlic, cheese, butter.",
+  "uiWheatFlourEggsChickenFlossMilk": "Wheat flour, eggs, chicken floss, milk.",
+  "uiRiceOffalSotoBrothSoySauce": "Rice, offal, soto broth, soy sauce.",
+  "uiChickenWheatFlourEggs": "Chicken, wheat flour, eggs.",
+  "uiRiceChickenBeefCoconutMilkSoySauce": "Rice, chicken, beef, coconut milk, soy sauce.",
+  "uiUseACoolerBagAndRefrigeratePromptly": "Use a cooler bag and refrigerate promptly.",
+  "uiKeepTheCreamFillingChilled": "Keep the cream filling chilled.",
+  "uiChilled04C": "Chilled (0–4°C)",
+  "uiChocolateBread": "Chocolate bread",
+  "ui14DecArg0Wib": "14 Dec · {arg0} WIB",
+  "@ui14DecArg0Wib": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerOrderLabel": "Order",
+  "merchantSetupFill": "Fill in",
+  "merchantSetupLocationPrompt": "Choose a pickup location",
+  "merchantSetupProfilePrompt": "Enter store name and contact details",
+  "uiBankTransfer": "Bank transfer",
+  "uiSelectThisPayment": "Use this method",
+  "uiConfirmCancel": "Cancel order",
+  "uiNoActiveOrders": "No active orders yet",
+  "uiActiveOrdersHint": "Orders in progress will appear here.",
+  "uiNoCompletedOrders": "No completed orders yet.",
+  "uiNoChats": "No conversations yet",
+  "uiChatsHint": "Open a product and select Ask the store.",
+  "uiReadAllChats": "You’re all caught up.",
+  "uiFindFood": "Find food",
+  "uiHandoffHint": "Your order is complete once the store checks your code and hands it over.",
+  "uiDistanceUpTo": "Distance ≤ {arg0}",
+  "@uiDistanceUpTo": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
       }
     }
   }

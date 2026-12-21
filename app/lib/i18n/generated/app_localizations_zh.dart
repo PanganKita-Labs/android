@@ -192,10 +192,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiNoFoodsMatchYourSearch => '没有符合搜索条件的食品。';
 
   @override
-  String get uiWantToBrowseByStore => '想按商家浏览吗？';
+  String get uiWantToBrowseByStore => '热销店铺';
 
   @override
-  String get uiExploreNearbyMerchants => '探索附近的商家';
+  String get uiExploreNearbyMerchants => '发现大家喜爱的店铺。';
 
   @override
   String get uiChooseLocation => '选择位置';
@@ -1085,7 +1085,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String uiRemoveValueFromDemoFavorites(String arg0) {
-    return '从示例收藏中移除 $arg0';
+    return '从收藏中移除$arg0';
   }
 
   @override
@@ -1439,7 +1439,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get introTitle => '选购余量食品\n更省钱';
 
   @override
-  String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
+  String get introBody => '选择附近店铺的餐品。\n按约定时间到店自取。';
 
   @override
   String get authWelcome => '欢迎回来';
@@ -1475,7 +1475,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authRule => '至少 8 个字符，包含字母和数字。';
 
   @override
-  String get authFinish => '完成模拟';
+  String get authFinish => '保存密码';
 
   @override
   String get authForgot => '忘记密码？';
@@ -1484,7 +1484,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authSocial => '或使用以下方式继续';
 
   @override
-  String get authEmailHint => '示例邮箱@example.com';
+  String get authEmailHint => 'name@email.com';
 
   @override
   String get settingsDevice => '账户与设备';
@@ -1493,10 +1493,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsRecovery => '重置密码';
 
   @override
-  String get settingsExamples => '示例通知';
+  String get settingsExamples => '通知';
 
   @override
-  String get settingsReset => '重新打开此页面时，设置将重置。';
+  String get settingsReset => '选择你想接收的通知。';
 
   @override
   String get termsDemo => '正式条款尚未发布。此页说明演示版的功能限制。';
@@ -1664,16 +1664,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
 
   @override
-  String get merchantLoadingEntry => '模拟加载优惠';
+  String get merchantLoadingEntry => '重新加载';
 
   @override
-  String get merchantOfflineEntry => '模拟离线模式';
+  String get merchantOfflineEntry => '离线';
 
   @override
   String get merchantOfflineStatus => '当前离线';
 
   @override
-  String get merchantOfflineUpdated => '示例数据更新于 18:20 WIB';
+  String get merchantOfflineUpdated => '数据更新于 18:20 WIB';
 
   @override
   String merchantOfflineStock(int count) {
@@ -1695,7 +1695,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfflineDraftTitle => '离线创建草稿';
 
   @override
-  String get merchantOfflineDraftHint => '草稿仅保存在本次会话中，不会上传。';
+  String get merchantOfflineDraftHint => '保存草稿，恢复连接后继续。';
 
   @override
   String get merchantOfflineDraft => '创建离线草稿';
@@ -1770,10 +1770,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantSurplusClosedTab => '已关闭';
 
   @override
-  String get merchantSurplusDraftEmpty => '1 份示例草稿 · 暂不可编辑';
+  String get merchantSurplusDraftEmpty => '暂无已保存的草稿。';
 
   @override
-  String get merchantSurplusClosedEmpty => '此预览中没有已关闭的优惠';
+  String get merchantSurplusClosedEmpty => '暂无已关闭的优惠';
 
   @override
   String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
@@ -1821,18 +1821,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String merchantOrdersTabCount(String label, int count) {
-    return '$label，$count 笔示例订单';
+    return '$label，$count 个订单';
   }
 
   @override
-  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+  String get merchantOrdersReadyEmpty => '暂无可取的订单。';
 
   @override
-  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+  String get merchantOrdersCompletedEmpty => '暂无已完成的订单。';
 
   @override
   String merchantOrdersQueueAlert(int count) {
-    return '有 $count 笔订单需要准备（示例）';
+    return '$count 个订单待准备';
   }
 
   @override
@@ -1853,7 +1853,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String merchantOrdersBuyer(String reference, String buyer) {
-    return '$reference · 示例顾客 $buyer';
+    return '$reference · 买家 $buyer';
   }
 
   @override
@@ -1863,11 +1863,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String merchantOrdersPayment(String amount) {
-    return '$amount · 到店支付（示例）';
+    return '$amount · 到店付款';
   }
 
   @override
-  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
+  String get merchantOrdersColdNote => '备注：交接时保持冷藏';
 
   @override
   String get merchantOfferTitle => '添加食品';
@@ -1885,7 +1885,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfferChangePhoto => '更换照片';
 
   @override
-  String get merchantOfferPhotoHelp => '为预览选择示例照片。';
+  String get merchantOfferPhotoHelp => '食品照片';
 
   @override
   String get merchantOfferCroissant => '奶油夹心可颂';
@@ -1926,7 +1926,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfferPackages => '可售份数';
 
   @override
-  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+  String get merchantOfferPackagesHelp => '仅计算未预订的份数。';
 
   @override
   String get merchantOfferAddPack => '增加一份';
@@ -1948,7 +1948,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String merchantOfferSaved(String time) {
-    return '草稿已在本次会话中保存 · $time';
+    return '草稿已保存 · $time';
   }
 
   @override
@@ -1958,7 +1958,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOfferNext => '继续设置时间和储存条件';
 
   @override
-  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+  String get merchantOfferNextUnavailable => '请从剩余食品页面重新打开草稿。';
 
   @override
   String get merchantOfferRequired => '必填。';
@@ -2283,7 +2283,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get orderReportDemoRetrySend => '模拟重新发送';
 
   @override
-  String get orderReportDemoKeepDraft => '在本次会话中保留草稿';
+  String get orderReportDemoKeepDraft => '保存草稿';
 
   @override
   String get orderReportDemoDraftKept => '已填内容仅保留在此表单中，关闭页面后清除。';
@@ -2427,22 +2427,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantTimingPreparedTime => '制作时间';
 
   @override
-  String get merchantTimingLimit => '商家的食用时限（示例）';
+  String get merchantTimingLimit => '商家标明的食用期限';
 
   @override
-  String get merchantTimingLimitDate => '示例截止日期';
+  String get merchantTimingLimitDate => '截止日期';
 
   @override
-  String get merchantTimingLimitTime => '示例截止时间';
+  String get merchantTimingLimitTime => '截止时间';
 
   @override
-  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+  String get merchantTimingCondition => '期限以所填储存条件为准。';
 
   @override
-  String get merchantTimingPickup => '取餐时段示例 · WIB';
+  String get merchantTimingPickup => '当天取餐 · WIB';
 
   @override
-  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+  String get merchantTimingSameDay => '制作当天取餐。';
 
   @override
   String get merchantTimingPickupStart => '开始';
@@ -2454,16 +2454,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantTimingStorage => '制作后的储存方式';
 
   @override
-  String get merchantTimingStorageSelect => '选择示例储存条件';
+  String get merchantTimingStorageSelect => '选择储存条件';
 
   @override
-  String get merchantTimingChilled => '冷藏（示例）';
+  String get merchantTimingChilled => '冷藏';
 
   @override
-  String get merchantTimingFrozen => '冷冻（示例）';
+  String get merchantTimingFrozen => '冷冻';
 
   @override
-  String get merchantTimingRoom => '室温（示例）';
+  String get merchantTimingRoom => '室温';
 
   @override
   String get merchantTimingUnknown => '尚不清楚';
@@ -2475,31 +2475,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantTimingAfterPickup => '添加自定义提示（可选）';
 
   @override
-  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+  String get merchantTimingCustomerNote => '填写取餐说明（选填）';
 
   @override
-  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+  String get merchantTimingSaved => '详情和时间已保存。';
 
   @override
   String get merchantTimingNext => '继续填写食材与过敏原';
 
   @override
-  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+  String get merchantTimingNextUnavailable => '请从剩余食品页面重新打开草稿。';
 
   @override
-  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+  String get merchantTimingIncomplete => '请填写日期、时间和储存条件。';
 
   @override
-  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+  String get merchantTimingLimitError => '食用期限须晚于制作时间。';
 
   @override
   String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
 
   @override
-  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+  String get merchantTimingBoundsError => '取餐时间不可早于制作时间，且须在商家规定的截止时间前结束。';
 
   @override
-  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+  String get merchantTimingEndAfterLimit => '取餐须在商家规定的截止时间前结束。';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
@@ -2516,31 +2516,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantTimingExampleConsume => '请尽快食用';
 
   @override
-  String get merchantFailureMenu => '商家预览选项';
+  String get merchantFailureMenu => '店铺选项';
 
   @override
-  String get merchantFailureEntry => '模拟加载失败';
+  String get merchantFailureEntry => '加载失败';
 
   @override
-  String get merchantFailureBack => '返回示例优惠列表';
+  String get merchantFailureBack => '返回列表';
 
   @override
   String get merchantFailureTitle => '优惠加载失败';
 
   @override
-  String get merchantFailureDescription => '这是加载失败的模拟画面。点击重试可返回示例列表，不会连接服务器。';
+  String get merchantFailureDescription => '请检查网络连接并重试。';
 
   @override
   String get merchantFailureRetry => '重试';
 
   @override
-  String get merchantFailureOpenDraft => '打开已保存的草稿';
+  String get merchantFailureOpenDraft => '打开草稿';
 
   @override
-  String get merchantFailureNoDraft => '本次预览会话中没有已保存的草稿。';
+  String get merchantFailureNoDraft => '暂无已保存的草稿。';
 
   @override
-  String get merchantFailureSupport => '联系我们（演示）';
+  String get merchantFailureSupport => '联系我们';
 
   @override
   String get merchantFailureNoSupport => '此模拟画面未连接商家客服。';
@@ -2555,49 +2555,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantFailureTabClosed => '已关闭';
 
   @override
-  String get merchantFailureRetrying => '正在重试示例列表，不会连接服务器。';
+  String get merchantFailureRetrying => '正在重试…';
 
   @override
-  String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+  String get merchantFailureSavedDraft => '打开草稿 (1)';
 
   @override
-  String get merchantEmptyMenu => '商家预览选项';
+  String get merchantEmptyMenu => '店铺选项';
 
   @override
-  String get merchantEmptyEntry => '模拟余量空状态';
+  String get merchantEmptyEntry => '暂无余量';
 
   @override
-  String get merchantEmptyBack => '返回示例优惠列表';
+  String get merchantEmptyBack => '返回列表';
 
   @override
   String get merchantEmptyTitle => '暂无进行中的优惠';
 
   @override
-  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+  String get merchantEmptyNotice => '添加食品即可开始。';
 
   @override
-  String get merchantEmptyChecklist => '为示例准备三项信息';
+  String get merchantEmptyChecklist => '准备三项内容';
 
   @override
-  String get merchantEmptyPhoto => '示例照片和描述';
+  String get merchantEmptyPhoto => '照片与描述';
 
   @override
   String get merchantEmptyTiming => '取餐时间和食用期限';
 
   @override
-  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+  String get merchantEmptyPriceQuantity => '余量价格和数量';
 
   @override
   String get merchantEmptyAdd => '添加食物';
 
   @override
-  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+  String get merchantEmptyResume => '继续编辑草稿 (1)';
 
   @override
-  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+  String get merchantEmptyNoDraft => '暂无已保存的草稿。';
 
   @override
-  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+  String get merchantEmptyReplacementNote => '保存新草稿将替换之前的草稿。';
 
   @override
   String get merchantEmptyTabActive => '进行中';
@@ -2615,7 +2615,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
 
   @override
-  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
+  String get merchantEmptyEditorMissingArtwork => '请选择食品照片';
 
   @override
   String get merchantCopyTitle => '复制草稿';
@@ -2624,10 +2624,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyUnpublished => '尚未发布';
 
   @override
-  String get merchantCopyNotice => '商家预览。这是示例副本，不代表真实库存或优惠。';
+  String get merchantCopyNotice => '无法在此修改名称和价格。';
 
   @override
-  String get merchantCopyBanner => '已复制到示例草稿';
+  String get merchantCopyBanner => '已复制到草稿';
 
   @override
   String get merchantCopyClosedSample => '取餐时段已结束';
@@ -2642,10 +2642,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopySampleName => '奶油可颂';
 
   @override
-  String get merchantCopyNormalPrice => '示例原价';
+  String get merchantCopyNormalPrice => '原价';
 
   @override
-  String get merchantCopyDiscountPrice => '示例余量价';
+  String get merchantCopyDiscountPrice => '余量价格';
 
   @override
   String get merchantCopyDiscount => '五折';
@@ -2654,16 +2654,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyBatch => '填写新批次信息';
 
   @override
-  String get merchantCopyQuantity => '示例份数';
+  String get merchantCopyQuantity => '新份数';
 
   @override
   String get merchantCopyPrepared => '制作或烹饪时间';
 
   @override
-  String get merchantCopyLimit => '商家标注的食用时限（示例）';
+  String get merchantCopyLimit => '商家标明的食用期限';
 
   @override
-  String get merchantCopyPickup => '示例取餐时段 · 印尼西部时间';
+  String get merchantCopyPickup => '取餐时段 · WIB';
 
   @override
   String get merchantCopyPreparedDate => '制作日期';
@@ -2672,10 +2672,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyPreparedTime => '制作时间';
 
   @override
-  String get merchantCopyLimitDate => '示例时限日期';
+  String get merchantCopyLimitDate => '截止日期';
 
   @override
-  String get merchantCopyLimitTime => '示例时限时间';
+  String get merchantCopyLimitTime => '截止时间';
 
   @override
   String get merchantCopyPickupStart => '取餐开始时间';
@@ -2696,31 +2696,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantCopyChooseTime => '选择时间';
 
   @override
-  String get merchantCopyFresh => '仅复制示例名称和价格。示例取餐安排在制作当日。';
+  String get merchantCopyFresh => '制作当天取餐。';
 
   @override
-  String get merchantCopySave => '先保存草稿';
+  String get merchantCopySave => '保存草稿';
 
   @override
-  String get merchantCopySaved => '示例草稿已保存在当前预览会话中。';
+  String get merchantCopySaved => '已保存副本草稿。';
 
   @override
-  String get merchantCopyIncomplete => '请填写大于零的份数以及示例批次的日期和时间。';
+  String get merchantCopyIncomplete => '请输入正数份数及此批次的日期和时间。';
 
   @override
-  String get merchantCopyLimitOrder => '示例时限必须晚于制作时间。';
+  String get merchantCopyLimitOrder => '食用期限须晚于制作时间。';
 
   @override
-  String get merchantCopyPickupOrder => '示例取餐结束时间必须晚于开始时间。';
+  String get merchantCopyPickupOrder => '结束时间须晚于开始时间。';
 
   @override
-  String get merchantCopyPickupBounds => '取餐起始时间不得早于制作时间，且须在示例时限前结束。';
+  String get merchantCopyPickupBounds => '取餐不可早于制作时间，且须在食用期限前结束。';
 
   @override
   String get merchantCopyUnavailable => '未发布任何优惠。此按钮仅用于预览。';
 
   @override
-  String get merchantCopyCheck => '检查示例草稿';
+  String get merchantCopyCheck => '检查草稿';
 
   @override
   String get uiMerchantVerificationAction => '查看取餐码';
@@ -2892,10 +2892,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sellerManage => '管理';
 
   @override
-  String get sellerReceived => '已收款（示例）';
+  String get sellerReceived => '已收到';
 
   @override
-  String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
+  String get sellerStepThree => '第 3 步，共 4 步';
 
   @override
   String get sellerExpand => '查看详情';
@@ -2919,7 +2919,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sellerMainHint => '填写主要配料';
 
   @override
-  String get sellerReviewed => '此示例中商店已检查填写的内容。';
+  String get sellerReviewed => '商家已核对信息。';
 
   @override
   String get sellerDate => '日期';
@@ -2969,7 +2969,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantOrdersViewCompleted => '查看已完成的订单';
 
   @override
-  String get pickupSimulateDenied => '模拟拒绝相机权限';
+  String get pickupSimulateDenied => '相机帮助';
 
   @override
   String get pickupPermissionTitle => '未授权使用相机';
@@ -2981,16 +2981,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pickupPermissionSettings => '打开设置';
 
   @override
-  String get pickupPermissionDemoTitle => '相机设置预览';
+  String get pickupPermissionDemoTitle => '相机权限';
 
   @override
-  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+  String get pickupPermissionDemoBody => '可使用取餐码继续，无需相机。';
 
   @override
   String get pickupPermissionOrCode => '或输入取餐码';
 
   @override
-  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
+  String get pickupPermissionHint => '无需相机即可使用取餐码。';
 
   @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
@@ -3002,7 +3002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
 
   @override
-  String get merchantDemoCashier => '由示例收银员记录';
+  String get merchantDemoCashier => '收银员已记录';
 
   @override
   String get merchantReviewTitle => '查看优惠';
@@ -3037,19 +3037,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantReviewAllergens => '配料和过敏原';
 
   @override
-  String get merchantReviewMissing => '暂无';
+  String get merchantReviewMissing => '尚未填写';
 
   @override
-  String get merchantReviewPreviewNote => '仅供预览。请在编辑器中修改草稿。暂不支持发布。';
+  String get merchantReviewPreviewNote => '请在发布前到编辑器中修改草稿。';
 
   @override
   String get merchantReviewBack => '返回草稿';
 
   @override
-  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+  String get merchantReviewUnavailable => '请从优惠编辑页面打开。';
 
   @override
-  String get merchantReviewOpen => '查看示例草稿';
+  String get merchantReviewOpen => '检查草稿';
 
   @override
   String get closedSold => '已售罄';
@@ -3074,44 +3074,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
 
   @override
-  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+  String get closedLimit => '店铺标注的食用截止时间 · 21:00 WIB';
 
   @override
   String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
 
   @override
-  String get publishedEntry => '预览已发布的优惠';
+  String get publishedEntry => '查看优惠';
 
   @override
   String get publishedTitle => '优惠已发布';
 
   @override
-  String get publishedNote => '仅供演示 · 顾客不可见';
+  String get publishedNote => '优惠将显示在买家首页。';
 
   @override
-  String get publishedReset => '重置演示';
+  String get publishedReset => '重置库存';
 
   @override
   String get publishedStock => '调整剩余库存';
 
   @override
-  String get publishedLess => '减少示例库存';
+  String get publishedLess => '减少库存';
 
   @override
-  String get publishedMore => '增加示例库存';
+  String get publishedMore => '增加库存';
 
   @override
-  String get publishedShare => '分享给顾客';
+  String get publishedShare => '分享';
 
   @override
-  String get publishedShareNote => '消息预览 · 未发送任何内容';
+  String get publishedShareNote => '分享给顾客';
 
   @override
   String get publishedBuyer => '预览顾客页面';
 
   @override
   String publishedAvailable(int count) {
-    return '演示剩余 $count 份';
+    return '$count 份可用';
   }
 
   @override
@@ -3130,19 +3130,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantManageDemo => '商店模拟 · 示例数据和库存';
 
   @override
-  String get merchantManageActive => '已启用（示例）';
+  String get merchantManageActive => '上架中';
 
   @override
-  String get merchantManagePaused => '已暂停（示例）';
+  String get merchantManagePaused => '已暂停';
 
   @override
-  String get merchantManageActiveTitle => '示例优惠已启用';
+  String get merchantManageActiveTitle => '优惠已上架';
 
   @override
-  String get merchantManagePausedTitle => '示例优惠已暂停';
+  String get merchantManagePausedTitle => '优惠已暂停';
 
   @override
-  String get merchantManageActiveDescription => '仅在此预览中显示。';
+  String get merchantManageActiveDescription => '优惠将显示在买家首页。';
 
   @override
   String get merchantManagePausedDescription => '暂时停止接收新订单。';
@@ -3160,28 +3160,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantManageSampleStats => '示例数量 · 无法在此修改库存';
 
   @override
-  String get merchantManageDetails => '示例优惠详情';
+  String get merchantManageDetails => '优惠详情';
 
   @override
-  String get merchantManagePickup => '示例取货时段 · 印尼西部时间 18:00–20:00';
+  String get merchantManagePickup => '取餐 18:00–20:00 WIB';
 
   @override
-  String get merchantManageConsume => '此模拟未设置食用期限。';
+  String get merchantManageConsume => '商家规定的食用期限 · 12 月 14 日 · 21:00 WIB';
 
   @override
-  String get merchantManageStorage => '暂无储存信息。';
+  String get merchantManageStorage => '冷藏（0–4°C）';
 
   @override
-  String get merchantManagePause => '暂停示例优惠';
+  String get merchantManagePause => '暂停优惠';
 
   @override
-  String get merchantManageResume => '重新启用示例优惠';
+  String get merchantManageResume => '恢复优惠';
 
   @override
-  String get merchantManagePauseQuestion => '要暂停示例优惠吗？';
+  String get merchantManagePauseQuestion => '暂停优惠？';
 
   @override
-  String get merchantManagePauseExplanation => '此预览只会暂停示例优惠，不会更改真实订单或库存。';
+  String get merchantManagePauseExplanation => '重新上架前将无法接受新订单。';
 
   @override
   String get merchantManageCancel => '取消（保持启用）';
@@ -3190,15 +3190,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantManageBack => '返回剩余食品';
 
   @override
-  String get merchantManageUnavailable => '优惠示例不可用。';
+  String get merchantManageUnavailable => '找不到优惠。';
 
   @override
   String merchantManagePauseOrders(int count) {
-    return '已预订 $count 份。现有示例订单保持不变。';
+    return '已有 $count 份被预订。现有订单仍有效。';
   }
 
   @override
-  String get merchantManagePauseSchedule => '取餐仍于 20:00 WIB 结束。';
+  String merchantManagePauseSchedule(String deadline) {
+    return '取餐仍于 $deadline WIB 结束。';
+  }
 
   @override
   String get merchantManageCollected => '已取餐';
@@ -3213,7 +3215,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantManageOrdersHint => '示例订单尚未关联此优惠。';
 
   @override
-  String get merchantManageHandling => '暂无处理说明。';
+  String get merchantManageHandling => '请使用保冷袋携带。';
 
   @override
   String merchantManageOrders(int count) {
@@ -3239,24 +3241,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantSetupStoreName => '晚间面包店';
 
   @override
-  String get merchantSetupRegion => '棉兰，北苏门答腊 · 示例';
+  String get merchantSetupRegion => '棉兰，北苏门答腊';
 
   @override
   String merchantSetupProgress(int completed) {
-    return '已完成 3 个步骤中的 $completed 个';
+    return '已完成 $completed 项，共 3 项';
   }
 
   @override
   String get merchantSetupProfile => '店铺资料';
 
   @override
-  String get merchantSetupProfileHelp => '名称和联系方式仅为示例';
+  String get merchantSetupProfileHelp => '店铺名称与联系方式';
 
   @override
   String get merchantSetupPickupLocation => '取餐地点';
 
   @override
-  String get merchantSetupPickupLocationHelp => '棉兰 · 示例地点';
+  String get merchantSetupPickupLocationHelp => '棉兰，北苏门答腊';
 
   @override
   String get merchantSetupHours => '取餐时段';
@@ -3268,7 +3270,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantSetupEnd => '结束';
 
   @override
-  String get merchantSetupZone => '示例时区：印尼西部时间（UTC+7）。';
+  String get merchantSetupZone => '店铺时区 · WIB (UTC+7)';
 
   @override
   String get merchantSetupDirections => '给顾客的说明';
@@ -3283,7 +3285,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantSetupRangeError => '结束时间必须晚于同一天的开始时间。';
 
   @override
-  String get merchantSetupSaved => '设置已保存在本次预览会话中。';
+  String get merchantSetupSaved => '店铺设置已保存。';
 
   @override
   String get merchantSetupSaveContinue => '保存并继续';
@@ -3292,7 +3294,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantSetupLater => '稍后继续';
 
   @override
-  String get merchantSetupSaveUnavailable => '请从店铺预览打开此设置，以保存示例。';
+  String get merchantSetupSaveUnavailable => '请从店铺页面打开设置。';
 
   @override
   String get merchantSetupEditHelp => '资料和地点仅为示例。您可以修改取餐时间和顾客取餐说明。';
@@ -3304,7 +3306,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantResultsStore => '晚间面包店 · 棉兰';
 
   @override
-  String get merchantResultsStoreButton => '示例商店';
+  String get merchantResultsStoreButton => '店铺';
 
   @override
   String get merchantResultsStoreUnavailable => '此预览中尚无店铺资料。';
@@ -3322,7 +3324,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantResultsCustom => '自定义';
 
   @override
-  String get merchantResultsPeriodExample => '示例时段 · 选择范围';
+  String get merchantResultsPeriodExample => '选择日期范围';
 
   @override
   String get merchantResultsRevenue => '总收入';
@@ -3355,34 +3357,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantResultsWeekDemo => '以下是模拟数据，并非门店的真实经营结果。';
 
   @override
-  String get merchantResultsWeekAchievements => '本期示例成果';
+  String get merchantResultsWeekAchievements => '本期成果';
 
   @override
   String get merchantResultsWeekPicked => '份剩余食品已取走';
 
   @override
   String merchantResultsWeekOffered(String collected, String offered) {
-    return '示例供应 $offered 份，已取走 $collected 份';
+    return '已取 $collected 份，共 $offered 份';
   }
 
   @override
   String merchantResultsWeekNotPicked(String count) {
-    return '有 $count 份示例套餐尚未记录为已取走';
+    return '尚有 $count 份未取';
   }
 
   @override
   String get merchantResultsWeekReviewOffers => '查看优惠';
 
   @override
-  String get merchantResultsWeekDaily => '每日取餐量（示例）';
+  String get merchantResultsWeekDaily => '每日取餐份数';
 
   @override
   String merchantResultsWeekDayValue(String day, String count) {
-    return '$day：$count 次示例取餐';
+    return '$day：已取 $count 份';
   }
 
   @override
-  String get merchantResultsWeekValue => '示例取餐金额';
+  String get merchantResultsWeekValue => '取餐金额';
 
   @override
   String get merchantResultsWeekRate => '取餐率';
@@ -3414,19 +3416,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantIngredientsMain => '主要配料';
 
   @override
-  String get merchantIngredientsMainHint => '填写示例主要配料';
+  String get merchantIngredientsMainHint => '填写主要食材';
 
   @override
   String get merchantIngredientsSpecial => '特殊配料与处理';
 
   @override
-  String get merchantIngredientsSpecialHint => '示例备注（选填）';
+  String get merchantIngredientsSpecialHint => '备注（选填）';
 
   @override
   String get merchantIngredientsAllergens => '含有过敏原';
 
   @override
-  String get merchantIngredientsAllergenHint => '请勾选示例中的所有过敏原（必填）。';
+  String get merchantIngredientsAllergenHint => '请选择所有过敏原（必填）。';
 
   @override
   String get merchantIngredientsWheat => '小麦';
@@ -3447,40 +3449,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantIngredientsSeafood => '海鲜';
 
   @override
-  String get merchantIngredientsNone => '示例中不列出任何过敏原';
+  String get merchantIngredientsNone => '未列出过敏原';
 
   @override
   String get merchantIngredientsCross => '交叉接触';
 
   @override
-  String get merchantIngredientsCrossSelect => '示例状态';
+  String get merchantIngredientsCrossSelect => '选择状态';
 
   @override
   String get merchantIngredientsCrossUnknown => '尚不清楚';
 
   @override
-  String get merchantIngredientsCrossPossible => '可能发生（示例）';
+  String get merchantIngredientsCrossPossible => '可能发生';
 
   @override
   String get merchantIngredientsAllergenCaution => '未填写不代表不含过敏原。';
 
   @override
-  String get merchantIngredientsConfirmed => '我已检查这些示例填写内容。';
+  String get merchantIngredientsConfirmed => '我已核对这些信息。';
 
   @override
   String get merchantIngredientsNext => '查看优惠预览';
 
   @override
-  String get merchantIngredientsSaved => '配料草稿已保存到本次预览会话。';
+  String get merchantIngredientsSaved => '食材草稿已保存。';
 
   @override
-  String get merchantIngredientsRequired => '请先填写示例主要配料。';
+  String get merchantIngredientsRequired => '请先填写主要食材。';
 
   @override
-  String get merchantIngredientsAllergenRequired => '请选择示例过敏原，或明确选择不列出任何过敏原。';
+  String get merchantIngredientsAllergenRequired => '请勾选过敏原或声明未列出过敏原。';
 
   @override
-  String get merchantIngredientsReviewRequired => '请勾选确认已检查示例填写内容。';
+  String get merchantIngredientsReviewRequired => '请确认已核对这些信息。';
 
   @override
   String get merchantIngredientsNextUnavailable => '无法从此页面查看优惠预览。';
@@ -3495,10 +3497,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantUsedTitle => '取餐码已使用';
 
   @override
-  String get merchantUsedBody => 'Nadia 已于西印尼时间 18:42 领取此示例订单。';
+  String get merchantUsedBody => '订单已取走。';
 
   @override
-  String get merchantUsedStatus => '已领取 · 西印尼时间 18:42';
+  String get merchantUsedStatus => '已取餐';
 
   @override
   String get merchantUsedClear => '清除';
@@ -3513,7 +3515,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantModeLabel => '商家模式';
 
   @override
-  String get merchantFinalStep => '第 4 步（共 4 步）· 查看优惠';
+  String get merchantFinalStep => '第 4 步，共 4 步 · 请再次核对';
 
   @override
   String get merchantFinalPreview => '顾客卡片预览';
@@ -3525,7 +3527,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get merchantFinalTiming => '取餐时间与储存';
 
   @override
-  String get merchantFinalSave => '保存草稿';
+  String get merchantFinalSave => '返回草稿';
 
   @override
   String get merchantFinalPublish => '发布优惠';
@@ -3556,6 +3558,935 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String merchantFinalRemaining(int count) {
     return '剩余 $count 份';
+  }
+
+  @override
+  String get uiWhoAreYouSigningInAs => '以什么身份登录？';
+
+  @override
+  String get uiWhichAccountWouldYouLike => '以什么身份注册？';
+
+  @override
+  String get uiChooseHowYouWantToUseTheApp => '请选择要使用的身份。';
+
+  @override
+  String get uiChooseTheTypeOfAccountToCreate => '请选择要注册的账户类型。';
+
+  @override
+  String get uiRememberMyChoiceOnThisDevice => '在此设备上记住我的选择';
+
+  @override
+  String get uiBuyer => '买家';
+
+  @override
+  String get uiStorePartner => '商家';
+
+  @override
+  String get uiFindAndOrderFood => '查找并订购美食。';
+
+  @override
+  String get uiManageStockAndOrders => '管理库存和订单。';
+
+  @override
+  String get uiSwitchRolesFromYourProfile => '你可以在个人资料中切换身份。';
+
+  @override
+  String get uiChooseARoleThenEnterYourDetails => '选择身份后填写账户信息。';
+
+  @override
+  String get uiSwitchRoles => '切换身份';
+
+  @override
+  String get uiChooseAnAccount => '选择账户';
+
+  @override
+  String get uiChooseAnAccountToContinue => '请选择账户以继续。';
+
+  @override
+  String get uiBackToSignInOptions => '返回登录选项';
+
+  @override
+  String get uiStoreName => '店铺名称';
+
+  @override
+  String get uiIncorrectCodeTryAgain => '验证码不正确，请重试。';
+
+  @override
+  String get uiVerificationCode5102 => '验证码：5102';
+
+  @override
+  String get uiEmailAlreadyInUse => '该邮箱已被使用。';
+
+  @override
+  String get uiNoFavoriteStores => '还没有收藏的店铺。';
+
+  @override
+  String get uiNoFavoriteFoods => '还没有收藏的美食。';
+
+  @override
+  String get uiFavoriteStore => '收藏的店铺';
+
+  @override
+  String get uiThankYouForSavingFoodWithRaihanBakeryCake =>
+      '感谢你和 Raihan Bakery & Cake 一起节约食物。';
+
+  @override
+  String get uiPrivacy => '隐私';
+
+  @override
+  String get uiDataInTheApp => '应用内数据';
+
+  @override
+  String get uiHowYourDataIsUsed => '数据使用摘要';
+
+  @override
+  String get uiAccountInformation => '账户信息';
+
+  @override
+  String get uiManageYourNamePhotoAndPhoneNumberInEdit =>
+      '在编辑个人资料中管理姓名、照片和电话号码。';
+
+  @override
+  String get uiOnThisDevice => '在此设备上';
+
+  @override
+  String get uiThisDeviceCanRememberYourLanguageAndRole => '此设备可以记住你的语言和身份选择。';
+
+  @override
+  String get uiAccountSecurity => '账户安全';
+
+  @override
+  String get uiKeepYourPasswordAndVerificationCodesPrivate => '请勿向他人透露密码或验证码。';
+
+  @override
+  String get uiTermsOfUse => '使用条款';
+
+  @override
+  String get uiAboutTheService => '关于服务';
+
+  @override
+  String get uiSummaryForUsers => '用户须知';
+
+  @override
+  String get uiChooseBuyerOrStorePartnerToSuitYourNeeds => '根据需要选择买家或商家身份。';
+
+  @override
+  String get uiOrdersAndPayments => '订单和付款';
+
+  @override
+  String get uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline =>
+      '下单前请确认数量、总价、付款方式和取餐截止时间。';
+
+  @override
+  String get uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe =>
+      '下单前请查看商家提供的配料、过敏原和储存说明。';
+
+  @override
+  String get uiNoNotificationsYet => '暂无通知。';
+
+  @override
+  String get uiOrderBeingPrepared => '订单正在准备中';
+
+  @override
+  String get uiStoreContact => '店铺联系方式';
+
+  @override
+  String get uiNoOrdersToPrepare => '暂无需要准备的订单。';
+
+  @override
+  String get uiOrderChat => '订单聊天';
+
+  @override
+  String get uiEnterThe6DigitPickupCode => '请输入 6 位取餐码。';
+
+  @override
+  String get uiPickupCodeNotFound => '找不到取餐码。';
+
+  @override
+  String get uiThisOrderIsStillBeingPrepared => '订单仍在准备中。';
+
+  @override
+  String get uiVerifyPickup => '验证取餐';
+
+  @override
+  String get uiVerifyBeforeHandingOverFood => '交接食品前请先验证';
+
+  @override
+  String get uiScanCode => '扫描取餐码';
+
+  @override
+  String get uiOrEnterTheBuyerSCode => '或输入买家提供的取餐码';
+
+  @override
+  String get uiNoCodeReadyToScan => '暂无可扫描的取餐码';
+
+  @override
+  String get uiEnterTheBuyerSCodeManually => '请手动输入买家提供的取餐码。';
+
+  @override
+  String get uiCheckAllSixDigits => '请核对全部六位数字。';
+
+  @override
+  String get uiCodeMatchedOrder => '验证码正确 · 订单';
+
+  @override
+  String get uiReadyForPickup => '可取餐';
+
+  @override
+  String get uiQrisPayment => 'QRIS 付款';
+
+  @override
+  String get uiUnpaid => '未付款';
+
+  @override
+  String get uiTheFoodAndQuantityMatch => '食品及份数正确。';
+
+  @override
+  String get uiPaymentReceived => '已收到付款。';
+
+  @override
+  String get uiConfirmHandoff => '确认交接';
+
+  @override
+  String get uiPickupSuccessful => '取餐成功';
+
+  @override
+  String get uiReceivedBy => '已交给';
+
+  @override
+  String get uiConfirmationTime => '确认时间';
+
+  @override
+  String get uiOrderCompleteThePickupCodeHasBeenUsed => '订单完成，取餐码已使用。';
+
+  @override
+  String get uiThisCodeCannotBeReused => '此取餐码不可再次使用。';
+
+  @override
+  String get uiCheckTheStatusBeforeTryingAgain => '重试前请先查看状态。';
+
+  @override
+  String get uiAwaitingStatusCheck => '正在等待状态核查';
+
+  @override
+  String get uiDraftDetailsAreComplete => '草稿信息已完整。';
+
+  @override
+  String get uiThePricesStockAndFoodInformationAreCorrect => '价格、库存和食品信息均正确。';
+
+  @override
+  String get uiCompleteCustomerInstructionsAndCrossContactInformation =>
+      '请补充顾客指引和交叉接触信息。';
+
+  @override
+  String get uiPleaseCheckTheOfferDetailsAgain => '请再次检查优惠详情。';
+
+  @override
+  String get uiPleasePackSeparately => '请分开包装。';
+
+  @override
+  String get uiMakeSureYouCanArriveOnTime => '请确保能按时到店。';
+
+  @override
+  String get uiPickupTermsLabel => '取餐条款';
+
+  @override
+  String get uiArriveBeforeThePickupDeadlineAndShowTheCashier =>
+      '请在取餐期限前到店并向收银员出示取餐码。';
+
+  @override
+  String get uiIAgreeToThePickupTerms => '我同意取餐条款';
+
+  @override
+  String get uiPaymentUnsuccessful => '付款未成功';
+
+  @override
+  String get uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry =>
+      '付款尚未处理或确认。请重试。';
+
+  @override
+  String get uiChooseAPaymentMethodForThisOrder => '请选择此订单的付款方式。';
+
+  @override
+  String get uiUseQris => '使用 QRIS';
+
+  @override
+  String get uiQrPayment => '二维码支付';
+
+  @override
+  String get uiCheckingPayment => '正在核实付款';
+
+  @override
+  String get uiOrderDetailsComplete => '订单信息完整';
+
+  @override
+  String get uiCheckingPaymentStatus => '正在核实付款状态';
+
+  @override
+  String get uiAwaitingStoreConfirmation => '等待商家确认';
+
+  @override
+  String get uiPaymentReceipt => '付款凭证';
+
+  @override
+  String get uiPaymentSuccessful => '付款成功';
+
+  @override
+  String get uiTheStoreIsPreparingYourOrder => '商家正在准备您的订单。';
+
+  @override
+  String get uiShowTheCashierYourPickupCode => '请向收银员出示取餐码。';
+
+  @override
+  String get uiViewOrder => '查看订单';
+
+  @override
+  String get uiTime => '时间';
+
+  @override
+  String get uiPricePerPack => '每包价格';
+
+  @override
+  String get uiNoMatchingOrders => '没有匹配的订单。';
+
+  @override
+  String get uiActiveOrders => '进行中的订单';
+
+  @override
+  String get uiSearchByProductOrStore => '搜索商品或商家';
+
+  @override
+  String get uiCancelOrder => '取消订单';
+
+  @override
+  String get uiCancelThisOrder => '取消此订单？';
+
+  @override
+  String get uiShowThisCodeToTheCashier => '请向收银员出示此码。';
+
+  @override
+  String get uiPickupDeadline => '取餐截止时间';
+
+  @override
+  String get uiPickupTimeLabel => '取餐时间';
+
+  @override
+  String get uiSubtotal => '小计';
+
+  @override
+  String get uiPickUpBefore => '取餐截止时间为';
+
+  @override
+  String get uiReasonForCancellationChangeOfPlans => '取消原因：计划变更';
+
+  @override
+  String get uiPaid => '已付款';
+
+  @override
+  String get uiViewReportStatus => '查看反馈进度';
+
+  @override
+  String get uiShowCode => '请出示取餐码';
+
+  @override
+  String get uiAtTheCounterBefore => '给收银员，截止时间';
+
+  @override
+  String get uiCheckYourOrderStatusOrMessageTheStore => '请查看订单状态或联系商家。';
+
+  @override
+  String get uiCheckThePickupAddressAndContactTheStore => '请核对取餐地址并联系商家。';
+
+  @override
+  String get uiReportTheIssueAndIncludeYourOrderDetails => '请反馈问题并提供订单详情。';
+
+  @override
+  String get uiCheckYourTransactionHistoryBeforeTryingAgain => '请先查看交易记录再重试。';
+
+  @override
+  String get ui26October2026 => '2026年10月26日';
+
+  @override
+  String get ui14December2026 => '2026年12月14日';
+
+  @override
+  String get ui14Dec20261915Wib => '2026年12月14日 · 19:15 WIB';
+
+  @override
+  String get uiCollectedAt1948Wib => '取餐时间：19:48 WIB';
+
+  @override
+  String get uiReviewed => '已评价';
+
+  @override
+  String get uiThanksForSavingFood => '感谢您珍惜食物。';
+
+  @override
+  String get uiUsed => '已使用';
+
+  @override
+  String get uiReviewSubmitted => '评价已提交';
+
+  @override
+  String get uiRemovePhoto => '删除照片';
+
+  @override
+  String get uiPhotoReadyToAttach => '照片已准备好。';
+
+  @override
+  String get uiAllFieldsAreComplete => '信息已填写完整。';
+
+  @override
+  String get uiPhotoOptional => '照片 · 可选';
+
+  @override
+  String get uiIReceivedOnlyOneOfTheTwoPacks => '我只收到了两包中的一包。';
+
+  @override
+  String get uiNoReportForThisOrder => '此订单暂无反馈。';
+
+  @override
+  String get uiConfirmReceipt => '确认收到';
+
+  @override
+  String get uiHasTheStoreResolvedYourIssue => '商家已解决问题吗？';
+
+  @override
+  String get uiConfirm => '确认';
+
+  @override
+  String get uiAttachment => '附件';
+
+  @override
+  String get uiReply => '回复';
+
+  @override
+  String get uiCancel => '取消';
+
+  @override
+  String get uiSend => '发送';
+
+  @override
+  String get uiReportOptions => '反馈选项';
+
+  @override
+  String get uiRequest => '申请';
+
+  @override
+  String get ui1Attachment => '1 个附件';
+
+  @override
+  String get uiPhotoUploadFailed => '照片上传失败';
+
+  @override
+  String get uiYouCanContinueWithoutAPhoto => '可以不添加照片继续。';
+
+  @override
+  String get uiReplacementReceived => '已收到补发餐品';
+
+  @override
+  String get uiCustomerConfirmation => '顾客确认';
+
+  @override
+  String get uiReturnedDirectlyByTheStore => '由商家直接退回';
+
+  @override
+  String get uiUpToOnePhoto => '最多可添加一张照片。';
+
+  @override
+  String get uiPackagePhoto => '包装照片';
+
+  @override
+  String get uiNoPhotoReplyWithTheNumberOfPacksReceived => '没有照片？请回复收到的包数。';
+
+  @override
+  String get uiTheStoreRequestedAPhotoOfTheLabelOr => '商家需要商品标签或包装照片。';
+
+  @override
+  String get uiResendLabel => '重新发送';
+
+  @override
+  String get uiSendWithoutPhoto => '不附照片发送';
+
+  @override
+  String get uiSubmitReport => '提交反馈';
+
+  @override
+  String get uiPleaseWait => '请稍候。';
+
+  @override
+  String get uiCheckYourDetailsAndTryAgain => '请检查填写内容后重试。';
+
+  @override
+  String get uiCheckTheDetailsOfYourReport => '请检查反馈详情。';
+
+  @override
+  String get uiSending => '正在发送…';
+
+  @override
+  String get uiReportNotSent => '反馈尚未发送';
+
+  @override
+  String get uiPendingSubmission => '等待提交';
+
+  @override
+  String get uiAttachmentIssue => '附件问题';
+
+  @override
+  String get uiDetailsAreBeingCheckedWithTheStore => '正在与商家核对详情。';
+
+  @override
+  String get uiAwaitingTheStoreSDecision => '等待商家决定。';
+
+  @override
+  String get uiPacks => '包';
+
+  @override
+  String get uiOutOf => '共';
+
+  @override
+  String get uiStars => '星';
+
+  @override
+  String get ui14Dec1955Wib => '12月14日 · 19:55 WIB';
+
+  @override
+  String get ui14Dec1957Wib => '12月14日 · 19:57 WIB';
+
+  @override
+  String get ui14Dec2005Wib => '12月14日 · 20:05 WIB';
+
+  @override
+  String get ui14Dec2018Wib => '12月14日 · 20:18 WIB';
+
+  @override
+  String get ui14Dec2020Wib => '12月14日 · 20:20 WIB';
+
+  @override
+  String get uiAllergens => '过敏原';
+
+  @override
+  String get uiPickUp => '取餐';
+
+  @override
+  String get uiPickUpToday => '今天取餐';
+
+  @override
+  String get uiPickUpBy => '取餐截止';
+
+  @override
+  String get uiAreaNotFound => '未找到该区域。';
+
+  @override
+  String get uiResetFiltersLabel => '重置筛选';
+
+  @override
+  String get uiShareInChat => '分享至聊天';
+
+  @override
+  String get uiShareProduct => '分享商品';
+
+  @override
+  String get uiIngredientsAllergensStorage => '配料、过敏原与储存';
+
+  @override
+  String get uiOpenProfile => '打开个人资料';
+
+  @override
+  String get uiOpenNowLabel => '营业中';
+
+  @override
+  String get uiFindAnArea => '搜索区域';
+
+  @override
+  String get uiOrderNote => '订单备注';
+
+  @override
+  String get uiStoreChatNotFound => '未找到店铺聊天。';
+
+  @override
+  String get uiTryADifferentFoodKeyword => '请尝试其他食物关键词。';
+
+  @override
+  String get uiCustomerSupport => '客户服务';
+
+  @override
+  String get uiProductDetails => '商品详情';
+
+  @override
+  String get uiDrafts => '草稿';
+
+  @override
+  String get uiChooseEmoji => '选择表情';
+
+  @override
+  String get uiMatchingResults => '匹配结果';
+
+  @override
+  String get uiInformationFromTheStore => '店铺提供的信息';
+
+  @override
+  String get uiMaximumDistance => '最大距离';
+
+  @override
+  String get uiIfRefrigeratedAsDirectedByTheStore => '需按照店铺说明冷藏。';
+
+  @override
+  String get uiNumberOfPacks => '份数';
+
+  @override
+  String get uiReconnectToPublishTheOffer => '恢复连接后即可发布优惠。';
+
+  @override
+  String get uiSendMessage => '发送消息';
+
+  @override
+  String get uiDecreaseQuantity => '减少数量';
+
+  @override
+  String get uiAttachOrder => '附加订单';
+
+  @override
+  String get uiAttachProduct => '附加商品';
+
+  @override
+  String get uiViewOrderCode => '查看订单码 →';
+
+  @override
+  String get uiMyLocationLabel => '我的位置';
+
+  @override
+  String get uiMin => '分钟';
+
+  @override
+  String get uiNameEmailCom => '姓名@email.com';
+
+  @override
+  String get uiConnected => '已连接';
+
+  @override
+  String get uiOfferOptions => '优惠选项';
+
+  @override
+  String get uiPopularSearches => '热门搜索';
+
+  @override
+  String get uiPickupNotFound => '未找到取餐记录。';
+
+  @override
+  String get uiRefund => '退款';
+
+  @override
+  String get uiFoodReplacement => '更换食品';
+
+  @override
+  String get uiMyOrders => '我的订单';
+
+  @override
+  String get uiOrderNotFound => '未找到订单。';
+
+  @override
+  String get uiActiveProducts => '在售商品';
+
+  @override
+  String get uiQrisPaymentLabel => 'QRIS 支付';
+
+  @override
+  String get uiGarlicButterAndCheeseToast => '蒜香黄油芝士吐司';
+
+  @override
+  String get uiGreatBreadAndQuickPickup => '面包很好吃，取餐也很快。';
+
+  @override
+  String get uiSoldOut => '已售罄';
+
+  @override
+  String get uiIncreaseQuantity => '增加数量';
+
+  @override
+  String get uiAddProductToCart => '加入购物车';
+
+  @override
+  String get uiAskTheStore => '咨询店铺';
+
+  @override
+  String get uiAskTheShop => '询问店铺';
+
+  @override
+  String get uiNoMatchingConversations => '没有匹配的聊天。';
+
+  @override
+  String get uiNoMatchingStores => '没有匹配的店铺。';
+
+  @override
+  String get uiTotalAmount => '合计';
+
+  @override
+  String get uiShowYourOrderCodeAtTheCounter => '请在收银台出示订单码。';
+
+  @override
+  String get uiReviewNotFound => '未找到评价。';
+
+  @override
+  String get uiSortByLabel => '排序方式';
+
+  @override
+  String get uiVincent5Stars => 'Vincent · 5 星';
+
+  @override
+  String uiResultsForArg0(String arg0) {
+    return '“$arg0”的搜索结果';
+  }
+
+  @override
+  String uiShowArg0Offers(String arg0) {
+    return '显示 $arg0 个优惠';
+  }
+
+  @override
+  String uiArg0Offers(String arg0) {
+    return '$arg0 个优惠';
+  }
+
+  @override
+  String uiArg0PacksLeft(String arg0) {
+    return '剩余 $arg0 份';
+  }
+
+  @override
+  String uiArg0Stores(String arg0) {
+    return '$arg0 家店铺';
+  }
+
+  @override
+  String uiPickUpArg0(String arg0) {
+    return '取餐 $arg0';
+  }
+
+  @override
+  String uiArg0Reviews(String arg0) {
+    return '$arg0 条评价';
+  }
+
+  @override
+  String uiArg0PacksArg1(String arg0, String arg1) {
+    return '$arg0 份 · $arg1';
+  }
+
+  @override
+  String get uiNearby => '附近';
+
+  @override
+  String get uiAddToFavorites => '加入收藏';
+
+  @override
+  String get uiRemoveFromFavorites => '取消收藏';
+
+  @override
+  String get uiOpen => '营业中';
+
+  @override
+  String get uiCopyFailedTryAgain => '复制失败，请重试。';
+
+  @override
+  String get uiProductInformationCopied => '已复制商品信息。';
+
+  @override
+  String get uiStoreNameCopied => '已复制店铺名称。';
+
+  @override
+  String get uiProductAddedToCart => '商品已加入购物车。';
+
+  @override
+  String get uiCartQuantityLimitReached => '已达到购物车数量上限。';
+
+  @override
+  String get uiQuantityExceedsAvailableStock => '数量超过可用库存。';
+
+  @override
+  String get uiHiYourOrderIsReady => '你好，订单已备好。';
+
+  @override
+  String get uiIVeArrived => '我已到达。';
+
+  @override
+  String get uiPleaseShowYourOrderCodeAtTheCounter => '请向收银员出示订单码。';
+
+  @override
+  String get uiHiAnyQuestionsAboutThisProduct => '你好，想了解这款商品吗？';
+
+  @override
+  String get uiThankYouWeLlCheckOnThat => '谢谢，我们会为您核实。';
+
+  @override
+  String get uiIsThisCroissantPreparedInAnAreaThatAlso => '这款牛角包是否在处理坚果的区域制作？';
+
+  @override
+  String get uiIsThisProductPreparedInAnAreaThatAlso => '这款商品是否在处理坚果的区域制作？';
+
+  @override
+  String get uiCrossContactIsPossible => '可能发生交叉接触。';
+
+  @override
+  String get uiWheatMilkEggs => '小麦、牛奶、鸡蛋';
+
+  @override
+  String get uiInASealedPackage => '密封包装';
+
+  @override
+  String get uiFollowTheInstructionsOnTheStoreSPackaging => '请遵循店铺包装上的说明。';
+
+  @override
+  String get uiHiHowCanWeHelpWithYourOrder => '您好，订单需要什么帮助吗？';
+
+  @override
+  String get uiIMAtTheStoreButTheOrderIsn => '我已经到店，订单还没准备好。';
+
+  @override
+  String uiPickupLocationArg0(String arg0) {
+    return '取餐地点：$arg0';
+  }
+
+  @override
+  String uiPickUpByArg0(String arg0) {
+    return '请于 $arg0 前取餐';
+  }
+
+  @override
+  String get uiProducts => '商品';
+
+  @override
+  String get ui2Products => '2 件商品';
+
+  @override
+  String get ui1Product => '1 件商品';
+
+  @override
+  String get uiPickUp19302030 => '取餐时间 19:30–20:30';
+
+  @override
+  String get uiLimitOf10PerSelectionChangeTheQuantityIn =>
+      '每种最多 10 件，请在购物车修改数量。';
+
+  @override
+  String get uiChicken => '鸡肉';
+
+  @override
+  String get uiBread => '面包';
+
+  @override
+  String get uiSotoSoup => '印尼汤';
+
+  @override
+  String merchantOfferSavingsAmount(String amount) {
+    return '每份节省$amount';
+  }
+
+  @override
+  String get uiMawarCoconutBunsPackOf5 => 'Mawar Coconut Buns（每包5个）';
+
+  @override
+  String get ui1PackMissing => '少了 1 包';
+
+  @override
+  String get uiWheatMilk => '小麦、牛奶';
+
+  @override
+  String get uiWheatEgg => '小麦、鸡蛋';
+
+  @override
+  String get uiSoy => '大豆';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarYeastCream =>
+      '小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarChocolate => '小麦粉、牛奶、鸡蛋、黄油、糖、巧克力。';
+
+  @override
+  String get uiWheatFlourCoconutMilkEggsSugar => '小麦粉、椰蓉、牛奶、鸡蛋、糖。';
+
+  @override
+  String get uiWheatFlourGarlicCheeseButter => '小麦粉、蒜、奶酪、黄油。';
+
+  @override
+  String get uiWheatFlourEggsChickenFlossMilk => '小麦粉、鸡蛋、鸡肉松、牛奶。';
+
+  @override
+  String get uiRiceOffalSotoBrothSoySauce => '米饭、内脏、印尼汤、酱油。';
+
+  @override
+  String get uiChickenWheatFlourEggs => '鸡肉、小麦粉、鸡蛋。';
+
+  @override
+  String get uiRiceChickenBeefCoconutMilkSoySauce => '米饭、鸡肉、牛肉、椰浆、酱油。';
+
+  @override
+  String get uiUseACoolerBagAndRefrigeratePromptly => '请使用保冷袋携带，取餐后尽快冷藏。';
+
+  @override
+  String get uiKeepTheCreamFillingChilled => '奶油馅需要冷藏。';
+
+  @override
+  String get uiChilled04C => '冷藏（0–4°C）';
+
+  @override
+  String get uiChocolateBread => '巧克力面包';
+
+  @override
+  String ui14DecArg0Wib(String arg0) {
+    return '12月14日 · $arg0 WIB';
+  }
+
+  @override
+  String get buyerOrderLabel => '订单';
+
+  @override
+  String get merchantSetupFill => '填写';
+
+  @override
+  String get merchantSetupLocationPrompt => '选择取餐地点';
+
+  @override
+  String get merchantSetupProfilePrompt => '填写店名和联系方式';
+
+  @override
+  String get uiBankTransfer => '银行转账';
+
+  @override
+  String get uiSelectThisPayment => '使用此方式';
+
+  @override
+  String get uiConfirmCancel => '取消订单';
+
+  @override
+  String get uiNoActiveOrders => '暂无进行中的订单';
+
+  @override
+  String get uiActiveOrdersHint => '正在处理的订单将显示在这里。';
+
+  @override
+  String get uiNoCompletedOrders => '暂无已完成的订单。';
+
+  @override
+  String get uiNoChats => '暂无对话';
+
+  @override
+  String get uiChatsHint => '打开餐品页面，选择“咨询店铺”。';
+
+  @override
+  String get uiReadAllChats => '所有消息均已读。';
+
+  @override
+  String get uiFindFood => '查找餐品';
+
+  @override
+  String get uiHandoffHint => '店铺核对取餐码并交付餐品后，订单即完成。';
+
+  @override
+  String uiDistanceUpTo(String arg0) {
+    return '距离 ≤ $arg0';
   }
 }
 
@@ -3746,10 +4677,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get uiNoFoodsMatchYourSearch => '没有符合搜索条件的食品。';
 
   @override
-  String get uiWantToBrowseByStore => '想按商家浏览吗？';
+  String get uiWantToBrowseByStore => '热销店铺';
 
   @override
-  String get uiExploreNearbyMerchants => '探索附近的商家';
+  String get uiExploreNearbyMerchants => '发现大家喜爱的店铺。';
 
   @override
   String get uiChooseLocation => '选择位置';
@@ -4639,7 +5570,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String uiRemoveValueFromDemoFavorites(String arg0) {
-    return '从示例收藏中移除 $arg0';
+    return '从收藏中移除$arg0';
   }
 
   @override
@@ -4993,7 +5924,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get introTitle => '选购余量食品\n更省钱';
 
   @override
-  String get introBody => '选择附近商店尚未售出的食品，按所示时间到店自取。';
+  String get introBody => '选择附近店铺的餐品。\n按约定时间到店自取。';
 
   @override
   String get authWelcome => '欢迎回来';
@@ -5029,7 +5960,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get authRule => '至少 8 个字符，包含字母和数字。';
 
   @override
-  String get authFinish => '完成模拟';
+  String get authFinish => '保存密码';
 
   @override
   String get authForgot => '忘记密码？';
@@ -5038,7 +5969,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get authSocial => '或使用以下方式继续';
 
   @override
-  String get authEmailHint => '示例邮箱@example.com';
+  String get authEmailHint => 'name@email.com';
 
   @override
   String get settingsDevice => '账户与设备';
@@ -5047,10 +5978,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsRecovery => '重置密码';
 
   @override
-  String get settingsExamples => '示例通知';
+  String get settingsExamples => '通知';
 
   @override
-  String get settingsReset => '重新打开此页面时，设置将重置。';
+  String get settingsReset => '选择你想接收的通知。';
 
   @override
   String get termsDemo => '正式条款尚未发布。此页说明演示版的功能限制。';
@@ -5218,16 +6149,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get uiTryAnotherSearchTerm => '试试其他搜索词。';
 
   @override
-  String get merchantLoadingEntry => '模拟加载优惠';
+  String get merchantLoadingEntry => '重新加载';
 
   @override
-  String get merchantOfflineEntry => '模拟离线模式';
+  String get merchantOfflineEntry => '离线';
 
   @override
   String get merchantOfflineStatus => '当前离线';
 
   @override
-  String get merchantOfflineUpdated => '示例数据更新于 18:20 WIB';
+  String get merchantOfflineUpdated => '数据更新于 18:20 WIB';
 
   @override
   String merchantOfflineStock(int count) {
@@ -5249,7 +6180,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfflineDraftTitle => '离线创建草稿';
 
   @override
-  String get merchantOfflineDraftHint => '草稿仅保存在本次会话中，不会上传。';
+  String get merchantOfflineDraftHint => '保存草稿，恢复连接后继续。';
 
   @override
   String get merchantOfflineDraft => '创建离线草稿';
@@ -5324,10 +6255,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantSurplusClosedTab => '已关闭';
 
   @override
-  String get merchantSurplusDraftEmpty => '1 份示例草稿 · 暂不可编辑';
+  String get merchantSurplusDraftEmpty => '暂无已保存的草稿。';
 
   @override
-  String get merchantSurplusClosedEmpty => '此预览中没有已关闭的优惠';
+  String get merchantSurplusClosedEmpty => '暂无已关闭的优惠';
 
   @override
   String get merchantSurplusUnavailableNav => '此商家页面暂不可用。';
@@ -5375,18 +6306,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String merchantOrdersTabCount(String label, int count) {
-    return '$label，$count 笔示例订单';
+    return '$label，$count 个订单';
   }
 
   @override
-  String get merchantOrdersReadyEmpty => '此预览中没有待取餐的订单。';
+  String get merchantOrdersReadyEmpty => '暂无可取的订单。';
 
   @override
-  String get merchantOrdersCompletedEmpty => '此预览中没有已完成的订单。';
+  String get merchantOrdersCompletedEmpty => '暂无已完成的订单。';
 
   @override
   String merchantOrdersQueueAlert(int count) {
-    return '有 $count 笔订单需要准备（示例）';
+    return '$count 个订单待准备';
   }
 
   @override
@@ -5407,7 +6338,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String merchantOrdersBuyer(String reference, String buyer) {
-    return '$reference · 示例顾客 $buyer';
+    return '$reference · 买家 $buyer';
   }
 
   @override
@@ -5417,11 +6348,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String merchantOrdersPayment(String amount) {
-    return '$amount · 到店支付（示例）';
+    return '$amount · 到店付款';
   }
 
   @override
-  String get merchantOrdersColdNote => '示例备注：交付时保持冷藏';
+  String get merchantOrdersColdNote => '备注：交接时保持冷藏';
 
   @override
   String get merchantOfferTitle => '添加食品';
@@ -5439,7 +6370,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfferChangePhoto => '更换照片';
 
   @override
-  String get merchantOfferPhotoHelp => '为预览选择示例照片。';
+  String get merchantOfferPhotoHelp => '食品照片';
 
   @override
   String get merchantOfferCroissant => '奶油夹心可颂';
@@ -5480,7 +6411,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfferPackages => '可售份数';
 
   @override
-  String get merchantOfferPackagesHelp => '仅填写未预订的份数（示例）。';
+  String get merchantOfferPackagesHelp => '仅计算未预订的份数。';
 
   @override
   String get merchantOfferAddPack => '增加一份';
@@ -5502,7 +6433,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String merchantOfferSaved(String time) {
-    return '草稿已在本次会话中保存 · $time';
+    return '草稿已保存 · $time';
   }
 
   @override
@@ -5512,7 +6443,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOfferNext => '继续设置时间和储存条件';
 
   @override
-  String get merchantOfferNextUnavailable => '暂未提供时间和储存设置。优惠未发布。';
+  String get merchantOfferNextUnavailable => '请从剩余食品页面重新打开草稿。';
 
   @override
   String get merchantOfferRequired => '必填。';
@@ -5837,7 +6768,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get orderReportDemoRetrySend => '模拟重新发送';
 
   @override
-  String get orderReportDemoKeepDraft => '在本次会话中保留草稿';
+  String get orderReportDemoKeepDraft => '保存草稿';
 
   @override
   String get orderReportDemoDraftKept => '已填内容仅保留在此表单中，关闭页面后清除。';
@@ -5981,22 +6912,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantTimingPreparedTime => '制作时间';
 
   @override
-  String get merchantTimingLimit => '商家的食用时限（示例）';
+  String get merchantTimingLimit => '商家标明的食用期限';
 
   @override
-  String get merchantTimingLimitDate => '示例截止日期';
+  String get merchantTimingLimitDate => '截止日期';
 
   @override
-  String get merchantTimingLimitTime => '示例截止时间';
+  String get merchantTimingLimitTime => '截止时间';
 
   @override
-  String get merchantTimingCondition => '示例时限对应所选的储存条件。';
+  String get merchantTimingCondition => '期限以所填储存条件为准。';
 
   @override
-  String get merchantTimingPickup => '取餐时段示例 · WIB';
+  String get merchantTimingPickup => '当天取餐 · WIB';
 
   @override
-  String get merchantTimingSameDay => '示例取餐日期与制作日期相同。';
+  String get merchantTimingSameDay => '制作当天取餐。';
 
   @override
   String get merchantTimingPickupStart => '开始';
@@ -6008,16 +6939,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantTimingStorage => '制作后的储存方式';
 
   @override
-  String get merchantTimingStorageSelect => '选择示例储存条件';
+  String get merchantTimingStorageSelect => '选择储存条件';
 
   @override
-  String get merchantTimingChilled => '冷藏（示例）';
+  String get merchantTimingChilled => '冷藏';
 
   @override
-  String get merchantTimingFrozen => '冷冻（示例）';
+  String get merchantTimingFrozen => '冷冻';
 
   @override
-  String get merchantTimingRoom => '室温（示例）';
+  String get merchantTimingRoom => '室温';
 
   @override
   String get merchantTimingUnknown => '尚不清楚';
@@ -6029,31 +6960,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantTimingAfterPickup => '添加自定义提示（可选）';
 
   @override
-  String get merchantTimingCustomerNote => '给顾客的示例备注（可选）';
+  String get merchantTimingCustomerNote => '填写取餐说明（选填）';
 
   @override
-  String get merchantTimingSaved => '优惠详情和时间已保存到本次预览的草稿。';
+  String get merchantTimingSaved => '详情和时间已保存。';
 
   @override
   String get merchantTimingNext => '继续填写食材与过敏原';
 
   @override
-  String get merchantTimingNextUnavailable => '食材与过敏原步骤尚未开放，未发布任何优惠。';
+  String get merchantTimingNextUnavailable => '请从剩余食品页面重新打开草稿。';
 
   @override
-  String get merchantTimingIncomplete => '请填写示例日期、时间和储存选项。';
+  String get merchantTimingIncomplete => '请填写日期、时间和储存条件。';
 
   @override
-  String get merchantTimingLimitError => '示例截止时间必须晚于制作时间。';
+  String get merchantTimingLimitError => '食用期限须晚于制作时间。';
 
   @override
   String get merchantTimingPickupError => '取餐结束时间必须晚于开始时间。';
 
   @override
-  String get merchantTimingBoundsError => '示例自取不得早于制作时间，并且必须在商家填写的示例截止时间之前结束。';
+  String get merchantTimingBoundsError => '取餐时间不可早于制作时间，且须在商家规定的截止时间前结束。';
 
   @override
-  String get merchantTimingEndAfterLimit => '自取必须在商家填写的示例截止时间之前结束。';
+  String get merchantTimingEndAfterLimit => '取餐须在商家规定的截止时间前结束。';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
@@ -6070,31 +7001,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantTimingExampleConsume => '请尽快食用';
 
   @override
-  String get merchantFailureMenu => '商家预览选项';
+  String get merchantFailureMenu => '店铺选项';
 
   @override
-  String get merchantFailureEntry => '模拟加载失败';
+  String get merchantFailureEntry => '加载失败';
 
   @override
-  String get merchantFailureBack => '返回示例优惠列表';
+  String get merchantFailureBack => '返回列表';
 
   @override
   String get merchantFailureTitle => '优惠加载失败';
 
   @override
-  String get merchantFailureDescription => '这是加载失败的模拟画面。点击重试可返回示例列表，不会连接服务器。';
+  String get merchantFailureDescription => '请检查网络连接并重试。';
 
   @override
   String get merchantFailureRetry => '重试';
 
   @override
-  String get merchantFailureOpenDraft => '打开已保存的草稿';
+  String get merchantFailureOpenDraft => '打开草稿';
 
   @override
-  String get merchantFailureNoDraft => '本次预览会话中没有已保存的草稿。';
+  String get merchantFailureNoDraft => '暂无已保存的草稿。';
 
   @override
-  String get merchantFailureSupport => '联系我们（演示）';
+  String get merchantFailureSupport => '联系我们';
 
   @override
   String get merchantFailureNoSupport => '此模拟画面未连接商家客服。';
@@ -6109,49 +7040,49 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantFailureTabClosed => '已关闭';
 
   @override
-  String get merchantFailureRetrying => '正在重试示例列表，不会连接服务器。';
+  String get merchantFailureRetrying => '正在重试…';
 
   @override
-  String get merchantFailureSavedDraft => '打开已保存的草稿（1）';
+  String get merchantFailureSavedDraft => '打开草稿 (1)';
 
   @override
-  String get merchantEmptyMenu => '商家预览选项';
+  String get merchantEmptyMenu => '店铺选项';
 
   @override
-  String get merchantEmptyEntry => '模拟余量空状态';
+  String get merchantEmptyEntry => '暂无余量';
 
   @override
-  String get merchantEmptyBack => '返回示例优惠列表';
+  String get merchantEmptyBack => '返回列表';
 
   @override
   String get merchantEmptyTitle => '暂无进行中的优惠';
 
   @override
-  String get merchantEmptyNotice => '这是进行中标签页为空的示例。常规优惠列表没有变化。';
+  String get merchantEmptyNotice => '添加食品即可开始。';
 
   @override
-  String get merchantEmptyChecklist => '为示例准备三项信息';
+  String get merchantEmptyChecklist => '准备三项内容';
 
   @override
-  String get merchantEmptyPhoto => '示例照片和描述';
+  String get merchantEmptyPhoto => '照片与描述';
 
   @override
   String get merchantEmptyTiming => '取餐时间和食用期限';
 
   @override
-  String get merchantEmptyPriceQuantity => '示例余量价格和数量';
+  String get merchantEmptyPriceQuantity => '余量价格和数量';
 
   @override
   String get merchantEmptyAdd => '添加食物';
 
   @override
-  String get merchantEmptyResume => '继续已保存的草稿（1 份）';
+  String get merchantEmptyResume => '继续编辑草稿 (1)';
 
   @override
-  String get merchantEmptyNoDraft => '本次预览会话中还没有保存的草稿。';
+  String get merchantEmptyNoDraft => '暂无已保存的草稿。';
 
   @override
-  String get merchantEmptyReplacementNote => '保存新草稿后，将替换本次会话中的示例草稿。';
+  String get merchantEmptyReplacementNote => '保存新草稿将替换之前的草稿。';
 
   @override
   String get merchantEmptyTabActive => '进行中';
@@ -6169,7 +7100,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantEmptyEditorFresh => '新草稿。保存后将替换本次会话先前保存的草稿。';
 
   @override
-  String get merchantEmptyEditorMissingArtwork => '尚未选择示例图片';
+  String get merchantEmptyEditorMissingArtwork => '请选择食品照片';
 
   @override
   String get merchantCopyTitle => '复制草稿';
@@ -6178,10 +7109,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyUnpublished => '尚未发布';
 
   @override
-  String get merchantCopyNotice => '商家预览。这是示例副本，不代表真实库存或优惠。';
+  String get merchantCopyNotice => '无法在此修改名称和价格。';
 
   @override
-  String get merchantCopyBanner => '已复制到示例草稿';
+  String get merchantCopyBanner => '已复制到草稿';
 
   @override
   String get merchantCopyClosedSample => '取餐时段已结束';
@@ -6196,10 +7127,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopySampleName => '奶油可颂';
 
   @override
-  String get merchantCopyNormalPrice => '示例原价';
+  String get merchantCopyNormalPrice => '原价';
 
   @override
-  String get merchantCopyDiscountPrice => '示例余量价';
+  String get merchantCopyDiscountPrice => '余量价格';
 
   @override
   String get merchantCopyDiscount => '五折';
@@ -6208,16 +7139,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyBatch => '填写新批次信息';
 
   @override
-  String get merchantCopyQuantity => '示例份数';
+  String get merchantCopyQuantity => '新份数';
 
   @override
   String get merchantCopyPrepared => '制作或烹饪时间';
 
   @override
-  String get merchantCopyLimit => '商家标注的食用时限（示例）';
+  String get merchantCopyLimit => '商家标明的食用期限';
 
   @override
-  String get merchantCopyPickup => '示例取餐时段 · 印尼西部时间';
+  String get merchantCopyPickup => '取餐时段 · WIB';
 
   @override
   String get merchantCopyPreparedDate => '制作日期';
@@ -6226,10 +7157,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyPreparedTime => '制作时间';
 
   @override
-  String get merchantCopyLimitDate => '示例时限日期';
+  String get merchantCopyLimitDate => '截止日期';
 
   @override
-  String get merchantCopyLimitTime => '示例时限时间';
+  String get merchantCopyLimitTime => '截止时间';
 
   @override
   String get merchantCopyPickupStart => '取餐开始时间';
@@ -6250,31 +7181,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantCopyChooseTime => '选择时间';
 
   @override
-  String get merchantCopyFresh => '仅复制示例名称和价格。示例取餐安排在制作当日。';
+  String get merchantCopyFresh => '制作当天取餐。';
 
   @override
-  String get merchantCopySave => '先保存草稿';
+  String get merchantCopySave => '保存草稿';
 
   @override
-  String get merchantCopySaved => '示例草稿已保存在当前预览会话中。';
+  String get merchantCopySaved => '已保存副本草稿。';
 
   @override
-  String get merchantCopyIncomplete => '请填写大于零的份数以及示例批次的日期和时间。';
+  String get merchantCopyIncomplete => '请输入正数份数及此批次的日期和时间。';
 
   @override
-  String get merchantCopyLimitOrder => '示例时限必须晚于制作时间。';
+  String get merchantCopyLimitOrder => '食用期限须晚于制作时间。';
 
   @override
-  String get merchantCopyPickupOrder => '示例取餐结束时间必须晚于开始时间。';
+  String get merchantCopyPickupOrder => '结束时间须晚于开始时间。';
 
   @override
-  String get merchantCopyPickupBounds => '取餐起始时间不得早于制作时间，且须在示例时限前结束。';
+  String get merchantCopyPickupBounds => '取餐不可早于制作时间，且须在食用期限前结束。';
 
   @override
   String get merchantCopyUnavailable => '未发布任何优惠。此按钮仅用于预览。';
 
   @override
-  String get merchantCopyCheck => '检查示例草稿';
+  String get merchantCopyCheck => '检查草稿';
 
   @override
   String get uiMerchantVerificationAction => '查看取餐码';
@@ -6446,10 +7377,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sellerManage => '管理';
 
   @override
-  String get sellerReceived => '已收款（示例）';
+  String get sellerReceived => '已收到';
 
   @override
-  String get sellerStepThree => '第 3 步，共 4 步 · 示例草稿';
+  String get sellerStepThree => '第 3 步，共 4 步';
 
   @override
   String get sellerExpand => '查看详情';
@@ -6473,7 +7404,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sellerMainHint => '填写主要配料';
 
   @override
-  String get sellerReviewed => '此示例中商店已检查填写的内容。';
+  String get sellerReviewed => '商家已核对信息。';
 
   @override
   String get sellerDate => '日期';
@@ -6523,7 +7454,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantOrdersViewCompleted => '查看已完成的订单';
 
   @override
-  String get pickupSimulateDenied => '模拟拒绝相机权限';
+  String get pickupSimulateDenied => '相机帮助';
 
   @override
   String get pickupPermissionTitle => '未授权使用相机';
@@ -6535,16 +7466,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get pickupPermissionSettings => '打开设置';
 
   @override
-  String get pickupPermissionDemoTitle => '相机设置预览';
+  String get pickupPermissionDemoTitle => '相机权限';
 
   @override
-  String get pickupPermissionDemoBody => '此演示不会打开设备设置或申请相机权限。请输入示例取餐码以继续。';
+  String get pickupPermissionDemoBody => '可使用取餐码继续，无需相机。';
 
   @override
   String get pickupPermissionOrCode => '或输入取餐码';
 
   @override
-  String get pickupPermissionHint => '没有相机也可以输入示例取餐码。';
+  String get pickupPermissionHint => '无需相机即可使用取餐码。';
 
   @override
   String get uiMerchantVerificationManualFallback => '不使用相机输入取餐码';
@@ -6556,7 +7487,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get uiMerchantVerificationUnpaidStatus => '未付款（示例）';
 
   @override
-  String get merchantDemoCashier => '由示例收银员记录';
+  String get merchantDemoCashier => '收银员已记录';
 
   @override
   String get merchantReviewTitle => '查看优惠';
@@ -6591,19 +7522,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantReviewAllergens => '配料和过敏原';
 
   @override
-  String get merchantReviewMissing => '暂无';
+  String get merchantReviewMissing => '尚未填写';
 
   @override
-  String get merchantReviewPreviewNote => '仅供预览。请在编辑器中修改草稿。暂不支持发布。';
+  String get merchantReviewPreviewNote => '请在发布前到编辑器中修改草稿。';
 
   @override
   String get merchantReviewBack => '返回草稿';
 
   @override
-  String get merchantReviewUnavailable => '请从优惠编辑器打开此预览。';
+  String get merchantReviewUnavailable => '请从优惠编辑页面打开。';
 
   @override
-  String get merchantReviewOpen => '查看示例草稿';
+  String get merchantReviewOpen => '检查草稿';
 
   @override
   String get closedSold => '已售罄';
@@ -6628,44 +7559,44 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get closedEnd => '于 20:00 WIB 结束 · 3 份未售出';
 
   @override
-  String get closedLimit => '店铺提供的食用期限（示例）· 21:00 WIB';
+  String get closedLimit => '店铺标注的食用截止时间 · 21:00 WIB';
 
   @override
   String get closedTip => '取餐时段结束后，优惠随之结束。再次上架前，请重新检查食品状况。';
 
   @override
-  String get publishedEntry => '预览已发布的优惠';
+  String get publishedEntry => '查看优惠';
 
   @override
   String get publishedTitle => '优惠已发布';
 
   @override
-  String get publishedNote => '仅供演示 · 顾客不可见';
+  String get publishedNote => '优惠将显示在买家首页。';
 
   @override
-  String get publishedReset => '重置演示';
+  String get publishedReset => '重置库存';
 
   @override
   String get publishedStock => '调整剩余库存';
 
   @override
-  String get publishedLess => '减少示例库存';
+  String get publishedLess => '减少库存';
 
   @override
-  String get publishedMore => '增加示例库存';
+  String get publishedMore => '增加库存';
 
   @override
-  String get publishedShare => '分享给顾客';
+  String get publishedShare => '分享';
 
   @override
-  String get publishedShareNote => '消息预览 · 未发送任何内容';
+  String get publishedShareNote => '分享给顾客';
 
   @override
   String get publishedBuyer => '预览顾客页面';
 
   @override
   String publishedAvailable(int count) {
-    return '演示剩余 $count 份';
+    return '$count 份可用';
   }
 
   @override
@@ -6684,19 +7615,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantManageDemo => '商店模拟 · 示例数据和库存';
 
   @override
-  String get merchantManageActive => '已启用（示例）';
+  String get merchantManageActive => '上架中';
 
   @override
-  String get merchantManagePaused => '已暂停（示例）';
+  String get merchantManagePaused => '已暂停';
 
   @override
-  String get merchantManageActiveTitle => '示例优惠已启用';
+  String get merchantManageActiveTitle => '优惠已上架';
 
   @override
-  String get merchantManagePausedTitle => '示例优惠已暂停';
+  String get merchantManagePausedTitle => '优惠已暂停';
 
   @override
-  String get merchantManageActiveDescription => '仅在此预览中显示。';
+  String get merchantManageActiveDescription => '优惠将显示在买家首页。';
 
   @override
   String get merchantManagePausedDescription => '暂时停止接收新订单。';
@@ -6714,28 +7645,28 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantManageSampleStats => '示例数量 · 无法在此修改库存';
 
   @override
-  String get merchantManageDetails => '示例优惠详情';
+  String get merchantManageDetails => '优惠详情';
 
   @override
-  String get merchantManagePickup => '示例取货时段 · 印尼西部时间 18:00–20:00';
+  String get merchantManagePickup => '取餐 18:00–20:00 WIB';
 
   @override
-  String get merchantManageConsume => '此模拟未设置食用期限。';
+  String get merchantManageConsume => '商家规定的食用期限 · 12 月 14 日 · 21:00 WIB';
 
   @override
-  String get merchantManageStorage => '暂无储存信息。';
+  String get merchantManageStorage => '冷藏（0–4°C）';
 
   @override
-  String get merchantManagePause => '暂停示例优惠';
+  String get merchantManagePause => '暂停优惠';
 
   @override
-  String get merchantManageResume => '重新启用示例优惠';
+  String get merchantManageResume => '恢复优惠';
 
   @override
-  String get merchantManagePauseQuestion => '要暂停示例优惠吗？';
+  String get merchantManagePauseQuestion => '暂停优惠？';
 
   @override
-  String get merchantManagePauseExplanation => '此预览只会暂停示例优惠，不会更改真实订单或库存。';
+  String get merchantManagePauseExplanation => '重新上架前将无法接受新订单。';
 
   @override
   String get merchantManageCancel => '取消（保持启用）';
@@ -6744,15 +7675,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantManageBack => '返回剩余食品';
 
   @override
-  String get merchantManageUnavailable => '优惠示例不可用。';
+  String get merchantManageUnavailable => '找不到优惠。';
 
   @override
   String merchantManagePauseOrders(int count) {
-    return '已预订 $count 份。现有示例订单保持不变。';
+    return '已有 $count 份被预订。现有订单仍有效。';
   }
 
   @override
-  String get merchantManagePauseSchedule => '取餐仍于 20:00 WIB 结束。';
+  String merchantManagePauseSchedule(String deadline) {
+    return '取餐仍于 $deadline WIB 结束。';
+  }
 
   @override
   String get merchantManageCollected => '已取餐';
@@ -6767,7 +7700,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantManageOrdersHint => '示例订单尚未关联此优惠。';
 
   @override
-  String get merchantManageHandling => '暂无处理说明。';
+  String get merchantManageHandling => '请使用保冷袋携带。';
 
   @override
   String merchantManageOrders(int count) {
@@ -6793,24 +7726,24 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantSetupStoreName => '晚间面包店';
 
   @override
-  String get merchantSetupRegion => '棉兰，北苏门答腊 · 示例';
+  String get merchantSetupRegion => '棉兰，北苏门答腊';
 
   @override
   String merchantSetupProgress(int completed) {
-    return '已完成 3 个步骤中的 $completed 个';
+    return '已完成 $completed 项，共 3 项';
   }
 
   @override
   String get merchantSetupProfile => '店铺资料';
 
   @override
-  String get merchantSetupProfileHelp => '名称和联系方式仅为示例';
+  String get merchantSetupProfileHelp => '店铺名称与联系方式';
 
   @override
   String get merchantSetupPickupLocation => '取餐地点';
 
   @override
-  String get merchantSetupPickupLocationHelp => '棉兰 · 示例地点';
+  String get merchantSetupPickupLocationHelp => '棉兰，北苏门答腊';
 
   @override
   String get merchantSetupHours => '取餐时段';
@@ -6822,7 +7755,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantSetupEnd => '结束';
 
   @override
-  String get merchantSetupZone => '示例时区：印尼西部时间（UTC+7）。';
+  String get merchantSetupZone => '店铺时区 · WIB (UTC+7)';
 
   @override
   String get merchantSetupDirections => '给顾客的说明';
@@ -6837,7 +7770,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantSetupRangeError => '结束时间必须晚于同一天的开始时间。';
 
   @override
-  String get merchantSetupSaved => '设置已保存在本次预览会话中。';
+  String get merchantSetupSaved => '店铺设置已保存。';
 
   @override
   String get merchantSetupSaveContinue => '保存并继续';
@@ -6846,7 +7779,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantSetupLater => '稍后继续';
 
   @override
-  String get merchantSetupSaveUnavailable => '请从店铺预览打开此设置，以保存示例。';
+  String get merchantSetupSaveUnavailable => '请从店铺页面打开设置。';
 
   @override
   String get merchantSetupEditHelp => '资料和地点仅为示例。您可以修改取餐时间和顾客取餐说明。';
@@ -6858,7 +7791,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantResultsStore => '晚间面包店 · 棉兰';
 
   @override
-  String get merchantResultsStoreButton => '示例商店';
+  String get merchantResultsStoreButton => '店铺';
 
   @override
   String get merchantResultsStoreUnavailable => '此预览中尚无店铺资料。';
@@ -6876,7 +7809,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantResultsCustom => '自定义';
 
   @override
-  String get merchantResultsPeriodExample => '示例时段 · 选择范围';
+  String get merchantResultsPeriodExample => '选择日期范围';
 
   @override
   String get merchantResultsRevenue => '总收入';
@@ -6909,34 +7842,34 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantResultsWeekDemo => '以下是模拟数据，并非门店的真实经营结果。';
 
   @override
-  String get merchantResultsWeekAchievements => '本期示例成果';
+  String get merchantResultsWeekAchievements => '本期成果';
 
   @override
   String get merchantResultsWeekPicked => '份剩余食品已取走';
 
   @override
   String merchantResultsWeekOffered(String collected, String offered) {
-    return '示例供应 $offered 份，已取走 $collected 份';
+    return '已取 $collected 份，共 $offered 份';
   }
 
   @override
   String merchantResultsWeekNotPicked(String count) {
-    return '有 $count 份示例套餐尚未记录为已取走';
+    return '尚有 $count 份未取';
   }
 
   @override
   String get merchantResultsWeekReviewOffers => '查看优惠';
 
   @override
-  String get merchantResultsWeekDaily => '每日取餐量（示例）';
+  String get merchantResultsWeekDaily => '每日取餐份数';
 
   @override
   String merchantResultsWeekDayValue(String day, String count) {
-    return '$day：$count 次示例取餐';
+    return '$day：已取 $count 份';
   }
 
   @override
-  String get merchantResultsWeekValue => '示例取餐金额';
+  String get merchantResultsWeekValue => '取餐金额';
 
   @override
   String get merchantResultsWeekRate => '取餐率';
@@ -6968,19 +7901,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantIngredientsMain => '主要配料';
 
   @override
-  String get merchantIngredientsMainHint => '填写示例主要配料';
+  String get merchantIngredientsMainHint => '填写主要食材';
 
   @override
   String get merchantIngredientsSpecial => '特殊配料与处理';
 
   @override
-  String get merchantIngredientsSpecialHint => '示例备注（选填）';
+  String get merchantIngredientsSpecialHint => '备注（选填）';
 
   @override
   String get merchantIngredientsAllergens => '含有过敏原';
 
   @override
-  String get merchantIngredientsAllergenHint => '请勾选示例中的所有过敏原（必填）。';
+  String get merchantIngredientsAllergenHint => '请选择所有过敏原（必填）。';
 
   @override
   String get merchantIngredientsWheat => '小麦';
@@ -7001,40 +7934,40 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantIngredientsSeafood => '海鲜';
 
   @override
-  String get merchantIngredientsNone => '示例中不列出任何过敏原';
+  String get merchantIngredientsNone => '未列出过敏原';
 
   @override
   String get merchantIngredientsCross => '交叉接触';
 
   @override
-  String get merchantIngredientsCrossSelect => '示例状态';
+  String get merchantIngredientsCrossSelect => '选择状态';
 
   @override
   String get merchantIngredientsCrossUnknown => '尚不清楚';
 
   @override
-  String get merchantIngredientsCrossPossible => '可能发生（示例）';
+  String get merchantIngredientsCrossPossible => '可能发生';
 
   @override
   String get merchantIngredientsAllergenCaution => '未填写不代表不含过敏原。';
 
   @override
-  String get merchantIngredientsConfirmed => '我已检查这些示例填写内容。';
+  String get merchantIngredientsConfirmed => '我已核对这些信息。';
 
   @override
   String get merchantIngredientsNext => '查看优惠预览';
 
   @override
-  String get merchantIngredientsSaved => '配料草稿已保存到本次预览会话。';
+  String get merchantIngredientsSaved => '食材草稿已保存。';
 
   @override
-  String get merchantIngredientsRequired => '请先填写示例主要配料。';
+  String get merchantIngredientsRequired => '请先填写主要食材。';
 
   @override
-  String get merchantIngredientsAllergenRequired => '请选择示例过敏原，或明确选择不列出任何过敏原。';
+  String get merchantIngredientsAllergenRequired => '请勾选过敏原或声明未列出过敏原。';
 
   @override
-  String get merchantIngredientsReviewRequired => '请勾选确认已检查示例填写内容。';
+  String get merchantIngredientsReviewRequired => '请确认已核对这些信息。';
 
   @override
   String get merchantIngredientsNextUnavailable => '无法从此页面查看优惠预览。';
@@ -7049,10 +7982,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantUsedTitle => '取餐码已使用';
 
   @override
-  String get merchantUsedBody => 'Nadia 已于西印尼时间 18:42 领取此示例订单。';
+  String get merchantUsedBody => '订单已取走。';
 
   @override
-  String get merchantUsedStatus => '已领取 · 西印尼时间 18:42';
+  String get merchantUsedStatus => '已取餐';
 
   @override
   String get merchantUsedClear => '清除';
@@ -7067,7 +8000,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantModeLabel => '商家模式';
 
   @override
-  String get merchantFinalStep => '第 4 步（共 4 步）· 查看优惠';
+  String get merchantFinalStep => '第 4 步，共 4 步 · 请再次核对';
 
   @override
   String get merchantFinalPreview => '顾客卡片预览';
@@ -7079,7 +8012,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get merchantFinalTiming => '取餐时间与储存';
 
   @override
-  String get merchantFinalSave => '保存草稿';
+  String get merchantFinalSave => '返回草稿';
 
   @override
   String get merchantFinalPublish => '发布优惠';
@@ -7110,5 +8043,934 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String merchantFinalRemaining(int count) {
     return '剩余 $count 份';
+  }
+
+  @override
+  String get uiWhoAreYouSigningInAs => '以什么身份登录？';
+
+  @override
+  String get uiWhichAccountWouldYouLike => '以什么身份注册？';
+
+  @override
+  String get uiChooseHowYouWantToUseTheApp => '请选择要使用的身份。';
+
+  @override
+  String get uiChooseTheTypeOfAccountToCreate => '请选择要注册的账户类型。';
+
+  @override
+  String get uiRememberMyChoiceOnThisDevice => '在此设备上记住我的选择';
+
+  @override
+  String get uiBuyer => '买家';
+
+  @override
+  String get uiStorePartner => '商家';
+
+  @override
+  String get uiFindAndOrderFood => '查找并订购美食。';
+
+  @override
+  String get uiManageStockAndOrders => '管理库存和订单。';
+
+  @override
+  String get uiSwitchRolesFromYourProfile => '你可以在个人资料中切换身份。';
+
+  @override
+  String get uiChooseARoleThenEnterYourDetails => '选择身份后填写账户信息。';
+
+  @override
+  String get uiSwitchRoles => '切换身份';
+
+  @override
+  String get uiChooseAnAccount => '选择账户';
+
+  @override
+  String get uiChooseAnAccountToContinue => '请选择账户以继续。';
+
+  @override
+  String get uiBackToSignInOptions => '返回登录选项';
+
+  @override
+  String get uiStoreName => '店铺名称';
+
+  @override
+  String get uiIncorrectCodeTryAgain => '验证码不正确，请重试。';
+
+  @override
+  String get uiVerificationCode5102 => '验证码：5102';
+
+  @override
+  String get uiEmailAlreadyInUse => '该邮箱已被使用。';
+
+  @override
+  String get uiNoFavoriteStores => '还没有收藏的店铺。';
+
+  @override
+  String get uiNoFavoriteFoods => '还没有收藏的美食。';
+
+  @override
+  String get uiFavoriteStore => '收藏的店铺';
+
+  @override
+  String get uiThankYouForSavingFoodWithRaihanBakeryCake =>
+      '感谢你和 Raihan Bakery & Cake 一起节约食物。';
+
+  @override
+  String get uiPrivacy => '隐私';
+
+  @override
+  String get uiDataInTheApp => '应用内数据';
+
+  @override
+  String get uiHowYourDataIsUsed => '数据使用摘要';
+
+  @override
+  String get uiAccountInformation => '账户信息';
+
+  @override
+  String get uiManageYourNamePhotoAndPhoneNumberInEdit =>
+      '在编辑个人资料中管理姓名、照片和电话号码。';
+
+  @override
+  String get uiOnThisDevice => '在此设备上';
+
+  @override
+  String get uiThisDeviceCanRememberYourLanguageAndRole => '此设备可以记住你的语言和身份选择。';
+
+  @override
+  String get uiAccountSecurity => '账户安全';
+
+  @override
+  String get uiKeepYourPasswordAndVerificationCodesPrivate => '请勿向他人透露密码或验证码。';
+
+  @override
+  String get uiTermsOfUse => '使用条款';
+
+  @override
+  String get uiAboutTheService => '关于服务';
+
+  @override
+  String get uiSummaryForUsers => '用户须知';
+
+  @override
+  String get uiChooseBuyerOrStorePartnerToSuitYourNeeds => '根据需要选择买家或商家身份。';
+
+  @override
+  String get uiOrdersAndPayments => '订单和付款';
+
+  @override
+  String get uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline =>
+      '下单前请确认数量、总价、付款方式和取餐截止时间。';
+
+  @override
+  String get uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe =>
+      '下单前请查看商家提供的配料、过敏原和储存说明。';
+
+  @override
+  String get uiNoNotificationsYet => '暂无通知。';
+
+  @override
+  String get uiOrderBeingPrepared => '订单正在准备中';
+
+  @override
+  String get uiStoreContact => '店铺联系方式';
+
+  @override
+  String get uiNoOrdersToPrepare => '暂无需要准备的订单。';
+
+  @override
+  String get uiOrderChat => '订单聊天';
+
+  @override
+  String get uiEnterThe6DigitPickupCode => '请输入 6 位取餐码。';
+
+  @override
+  String get uiPickupCodeNotFound => '找不到取餐码。';
+
+  @override
+  String get uiThisOrderIsStillBeingPrepared => '订单仍在准备中。';
+
+  @override
+  String get uiVerifyPickup => '验证取餐';
+
+  @override
+  String get uiVerifyBeforeHandingOverFood => '交接食品前请先验证';
+
+  @override
+  String get uiScanCode => '扫描取餐码';
+
+  @override
+  String get uiOrEnterTheBuyerSCode => '或输入买家提供的取餐码';
+
+  @override
+  String get uiNoCodeReadyToScan => '暂无可扫描的取餐码';
+
+  @override
+  String get uiEnterTheBuyerSCodeManually => '请手动输入买家提供的取餐码。';
+
+  @override
+  String get uiCheckAllSixDigits => '请核对全部六位数字。';
+
+  @override
+  String get uiCodeMatchedOrder => '验证码正确 · 订单';
+
+  @override
+  String get uiReadyForPickup => '可取餐';
+
+  @override
+  String get uiQrisPayment => 'QRIS 付款';
+
+  @override
+  String get uiUnpaid => '未付款';
+
+  @override
+  String get uiTheFoodAndQuantityMatch => '食品及份数正确。';
+
+  @override
+  String get uiPaymentReceived => '已收到付款。';
+
+  @override
+  String get uiConfirmHandoff => '确认交接';
+
+  @override
+  String get uiPickupSuccessful => '取餐成功';
+
+  @override
+  String get uiReceivedBy => '已交给';
+
+  @override
+  String get uiConfirmationTime => '确认时间';
+
+  @override
+  String get uiOrderCompleteThePickupCodeHasBeenUsed => '订单完成，取餐码已使用。';
+
+  @override
+  String get uiThisCodeCannotBeReused => '此取餐码不可再次使用。';
+
+  @override
+  String get uiCheckTheStatusBeforeTryingAgain => '重试前请先查看状态。';
+
+  @override
+  String get uiAwaitingStatusCheck => '正在等待状态核查';
+
+  @override
+  String get uiDraftDetailsAreComplete => '草稿信息已完整。';
+
+  @override
+  String get uiThePricesStockAndFoodInformationAreCorrect => '价格、库存和食品信息均正确。';
+
+  @override
+  String get uiCompleteCustomerInstructionsAndCrossContactInformation =>
+      '请补充顾客指引和交叉接触信息。';
+
+  @override
+  String get uiPleaseCheckTheOfferDetailsAgain => '请再次检查优惠详情。';
+
+  @override
+  String get uiPleasePackSeparately => '请分开包装。';
+
+  @override
+  String get uiMakeSureYouCanArriveOnTime => '请确保能按时到店。';
+
+  @override
+  String get uiPickupTermsLabel => '取餐条款';
+
+  @override
+  String get uiArriveBeforeThePickupDeadlineAndShowTheCashier =>
+      '请在取餐期限前到店并向收银员出示取餐码。';
+
+  @override
+  String get uiIAgreeToThePickupTerms => '我同意取餐条款';
+
+  @override
+  String get uiPaymentUnsuccessful => '付款未成功';
+
+  @override
+  String get uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry =>
+      '付款尚未处理或确认。请重试。';
+
+  @override
+  String get uiChooseAPaymentMethodForThisOrder => '请选择此订单的付款方式。';
+
+  @override
+  String get uiUseQris => '使用 QRIS';
+
+  @override
+  String get uiQrPayment => '二维码支付';
+
+  @override
+  String get uiCheckingPayment => '正在核实付款';
+
+  @override
+  String get uiOrderDetailsComplete => '订单信息完整';
+
+  @override
+  String get uiCheckingPaymentStatus => '正在核实付款状态';
+
+  @override
+  String get uiAwaitingStoreConfirmation => '等待商家确认';
+
+  @override
+  String get uiPaymentReceipt => '付款凭证';
+
+  @override
+  String get uiPaymentSuccessful => '付款成功';
+
+  @override
+  String get uiTheStoreIsPreparingYourOrder => '商家正在准备您的订单。';
+
+  @override
+  String get uiShowTheCashierYourPickupCode => '请向收银员出示取餐码。';
+
+  @override
+  String get uiViewOrder => '查看订单';
+
+  @override
+  String get uiTime => '时间';
+
+  @override
+  String get uiPricePerPack => '每包价格';
+
+  @override
+  String get uiNoMatchingOrders => '没有匹配的订单。';
+
+  @override
+  String get uiActiveOrders => '进行中的订单';
+
+  @override
+  String get uiSearchByProductOrStore => '搜索商品或商家';
+
+  @override
+  String get uiCancelOrder => '取消订单';
+
+  @override
+  String get uiCancelThisOrder => '取消此订单？';
+
+  @override
+  String get uiShowThisCodeToTheCashier => '请向收银员出示此码。';
+
+  @override
+  String get uiPickupDeadline => '取餐截止时间';
+
+  @override
+  String get uiPickupTimeLabel => '取餐时间';
+
+  @override
+  String get uiSubtotal => '小计';
+
+  @override
+  String get uiPickUpBefore => '取餐截止时间为';
+
+  @override
+  String get uiReasonForCancellationChangeOfPlans => '取消原因：计划变更';
+
+  @override
+  String get uiPaid => '已付款';
+
+  @override
+  String get uiViewReportStatus => '查看反馈进度';
+
+  @override
+  String get uiShowCode => '请出示取餐码';
+
+  @override
+  String get uiAtTheCounterBefore => '给收银员，截止时间';
+
+  @override
+  String get uiCheckYourOrderStatusOrMessageTheStore => '请查看订单状态或联系商家。';
+
+  @override
+  String get uiCheckThePickupAddressAndContactTheStore => '请核对取餐地址并联系商家。';
+
+  @override
+  String get uiReportTheIssueAndIncludeYourOrderDetails => '请反馈问题并提供订单详情。';
+
+  @override
+  String get uiCheckYourTransactionHistoryBeforeTryingAgain => '请先查看交易记录再重试。';
+
+  @override
+  String get ui26October2026 => '2026年10月26日';
+
+  @override
+  String get ui14December2026 => '2026年12月14日';
+
+  @override
+  String get ui14Dec20261915Wib => '2026年12月14日 · 19:15 WIB';
+
+  @override
+  String get uiCollectedAt1948Wib => '取餐时间：19:48 WIB';
+
+  @override
+  String get uiReviewed => '已评价';
+
+  @override
+  String get uiThanksForSavingFood => '感谢您珍惜食物。';
+
+  @override
+  String get uiUsed => '已使用';
+
+  @override
+  String get uiReviewSubmitted => '评价已提交';
+
+  @override
+  String get uiRemovePhoto => '删除照片';
+
+  @override
+  String get uiPhotoReadyToAttach => '照片已准备好。';
+
+  @override
+  String get uiAllFieldsAreComplete => '信息已填写完整。';
+
+  @override
+  String get uiPhotoOptional => '照片 · 可选';
+
+  @override
+  String get uiIReceivedOnlyOneOfTheTwoPacks => '我只收到了两包中的一包。';
+
+  @override
+  String get uiNoReportForThisOrder => '此订单暂无反馈。';
+
+  @override
+  String get uiConfirmReceipt => '确认收到';
+
+  @override
+  String get uiHasTheStoreResolvedYourIssue => '商家已解决问题吗？';
+
+  @override
+  String get uiConfirm => '确认';
+
+  @override
+  String get uiAttachment => '附件';
+
+  @override
+  String get uiReply => '回复';
+
+  @override
+  String get uiCancel => '取消';
+
+  @override
+  String get uiSend => '发送';
+
+  @override
+  String get uiReportOptions => '反馈选项';
+
+  @override
+  String get uiRequest => '申请';
+
+  @override
+  String get ui1Attachment => '1 个附件';
+
+  @override
+  String get uiPhotoUploadFailed => '照片上传失败';
+
+  @override
+  String get uiYouCanContinueWithoutAPhoto => '可以不添加照片继续。';
+
+  @override
+  String get uiReplacementReceived => '已收到补发餐品';
+
+  @override
+  String get uiCustomerConfirmation => '顾客确认';
+
+  @override
+  String get uiReturnedDirectlyByTheStore => '由商家直接退回';
+
+  @override
+  String get uiUpToOnePhoto => '最多可添加一张照片。';
+
+  @override
+  String get uiPackagePhoto => '包装照片';
+
+  @override
+  String get uiNoPhotoReplyWithTheNumberOfPacksReceived => '没有照片？请回复收到的包数。';
+
+  @override
+  String get uiTheStoreRequestedAPhotoOfTheLabelOr => '商家需要商品标签或包装照片。';
+
+  @override
+  String get uiResendLabel => '重新发送';
+
+  @override
+  String get uiSendWithoutPhoto => '不附照片发送';
+
+  @override
+  String get uiSubmitReport => '提交反馈';
+
+  @override
+  String get uiPleaseWait => '请稍候。';
+
+  @override
+  String get uiCheckYourDetailsAndTryAgain => '请检查填写内容后重试。';
+
+  @override
+  String get uiCheckTheDetailsOfYourReport => '请检查反馈详情。';
+
+  @override
+  String get uiSending => '正在发送…';
+
+  @override
+  String get uiReportNotSent => '反馈尚未发送';
+
+  @override
+  String get uiPendingSubmission => '等待提交';
+
+  @override
+  String get uiAttachmentIssue => '附件问题';
+
+  @override
+  String get uiDetailsAreBeingCheckedWithTheStore => '正在与商家核对详情。';
+
+  @override
+  String get uiAwaitingTheStoreSDecision => '等待商家决定。';
+
+  @override
+  String get uiPacks => '包';
+
+  @override
+  String get uiOutOf => '共';
+
+  @override
+  String get uiStars => '星';
+
+  @override
+  String get ui14Dec1955Wib => '12月14日 · 19:55 WIB';
+
+  @override
+  String get ui14Dec1957Wib => '12月14日 · 19:57 WIB';
+
+  @override
+  String get ui14Dec2005Wib => '12月14日 · 20:05 WIB';
+
+  @override
+  String get ui14Dec2018Wib => '12月14日 · 20:18 WIB';
+
+  @override
+  String get ui14Dec2020Wib => '12月14日 · 20:20 WIB';
+
+  @override
+  String get uiAllergens => '过敏原';
+
+  @override
+  String get uiPickUp => '取餐';
+
+  @override
+  String get uiPickUpToday => '今天取餐';
+
+  @override
+  String get uiPickUpBy => '取餐截止';
+
+  @override
+  String get uiAreaNotFound => '未找到该区域。';
+
+  @override
+  String get uiResetFiltersLabel => '重置筛选';
+
+  @override
+  String get uiShareInChat => '分享至聊天';
+
+  @override
+  String get uiShareProduct => '分享商品';
+
+  @override
+  String get uiIngredientsAllergensStorage => '配料、过敏原与储存';
+
+  @override
+  String get uiOpenProfile => '打开个人资料';
+
+  @override
+  String get uiOpenNowLabel => '营业中';
+
+  @override
+  String get uiFindAnArea => '搜索区域';
+
+  @override
+  String get uiOrderNote => '订单备注';
+
+  @override
+  String get uiStoreChatNotFound => '未找到店铺聊天。';
+
+  @override
+  String get uiTryADifferentFoodKeyword => '请尝试其他食物关键词。';
+
+  @override
+  String get uiCustomerSupport => '客户服务';
+
+  @override
+  String get uiProductDetails => '商品详情';
+
+  @override
+  String get uiDrafts => '草稿';
+
+  @override
+  String get uiChooseEmoji => '选择表情';
+
+  @override
+  String get uiMatchingResults => '匹配结果';
+
+  @override
+  String get uiInformationFromTheStore => '店铺提供的信息';
+
+  @override
+  String get uiMaximumDistance => '最大距离';
+
+  @override
+  String get uiIfRefrigeratedAsDirectedByTheStore => '需按照店铺说明冷藏。';
+
+  @override
+  String get uiNumberOfPacks => '份数';
+
+  @override
+  String get uiReconnectToPublishTheOffer => '恢复连接后即可发布优惠。';
+
+  @override
+  String get uiSendMessage => '发送消息';
+
+  @override
+  String get uiDecreaseQuantity => '减少数量';
+
+  @override
+  String get uiAttachOrder => '附加订单';
+
+  @override
+  String get uiAttachProduct => '附加商品';
+
+  @override
+  String get uiViewOrderCode => '查看订单码 →';
+
+  @override
+  String get uiMyLocationLabel => '我的位置';
+
+  @override
+  String get uiMin => '分钟';
+
+  @override
+  String get uiNameEmailCom => '姓名@email.com';
+
+  @override
+  String get uiConnected => '已连接';
+
+  @override
+  String get uiOfferOptions => '优惠选项';
+
+  @override
+  String get uiPopularSearches => '热门搜索';
+
+  @override
+  String get uiPickupNotFound => '未找到取餐记录。';
+
+  @override
+  String get uiRefund => '退款';
+
+  @override
+  String get uiFoodReplacement => '更换食品';
+
+  @override
+  String get uiMyOrders => '我的订单';
+
+  @override
+  String get uiOrderNotFound => '未找到订单。';
+
+  @override
+  String get uiActiveProducts => '在售商品';
+
+  @override
+  String get uiQrisPaymentLabel => 'QRIS 支付';
+
+  @override
+  String get uiGarlicButterAndCheeseToast => '蒜香黄油芝士吐司';
+
+  @override
+  String get uiGreatBreadAndQuickPickup => '面包很好吃，取餐也很快。';
+
+  @override
+  String get uiSoldOut => '已售罄';
+
+  @override
+  String get uiIncreaseQuantity => '增加数量';
+
+  @override
+  String get uiAddProductToCart => '加入购物车';
+
+  @override
+  String get uiAskTheStore => '咨询店铺';
+
+  @override
+  String get uiAskTheShop => '询问店铺';
+
+  @override
+  String get uiNoMatchingConversations => '没有匹配的聊天。';
+
+  @override
+  String get uiNoMatchingStores => '没有匹配的店铺。';
+
+  @override
+  String get uiTotalAmount => '合计';
+
+  @override
+  String get uiShowYourOrderCodeAtTheCounter => '请在收银台出示订单码。';
+
+  @override
+  String get uiReviewNotFound => '未找到评价。';
+
+  @override
+  String get uiSortByLabel => '排序方式';
+
+  @override
+  String get uiVincent5Stars => 'Vincent · 5 星';
+
+  @override
+  String uiResultsForArg0(String arg0) {
+    return '“$arg0”的搜索结果';
+  }
+
+  @override
+  String uiShowArg0Offers(String arg0) {
+    return '显示 $arg0 个优惠';
+  }
+
+  @override
+  String uiArg0Offers(String arg0) {
+    return '$arg0 个优惠';
+  }
+
+  @override
+  String uiArg0PacksLeft(String arg0) {
+    return '剩余 $arg0 份';
+  }
+
+  @override
+  String uiArg0Stores(String arg0) {
+    return '$arg0 家店铺';
+  }
+
+  @override
+  String uiPickUpArg0(String arg0) {
+    return '取餐 $arg0';
+  }
+
+  @override
+  String uiArg0Reviews(String arg0) {
+    return '$arg0 条评价';
+  }
+
+  @override
+  String uiArg0PacksArg1(String arg0, String arg1) {
+    return '$arg0 份 · $arg1';
+  }
+
+  @override
+  String get uiNearby => '附近';
+
+  @override
+  String get uiAddToFavorites => '加入收藏';
+
+  @override
+  String get uiRemoveFromFavorites => '取消收藏';
+
+  @override
+  String get uiOpen => '营业中';
+
+  @override
+  String get uiCopyFailedTryAgain => '复制失败，请重试。';
+
+  @override
+  String get uiProductInformationCopied => '已复制商品信息。';
+
+  @override
+  String get uiStoreNameCopied => '已复制店铺名称。';
+
+  @override
+  String get uiProductAddedToCart => '商品已加入购物车。';
+
+  @override
+  String get uiCartQuantityLimitReached => '已达到购物车数量上限。';
+
+  @override
+  String get uiQuantityExceedsAvailableStock => '数量超过可用库存。';
+
+  @override
+  String get uiHiYourOrderIsReady => '你好，订单已备好。';
+
+  @override
+  String get uiIVeArrived => '我已到达。';
+
+  @override
+  String get uiPleaseShowYourOrderCodeAtTheCounter => '请向收银员出示订单码。';
+
+  @override
+  String get uiHiAnyQuestionsAboutThisProduct => '你好，想了解这款商品吗？';
+
+  @override
+  String get uiThankYouWeLlCheckOnThat => '谢谢，我们会为您核实。';
+
+  @override
+  String get uiIsThisCroissantPreparedInAnAreaThatAlso => '这款牛角包是否在处理坚果的区域制作？';
+
+  @override
+  String get uiIsThisProductPreparedInAnAreaThatAlso => '这款商品是否在处理坚果的区域制作？';
+
+  @override
+  String get uiCrossContactIsPossible => '可能发生交叉接触。';
+
+  @override
+  String get uiWheatMilkEggs => '小麦、牛奶、鸡蛋';
+
+  @override
+  String get uiInASealedPackage => '密封包装';
+
+  @override
+  String get uiFollowTheInstructionsOnTheStoreSPackaging => '请遵循店铺包装上的说明。';
+
+  @override
+  String get uiHiHowCanWeHelpWithYourOrder => '您好，订单需要什么帮助吗？';
+
+  @override
+  String get uiIMAtTheStoreButTheOrderIsn => '我已经到店，订单还没准备好。';
+
+  @override
+  String uiPickupLocationArg0(String arg0) {
+    return '取餐地点：$arg0';
+  }
+
+  @override
+  String uiPickUpByArg0(String arg0) {
+    return '请于 $arg0 前取餐';
+  }
+
+  @override
+  String get uiProducts => '商品';
+
+  @override
+  String get ui2Products => '2 件商品';
+
+  @override
+  String get ui1Product => '1 件商品';
+
+  @override
+  String get uiPickUp19302030 => '取餐时间 19:30–20:30';
+
+  @override
+  String get uiLimitOf10PerSelectionChangeTheQuantityIn =>
+      '每种最多 10 件，请在购物车修改数量。';
+
+  @override
+  String get uiChicken => '鸡肉';
+
+  @override
+  String get uiBread => '面包';
+
+  @override
+  String get uiSotoSoup => '印尼汤';
+
+  @override
+  String merchantOfferSavingsAmount(String amount) {
+    return '每份节省$amount';
+  }
+
+  @override
+  String get uiMawarCoconutBunsPackOf5 => 'Mawar Coconut Buns（每包5个）';
+
+  @override
+  String get ui1PackMissing => '少了 1 包';
+
+  @override
+  String get uiWheatMilk => '小麦、牛奶';
+
+  @override
+  String get uiWheatEgg => '小麦、鸡蛋';
+
+  @override
+  String get uiSoy => '大豆';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarYeastCream =>
+      '小麦粉、牛奶、鸡蛋、黄油、糖、酵母、奶油。';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarChocolate => '小麦粉、牛奶、鸡蛋、黄油、糖、巧克力。';
+
+  @override
+  String get uiWheatFlourCoconutMilkEggsSugar => '小麦粉、椰蓉、牛奶、鸡蛋、糖。';
+
+  @override
+  String get uiWheatFlourGarlicCheeseButter => '小麦粉、蒜、奶酪、黄油。';
+
+  @override
+  String get uiWheatFlourEggsChickenFlossMilk => '小麦粉、鸡蛋、鸡肉松、牛奶。';
+
+  @override
+  String get uiRiceOffalSotoBrothSoySauce => '米饭、内脏、印尼汤、酱油。';
+
+  @override
+  String get uiChickenWheatFlourEggs => '鸡肉、小麦粉、鸡蛋。';
+
+  @override
+  String get uiRiceChickenBeefCoconutMilkSoySauce => '米饭、鸡肉、牛肉、椰浆、酱油。';
+
+  @override
+  String get uiUseACoolerBagAndRefrigeratePromptly => '请使用保冷袋携带，取餐后尽快冷藏。';
+
+  @override
+  String get uiKeepTheCreamFillingChilled => '奶油馅需要冷藏。';
+
+  @override
+  String get uiChilled04C => '冷藏（0–4°C）';
+
+  @override
+  String get uiChocolateBread => '巧克力面包';
+
+  @override
+  String ui14DecArg0Wib(String arg0) {
+    return '12月14日 · $arg0 WIB';
+  }
+
+  @override
+  String get buyerOrderLabel => '订单';
+
+  @override
+  String get merchantSetupFill => '填写';
+
+  @override
+  String get merchantSetupLocationPrompt => '选择取餐地点';
+
+  @override
+  String get merchantSetupProfilePrompt => '填写店名和联系方式';
+
+  @override
+  String get uiBankTransfer => '银行转账';
+
+  @override
+  String get uiSelectThisPayment => '使用此方式';
+
+  @override
+  String get uiConfirmCancel => '取消订单';
+
+  @override
+  String get uiNoActiveOrders => '暂无进行中的订单';
+
+  @override
+  String get uiActiveOrdersHint => '正在处理的订单将显示在这里。';
+
+  @override
+  String get uiNoCompletedOrders => '暂无已完成的订单。';
+
+  @override
+  String get uiNoChats => '暂无对话';
+
+  @override
+  String get uiChatsHint => '打开餐品页面，选择“咨询店铺”。';
+
+  @override
+  String get uiReadAllChats => '所有消息均已读。';
+
+  @override
+  String get uiFindFood => '查找餐品';
+
+  @override
+  String get uiHandoffHint => '店铺核对取餐码并交付餐品后，订单即完成。';
+
+  @override
+  String uiDistanceUpTo(String arg0) {
+    return '距离 ≤ $arg0';
   }
 }

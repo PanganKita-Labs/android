@@ -11,21 +11,12 @@ class _SurplusOfflinePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copy = _labels(context);
     return Column(
       children: [
-        _OfflineOffer(
-          name: copy.merchantSurplusCroissant,
-          photo: PreviewPhoto.croissant,
-          stock: MerchantOfferExample.croissant.available,
-        ),
-        const Divider(height: 28, color: PanganKitaColors.borderNeutral),
-        _OfflineOffer(
-          name: copy.merchantSurplusChocolateBread,
-          photo: PreviewPhoto.chocolate,
-          stock: _ActiveListings._bread.available,
-        ),
-        const Divider(height: 32, color: PanganKitaColors.borderNeutral),
+        for (final listing in _listings(context)) ...[
+          _OfflineOffer(listing: listing),
+          const Divider(height: 16, color: PanganKitaColors.borderNeutral),
+        ],
         _OfflineDraft(onAdd: onAdd, hasDraft: hasDraft),
       ],
     );
@@ -110,17 +101,17 @@ class _OfflineStatus extends StatelessWidget {
 }
 
 class _OfflineOffer extends StatelessWidget {
-  const new({required this.name, required this.photo, required this.stock});
-
-  final String name;
-  final PreviewPhoto photo;
-  final int stock;
+  const new({required this.listing});
+  final MockListing listing;
 
   @override
   Widget build(BuildContext context) {
-    final details = _OfflineDetails(name: name, stock: stock);
-    final thumbnail = PreviewThumbnail(photo, size: _photoWidth);
-    final lock = _StockLock(stock: stock);
+    final details = _OfflineDetails(listing);
+    final thumbnail = PreviewThumbnail(
+      merchantPhoto(listing.food),
+      size: _photoWidth,
+    );
+    final lock = _StockLock(stock: listing.available);
     final large = MediaQuery.textScalerOf(context).scale(1) > _tabWrapScale;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,10 +142,8 @@ class _OfflineOffer extends StatelessWidget {
 }
 
 class _OfflineDetails extends StatelessWidget {
-  const new({required this.name, required this.stock});
-
-  final String name;
-  final int stock;
+  const new(this.listing);
+  final MockListing listing;
 
   @override
   Widget build(BuildContext context) {
@@ -163,8 +152,11 @@ class _OfflineDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PanganKitaSpacing.xs,
       children: [
-        Text(name, style: Theme.of(context).textTheme.titleMedium),
-        Text(copy.merchantOfflineStock(stock)),
+        Text(
+          listing.food.title,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        Text(copy.merchantOfflineStock(listing.available)),
         Row(
           spacing: PanganKitaSpacing.xs,
           children: [
@@ -173,7 +165,12 @@ class _OfflineDetails extends StatelessWidget {
               size: 18,
               color: PanganKitaColors.attentionText,
             ),
-            Expanded(child: Text(copy.merchantOfflineDeadline)),
+            Expanded(
+              child: Text(
+                "${translateDisplayText(context, 'Ambil hingga')} "
+                '${listing.food.pickupTime} WIB',
+              ),
+            ),
           ],
         ),
       ],

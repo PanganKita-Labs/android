@@ -5,7 +5,8 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/orders/history/review_page.dart';
 import 'package:pangankita/features/orders/orders_page.dart';
-import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 import '../../helpers/font_test_utils.dart';
 
@@ -13,7 +14,33 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  testWidgets('home orders tab opens an honest preview', (tester) async {
+  testWidgets('new buyer sees a dedicated empty state for each tab', (
+    tester,
+  ) async {
+    final session = DemoSession();
+    addTearDown(session.dispose);
+    session.account.open('new-buyer@example.com');
+    await tester.pumpWidget(
+      session.wrap(
+        MaterialApp(theme: PanganKitaTheme.light, home: const OrdersPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Belum ada pesanan aktif'), findsOneWidget);
+    expect(find.text('Tidak ada pesanan yang cocok.'), findsNothing);
+    await tester.tap(find.text('Selesai'));
+    await tester.pumpAndSettle();
+    expect(find.text('Belum ada pesanan yang selesai.'), findsOneWidget);
+    await tester.tap(find.text('Dibatalkan'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Pesanan yang dibatalkan akan muncul di sini.'),
+      findsOneWidget,
+    );
+    expect(find.text('Tidak ada pesanan yang cocok.'), findsNothing);
+  });
+
+  testWidgets('orders tab supports all three states', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: PanganKitaTheme.light,
@@ -23,24 +50,28 @@ void main() {
           AppRoutes.orders: (context) => const OrdersPage(),
           AppRoutes.review: (context) {
             final example =
-                ModalRoute.of(context)!.settings.arguments!
-                    as ({DemoFood food, int quantity});
-            return ReviewPage(food: example.food, quantity: example.quantity);
+                ModalRoute.of(context)!.settings.arguments! as MockOrder;
+            return ReviewPage(
+              food: example.food,
+              quantity: example.quantity,
+              order: example,
+            );
           },
         },
       ),
     );
     await tester.tap(find.text('Pesanan'));
     await tester.pumpAndSettle();
-    expect(find.text('Contoh pesanan aktif'), findsOneWidget);
-    expect(find.text('Belum tersedia'), findsWidgets);
-    expect(find.text('Siap diambil'), findsNothing);
+    expect(find.text('Pesanan aktif'), findsOneWidget);
+    expect(find.text('482 631'), findsWidgets);
+    expect(find.text('Siap diambil'), findsWidgets);
     expect(find.text('MWR-28'), findsNothing);
     await tester.tap(find.text('Selesai'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('belum ada pesanan selesai'), findsOneWidget);
+    expect(find.text('14 Desember 2026'), findsOneWidget);
+    expect(find.text('Beri Ulasan'), findsNWidgets(2));
     expect(find.text('Rp57.000'), findsOneWidget);
-    expect(find.text('Waktu diambil: Belum tersedia'), findsWidgets);
+    expect(find.text('Waktu diambil: 19.48 WIB'), findsWidgets);
     expect(find.text('Sudah diulas'), findsNothing);
     await tester.ensureVisible(find.text('Beri Ulasan').first);
     await tester.tap(find.text('Beri Ulasan').first);
@@ -53,8 +84,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Dibatalkan'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('belum ada pesanan dibatalkan'), findsOneWidget);
-    expect(find.text('Alasan pembatalan: Belum tersedia'), findsOneWidget);
+    expect(find.text('14 Desember 2026'), findsOneWidget);
+    expect(find.text('Alasan pembatalan: Jadwal berubah'), findsOneWidget);
     expect(find.text('Pembayaran melewati batas waktu.'), findsNothing);
     await tester.pump(const Duration(seconds: 5));
     await tester.ensureVisible(find.text('Cari Menu Lain'));
@@ -86,13 +117,13 @@ void main() {
     expect(find.text('Soto Kesawan'), findsNothing);
     await tester.enterText(find.byType(TextField), 'tidak ada');
     await tester.pumpAndSettle();
-    expect(find.text('Tidak ada pesanan contoh yang cocok.'), findsOneWidget);
+    expect(find.text('Tidak ada pesanan yang cocok.'), findsOneWidget);
     await tester.tap(find.text('Selesai'));
     await tester.pumpAndSettle();
-    expect(find.text('Tidak ada pesanan contoh yang cocok.'), findsOneWidget);
+    expect(find.text('Tidak ada pesanan yang cocok.'), findsOneWidget);
     await tester.tap(find.text('Dibatalkan'));
     await tester.pumpAndSettle();
-    expect(find.text('Tidak ada pesanan contoh yang cocok.'), findsOneWidget);
+    expect(find.text('Tidak ada pesanan yang cocok.'), findsOneWidget);
   });
 
   testWidgets('order cards use merchant logos or fallback initials', (
@@ -160,9 +191,10 @@ void main() {
         await tester.tap(find.text('Dibatalkan'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.scrollUntilVisible(
+        await tester.scrollUntilVisible(find.text('Cari Menu Lain'), 120);
+        expect(
           find.text('Pesanan yang dibatalkan akan muncul di sini.'),
-          120,
+          findsNothing,
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

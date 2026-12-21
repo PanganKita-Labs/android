@@ -4,12 +4,16 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
+import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
+import 'package:pangankita/features/discovery/search_page.dart';
+import 'package:pangankita/features/onboarding/account_picker_page.dart';
 import 'package:pangankita/features/onboarding/auth_page.dart';
 import 'package:pangankita/features/onboarding/auth_validation.dart';
 import 'package:pangankita/features/onboarding/otp_page.dart';
 import 'package:pangankita/features/onboarding/password_success_page.dart';
 import 'package:pangankita/features/onboarding/recovery_page.dart';
+import 'package:pangankita/features/onboarding/role_page.dart';
 import 'package:pangankita/features/onboarding/splash_page.dart';
 import 'package:pangankita/features/onboarding/welcome_page.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
@@ -113,6 +117,9 @@ void main() {
     await tester.ensureVisible(find.text('Daftar'));
     await tester.tap(find.text('Daftar'));
     await tester.pumpAndSettle();
+    expect(find.text('Daftar sebagai siapa?'), findsOneWidget);
+    await tester.tap(find.text('Pembeli'));
+    await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'Demo');
     await tester.enterText(fields.at(1), 'demo@food.id');
@@ -129,9 +136,12 @@ void main() {
     expect(find.byType(OtpPage), findsOneWidget);
     await tester.tap(find.text('Verifikasi'));
     await tester.pump();
-    expect(find.text('Kode demo tidak cocok. Gunakan 5102.'), findsOneWidget);
+    expect(find.text('Kode tidak cocok. Coba lagi.'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, '5102');
     await tester.tap(find.text('Verifikasi'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LocationSelectionPage), findsOneWidget);
+    await tester.tap(find.text('Gunakan Lokasi Ini'));
     await tester.pumpAndSettle();
     expect(find.byType(HomePage), findsOneWidget);
   });
@@ -160,7 +170,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).at(0), 'NewPassword1');
     await tester.enterText(find.byType(TextFormField).at(1), 'NewPassword1');
-    await tester.tap(find.text('Selesaikan simulasi'));
+    await tester.tap(find.text('Simpan kata sandi'));
     await tester.pumpAndSettle();
     expect(find.byType(PasswordSuccessPage), findsOneWidget);
     await tester.ensureVisible(find.text('Kembali ke Login'));
@@ -183,6 +193,7 @@ void main() {
         theme: PanganKitaTheme.light,
         home: const HomePage(),
         routes: {
+          AppRoutes.search: (_) => const SearchPage(),
           for (final food in DemoFood.examples)
             AppRoutes.product(food.id): (context) =>
                 ProductDetailPage(food: food, cart: cart),
@@ -190,16 +201,34 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final homeSearch = tester.widget<TextField>(find.byType(TextField));
+    expect(homeSearch.readOnly, isTrue);
+    expect(homeSearch.canRequestFocus, isFalse);
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchPage), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).focusNode?.hasFocus,
+      isTrue,
+    );
     await tester.enterText(find.byType(TextField), 'Mawar');
     await tester.pumpAndSettle();
-    expect(find.text('Mawar Coconut\nBuns (Isi 5 pcs)'), findsOneWidget);
-    await tester.ensureVisible(find.text('Mawar Coconut\nBuns (Isi 5 pcs)'));
+    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsOneWidget);
+    await tester.ensureVisible(find.text('Mawar Coconut Buns (Isi 5 pcs)'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mawar Coconut\nBuns (Isi 5 pcs)'));
+    await tester.tap(find.text('Mawar Coconut Buns (Isi 5 pcs)'));
     await tester.pumpAndSettle();
     expect(find.byType(ProductDetailPage), findsOneWidget);
     expect(find.text('Mawar Coconut Buns'), findsOneWidget);
-    expect(find.text('1 kotak · 5 buah · Produk contoh'), findsOneWidget);
+    expect(
+      tester.widget<ProductDetailPage>(find.byType(ProductDetailPage)).food.id,
+      'buns',
+    );
+    expect(
+      tester.widget<Text>(find.text('Rp65.000')).style?.decoration,
+      TextDecoration.lineThrough,
+    );
+    expect(find.text('Flash Sale'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -210,11 +239,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'no such food');
     await tester.pumpAndSettle();
-    expect(
-      find.text('Tidak ada makanan yang cocok dengan pencarianmu.'),
-      findsWidgets,
-    );
-    await tester.enterText(find.byType(TextField), '');
+    expect(find.text('Belum ketemu makananmu'), findsWidgets);
+    await tester.tap(find.byTooltip('Hapus pencarian'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pencarian populer'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Roti & Pastry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Roti Abon Ayam'), findsOneWidget);
+    expect(find.text('Mawar Coconut Buns (Isi 5 pcs)'), findsNothing);
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomePage), findsOneWidget);
     await tester.tap(find.byTooltip('Filter makanan'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ListTile, 'Roti & Pastry'));
@@ -242,6 +277,9 @@ void main() {
           const WelcomePage(),
           const AuthPage.login(),
           const AuthPage.register(),
+          const RolePage(),
+          const RolePage(registration: true),
+          const AccountPickerPage(),
           const RecoveryPage(),
           const OtpPage(),
           const AuthPage.password(),

@@ -20,19 +20,23 @@ class _ReportClosed extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: Chip(
             avatar: const Icon(Icons.check, color: _green),
-            label: Text(strings.reportStatusClosedSample),
+            label: Text(strings.reportStatusClosed),
             backgroundColor: PanganKitaColors.positiveSurface,
             side: BorderSide.none,
             shape: const StadiumBorder(),
           ),
         ),
-        _OutcomeHeading(title: strings.reportStatusRefundOutcome),
+        _OutcomeHeading(
+          title: _Case.of(context).report.refund
+              ? strings.reportStatusRefundOutcome
+              : translateDisplayText(context, 'Penggantian makanan diterima'),
+        ),
         const SizedBox(height: _space),
-        Row(
+        const Row(
           children: [
-            const Icon(Icons.person_outline, color: _green),
-            const SizedBox(width: _space),
-            Expanded(child: Text(strings.reportStatusSampleConfirmation)),
+            Icon(Icons.person_outline, color: _green),
+            SizedBox(width: _space),
+            Expanded(child: I18nText('Konfirmasi pelanggan')),
           ],
         ),
         const SizedBox(height: _gutter),
@@ -62,18 +66,23 @@ class _ExampleRefundDetails extends StatelessWidget {
         children: [
           _RefundDetailRow(
             label: strings.reportStatusAmount,
-            value: strings.reportStatusSampleAmount,
+            value: _Case.of(context).report.refund
+                ? _Case.of(context).amount
+                : '1 ${translateDisplayText(context, 'paket')}',
             emphasized: true,
           ),
           const Divider(color: PanganKitaColors.borderNeutral),
           _RefundDetailRow(
             label: strings.reportStatusMethod,
-            value: strings.reportStatusSampleMethod,
+            value: translateDisplayText(
+              context,
+              'Dikembalikan langsung oleh toko',
+            ),
           ),
           const Divider(color: PanganKitaColors.borderNeutral),
           _RefundDetailRow(
             label: strings.reportStatusConfirmed,
-            value: strings.reportStatusSampleDoneAt,
+            value: translateDisplayText(context, '14 Des · 20.20 WIB'),
           ),
         ],
       ),
@@ -138,18 +147,14 @@ class _ReportClosedActions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          strings.reportStatusNoRefund,
-          style: const TextStyle(color: _muted),
-        ),
-        const SizedBox(height: _gutter),
         FilledButton.icon(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.maybePop(context, true).ignore(),
           label: Text(strings.reportStatusBackToOrder),
         ),
         TextButton(
-          onPressed: () => DemoNotice.show(context, _helpUnavailable),
+          onPressed: () =>
+              Navigator.pushNamed<void>(context, AppRoutes.support),
           child: Text(strings.reportStatusStillAnIssue),
         ),
       ],

@@ -7,6 +7,7 @@ import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/features/shopping/payment/payment_status_page.dart';
 import 'package:pangankita/shared/models/demo_addon.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 import '../../helpers/font_test_utils.dart';
 
@@ -47,9 +48,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('ketentuan pengambilan.'));
       await tester.pumpAndSettle();
-      expect(find.text('Ketentuan pengambilan (demo)'), findsOneWidget);
+      expect(find.text('Ketentuan pengambilan'), findsOneWidget);
       expect(
-        find.textContaining('Ketentuan layanan sebenarnya belum tersedia.'),
+        find.textContaining('tunjukkan kode pengambilan di kasir.'),
         findsOneWidget,
       );
       await tester.tap(find.text('Tutup'));
@@ -63,7 +64,7 @@ void main() {
       await tester.tap(payment);
       await tester.pumpAndSettle();
       expect(find.byType(PaymentStatusPage), findsOneWidget);
-      expect(find.text('Tidak ada tagihan'), findsOneWidget);
+      expect(find.text('Memeriksa pembayaran'), findsOneWidget);
       expect(cart.itemCount, 2);
       expect(cart.subtotal, 84000);
       expect(cart.lines.single.addons, [DemoAddon.cheese]);
@@ -98,7 +99,7 @@ void main() {
     },
   );
 
-  testWidgets('Ubah shows the QRIS-only payment preview', (tester) async {
+  testWidgets('Ubah confirms only the selected payment method', (tester) async {
     final cart = DemoCart();
     addTearDown(cart.dispose);
     cart.add(DemoFood.examples.first);
@@ -112,11 +113,25 @@ void main() {
     await tester.tap(find.text('Ubah'));
     await tester.pumpAndSettle();
     expect(find.text('Pilih metode pembayaran'), findsOneWidget);
-    expect(find.text('Metode contoh yang ditampilkan'), findsOneWidget);
-    expect(find.textContaining('Tidak ada pembayaran'), findsWidgets);
-    await tester.tap(find.text('Gunakan QRIS (contoh)'));
+    expect(find.text('Pembayaran QR'), findsOneWidget);
+    expect(find.text('Pilih metode untuk pesanan ini.'), findsOneWidget);
+    expect(find.byType(RadioListTile<MockPaymentMethod>), findsNWidgets(4));
+    await tester.tap(find.text('DANA').first);
+    await tester.pumpAndSettle();
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+    await tester.tap(find.text('Ubah'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OVO').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gunakan metode ini'));
     await tester.pumpAndSettle();
     expect(find.text('Pilih metode pembayaran'), findsNothing);
+    expect(find.text('OVO'), findsOneWidget);
+    expect(cart.paymentMethod, MockPaymentMethod.ovo);
+    expect(cart.selectedTotal, 32000);
     expect(cart.itemCount, 1);
   });
 
@@ -154,6 +169,28 @@ void main() {
         await tester.scrollUntilVisible(find.text('Rincian pesanan'), 150);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        final title = find.text('Mawar Coconut Buns');
+        final pack = find.text('(Isi 5 pcs)');
+        expect(pack, findsOneWidget);
+        expect(find.text('Hemat 51%'), findsOneWidget);
+        expect(find.text('Flash Sale'), findsOneWidget);
+        if (scale == 1 && width >= 360) {
+          expect(tester.getTopLeft(title).dy, tester.getTopLeft(pack).dy);
+        }
+        await tester.scrollUntilVisible(find.text('Ubah'), 150);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ubah'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Transfer bank'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Transfer bank'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Gunakan metode ini'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Gunakan metode ini'));
+        await tester.pumpAndSettle();
+        expect(find.text('Transfer bank'), findsOneWidget);
+        expect(cart.paymentMethod, MockPaymentMethod.bank);
         await tester.scrollUntilVisible(find.byType(Checkbox), 150);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

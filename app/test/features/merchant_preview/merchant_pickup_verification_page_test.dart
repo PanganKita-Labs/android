@@ -11,13 +11,18 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/orders/merchant_order_example.dart';
 import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/pickup/merchant_pickup_verification_page.dart';
+import 'package:pangankita/features/messaging/support_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/preview_thumbnail.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
-const _confirmLabel = 'Simulasikan penyerahan';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
+
+const _confirmLabel = 'Konfirmasi penyerahan';
 const _usedTitle = 'Kode sudah digunakan';
-const _collected = 'Sudah diambil · 18.42 WIB';
-const _usedProduct = '2 paket · Croissant isi krim';
+const _collected = 'Sudah diambil';
+const _usedProduct = '2 paket · Mawar Coconut Buns (Isi 5 pcs)';
 
 void main() {
   testWidgets(
@@ -33,7 +38,7 @@ void main() {
             .pushNamed<void>(AppRoutes.home)
             .ignore();
         await tester.pumpAndSettle();
-        await _tap(tester, 'Lihat pratinjau untuk toko');
+        await openMerchantDashboard(tester);
         await tester.tap(find.text('Pesanan').last);
         await tester.pumpAndSettle();
         await _tap(tester, 'Siap Diambil');
@@ -47,16 +52,16 @@ void main() {
           AppRoutes.merchantPickupVerificationPreview,
         );
 
-        await _check(tester, '000000');
+        await _check(tester, '482631');
         await _confirm(tester);
-        expect(find.text('Simulasi pengambilan berhasil'), findsOneWidget);
+        expect(find.text('Pengambilan berhasil'), findsOneWidget);
         await _tap(tester, 'Lihat rincian');
-        expect(find.text('Rincian pesanan contoh'), findsOneWidget);
+        expect(find.text('Rincian pesanan'), findsOneWidget);
         await _tap(tester, 'Tutup');
         await _tap(tester, 'Kembali ke antrean');
         expect(find.text('Pesanan toko'), findsOneWidget);
         expect(
-          find.text('Belum ada pesanan siap diambil dalam contoh ini.'),
+          find.text('Belum ada pesanan siap diambil saat ini.'),
           findsOneWidget,
         );
         await _tap(tester, 'Disiapkan');
@@ -79,11 +84,84 @@ void main() {
             .first;
         tester.state<ScrollableState>(scrollable).position.jumpTo(0);
         await tester.pumpAndSettle();
-        await _tap(tester, 'Cek kode');
-        await _check(tester, '000000');
-        expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
+        await _tap(tester, 'Scan QR');
+        await _check(tester, '482631');
+        expect(find.text(_usedTitle), findsOneWidget);
       } finally {
         semantics.dispose();
+      }
+    },
+  );
+
+  testWidgets(
+    'a queue card accepts only its own code, general scan accepts either',
+    (tester) async {
+      final store = DemoSession();
+      addTearDown(store.dispose);
+      final food = DemoFood.examples.first;
+      final line = MockLine(
+        food: food,
+        quantity: 1,
+        unitPrice: food.priceRupiah,
+      );
+      final orders = [
+        for (final method in [MockPaymentMethod.ovo, MockPaymentMethod.bank])
+          store.checkout(
+            [line],
+            expectedId: store.nextOrderId,
+            paymentMethod: method.label,
+          )!,
+      ];
+      for (final order in orders) {
+        expect(store.ready(order.id), isTrue);
+      }
+      final navigator = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        store.wrap(
+          MaterialApp(
+            navigatorKey: navigator,
+            locale: const Locale('id'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const Scaffold(),
+            routes: {
+              AppRoutes.merchantPickupVerificationPreview: (_) =>
+                  const MerchantPickupVerificationPage(),
+            },
+          ),
+        ),
+      );
+      Future<void> open([String? id]) async {
+        navigator.currentState!
+            .pushNamed<void>(
+              AppRoutes.merchantPickupVerificationPreview,
+              arguments: id,
+            )
+            .ignore();
+        await tester.pumpAndSettle();
+      }
+
+      await open(orders.first.id);
+      await _check(tester, orders.last.code);
+      expect(find.text('Kode pengambilan tidak ditemukan.'), findsOneWidget);
+      expect(find.text(_confirmLabel), findsNothing);
+      await _check(tester, orders.first.code);
+      expect(
+        find.text('Kode cocok · Pesanan ${orders.first.id}'),
+        findsOneWidget,
+      );
+      expect(find.text('Pembayaran · OVO'), findsOneWidget);
+      navigator.currentState!.pop();
+      await tester.pumpAndSettle();
+      await open();
+      await _check(tester, orders.last.code);
+      expect(
+        find.text('Kode cocok · Pesanan ${orders.last.id}'),
+        findsOneWidget,
+      );
+      expect(find.text('Pembayaran · Transfer bank'), findsOneWidget);
+      for (final order in orders) {
+        expect(store.orderById(order.id)?.status, OrderStage.ready);
       }
     },
   );
@@ -93,22 +171,16 @@ void main() {
   ) async {
     await _pumpPreview(tester);
     await _check(tester, '12');
-    expect(find.text('Masukkan 6 digit kode contoh.'), findsOneWidget);
+    expect(find.text('Masukkan 6 digit kode pengambilan.'), findsOneWidget);
     expect(find.text('Periksa lagi'), findsOneWidget);
     await _check(tester, '0000007');
-    expect(find.text('Masukkan 6 digit kode contoh.'), findsOneWidget);
+    expect(find.text('Masukkan 6 digit kode pengambilan.'), findsOneWidget);
     await _check(tester, '483291');
-    expect(
-      find.text('Kode tidak ditemukan dalam contoh toko ini.'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('Periksa kembali keenam digit kode contoh.'),
-      findsOneWidget,
-    );
-    expect(find.text('Nadia (contoh)'), findsNothing);
-    await _check(tester, '000000');
-    expect(find.text('Kode cocok · Pesanan #DEMO-VER-1042'), findsOneWidget);
+    expect(find.text('Kode pengambilan tidak ditemukan.'), findsOneWidget);
+    expect(find.text('Periksa kembali keenam digit kode.'), findsOneWidget);
+    expect(find.text('Vincent'), findsNothing);
+    await _check(tester, '482631');
+    expect(find.text('Kode cocok · Pesanan MWR-028'), findsOneWidget);
     await _tap(tester, 'Ubah');
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
@@ -138,19 +210,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(editable.widget.controller.text, '000X000');
     await _tap(tester, 'Periksa kode');
-    expect(find.text('Masukkan 6 digit kode contoh.'), findsOneWidget);
+    expect(find.text('Masukkan 6 digit kode pengambilan.'), findsOneWidget);
     expect(find.text('Verifikasi Pengambilan'), findsNothing);
-    await _check(tester, '000000');
+    await _check(tester, '482631');
     expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
   });
 
   testWidgets('both handoff actions are visible at 390 × 844', (tester) async {
     _setViewport(tester, const Size(390, 844), 1);
     await _openAppPreview(tester);
-    await _check(tester, '000000');
+    await _check(tester, '482631');
     expect(
-      tester.widget<PreviewThumbnail>(find.byType(PreviewThumbnail)).photo,
-      PreviewPhoto.croissant,
+      tester.widget<Image>(find.byType(Image)).image,
+      AssetImage(DemoFood.buns.image),
     );
     for (final label in [_confirmLabel, 'Periksa kode lain']) {
       final target = find.text(label);
@@ -162,11 +234,11 @@ void main() {
   testWidgets('payment details stack at 320 with 1.6x text', (tester) async {
     _setViewport(tester, const Size(320, 740), 1.6);
     await _openAppPreview(tester);
-    await _check(tester, '000000');
-    final label = find.text('Pembayaran di toko');
+    await _check(tester, '482631');
+    final label = find.text('Pembayaran QRIS');
     await _show(tester, label);
-    final value = find.text('Rp30.000');
-    final status = find.text('Belum dibayar (contoh)');
+    final value = find.text('Rp64.000');
+    final status = find.text('Belum dibayar');
     expect(
       tester.getTopLeft(value).dy,
       greaterThan(tester.getTopLeft(label).dy),
@@ -183,49 +255,46 @@ void main() {
     tester,
   ) async {
     await _pumpPreview(tester);
-    await _check(tester, '000000');
+    await _check(tester, '482631');
     final confirm = find.widgetWithText(FilledButton, _confirmLabel);
     await _show(tester, confirm);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
-    await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
+    await _tap(tester, 'Jumlah dan makanan sudah sesuai.');
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
-    await _tap(tester, 'Pembayaran contoh sudah diterima.');
-    expect(find.text('Diterima (contoh)'), findsOneWidget);
-    expect(find.text('Belum dibayar (contoh)'), findsNothing);
+    await _tap(tester, 'Pembayaran sudah diterima.');
+    expect(find.text('Diterima'), findsOneWidget);
+    expect(find.text('Belum dibayar'), findsNothing);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
-    await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
+    await _tap(tester, 'Jumlah dan makanan sudah sesuai.');
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
-    await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
+    await _tap(tester, 'Jumlah dan makanan sudah sesuai.');
     await _tap(tester, _confirmLabel);
     await _tap(tester, 'Lihat rincian');
     await _tap(tester, 'Periksa kode lain');
-    await _check(tester, '000000');
+    await _check(tester, '482631');
     expect(find.text(_usedTitle), findsOneWidget);
-    expect(
-      find.text('Pesanan contoh ini sudah diambil pukul 18.42 WIB oleh Nadia.'),
-      findsOneWidget,
-    );
+    expect(find.text('Pesanan ini sudah diambil.'), findsOneWidget);
     expect(find.text(_collected), findsOneWidget);
     expect(find.text(_confirmLabel), findsNothing);
-    expect(find.text('Simulasi pengambilan berhasil'), findsNothing);
+    expect(find.text('Pengambilan berhasil'), findsNothing);
     final code = tester.widget<TextField>(find.byType(TextField));
-    expect(code.controller?.text, '000000');
+    expect(code.controller?.text, '482631');
     expect(code.readOnly, isTrue);
     expect(
       code.decoration?.enabledBorder?.borderSide.color,
       PanganKitaColors.danger,
     );
     expect(
-      tester.widget<PreviewThumbnail>(find.byType(PreviewThumbnail)).photo,
-      PreviewPhoto.croissant,
+      tester.widget<Image>(find.byType(Image)).image,
+      AssetImage(DemoFood.buns.image),
     );
     await _tap(tester, _usedProduct);
-    expect(find.text('Rincian pesanan contoh'), findsOneWidget);
-    expect(find.text('Dicatat oleh kasir contoh'), findsOneWidget);
-    expect(find.text('#DEMO-VER-1042'), findsOneWidget);
-    expect(find.text('14 Des · 18.42 WIB'), findsOneWidget);
+    expect(find.text('Rincian pesanan'), findsOneWidget);
+    expect(find.text('Dicatat oleh kasir'), findsOneWidget);
+    expect(find.text('MWR-028'), findsOneWidget);
+    expect(find.text('14 Des · 19.48 WIB'), findsOneWidget);
     expect(
-      find.text('Kode contoh ini tidak dapat digunakan kembali.'),
+      find.text('Kode ini tidak dapat digunakan kembali.'),
       findsOneWidget,
     );
     expect(find.text(_confirmLabel), findsNothing);
@@ -251,10 +320,10 @@ void main() {
       expect(input.controller?.text, isEmpty);
       expect(input.readOnly, isFalse);
       expect(
-        find.text('Kamera tidak tersedia dalam demo'),
+        find.text('Tidak ada kode yang siap dipindai'),
         action == 'Pindai QR' ? findsOneWidget : findsNothing,
       );
-      await _check(tester, '000000');
+      await _check(tester, '482631');
     }
     expect(find.text(_usedTitle), findsOneWidget);
     expect(find.text(_confirmLabel), findsNothing);
@@ -278,24 +347,26 @@ void main() {
     }
     await _tap(tester, _usedProduct);
     await _tap(tester, 'Periksa kode lain');
-    await _check(tester, '000000');
+    await _check(tester, '482631');
     expect(find.text(_usedTitle), findsOneWidget);
     expect(find.text(_confirmLabel), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'QR fallback has no camera access and still allows manual entry',
-    (tester) async {
-      await _pumpPreview(tester);
-      await _tap(tester, 'Pratinjau pindai QR');
-      expect(find.text('Kamera tidak tersedia dalam demo'), findsOneWidget);
-      expect(find.text('Buka pengaturan'), findsNothing);
-      expect(find.text('Masukkan kode tanpa kamera'), findsOneWidget);
-      await _check(tester, '000000');
-      expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
-    },
-  );
+  testWidgets('local QR fills the six digits and still allows manual entry', (
+    tester,
+  ) async {
+    await _pumpPreview(tester);
+    await _tap(tester, 'Pindai kode');
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      '482631',
+    );
+    expect(find.text('Buka pengaturan'), findsNothing);
+    expect(find.byType(TextField), findsOneWidget);
+    await _check(tester, '482631');
+    expect(find.text('Verifikasi Pengambilan'), findsOneWidget);
+  });
 
   testWidgets('uncertain status cannot confirm or contact external support', (
     tester,
@@ -303,20 +374,18 @@ void main() {
     await _pumpPreview(tester);
     await _check(tester, '000001');
     expect(find.text('Status belum terpastikan'), findsOneWidget);
-    expect(find.text('#DEMO-VER-1042'), findsOneWidget);
-    expect(find.text('Rp30.000'), findsOneWidget);
+    expect(find.text('MWR-028'), findsOneWidget);
+    expect(find.text('Rp64.000'), findsOneWidget);
     expect(find.text(_confirmLabel), findsNothing);
-    await _tap(tester, 'Periksa status');
-    expect(
-      find.text('Pemeriksaan status tidak tersedia dalam demo offline.'),
-      findsOneWidget,
-    );
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
     await _tap(tester, 'Bantuan toko');
+    expect(find.byType(SupportPage), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await _tap(tester, 'Periksa status');
+    expect(find.text('Kode cocok · Pesanan MWR-028'), findsOneWidget);
     expect(
-      find.text('Bantuan toko tidak terhubung dalam demo offline.'),
-      findsOneWidget,
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
     );
   });
 
@@ -337,7 +406,19 @@ void main() {
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
       await _show(tester, field);
-      await tester.enterText(field, '000000');
+      const code = '482631';
+      await tester.enterText(field, code);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < code.length; i++) {
+        final box = find.byKey(ValueKey('pickup-digit-$i'));
+        final digit = find.descendant(of: box, matching: find.text(code[i]));
+        expect(tester.getCenter(digit), tester.getCenter(box));
+        expect(tester.getRect(box).contains(tester.getCenter(digit)), isTrue);
+      }
+      expect(
+        tester.getBottomRight(find.text('Periksa kode')).dy,
+        lessThan(460),
+      );
       await tester.testTextInput.receiveAction(TextInputAction.done);
       tester.view.resetViewInsets();
       await tester.pumpAndSettle();
@@ -347,11 +428,11 @@ void main() {
   }
 
   for (final (locale, title, error) in [
-    (const Locale('en'), 'Check pickup code', 'Enter a six-digit sample code.'),
+    (const Locale('en'), 'Verify pickup', 'Enter the 6-digit pickup code.'),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
-      '检查取餐码',
-      '请输入六位示例码。',
+      '验证取餐',
+      '请输入 6 位取餐码。',
     ),
   ]) {
     testWidgets('pickup form and errors are localized in $locale', (
@@ -370,9 +451,9 @@ void main() {
       nav.pushNamed<void>(AppRoutes.home).ignore();
       await tester.pumpAndSettle();
       final copy = AppLocalizations.of(tester.element(find.byType(Navigator)))!;
-      await _tap(tester, copy.uiMerchantPreviewLink);
+      await openMerchantDashboard(tester);
       await _tap(tester, copy.navOrders);
-      await _tap(tester, copy.uiMerchantVerificationAction);
+      await _tap(tester, copy.uiMerchantScanQr);
       expect(find.byType(MerchantPickupVerificationPage), findsOneWidget);
       expect(find.text(title), findsOneWidget);
       final check = find.byType(FilledButton);
@@ -389,22 +470,22 @@ void main() {
     testWidgets('capture real merchant route at normal size', (tester) async {
       _setViewport(tester, const Size(390, 844), 1);
       await _openAppPreview(tester);
-      await _tap(tester, 'Pratinjau pindai QR');
+      await _tap(tester, 'Pindai kode');
       await _capture(tester, captureDir, 'camera');
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await _tap(tester, 'Cek kode');
+      await _tap(tester, 'Scan QR');
       await _check(tester, '483291');
       await _capture(tester, captureDir, 'mismatch');
-      await _check(tester, '000000');
-      await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
-      await _tap(tester, 'Pembayaran contoh sudah diterima.');
+      await _check(tester, '482631');
+      await _tap(tester, 'Jumlah dan makanan sudah sesuai.');
+      await _tap(tester, 'Pembayaran sudah diterima.');
       await _capture(tester, captureDir, '');
       await _tap(tester, _confirmLabel);
       await _capture(tester, captureDir, 'completion');
       await _tap(tester, 'Lihat rincian');
       await _tap(tester, 'Periksa kode lain');
-      await _check(tester, '000000');
+      await _check(tester, '482631');
       await _capture(tester, captureDir, 'used');
       await _tap(tester, 'Bersihkan');
       await _check(tester, '000001');
@@ -414,13 +495,13 @@ void main() {
     testWidgets('capture matched payment layout at large text', (tester) async {
       _setViewport(tester, const Size(320, 740), 1.6);
       await _openAppPreview(tester);
-      await _check(tester, '000000');
-      await _show(tester, find.text('Belum dibayar (contoh)'));
+      await _check(tester, '482631');
+      await _show(tester, find.text('Belum dibayar'));
       await _capture(tester, captureDir, 'large-text');
       await _confirm(tester);
       await _tap(tester, 'Lihat rincian');
       await _tap(tester, 'Periksa kode lain');
-      await _check(tester, '000000');
+      await _check(tester, '482631');
       await _show(tester, find.text(_collected));
       await _capture(tester, captureDir, 'used-large-text');
     });
@@ -450,9 +531,9 @@ Future<void> _openAppPreview(WidgetTester tester) async {
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await _tap(tester, 'Lihat pratinjau untuk toko');
+  await openMerchantDashboard(tester);
   await _tap(tester, 'Pesanan');
-  await _tap(tester, 'Cek kode');
+  await _tap(tester, 'Scan QR');
 }
 
 Future<void> _loadPreviewFonts() async {
@@ -506,22 +587,23 @@ Future<void> _pumpPreview(
           .copyWith(textScaler: TextScaler.linear(scale)),
       child: child ?? const SizedBox.shrink(),
     ),
+    routes: {AppRoutes.support: (_) => const SupportPage()},
     home: const MerchantPickupVerificationPage(),
   ),
 );
 
 Future<void> _confirm(WidgetTester tester) async {
-  await _tap(tester, 'Jumlah dan makanan contoh sudah sesuai.');
-  await _tap(tester, 'Pembayaran contoh sudah diterima.');
+  await _tap(tester, 'Jumlah dan makanan sudah sesuai.');
+  await _tap(tester, 'Pembayaran sudah diterima.');
   await _tap(tester, _confirmLabel);
 }
 
 Future<void> _recheckAfterHandoff(WidgetTester tester) async {
-  await _check(tester, '000000');
+  await _check(tester, '482631');
   await _confirm(tester);
   await _tap(tester, 'Lihat rincian');
   await _tap(tester, 'Periksa kode lain');
-  await _check(tester, '000000');
+  await _check(tester, '482631');
 }
 
 Future<void> _check(WidgetTester tester, String input) async {

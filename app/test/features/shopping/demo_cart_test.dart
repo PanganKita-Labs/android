@@ -1,10 +1,89 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_addon.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 void main() {
+  test('all add-ons consume one product balance without reserving stock', () {
+    final cart = DemoCart();
+    addTearDown(cart.dispose);
+    const food = DemoFood.roti;
+    expect(cart.add(food, quantity: 2), isTrue);
+    expect(cart.add(food, addons: {DemoAddon.chili}), isTrue);
+    final first = cart.lines.first.id;
+    final last = cart.lines.last.id;
+    final subtotal = cart.subtotal;
+    var changes = 0;
+    cart.addListener(() => changes++);
+    expect(cart.add(food, addons: {DemoAddon.cheese}), isFalse);
+    expect(cart.add(food), isFalse);
+    cart.setQuantity(last, 10);
+    expect(cart.itemCount, 3);
+    expect(cart.subtotal, subtotal);
+    expect(changes, 0);
+    cart
+      ..setQuantity(first, 1)
+      ..setQuantity(last, 2);
+    expect(cart.remaining(food), 0);
+    expect(cart.lines.last.quantity, 2);
+    cart.remove(last);
+    expect(cart.remaining(food), 2);
+    expect(cart.add(food, quantity: 3), isFalse);
+    expect(cart.add(food, quantity: 2), isTrue);
+    expect(cart.add(DemoFood.buns), isTrue);
+  });
+
+  test('a shortage affects only its store and can be corrected in steps', () {
+    final session = DemoSession();
+    addTearDown(session.dispose);
+    final cart = DemoCart(session: session);
+    addTearDown(cart.dispose);
+    final food = session.listings.first.food;
+    expect(cart.add(food, quantity: 3), isTrue);
+    expect(cart.add(DemoFood.roti), isTrue);
+    expect(session.setStock(food.id, 1), isTrue);
+    expect(cart.selectedInStock, isFalse);
+    cart.select(DemoFood.roti.merchant);
+    expect(cart.selectedInStock, isTrue);
+    cart.select(food.merchant);
+    final id = cart.selectedLines.single.id;
+    cart.setQuantity(id, 2);
+    expect(cart.selectedCount, 2);
+    expect(cart.selectedInStock, isFalse);
+    cart.setQuantity(id, 3);
+    expect(cart.selectedCount, 2);
+    cart.setQuantity(id, 1);
+    expect(cart.selectedInStock, isTrue);
+  });
+
+  test('payment choices end when their merchant leaves the cart', () {
+    final cart = DemoCart();
+    addTearDown(cart.dispose);
+    cart.paymentMethod = MockPaymentMethod.dana;
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+    expect(cart.add(DemoFood.buns), isTrue);
+    cart.paymentMethod = MockPaymentMethod.dana;
+    expect(cart.add(DemoFood.garlicBread), isTrue);
+    cart.remove(cart.lines.first.id);
+    expect(cart.paymentMethod, MockPaymentMethod.dana);
+    cart.remove(cart.lines.single.id);
+    expect(cart.add(DemoFood.buns), isTrue);
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+    cart
+      ..paymentMethod = MockPaymentMethod.ovo
+      ..complete();
+    expect(cart.add(DemoFood.buns), isTrue);
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+    cart
+      ..paymentMethod = MockPaymentMethod.bank
+      ..clear();
+    expect(cart.add(DemoFood.buns), isTrue);
+    expect(cart.paymentMethod, MockPaymentMethod.qris);
+  });
+
   test(
     'whole-rupiah totals include options and combine identical selections',
     () {
@@ -41,9 +120,13 @@ void main() {
   );
 
   test('preview limits reject invalid amounts without mutating the cart', () {
-    final cart = DemoCart();
+    final session = DemoSession();
+    addTearDown(session.dispose);
+    final food = session.listings.first.food;
+    expect(session.setStock(food.id, 12), isTrue);
+    final cart = DemoCart(session: session);
     addTearDown(cart.dispose);
-    final food = DemoFood.examples.first;
+
     expect(() => cart.add(food, quantity: 0), throwsRangeError);
     expect(() => cart.add(food, quantity: 11), throwsRangeError);
     expect(cart.add(food, quantity: 10), isTrue);
@@ -59,9 +142,13 @@ void main() {
   });
 
   test('listeners fire only for actual cart mutations', () {
-    final cart = DemoCart();
+    final session = DemoSession();
+    addTearDown(session.dispose);
+    final food = session.listings.first.food;
+    expect(session.setStock(food.id, 12), isTrue);
+    final cart = DemoCart(session: session);
     addTearDown(cart.dispose);
-    final food = DemoFood.examples.first;
+
     var notifications = 0;
     cart.addListener(() => notifications++);
 

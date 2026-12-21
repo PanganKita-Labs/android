@@ -11,10 +11,14 @@ class _ReportSimulationFooter extends StatelessWidget {
   final VoidCallback onPrimary;
   final VoidCallback onDraft;
 
+  bool get hasRecoveryActions =>
+      simulation == _ReportSimulation.sendFailed ||
+      simulation == _ReportSimulation.attachmentFailed;
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
-    return Column(
+    final paired = hasRecoveryActions;
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (simulation != _ReportSimulation.attachmentFailed &&
@@ -26,20 +30,23 @@ class _ReportSimulationFooter extends StatelessWidget {
           const _ReportSimulatedProgress()
         else
           FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(kMinInteractiveDimension),
-              padding: const EdgeInsets.symmetric(
-                horizontal: _gap,
-                vertical: 12,
-              ),
-              textStyle: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
+            style: paired
+                ? null
+                : FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(
+                      kMinInteractiveDimension,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: _gap,
+                      vertical: 12,
+                    ),
+                    textStyle: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
             onPressed: onPrimary,
-            child: Text(_action(labels), textAlign: TextAlign.center),
+            child: Text(_action(context), textAlign: TextAlign.center),
           ),
-        if (simulation == _ReportSimulation.sendFailed ||
-            simulation == _ReportSimulation.attachmentFailed) ...[
+        if (paired) ...[
           const SizedBox(height: _gap),
           OutlinedButton(
             onPressed: onDraft,
@@ -51,14 +58,20 @@ class _ReportSimulationFooter extends StatelessWidget {
         ],
       ],
     );
+    return paired ? PairedActions(child: content) : content;
   }
 
-  String _action(AppLocalizations labels) => switch (simulation) {
-    _ReportSimulation.none => labels.reportValidate,
-    _ReportSimulation.sendFailed => labels.orderReportDemoRetrySend,
-    _ReportSimulation.attachmentFailed =>
-      labels.orderReportDemoSendWithoutPhoto,
-    _ => labels.orderReportDemoStart,
+  String _action(BuildContext context) => switch (simulation) {
+    _ReportSimulation.none => _labels(context).reportValidate,
+    _ReportSimulation.sendFailed => translateDisplayText(
+      context,
+      'Kirim ulang',
+    ),
+    _ReportSimulation.attachmentFailed => translateDisplayText(
+      context,
+      'Kirim tanpa foto',
+    ),
+    _ => translateDisplayText(context, 'Kirim laporan'),
   };
 }
 
@@ -84,7 +97,7 @@ class _SimulationNotice extends StatelessWidget {
         const SizedBox(width: _gap),
         Expanded(
           child: Text(
-            _hint(_labels(context)),
+            _hint(context),
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: _muted),
           ),
@@ -93,10 +106,16 @@ class _SimulationNotice extends StatelessWidget {
     ),
   );
 
-  String _hint(AppLocalizations labels) => switch (simulation) {
-    _ReportSimulation.sending => labels.orderReportDemoProgressHint,
-    _ReportSimulation.sendFailed => labels.orderReportDemoRetryHint,
-    _ => labels.orderReportResolutionNote,
+  String _hint(BuildContext context) => switch (simulation) {
+    _ReportSimulation.sending => translateDisplayText(
+      context,
+      'Tunggu sebentar.',
+    ),
+    _ReportSimulation.sendFailed => translateDisplayText(
+      context,
+      'Periksa isian lalu coba lagi.',
+    ),
+    _ => translateDisplayText(context, 'Periksa kembali rincian laporanmu.'),
   };
 }
 
@@ -123,7 +142,7 @@ class _ReportSimulatedProgress extends StatelessWidget {
       ),
     ),
     label: Text(
-      _labels(context).orderReportDemoSending,
+      translateDisplayText(context, 'Mengirim…'),
       textAlign: TextAlign.center,
     ),
   );
@@ -167,7 +186,7 @@ class _ReportSendFailure extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      labels.orderReportDemoSendFailed,
+                      translateDisplayText(context, 'Laporan belum terkirim'),
                       style: Theme.of(context).textTheme.titleSmall
                           ?.copyWith(color: emphasis),
                     ),
@@ -197,7 +216,7 @@ class _ReportDemoMenu extends StatelessWidget {
     final labels = _labels(context);
     return PopupMenuButton<_ReportDemoChoice>(
       enabled: enabled,
-      tooltip: labels.orderReportDemoOptions,
+      tooltip: translateDisplayText(context, 'Opsi laporan'),
       onSelected: onSelected,
       itemBuilder: (context) => [
         PopupMenuItem(
@@ -206,11 +225,11 @@ class _ReportDemoMenu extends StatelessWidget {
         ),
         PopupMenuItem(
           value: _ReportDemoChoice.send,
-          child: Text(labels.orderReportDemoSendOption),
+          child: Text(translateDisplayText(context, 'Pengiriman tertunda')),
         ),
         PopupMenuItem(
           value: _ReportDemoChoice.attachment,
-          child: Text(labels.orderReportDemoPhotoOption),
+          child: Text(translateDisplayText(context, 'Lampiran bermasalah')),
         ),
       ],
     );

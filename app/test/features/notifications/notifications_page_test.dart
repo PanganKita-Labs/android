@@ -5,7 +5,9 @@ import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
+import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/notifications/notifications_page.dart';
+import 'package:pangankita/features/orders/order_detail_page.dart';
 import 'package:pangankita/features/orders/orders_page.dart';
 
 import '../../helpers/font_test_utils.dart';
@@ -59,8 +61,9 @@ void main() {
     tester,
   ) async {
     await openNotifications(tester);
-    expect(find.textContaining('belum ada notifikasi nyata'), findsOneWidget);
-    expect(find.text('Pesanan siap diambil!'), findsNWidgets(2));
+    expect(find.text('Kabar terbaru untukmu.'), findsOneWidget);
+    expect(find.text('Pesanan siap diambil!'), findsOneWidget);
+    expect(find.text('Pesanan sedang disiapkan'), findsOneWidget);
     await tester.tap(find.text('Promo'));
     await tester.pumpAndSettle();
     expect(find.text('Pesanan siap diambil!'), findsNothing);
@@ -71,6 +74,11 @@ void main() {
     await tester.tap(find.text('Tandai dibaca'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.circle), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Notifikasi'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.circle), findsNothing);
   });
 
   testWidgets('notification cards open relevant preview pages', (tester) async {
@@ -78,15 +86,30 @@ void main() {
     expect(find.byType(AppBottomNavigation), findsNothing);
     await tester.tap(find.text('Pesanan siap diambil!').first);
     await tester.pumpAndSettle();
-    expect(find.byType(OrdersPage), findsOneWidget);
-    expect(find.text('Contoh pesanan aktif'), findsOneWidget);
-    Navigator.of(tester.element(find.byType(OrdersPage))).pop();
+    expect(find.byType(OrderDetailPage), findsOneWidget);
+    expect(
+      tester.widget<OrderDetailPage>(find.byType(OrderDetailPage)).order?.id,
+      'MWR-028',
+    );
+    Navigator.of(tester.element(find.byType(OrderDetailPage))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pesanan sedang disiapkan'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<OrderDetailPage>(find.byType(OrderDetailPage)).order?.id,
+      'SK-027',
+    );
+    Navigator.of(tester.element(find.byType(OrderDetailPage))).pop();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Promo'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Favoritmu lagi diskon!'));
     await tester.pumpAndSettle();
-    expect(find.byType(HomePage), findsOneWidget);
+    expect(find.byType(ProductDetailPage), findsOneWidget);
+    expect(
+      tester.widget<ProductDetailPage>(find.byType(ProductDetailPage)).food.id,
+      'garlic-bread',
+    );
   });
 
   testWidgets('completed notification points to matching example order', (
@@ -108,7 +131,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(OrdersPage), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Soto Kesawan'),
+      find.text('Raihan Bakery & Cake'),
       140,
       scrollable: find
           .descendant(
@@ -118,10 +141,10 @@ void main() {
           .first,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Soto Kesawan'), findsOneWidget);
+    expect(find.text('Raihan Bakery & Cake'), findsOneWidget);
     expect(
-      find.text('Contoh tampilan · belum ada pesanan selesai.'),
-      findsOneWidget,
+      tester.widget<OrdersPage>(find.byType(OrdersPage)).initialTab,
+      OrdersTab.completed.index,
     );
   });
 
@@ -137,7 +160,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(OrdersPage), findsOneWidget);
-    expect(find.text('Contoh pesanan aktif'), findsOneWidget);
+    expect(find.text('Pesanan aktif'), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {

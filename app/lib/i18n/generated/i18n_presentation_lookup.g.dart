@@ -10,7 +10,7 @@ final _patternuiDemoPickupDeadlineValueValue = RegExp(
   r'^Batas\ pickup\ contoh:\ (.+?)\ ·\ (.+?)$',
 );
 final _patternuiRemoveValueFromDemoFavorites = RegExp(
-  r'^Hapus\ (.+?)\ dari\ favorit\ contoh$',
+  r'^Hapus\ (.+?)\ dari\ favorit$',
 );
 final _patternuiValueSampleFoodItemsFound = RegExp(
   r'^(.+?)\ makanan\ contoh\ ditemukan$',
@@ -51,6 +51,18 @@ final _patternuiIncreaseValue = RegExp(r'^Tambah\ (.+?)$');
 final _patternuiSaveValue = RegExp(r'^Hemat\ (.+?)%$');
 final _patternuiRemoveValue = RegExp(r'^Hapus\ (.+?)$');
 final _patternuiDigitValue = RegExp(r'^Digit\ (.+?)$');
+final _patternuiResultsForArg0 = RegExp(r'^Hasil\ untuk\ “(.+?)”$');
+final _patternuiShowArg0Offers = RegExp(r'^Tampilkan\ (.+?)\ penawaran$');
+final _patternuiArg0Offers = RegExp(r'^(.+?)\ penawaran$');
+final _patternuiArg0PacksLeft = RegExp(r'^Sisa\ (.+?)\ paket$');
+final _patternuiArg0Stores = RegExp(r'^(.+?)\ toko$');
+final _patternuiPickUpArg0 = RegExp(r'^Ambil\ (.+?)$');
+final _patternuiArg0Reviews = RegExp(r'^(.+?)\ ulasan$');
+final _patternuiArg0PacksArg1 = RegExp(r'^(.+?)\ paket\ ·\ (.+?)$');
+final _patternuiPickupLocationArg0 = RegExp(r'^Lokasi\ pickup:\ (.+?)$');
+final _patternuiPickUpByArg0 = RegExp(r'^Ambil\ hingga\ (.+?)$');
+final _patternui14DecArg0Wib = RegExp(r'^14\ Des\ ·\ (.+?)\ WIB$');
+final _patternuiDistanceUpTo = RegExp(r'^Jarak\ ≤\ (.+?)$');
 
 /// Translates display strings without changing their domain identifiers.
 String translateI18nPresentation(AppLocalizations? strings, String value) {
@@ -253,8 +265,8 @@ String translateI18nPresentation(AppLocalizations? strings, String value) {
     "Lihat Semua" => strings.uiViewAll,
     "Tidak ada makanan yang cocok dengan pencarianmu." =>
       strings.uiNoFoodsMatchYourSearch,
-    "Mau lihat berdasarkan toko?" => strings.uiWantToBrowseByStore,
-    "Jelajahi semua merchant di dekatmu" => strings.uiExploreNearbyMerchants,
+    "Toko Terlaris" => strings.uiWantToBrowseByStore,
+    "Temukan toko favorit banyak orang." => strings.uiExploreNearbyMerchants,
     "Pilih Lokasi" => strings.uiChooseLocation,
     "Gunakan lokasi saat ini" => strings.uiUseCurrentLocation,
     "Akses lokasi belum tersedia" => strings.uiLocationAccessIsUnavailable,
@@ -326,7 +338,7 @@ String translateI18nPresentation(AppLocalizations? strings, String value) {
     "Detail Pesanan" => strings.uiOrderDetails,
     "Bantuan Pesanan" => strings.uiOrderHelp,
     "Ada yang bisa kami bantu?" => strings.uiHowCanWeHelp,
-    "Hubungi Customer Service" => strings.uiContactCustomerSupport,
+    "Hubungi CS" => strings.uiContactCustomerSupport,
     "ID pesanan belum tersedia" => strings.uiOrderIDUnavailable,
     "Pengambilan" => strings.uiPickup,
     "Pesanan sudah diambil!" => strings.uiOrderPickedUp,
@@ -718,6 +730,355 @@ String translateI18nPresentation(AppLocalizations? strings, String value) {
     "Pusat Bantuan" => strings.uiHelpCenter,
     "Keluar" => strings.uiLogOut,
     "Coba kata kunci lain." => strings.uiTryAnotherSearchTerm,
+    "Masuk sebagai siapa?" => strings.uiWhoAreYouSigningInAs,
+    "Daftar sebagai siapa?" => strings.uiWhichAccountWouldYouLike,
+    "Pilih peran yang ingin kamu gunakan." =>
+      strings.uiChooseHowYouWantToUseTheApp,
+    "Pilih jenis akun yang ingin kamu buat." =>
+      strings.uiChooseTheTypeOfAccountToCreate,
+    "Ingat pilihan saya di perangkat ini" =>
+      strings.uiRememberMyChoiceOnThisDevice,
+    "Pembeli" => strings.uiBuyer,
+    "Mitra Toko" => strings.uiStorePartner,
+    "Cari dan pesan makanan." => strings.uiFindAndOrderFood,
+    "Kelola stok dan pesanan." => strings.uiManageStockAndOrders,
+    "Kamu bisa berganti peran lewat Profil." =>
+      strings.uiSwitchRolesFromYourProfile,
+    "Isi detail akun setelah memilih peran." =>
+      strings.uiChooseARoleThenEnterYourDetails,
+    "Ganti peran" => strings.uiSwitchRoles,
+    "Pilih akun" => strings.uiChooseAnAccount,
+    "Pilih akun untuk melanjutkan." => strings.uiChooseAnAccountToContinue,
+    "Kembali ke pilihan masuk" => strings.uiBackToSignInOptions,
+    "Nama toko" => strings.uiStoreName,
+    "Kode tidak cocok. Coba lagi." => strings.uiIncorrectCodeTryAgain,
+    "Kode verifikasi: 5102" => strings.uiVerificationCode5102,
+    "Email sudah digunakan." => strings.uiEmailAlreadyInUse,
+    "Tidak ada toko favorit." => strings.uiNoFavoriteStores,
+    "Tidak ada makanan favorit." => strings.uiNoFavoriteFoods,
+    "Toko favorit" => strings.uiFavoriteStore,
+    "Terima kasih sudah menyelamatkan makanan bersama Raihan Bakery & Cake." =>
+      strings.uiThankYouForSavingFoodWithRaihanBakeryCake,
+    "Privasi" => strings.uiPrivacy,
+    "Data di aplikasi" => strings.uiDataInTheApp,
+    "Ringkasan penggunaan data" => strings.uiHowYourDataIsUsed,
+    "Informasi akun" => strings.uiAccountInformation,
+    "Kelola nama, foto, dan nomor telepon melalui Edit Profil." =>
+      strings.uiManageYourNamePhotoAndPhoneNumberInEdit,
+    "Di perangkat" => strings.uiOnThisDevice,
+    "Bahasa dan pilihan peran dapat diingat di perangkat ini." =>
+      strings.uiThisDeviceCanRememberYourLanguageAndRole,
+    "Keamanan akun" => strings.uiAccountSecurity,
+    "Jaga kerahasiaan kata sandi dan kode verifikasi akunmu." =>
+      strings.uiKeepYourPasswordAndVerificationCodesPrivate,
+    "Ketentuan penggunaan" => strings.uiTermsOfUse,
+    "Tentang layanan" => strings.uiAboutTheService,
+    "Ringkasan untuk pengguna" => strings.uiSummaryForUsers,
+    "Pilih Pembeli atau Mitra Toko sesuai kebutuhanmu." =>
+      strings.uiChooseBuyerOrStorePartnerToSuitYourNeeds,
+    "Pesanan dan pembayaran" => strings.uiOrdersAndPayments,
+    "Periksa jumlah, total, metode pembayaran, dan batas pengambilan sebelum memesan." =>
+      strings.uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline,
+    "Periksa bahan, alergen, dan petunjuk penyimpanan dari toko sebelum memesan." =>
+      strings.uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe,
+    "Belum ada notifikasi." => strings.uiNoNotificationsYet,
+    "Pesanan sedang disiapkan" => strings.uiOrderBeingPrepared,
+    "Kontak toko" => strings.uiStoreContact,
+    "Tidak ada pesanan yang perlu disiapkan." => strings.uiNoOrdersToPrepare,
+    "Chat pesanan" => strings.uiOrderChat,
+    "Masukkan 6 digit kode pengambilan." => strings.uiEnterThe6DigitPickupCode,
+    "Kode pengambilan tidak ditemukan." => strings.uiPickupCodeNotFound,
+    "Pesanan masih disiapkan." => strings.uiThisOrderIsStillBeingPrepared,
+    "Verifikasi pengambilan" => strings.uiVerifyPickup,
+    "Verifikasi sebelum makanan diserahkan" =>
+      strings.uiVerifyBeforeHandingOverFood,
+    "Pindai kode" => strings.uiScanCode,
+    "atau masukkan kode dari pembeli" => strings.uiOrEnterTheBuyerSCode,
+    "Tidak ada kode yang siap dipindai" => strings.uiNoCodeReadyToScan,
+    "Masukkan kode pembeli secara manual." =>
+      strings.uiEnterTheBuyerSCodeManually,
+    "Periksa kembali keenam digit kode." => strings.uiCheckAllSixDigits,
+    "Kode cocok · Pesanan" => strings.uiCodeMatchedOrder,
+    "Siap diambil" => strings.uiReadyForPickup,
+    "Pembayaran QRIS" => strings.uiQrisPayment,
+    "Belum dibayar" => strings.uiUnpaid,
+    "Jumlah dan makanan sudah sesuai." => strings.uiTheFoodAndQuantityMatch,
+    "Pembayaran sudah diterima." => strings.uiPaymentReceived,
+    "Konfirmasi penyerahan" => strings.uiConfirmHandoff,
+    "Pengambilan berhasil" => strings.uiPickupSuccessful,
+    "diterima" => strings.uiReceivedBy,
+    "Waktu konfirmasi" => strings.uiConfirmationTime,
+    "Pesanan selesai. Kode pengambilan sudah digunakan." =>
+      strings.uiOrderCompleteThePickupCodeHasBeenUsed,
+    "Kode ini tidak dapat digunakan kembali." =>
+      strings.uiThisCodeCannotBeReused,
+    "Periksa status sebelum mencoba lagi." =>
+      strings.uiCheckTheStatusBeforeTryingAgain,
+    "Menunggu pemeriksaan status" => strings.uiAwaitingStatusCheck,
+    "Draf sudah lengkap." => strings.uiDraftDetailsAreComplete,
+    "Harga, stok dan informasi makanan sudah benar." =>
+      strings.uiThePricesStockAndFoodInformationAreCorrect,
+    "Lengkapi petunjuk untuk pelanggan dan kontak silang." =>
+      strings.uiCompleteCustomerInstructionsAndCrossContactInformation,
+    "Periksa kembali detail penawaran." =>
+      strings.uiPleaseCheckTheOfferDetailsAgain,
+    "Pisahkan kemasannya, ya." => strings.uiPleasePackSeparately,
+    "Pastikan kamu bisa datang sesuai jadwal." =>
+      strings.uiMakeSureYouCanArriveOnTime,
+    "Ketentuan pengambilan" => strings.uiPickupTermsLabel,
+    "Datang ke toko sebelum batas pengambilan dan tunjukkan kode pengambilan di kasir." =>
+      strings.uiArriveBeforeThePickupDeadlineAndShowTheCashier,
+    "Saya setuju dengan ketentuan pengambilan" =>
+      strings.uiIAgreeToThePickupTerms,
+    "Pembayaran belum berhasil" => strings.uiPaymentUnsuccessful,
+    "Belum ada pembayaran yang diproses atau dikonfirmasi. Silakan coba lagi." =>
+      strings.uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry,
+    "Pilih metode untuk pesanan ini." =>
+      strings.uiChooseAPaymentMethodForThisOrder,
+    "Gunakan QRIS" => strings.uiUseQris,
+    "Pembayaran QR" => strings.uiQrPayment,
+    "Memeriksa pembayaran" => strings.uiCheckingPayment,
+    "Rincian pesanan lengkap" => strings.uiOrderDetailsComplete,
+    "Pembayaran sedang diperiksa" => strings.uiCheckingPaymentStatus,
+    "Menunggu konfirmasi toko" => strings.uiAwaitingStoreConfirmation,
+    "Bukti pembayaran" => strings.uiPaymentReceipt,
+    "Pembayaran berhasil" => strings.uiPaymentSuccessful,
+    "Toko sedang menyiapkan pesananmu." =>
+      strings.uiTheStoreIsPreparingYourOrder,
+    "Tunjukkan kode pengambilan di kasir." =>
+      strings.uiShowTheCashierYourPickupCode,
+    "Lihat pesanan" => strings.uiViewOrder,
+    "Waktu" => strings.uiTime,
+    "Harga per paket" => strings.uiPricePerPack,
+    "Tidak ada pesanan yang cocok." => strings.uiNoMatchingOrders,
+    "Pesanan aktif" => strings.uiActiveOrders,
+    "Cari nama produk atau toko" => strings.uiSearchByProductOrStore,
+    "Batalkan pesanan" => strings.uiCancelOrder,
+    "Batalkan pesanan?" => strings.uiCancelThisOrder,
+    "Tunjukkan kode ini di kasir." => strings.uiShowThisCodeToTheCashier,
+    "Batas pickup" => strings.uiPickupDeadline,
+    "Waktu pickup" => strings.uiPickupTimeLabel,
+    "Subtotal" => strings.uiSubtotal,
+    "Ambil sebelum" => strings.uiPickUpBefore,
+    "Alasan pembatalan: Jadwal berubah" =>
+      strings.uiReasonForCancellationChangeOfPlans,
+    "Dibayar" => strings.uiPaid,
+    "Lihat status laporan" => strings.uiViewReportStatus,
+    "Tunjukkan kode" => strings.uiShowCode,
+    "di kasir sebelum" => strings.uiAtTheCounterBefore,
+    "Periksa status pesanan atau hubungi toko melalui chat." =>
+      strings.uiCheckYourOrderStatusOrMessageTheStore,
+    "Periksa alamat pengambilan lalu hubungi toko." =>
+      strings.uiCheckThePickupAddressAndContactTheStore,
+    "Laporkan masalah dan sertakan rincian pesanan." =>
+      strings.uiReportTheIssueAndIncludeYourOrderDetails,
+    "Periksa riwayat transaksi sebelum mencoba lagi." =>
+      strings.uiCheckYourTransactionHistoryBeforeTryingAgain,
+    "26 Oktober 2026" => strings.ui26October2026,
+    "14 Desember 2026" => strings.ui14December2026,
+    "14 Des 2026 · 19.15 WIB" => strings.ui14Dec20261915Wib,
+    "Waktu diambil: 19.48 WIB" => strings.uiCollectedAt1948Wib,
+    "Sudah diulas" => strings.uiReviewed,
+    "Terima kasih sudah menyelamatkan makanan." =>
+      strings.uiThanksForSavingFood,
+    "Terpakai" => strings.uiUsed,
+    "Ulasan terkirim" => strings.uiReviewSubmitted,
+    "Hapus foto" => strings.uiRemovePhoto,
+    "Foto siap dilampirkan." => strings.uiPhotoReadyToAttach,
+    "Isian sudah lengkap." => strings.uiAllFieldsAreComplete,
+    "Foto · Opsional" => strings.uiPhotoOptional,
+    "Saya hanya menerima satu dari dua paket." =>
+      strings.uiIReceivedOnlyOneOfTheTwoPacks,
+    "Tidak ada laporan untuk pesanan ini." => strings.uiNoReportForThisOrder,
+    "Konfirmasi penerimaan" => strings.uiConfirmReceipt,
+    "Sudah menerima penyelesaian dari toko?" =>
+      strings.uiHasTheStoreResolvedYourIssue,
+    "Konfirmasi" => strings.uiConfirm,
+    "Lampiran" => strings.uiAttachment,
+    "Balasan" => strings.uiReply,
+    "Batal" => strings.uiCancel,
+    "Kirim" => strings.uiSend,
+    "Opsi laporan" => strings.uiReportOptions,
+    "Permintaan" => strings.uiRequest,
+    "1 lampiran" => strings.ui1Attachment,
+    "Foto gagal diunggah" => strings.uiPhotoUploadFailed,
+    "Kamu dapat melanjutkan tanpa foto." =>
+      strings.uiYouCanContinueWithoutAPhoto,
+    "Penggantian makanan diterima" => strings.uiReplacementReceived,
+    "Konfirmasi pelanggan" => strings.uiCustomerConfirmation,
+    "Dikembalikan langsung oleh toko" => strings.uiReturnedDirectlyByTheStore,
+    "Maksimal satu foto." => strings.uiUpToOnePhoto,
+    "Foto kemasan" => strings.uiPackagePhoto,
+    "Tidak punya foto? Balas dengan jumlah paket yang diterima." =>
+      strings.uiNoPhotoReplyWithTheNumberOfPacksReceived,
+    "Toko meminta foto label atau kemasan produk." =>
+      strings.uiTheStoreRequestedAPhotoOfTheLabelOr,
+    "Kirim ulang" => strings.uiResendLabel,
+    "Kirim tanpa foto" => strings.uiSendWithoutPhoto,
+    "Kirim laporan" => strings.uiSubmitReport,
+    "Tunggu sebentar." => strings.uiPleaseWait,
+    "Periksa isian lalu coba lagi." => strings.uiCheckYourDetailsAndTryAgain,
+    "Periksa kembali rincian laporanmu." =>
+      strings.uiCheckTheDetailsOfYourReport,
+    "Mengirim…" => strings.uiSending,
+    "Laporan belum terkirim" => strings.uiReportNotSent,
+    "Pengiriman tertunda" => strings.uiPendingSubmission,
+    "Lampiran bermasalah" => strings.uiAttachmentIssue,
+    "Rincian diperiksa bersama toko." =>
+      strings.uiDetailsAreBeingCheckedWithTheStore,
+    "Menunggu keputusan toko." => strings.uiAwaitingTheStoreSDecision,
+    "paket" => strings.uiPacks,
+    "dari" => strings.uiOutOf,
+    "bintang" => strings.uiStars,
+    "14 Des · 19.55 WIB" => strings.ui14Dec1955Wib,
+    "14 Des · 19.57 WIB" => strings.ui14Dec1957Wib,
+    "14 Des · 20.05 WIB" => strings.ui14Dec2005Wib,
+    "14 Des · 20.18 WIB" => strings.ui14Dec2018Wib,
+    "14 Des · 20.20 WIB" => strings.ui14Dec2020Wib,
+    "Medan" => strings.foodDemoCity,
+    "Alergen" => strings.uiAllergens,
+    "Ambil" => strings.uiPickUp,
+    "Ambil hari ini" => strings.uiPickUpToday,
+    "Ambil hingga" => strings.uiPickUpBy,
+    "Area tidak ditemukan." => strings.uiAreaNotFound,
+    "Atur ulang" => strings.uiResetFiltersLabel,
+    "Bagikan di chat" => strings.uiShareInChat,
+    "Bagikan produk" => strings.uiShareProduct,
+    "Bahan, alergen & penyimpanan" => strings.uiIngredientsAllergensStorage,
+    "Buka profil" => strings.uiOpenProfile,
+    "Buka sekarang" => strings.uiOpenNowLabel,
+    "Cari area" => strings.uiFindAnArea,
+    "Catatan pesanan" => strings.uiOrderNote,
+    "Chat toko tidak ditemukan." => strings.uiStoreChatNotFound,
+    "Coba kata kunci lain dari makanan yang tersedia." =>
+      strings.uiTryADifferentFoodKeyword,
+    "Customer Service" => strings.uiCustomerSupport,
+    "Detail produk" => strings.uiProductDetails,
+    "Draf" => strings.uiDrafts,
+    "Emoji" => strings.uiChooseEmoji,
+    "Hasil yang sesuai" => strings.uiMatchingResults,
+    "Informasi dari toko" => strings.uiInformationFromTheStore,
+    "Jarak maksimal" => strings.uiMaximumDistance,
+    "Jika tetap didinginkan sesuai petunjuk toko." =>
+      strings.uiIfRefrigeratedAsDirectedByTheStore,
+    "Jumlah paket" => strings.uiNumberOfPacks,
+    "Kembali online untuk menerbitkan penawaran." =>
+      strings.uiReconnectToPublishTheOffer,
+    "Kirim pesan" => strings.uiSendMessage,
+    "Kurangi jumlah" => strings.uiDecreaseQuantity,
+    "Lampirkan pesanan" => strings.uiAttachOrder,
+    "Lampirkan produk" => strings.uiAttachProduct,
+    "Lihat kode pesanan →" => strings.uiViewOrderCode,
+    "Lokasi saya" => strings.uiMyLocationLabel,
+    "menit" => strings.uiMin,
+    "nama@email.com" => strings.uiNameEmailCom,
+    "Online" => strings.uiConnected,
+    "Opsi penawaran" => strings.uiOfferOptions,
+    "Pencarian populer" => strings.uiPopularSearches,
+    "Pengambilan tidak ditemukan." => strings.uiPickupNotFound,
+    "Pengembalian dana" => strings.uiRefund,
+    "Penggantian makanan" => strings.uiFoodReplacement,
+    "Pesanan saya" => strings.uiMyOrders,
+    "Pesanan tidak ditemukan." => strings.uiOrderNotFound,
+    "produk aktif" => strings.uiActiveProducts,
+    "QRIS" => strings.uiQrisPaymentLabel,
+    "Roti panggang dengan garlic butter dan keju" =>
+      strings.uiGarlicButterAndCheeseToast,
+    "Rotinya enak dan pengambilannya cepat." =>
+      strings.uiGreatBreadAndQuickPickup,
+    "Stok habis" => strings.uiSoldOut,
+    "Tambah jumlah" => strings.uiIncreaseQuantity,
+    "Tambah produk ke keranjang" => strings.uiAddProductToCart,
+    "Tanya toko" => strings.uiAskTheStore,
+    "Tanya Toko" => strings.uiAskTheShop,
+    "Tidak ada percakapan yang cocok." => strings.uiNoMatchingConversations,
+    "Tidak ada toko yang cocok." => strings.uiNoMatchingStores,
+    "Total" => strings.uiTotalAmount,
+    "Tunjukkan kode pesanan di kasir." =>
+      strings.uiShowYourOrderCodeAtTheCounter,
+    "Ulasan tidak ditemukan." => strings.uiReviewNotFound,
+    "Urutkan berdasarkan" => strings.uiSortByLabel,
+    "Vincent · 5 bintang" => strings.uiVincent5Stars,
+    "Di dekatmu" => strings.uiNearby,
+    "Favoritkan" => strings.uiAddToFavorites,
+    "Hapus favorit" => strings.uiRemoveFromFavorites,
+    "Buka" => strings.uiOpen,
+    "Gagal menyalin. Coba lagi." => strings.uiCopyFailedTryAgain,
+    "Informasi produk disalin." => strings.uiProductInformationCopied,
+    "Nama toko disalin." => strings.uiStoreNameCopied,
+    "Produk ditambahkan ke keranjang." => strings.uiProductAddedToCart,
+    "Batas jumlah dalam keranjang sudah tercapai." =>
+      strings.uiCartQuantityLimitReached,
+    "Jumlah melebihi stok yang tersedia." =>
+      strings.uiQuantityExceedsAvailableStock,
+    "Halo, Kak! Pesananmu sudah siap." => strings.uiHiYourOrderIsReady,
+    "Saya sudah tiba." => strings.uiIVeArrived,
+    "Tunjukkan kode pesanan ke kasir, ya." =>
+      strings.uiPleaseShowYourOrderCodeAtTheCounter,
+    "Halo! Ada yang ingin ditanyakan tentang produk ini?" =>
+      strings.uiHiAnyQuestionsAboutThisProduct,
+    "Terima kasih, Kak. Kami akan memeriksanya." =>
+      strings.uiThankYouWeLlCheckOnThat,
+    "Apakah croissant ini dibuat di area yang juga digunakan untuk mengolah kacang?" =>
+      strings.uiIsThisCroissantPreparedInAnAreaThatAlso,
+    "Apakah produk ini dibuat di area yang juga digunakan untuk mengolah kacang?" =>
+      strings.uiIsThisProductPreparedInAnAreaThatAlso,
+    "Kontak silang mungkin terjadi." => strings.uiCrossContactIsPossible,
+    "Gandum, susu, telur" => strings.uiWheatMilkEggs,
+    "Dalam kemasan tertutup" => strings.uiInASealedPackage,
+    "Ikuti petunjuk pada kemasan toko." =>
+      strings.uiFollowTheInstructionsOnTheStoreSPackaging,
+    "Halo! Ada yang bisa kami bantu terkait pesananmu?" =>
+      strings.uiHiHowCanWeHelpWithYourOrder,
+    "Saya sudah di toko, tetapi pesanan belum siap." =>
+      strings.uiIMAtTheStoreButTheOrderIsn,
+    "produk" => strings.uiProducts,
+    "2 produk" => strings.ui2Products,
+    "1 produk" => strings.ui1Product,
+    "Ambil 19.30–20.30" => strings.uiPickUp19302030,
+    "Batas 10 item per pilihan. Ubah jumlah di keranjang." =>
+      strings.uiLimitOf10PerSelectionChangeTheQuantityIn,
+    "Ayam" => strings.uiChicken,
+    "Roti" => strings.uiBread,
+    "Soto" => strings.uiSotoSoup,
+    "Mawar Coconut Buns (Isi 5 pcs)" => strings.uiMawarCoconutBunsPackOf5,
+    "1 paket kurang" => strings.ui1PackMissing,
+    "Gandum, susu" => strings.uiWheatMilk,
+    "Gandum, telur" => strings.uiWheatEgg,
+    "Kedelai" => strings.uiSoy,
+    "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu." =>
+      strings.uiWheatFlourMilkEggsButterSugarYeastCream,
+    "Tepung terigu, susu, telur, mentega, gula, cokelat." =>
+      strings.uiWheatFlourMilkEggsButterSugarChocolate,
+    "Tepung terigu, kelapa, susu, telur, gula." =>
+      strings.uiWheatFlourCoconutMilkEggsSugar,
+    "Tepung terigu, bawang putih, keju, mentega." =>
+      strings.uiWheatFlourGarlicCheeseButter,
+    "Tepung terigu, telur, abon ayam, susu." =>
+      strings.uiWheatFlourEggsChickenFlossMilk,
+    "Nasi, jeroan, kuah soto, kecap." => strings.uiRiceOffalSotoBrothSoySauce,
+    "Ayam, tepung terigu, telur." => strings.uiChickenWheatFlourEggs,
+    "Nasi, ayam, daging sapi, santan, kecap." =>
+      strings.uiRiceChickenBeefCoconutMilkSoySauce,
+    "Bawa dengan tas berpendingin, segera simpan di kulkas." =>
+      strings.uiUseACoolerBagAndRefrigeratePromptly,
+    "Isian krim susu perlu tetap dingin." =>
+      strings.uiKeepTheCreamFillingChilled,
+    "Didinginkan (0–4°C)" => strings.uiChilled04C,
+    "Roti isi cokelat" => strings.uiChocolateBread,
+    "Transfer bank" => strings.uiBankTransfer,
+    "Gunakan metode ini" => strings.uiSelectThisPayment,
+    "Batalkan" => strings.uiConfirmCancel,
+    "Belum ada pesanan aktif" => strings.uiNoActiveOrders,
+    "Pesanan yang sedang diproses akan muncul di sini." =>
+      strings.uiActiveOrdersHint,
+    "Belum ada pesanan yang selesai." => strings.uiNoCompletedOrders,
+    "Belum ada percakapan" => strings.uiNoChats,
+    "Buka produk lalu pilih Tanya Toko." => strings.uiChatsHint,
+    "Semua pesan sudah dibaca." => strings.uiReadAllChats,
+    "Cari makanan" => strings.uiFindFood,
+    "Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan." =>
+      strings.uiHandoffHint,
     _ => null,
   };
   if (literal != null) return literal;
@@ -915,6 +1276,68 @@ String _translateInterpolated(AppLocalizations strings, String value) {
   if (matchuiDigitValue != null) {
     final match = matchuiDigitValue;
     return strings.uiDigitValue(match.group(1) ?? '');
+  }
+  final matchuiResultsForArg0 = _patternuiResultsForArg0.firstMatch(value);
+  if (matchuiResultsForArg0 != null) {
+    final match = matchuiResultsForArg0;
+    return strings.uiResultsForArg0(match.group(1) ?? '');
+  }
+  final matchuiShowArg0Offers = _patternuiShowArg0Offers.firstMatch(value);
+  if (matchuiShowArg0Offers != null) {
+    final match = matchuiShowArg0Offers;
+    return strings.uiShowArg0Offers(match.group(1) ?? '');
+  }
+  final matchuiArg0Offers = _patternuiArg0Offers.firstMatch(value);
+  if (matchuiArg0Offers != null) {
+    final match = matchuiArg0Offers;
+    return strings.uiArg0Offers(match.group(1) ?? '');
+  }
+  final matchuiArg0PacksLeft = _patternuiArg0PacksLeft.firstMatch(value);
+  if (matchuiArg0PacksLeft != null) {
+    final match = matchuiArg0PacksLeft;
+    return strings.uiArg0PacksLeft(match.group(1) ?? '');
+  }
+  final matchuiArg0Stores = _patternuiArg0Stores.firstMatch(value);
+  if (matchuiArg0Stores != null) {
+    final match = matchuiArg0Stores;
+    return strings.uiArg0Stores(match.group(1) ?? '');
+  }
+  final matchuiPickUpArg0 = _patternuiPickUpArg0.firstMatch(value);
+  if (matchuiPickUpArg0 != null) {
+    final match = matchuiPickUpArg0;
+    return strings.uiPickUpArg0(match.group(1) ?? '');
+  }
+  final matchuiArg0Reviews = _patternuiArg0Reviews.firstMatch(value);
+  if (matchuiArg0Reviews != null) {
+    final match = matchuiArg0Reviews;
+    return strings.uiArg0Reviews(match.group(1) ?? '');
+  }
+  final matchuiArg0PacksArg1 = _patternuiArg0PacksArg1.firstMatch(value);
+  if (matchuiArg0PacksArg1 != null) {
+    final match = matchuiArg0PacksArg1;
+    return strings.uiArg0PacksArg1(match.group(1) ?? '', match.group(2) ?? '');
+  }
+  final matchuiPickupLocationArg0 = _patternuiPickupLocationArg0.firstMatch(
+    value,
+  );
+  if (matchuiPickupLocationArg0 != null) {
+    final match = matchuiPickupLocationArg0;
+    return strings.uiPickupLocationArg0(match.group(1) ?? '');
+  }
+  final matchuiPickUpByArg0 = _patternuiPickUpByArg0.firstMatch(value);
+  if (matchuiPickUpByArg0 != null) {
+    final match = matchuiPickUpByArg0;
+    return strings.uiPickUpByArg0(match.group(1) ?? '');
+  }
+  final matchui14DecArg0Wib = _patternui14DecArg0Wib.firstMatch(value);
+  if (matchui14DecArg0Wib != null) {
+    final match = matchui14DecArg0Wib;
+    return strings.ui14DecArg0Wib(match.group(1) ?? '');
+  }
+  final matchuiDistanceUpTo = _patternuiDistanceUpTo.firstMatch(value);
+  if (matchuiDistanceUpTo != null) {
+    final match = matchuiDistanceUpTo;
+    return strings.uiDistanceUpTo(match.group(1) ?? '');
   }
   return value;
 }

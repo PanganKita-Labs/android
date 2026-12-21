@@ -11,30 +11,86 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timin
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const _timing = 'Lanjut ke waktu & penyimpanan';
 const _ingredients = 'Lanjut ke bahan & alergen';
 const _review = 'Tinjau penawaran';
-const _confirmed = 'Saya sudah memeriksa isian contoh ini.';
+const _confirmed = 'Saya sudah memeriksa informasi ini.';
 const _newIngredients = 'Tepung terigu, susu dan ragi';
 const _newNote = 'Contoh petunjuk baru';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
+  const confirmation = 'Harga, stok dan informasi makanan sudah benar.';
+  const publish = 'Terbitkan penawaran';
+  testWidgets('publishing requires handling and cross-contact declarations', (
+    tester,
+  ) async {
+    final owner = await _openReview(tester);
+    final before = owner.value;
+    final session = DemoSession.of(
+      tester.element(find.byType(MerchantOfferReviewPage)),
+    );
+    final initial = session.listings.length;
+    await _tap(tester, find.text(confirmation));
+    await _tap(tester, find.text(publish));
+    expect(find.byType(MerchantOfferIngredientsPage), findsOneWidget);
+    expect(
+      find.text('Lengkapi petunjuk untuk pelanggan dan kontak silang.'),
+      findsOneWidget,
+    );
+    expect(owner.value, same(before));
+    expect(session.listings, hasLength(initial));
+  });
+
+  testWidgets(
+    'publishing uses the reviewed snapshot and updates available stock',
+    (tester) async {
+      final owner = await _openReview(tester, complete: true);
+      final session = DemoSession.of(
+        tester.element(find.byType(MerchantOfferReviewPage)),
+      );
+      final id = session.nextListingId;
+      final initial = session.listings.length;
+      await _tap(tester, find.text(confirmation));
+      await _tap(tester, find.text(publish));
+      expect(session.listings, hasLength(initial + 1));
+      final item = session.listingFor(id)!;
+      expect(item.available, 2);
+      expect(item.reserved, 0);
+      expect(item.ingredients, _newIngredients);
+      expect(item.handling, 'Simpan sesuai petunjuk toko.');
+      expect(item.allergens, contains('Susu'));
+      expect(item.contact, isNotEmpty);
+      expect(item.food.priceRupiah, 15000);
+      expect(owner.value, isNull);
+      await _tap(tester, find.byTooltip('Tambah stok'));
+      expect(session.listingFor(id)?.available, 3);
+      expect(session.listingFor(id)?.reserved, 0);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(SurplusPage), findsOneWidget);
+      expect(owner.value, isNull);
+    },
+  );
 
   testWidgets(
     'Step 4 shows the unsaved offer and Back never saves or publishes',
     (tester) async {
       final owner = await _openReview(tester);
       final prior = owner.value;
-      expect(find.text('Langkah 4 dari 4 · Tinjau Penawaran'), findsOneWidget);
+      expect(find.text('Langkah 4 dari 4 · Periksa kembali'), findsOneWidget);
       expect(find.text('Pratinjau pembeli'), findsOneWidget);
       expect(find.text('Roti contoh'), findsOneWidget);
       expect(find.text('Sisa 2 paket'), findsOneWidget);
       expect(find.text('Hemat 50%'), findsOneWidget);
+      expect(find.text('Harga awal'), findsOneWidget);
+      await _tap(tester, find.text('Ringkas'));
       expect(find.text('Harga awal'), findsNothing);
       await _tap(tester, find.text('Lihat detail'));
       expect(find.text('Harga awal'), findsOneWidget);
@@ -49,7 +105,7 @@ void main() {
       expect(find.text('Lihat detail'), findsOneWidget);
       expect(owner.value, same(prior));
       expect(find.text('Gandum, Susu'), findsOneWidget);
-      final timing = find.text('Dingin (contoh)');
+      final timing = find.text('Dingin');
       await _tap(tester, timing);
       expect(
         find.textContaining('Waktu pembuatan: 14 Des 2026 · 12.00 WIB'),
@@ -65,7 +121,7 @@ void main() {
       expect(find.textContaining('Waktu pembuatan:'), findsNothing);
       expect(find.text(_newIngredients), findsOneWidget);
       expect(find.textContaining(_newNote), findsOneWidget);
-      final publish = find.widgetWithText(FilledButton, 'Terbitkan Penawaran');
+      final publish = find.widgetWithText(FilledButton, 'Terbitkan penawaran');
       expect(tester.widget<FilledButton>(publish).onPressed, isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -79,7 +135,7 @@ void main() {
     (tester) async {
       final owner = await _openReview(tester);
       final prior = owner.value;
-      await _tap(tester, find.text('Lihat detail'));
+      expect(find.text('Ringkas'), findsOneWidget);
       await _tap(tester, find.text('Edit').at(2));
       await _expectCurrentAnswers(tester);
       await _enter(tester, find.byType(TextFormField).last, 'Catatan tambahan');
@@ -87,7 +143,7 @@ void main() {
       await _tap(tester, find.text(_review));
       expect(find.text('Catatan tambahan'), findsOneWidget);
       expect(owner.value, same(prior));
-      await _tap(tester, find.text('Simpan Draf'));
+      await _tap(tester, find.text('Kembali ke draf'));
       _expectRoute(
         tester,
         MerchantOfferIngredientsPage,
@@ -161,7 +217,7 @@ void main() {
       await _tap(tester, find.text(_ingredients));
       await _expectCurrentAnswers(tester);
       await _tap(tester, find.text(_review));
-      expect(find.text('Rp12.000'), findsOneWidget);
+      expect(find.text('Rp12.000'), findsNWidgets(2));
       expect(find.text('Hemat 60%'), findsOneWidget);
       expect(owner.value, same(prior));
     },
@@ -191,10 +247,7 @@ void main() {
       await _show(tester, check);
       expect(tester.widget<CheckboxListTile>(check).value, isFalse);
       await _tap(tester, find.text(_review));
-      expect(
-        find.text('Isi bahan utama contoh terlebih dahulu.'),
-        findsOneWidget,
-      );
+      expect(find.text('Isi bahan utama terlebih dahulu.'), findsOneWidget);
       expect(find.byType(MerchantOfferReviewPage), findsNothing);
       expect(owner.value, same(prior));
     },
@@ -220,7 +273,7 @@ void main() {
     final prior = owner.value;
     await _tap(tester, find.text(_timing));
     expect(find.byType(MerchantOfferEditorPage), findsOneWidget);
-    expect(find.text('Belum memilih ilustrasi contoh'), findsOneWidget);
+    expect(find.text('Belum memilih foto makanan'), findsOneWidget);
     expect(owner.value, same(prior));
     await _tap(tester, find.text('Simpan draf'));
     expect(owner.value?.details.name, 'Roti baru');
@@ -298,7 +351,7 @@ Future<ValueNotifier<MerchantOfferDraft?>> _freshEditor(
   return owner;
 }
 
-MerchantOfferDraft _draft() {
+MerchantOfferDraft _draft({bool complete = false}) {
   final day = DateTime(2026, 12, 14);
   return (
     details: (
@@ -318,10 +371,12 @@ MerchantOfferDraft _draft() {
       pickupStart: const TimeOfDay(hour: 18, minute: 0),
       pickupEnd: const TimeOfDay(hour: 20, minute: 0),
       storage: MerchantOfferStorageExample.chilled,
+      customerNote: complete ? 'Simpan sesuai petunjuk toko.' : '',
     ),
-    ingredients: const MerchantOfferIngredientsDraft(
+    ingredients: MerchantOfferIngredientsDraft(
+      crossContact: complete ? MerchantOfferCrossContact.possible : null,
       ingredients: 'Tepung terigu',
-      allergens: {MerchantOfferAllergen.wheat},
+      allergens: const {MerchantOfferAllergen.wheat},
       reviewed: true,
     ),
     savedAt: day,
@@ -329,8 +384,9 @@ MerchantOfferDraft _draft() {
 }
 
 Future<ValueNotifier<MerchantOfferDraft?>> _openReview(
-  WidgetTester tester,
-) async {
+  WidgetTester tester, {
+  bool complete = false,
+}) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(390, 844);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -343,8 +399,8 @@ Future<ValueNotifier<MerchantOfferDraft?>> _openReview(
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await _tap(tester, find.text('Lihat pratinjau untuk toko'));
-  final prior = _draft();
+  await openMerchantDashboard(tester);
+  final prior = _draft(complete: complete);
   final owner = tester.widget<SurplusPage>(find.byType(SurplusPage)).offerDraft
     ..value = prior;
   await tester.pumpAndSettle();

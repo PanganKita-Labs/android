@@ -5,6 +5,7 @@ import 'package:pangankita/features/shopping/demo_cart.dart';
 import 'package:pangankita/features/shopping/payment/payment_method_sheet.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const _orange = Color(0xFFE88913);
@@ -21,7 +22,7 @@ const _detailSpacing = 18.0;
 const _detailRunSpacing = 12.0;
 
 Set<String> _merchantNames(DemoCart cart) =>
-    cart.lines.map((line) => line.food.merchant).toSet();
+    cart.selectedLines.map((line) => line.food.merchant).toSet();
 
 /// Displays the unsuccessful-payment reference without a real payment attempt.
 class PaymentFailedPage extends StatelessWidget {
@@ -43,9 +44,9 @@ class PaymentFailedPage extends StatelessWidget {
         leading: const BackButton(),
         title: const I18nText('Pembayaran'),
       ),
-      body: cart.lines.isEmpty
+      body: cart.selectedLines.isEmpty
           ? const Center(
-              child: I18nText('Keranjang kosong. Tidak ada contoh pembayaran.'),
+              child: I18nText('Keranjang kosong. Belum ada status pembayaran.'),
             )
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
@@ -57,7 +58,9 @@ class PaymentFailedPage extends StatelessWidget {
                 const _NextStepsCard(),
               ],
             ),
-      bottomNavigationBar: cart.lines.isEmpty ? null : const _FailedActions(),
+      bottomNavigationBar: cart.selectedLines.isEmpty
+          ? null
+          : _FailedActions(cart: cart),
     ),
   );
 }
@@ -76,7 +79,7 @@ class _FailedHeader extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       I18nText(
-        'Contoh pembayaran belum berhasil',
+        'Pembayaran belum berhasil',
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineMedium
             ?.copyWith(color: _ink),
@@ -84,7 +87,7 @@ class _FailedHeader extends StatelessWidget {
       const SizedBox(height: 6),
       const I18nText(
         'Belum ada pembayaran yang diproses atau dikonfirmasi. '
-        'Ini hanya contoh tampilan.',
+        'Silakan coba lagi.',
         textAlign: TextAlign.center,
       ),
     ],
@@ -112,12 +115,12 @@ class _ExampleOrderCard extends StatelessWidget {
         children: [
           _FailedMerchantRow(cart: cart),
           const SizedBox(height: 16),
-          for (final line in cart.lines) ...[
+          for (final line in cart.selectedLines) ...[
             _FailedOrderLine(line: line),
             const SizedBox(height: 10),
           ],
           const Divider(height: 24),
-          const _FailedDetails(),
+          _FailedDetails(method: cart.paymentMethod.label),
         ],
       ),
     ),
@@ -136,7 +139,7 @@ class _FailedMerchantRow extends StatelessWidget {
       CircleAvatar(
         radius: _merchantRadius,
         backgroundImage: _merchantNames(cart).length == 1
-            ? AssetImage(cart.lines.first.food.image)
+            ? AssetImage(cart.selectedLines.first.food.image)
             : null,
         child: _merchantNames(cart).length == 1
             ? null
@@ -188,20 +191,21 @@ class _FailedOrderLine extends StatelessWidget {
   );
 }
 
-/// Shows unavailable payment metadata and the QRIS example.
+/// Shows the attempted method without indicating a successful payment.
 class _FailedDetails extends StatelessWidget {
-  const new();
+  const new({required this.method});
+  final String method;
 
   @override
-  Widget build(BuildContext context) => const Wrap(
+  Widget build(BuildContext context) => Wrap(
     spacing: _detailSpacing,
     runSpacing: _detailRunSpacing,
     children: [
       SizedBox(
         width: _methodWidth,
-        child: _CardDetail(label: 'Metode pembayaran', value: 'QRIS contoh'),
+        child: _CardDetail(label: 'Metode pembayaran', value: method),
       ),
-      SizedBox(
+      const SizedBox(
         width: _statusWidth,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,7 +219,7 @@ class _FailedDetails extends StatelessWidget {
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                child: I18nText('Belum tersedia'),
+                child: I18nText('Belum dibayar'),
               ),
             ),
           ],
@@ -318,34 +322,37 @@ class _AdviceRow extends StatelessWidget {
 
 /// Navigates to example routes without retrying a real payment.
 class _FailedActions extends StatelessWidget {
-  const new();
+  const new({required this.cart});
+  final DemoCart cart;
 
   @override
   Widget build(BuildContext context) => SafeArea(
     top: false,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          FilledButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.refresh),
-            label: const I18nText('Coba Bayar Lagi'),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: () => showPaymentMethodSheet(context),
-            icon: const Icon(Icons.credit_card_outlined),
-            label: const I18nText('Ganti Metode Pembayaran'),
-          ),
-          TextButton(
-            onPressed: () =>
-                Navigator.pushNamed<void>(context, AppRoutes.support),
-            child: const I18nText('Butuh bantuan?'),
-          ),
-        ],
+      child: PairedActions(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FilledButton.icon(
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.refresh),
+              label: const I18nText('Coba Bayar Lagi'),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => showPaymentMethodSheet(context, cart),
+              icon: const Icon(Icons.credit_card_outlined),
+              label: const I18nText('Ganti Metode Pembayaran'),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.pushNamed<void>(context, AppRoutes.support),
+              child: const I18nText('Butuh bantuan?'),
+            ),
+          ],
+        ),
       ),
     ),
   );

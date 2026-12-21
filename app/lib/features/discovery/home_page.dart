@@ -8,14 +8,18 @@ import 'package:pangankita/features/discovery/food_card.dart';
 import 'package:pangankita/features/discovery/hero_banner.dart';
 import 'package:pangankita/features/discovery/home_header.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/i18n/i18n_text.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/reference_icon.dart';
 
 const _categoryGap = 5.0;
-const _categoryLabelGap = 6.0;
-const _categoryFontSize = 9.0;
+const _compactCategoryGap = 4.0;
+const _categoryPadding = EdgeInsets.symmetric(horizontal: 6);
+const _compactCategoryPadding = EdgeInsets.symmetric(horizontal: 4);
+const _categoryLabelGap = 4.0;
+const _categoryFontSize = 11.0;
+const _compactCategoryFontSize = 10.0;
+const _compactCategoryWidth = 360.0;
 const _nearbySectionGap = 12.0;
 const _referenceCategoryCount = '18';
 
@@ -53,7 +57,6 @@ class HomePage extends StatefulWidget {
 /// A confirmed area is sent through [HomePage.onLocationChanged]. Only a
 /// caller-supplied callback can propagate it beyond this page.
 class _HomePageState extends State<HomePage> {
-  String _query = '';
   String _category = 'Semua';
   String _location = 'Mandala by Pass, Medan';
 
@@ -89,16 +92,8 @@ class _HomePageState extends State<HomePage> {
 
   void _selectCategory(String category) => setState(() => _category = category);
 
-  void _searchChanged(String value) => setState(() => _query = value);
-
-  /// Opens local search with the trimmed [value] as its initial query.
-  ///
-  /// Navigation does not issue any network search request.
-  void _submitSearch(String value) => Navigator.pushNamed(
-    context,
-    AppRoutes.search,
-    arguments: value.trim(),
-  ).ignore();
+  void _openSearch() =>
+      Navigator.pushNamed<void>(context, AppRoutes.search).ignore();
 
   void _openFilter() => unawaited(_filter());
 
@@ -134,9 +129,12 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = DemoFood.examples
-        .where((food) => food.matches(_query, _category))
-        .toList();
+    final filtered =
+        (DemoSession.maybeOf(context)?.catalog
+                    .where((food) => food.id != DemoFood.garlicBread.id) ??
+                DemoFood.examples)
+            .where((food) => food.matches('', _category))
+            .toList();
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -148,11 +146,7 @@ class _HomePageState extends State<HomePage> {
               onLocationTap: () => unawaited(_chooseLocation()),
             ),
             const SizedBox(height: 14),
-            _HomeSearch(
-              onChanged: _searchChanged,
-              onSubmitted: _submitSearch,
-              onFilter: _openFilter,
-            ),
+            _HomeSearch(onTap: _openSearch, onFilter: _openFilter),
             const SizedBox(height: 10),
             const HeroBanner(),
             const SizedBox(height: 20),
@@ -171,9 +165,6 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 8),
             const _MerchantBanner(),
-            const _SellerPreviewLink(),
-            const SizedBox(height: 12),
-            const _HomeDemoDisclaimer(),
           ],
         ),
       ),
@@ -201,19 +192,6 @@ class _HomeCategoryHeading extends StatelessWidget {
 }
 
 /// Identifies offers, locations, ratings, and stock as examples.
-class _HomeDemoDisclaimer extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => const I18nText(
-    'Demo offline · Semua penawaran, lokasi, rating, dan stok '
-    'adalah contoh.',
-    textAlign: TextAlign.center,
-    style: TextStyle(fontSize: _categoryFontSize, color: Colors.blueGrey),
-  );
-}
-
-/// Displays a feed title and its display-only See All action.
 class _FeedHeading extends StatelessWidget {
   const new({required this.title, required this.flash});
 
@@ -251,10 +229,8 @@ class _FeedHeading extends StatelessWidget {
           padding: EdgeInsets.zero,
           foregroundColor: PanganKitaColors.textSecondaryCool,
         ),
-        onPressed: () => DemoNotice.show(
-          context,
-          'Semua contoh untuk bagian ini sudah ditampilkan.',
-        ),
+        onPressed: () =>
+            Navigator.pushNamed(context, AppRoutes.search).ignore(),
         child: const I18nText(
           'Lihat Semua',
           style: TextStyle(
@@ -324,8 +300,11 @@ class _MerchantBanner extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(15)),
       ),
     ),
-    onPressed: () =>
-        Navigator.pushNamed(context, AppRoutes.nearbyStores).ignore(),
+    onPressed: () => Navigator.pushNamed(
+      context,
+      AppRoutes.nearbyStores,
+      arguments: NearbyOrigin.bestSellers,
+    ).ignore(),
     child: const Row(
       spacing: 15,
       children: [
@@ -335,7 +314,7 @@ class _MerchantBanner extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               I18nText(
-                'Mau lihat berdasarkan toko?',
+                'Toko Terlaris',
                 style: TextStyle(
                   fontFamily: PanganKitaTheme.emphasisFontFamily,
                   fontSize: 13,
@@ -343,7 +322,7 @@ class _MerchantBanner extends StatelessWidget {
                 ),
               ),
               I18nText(
-                'Jelajahi semua merchant di dekatmu',
+                'Temukan toko favorit banyak orang.',
                 style: TextStyle(
                   fontFamily: PanganKitaTheme.bodyFontFamily,
                   fontSize: 9,
@@ -360,32 +339,17 @@ class _MerchantBanner extends StatelessWidget {
   );
 }
 
-class _SellerPreviewLink extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => TextButton(
-    onPressed: () =>
-        Navigator.pushNamed(context, AppRoutes.merchantSurplusPreview).ignore(),
-    child: const I18nText('Lihat pratinjau untuk toko'),
-  );
-}
-
-/// Connects the home search input and filter button to caller callbacks.
 class _HomeSearch extends StatelessWidget {
-  const new({
-    required this.onChanged,
-    required this.onSubmitted,
-    required this.onFilter,
-  });
-  final ValueChanged<String> onChanged;
-  final ValueChanged<String> onSubmitted;
+  const new({required this.onTap, required this.onFilter});
+  final VoidCallback onTap;
   final VoidCallback onFilter;
 
   @override
   Widget build(BuildContext context) => TextField(
-    onChanged: onChanged,
-    onSubmitted: onSubmitted,
+    readOnly: true,
+    canRequestFocus: false,
+    showCursor: false,
+    onTap: onTap,
     textInputAction: TextInputAction.search,
     style: const TextStyle(fontSize: 11),
     decoration: InputDecoration(
@@ -421,42 +385,49 @@ class _HomeCategories extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      spacing: _categoryGap,
-      children: [
-        for (final category in DemoFood.categories)
-          ChoiceChip(
-            label: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: _categoryLabelGap,
-              children: [
-                I18nText(category),
-                if (category == 'Semua') const _ReferenceCategoryCount(),
-              ],
+  Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < _compactCategoryWidth;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        spacing: compact ? _compactCategoryGap : _categoryGap,
+        children: [
+          for (final category in DemoFood.categories)
+            ChoiceChip(
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: _categoryLabelGap,
+                children: [
+                  I18nText(category),
+                  if (category == 'Semua') const _ReferenceCategoryCount(),
+                ],
+              ),
+              selected: selected == category,
+              onSelected: (value) => onSelected(category),
+              showCheckmark: false,
+              shape: const StadiumBorder(),
+              side: BorderSide.none,
+              backgroundColor: Colors.white,
+              selectedColor: PanganKitaColors.brandPrimaryStrong,
+              padding: EdgeInsets.zero,
+              labelPadding: compact
+                  ? _compactCategoryPadding
+                  : _categoryPadding,
+              labelStyle: TextStyle(
+                fontFamily: PanganKitaTheme.bodyFontFamily,
+                fontSize: compact
+                    ? _compactCategoryFontSize
+                    : _categoryFontSize,
+                fontWeight: FontWeight.w500,
+                color: selected == category
+                    ? Colors.white
+                    : PanganKitaColors.textPrimary,
+              ),
             ),
-            selected: selected == category,
-            onSelected: (value) => onSelected(category),
-            showCheckmark: false,
-            shape: const StadiumBorder(),
-            side: BorderSide.none,
-            backgroundColor: Colors.white,
-            selectedColor: PanganKitaColors.brandPrimaryStrong,
-            padding: const EdgeInsets.symmetric(horizontal: 3),
-            labelPadding: const EdgeInsets.symmetric(horizontal: 6),
-            labelStyle: TextStyle(
-              fontFamily: PanganKitaTheme.bodyFontFamily,
-              fontSize: _categoryFontSize,
-              fontWeight: FontWeight.w500,
-              color: selected == category
-                  ? Colors.white
-                  : PanganKitaColors.textPrimary,
-            ),
-          ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 /// Displays the illustrative count or caption for a category.
@@ -467,12 +438,12 @@ class _ReferenceCategoryCount extends StatelessWidget {
   Widget build(BuildContext context) => const DecoratedBox(
     decoration: BoxDecoration(color: Color(0x27FFFFFF), shape: BoxShape.circle),
     child: Padding(
-      padding: EdgeInsets.all(5),
+      padding: EdgeInsets.all(4),
       child: I18nText(
         _referenceCategoryCount,
         style: TextStyle(
           fontFamily: PanganKitaTheme.emphasisFontFamily,
-          fontSize: 9,
+          fontSize: _compactCategoryFontSize,
           height: 1,
           fontWeight: FontWeight.w600,
         ),

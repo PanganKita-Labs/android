@@ -69,4 +69,7 @@ enum MerchantReviewAction {
 
   /// Save all inputs to the existing session draft.
   save,
+
+  /// Publish after the final seller confirmation.
+  publish,
 }

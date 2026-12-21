@@ -26,7 +26,7 @@ class _SurplusLoadFailurePreviewState
   static const _retryDelay = Duration(milliseconds: 450);
 
   Timer? _retryTimer;
-  _SurplusFailureFeedback? _feedback;
+  bool _noDraft = false;
 
   @override
   void dispose() {
@@ -38,11 +38,12 @@ class _SurplusLoadFailurePreviewState
   Widget build(BuildContext context) {
     final copy = _labels(context);
     final retrying = _retryTimer != null;
+    final unavailable = _noDraft ? copy.merchantFailureNoDraft : null;
 
     return ListView(
       padding: const EdgeInsets.all(_failureGutter),
       children: [
-        Text(copy.uiDemoStoreMedan, style: const TextStyle(color: _muted)),
+        Text(merchantSubtitle(context), style: const TextStyle(color: _muted)),
         const SizedBox(height: _failureGutter),
         Text(copy.uiDemoDate, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: _failureGutter),
@@ -51,16 +52,13 @@ class _SurplusLoadFailurePreviewState
           onDraft: retrying ? null : _openDraft,
           onClosed: retrying ? null : widget.onClosed,
         ),
-        const Divider(height: 1),
         const SizedBox(height: PanganKitaSpacing.lg),
         _SurplusFailurePanel(
           onRetry: retrying ? null : _retry,
           onDraft: retrying ? null : _openDraft,
-          onSupport: retrying ? null : _showSupportUnavailable,
+          onSupport: retrying ? null : _support,
           hasDraft: widget.hasDraft,
-          message: retrying
-              ? copy.merchantFailureRetrying
-              : _feedback?.label(copy),
+          message: retrying ? copy.merchantFailureRetrying : unavailable,
         ),
       ],
     );
@@ -73,21 +71,11 @@ class _SurplusLoadFailurePreviewState
 
   void _openDraft() {
     if (widget.onDraft()) return;
-    setState(() => _feedback = _SurplusFailureFeedback.noDraft);
+    setState(() => _noDraft = true);
   }
 
-  void _showSupportUnavailable() =>
-      setState(() => _feedback = _SurplusFailureFeedback.noSupport);
-}
-
-enum _SurplusFailureFeedback {
-  noDraft,
-  noSupport;
-
-  String label(AppLocalizations copy) => switch (this) {
-    noDraft => copy.merchantFailureNoDraft,
-    noSupport => copy.merchantFailureNoSupport,
-  };
+  void _support() =>
+      Navigator.pushNamed<void>(context, AppRoutes.support).ignore();
 }
 
 class _SurplusFailureTabs extends StatelessWidget {
@@ -111,9 +99,7 @@ class _SurplusFailureTabs extends StatelessWidget {
           child: Semantics(
             selected: true,
             child: DecoratedBox(
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: _green, width: 2)),
-              ),
+              decoration: _tabDecoration(selected: true),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: _failureGap),
                 child: Text(
@@ -228,40 +214,42 @@ class _SurplusFailureActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = _labels(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _failureGap,
-      children: [
-        FilledButton.icon(
-          onPressed: onRetry,
-          icon: const Icon(Icons.refresh),
-          label: Text(copy.merchantFailureRetry, textAlign: TextAlign.center),
-        ),
-        OutlinedButton(
-          onPressed: onDraft,
-          child: Text(
-            hasDraft
-                ? copy.merchantFailureSavedDraft
-                : copy.merchantFailureOpenDraft,
-            textAlign: TextAlign.center,
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: _failureGap,
+        children: [
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(copy.merchantFailureRetry, textAlign: TextAlign.center),
           ),
-        ),
-        Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(copy.uiNeedHelp, style: const TextStyle(color: _muted)),
-            TextButton(
-              onPressed: onSupport,
-              child: Text(
-                copy.merchantFailureSupport,
-                textAlign: TextAlign.center,
-                style: const TextStyle(decoration: TextDecoration.underline),
-              ),
+          OutlinedButton(
+            onPressed: onDraft,
+            child: Text(
+              hasDraft
+                  ? copy.merchantFailureSavedDraft
+                  : copy.merchantFailureOpenDraft,
+              textAlign: TextAlign.center,
             ),
-          ],
-        ),
-      ],
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(copy.uiNeedHelp, style: const TextStyle(color: _muted)),
+              TextButton(
+                onPressed: onSupport,
+                child: Text(
+                  copy.merchantFailureSupport,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(decoration: TextDecoration.underline),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

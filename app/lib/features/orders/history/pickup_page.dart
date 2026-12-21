@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const Color _ink = PanganKitaColors.inkDeep;
@@ -18,7 +22,15 @@ class PickupPage extends StatelessWidget {
   ///
   /// [quantity] is display input, not confirmation of collected stock.
   /// A review action forwards both values to another local preview route.
-  const new({required this.food, required this.quantity, super.key});
+  const new({
+    required this.food,
+    required this.quantity,
+    this.order,
+    super.key,
+  });
+
+  /// Collected receipt, if opened from history.
+  final MockOrder? order;
 
   /// Example listing displayed in the completed order.
   final DemoFood food;
@@ -52,15 +64,22 @@ class PickupPage extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           const I18nText(
-            'Contoh tampilan pengambilan selesai.\n'
-            'Belum ada pengambilan nyata yang dikonfirmasi.',
+            'Terima kasih sudah menyelamatkan makanan.',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          _PickupSummary(food: food, quantity: quantity),
+          _PickupSummary(
+            order:
+                order ??
+                sampleOrder(
+                  food,
+                  quantity: quantity,
+                  status: OrderStage.collected,
+                ),
+          ),
           const SizedBox(height: 12),
 
-          _PickupActions(food: food, quantity: quantity),
+          _PickupActions(food: food, quantity: quantity, order: order),
         ],
       ),
     ),
@@ -69,41 +88,46 @@ class PickupPage extends StatelessWidget {
 
 /// Shows review and navigation actions for a pickup preview.
 class _PickupActions extends StatelessWidget {
-  const new({required this.food, required this.quantity});
+  const new({required this.food, required this.quantity, required this.order});
+  final MockOrder? order;
 
   final DemoFood food;
   final int quantity;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      FilledButton.icon(
-        style: FilledButton.styleFrom(
-          backgroundColor: PanganKitaColors.brandPrimary,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(54),
+  Widget build(BuildContext context) => PairedActions(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (order case final entry?
+            when DemoSession.maybeOf(context)?.reviewed(entry.id) == true)
+          const Center(child: I18nText('Sudah diulas'))
+        else
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: PanganKitaColors.brandPrimary,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              AppRoutes.review,
+              arguments: order ?? (food: food, quantity: quantity),
+            ).ignore(),
+            icon: const Icon(Icons.star),
+            label: const I18nText('Beri Ulasan'),
+          ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.home,
+            (route) => false,
+          ).ignore(),
+          icon: const Icon(Icons.home_outlined),
+          label: const I18nText('Kembali ke Beranda'),
         ),
-        onPressed: () => Navigator.pushNamed(
-          context,
-          AppRoutes.review,
-          arguments: (food: food, quantity: quantity),
-        ).ignore(),
-        icon: const Icon(Icons.star),
-        label: const I18nText('Beri Ulasan'),
-      ),
-      const SizedBox(height: 12),
-      OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-        onPressed: () => Navigator.pushNamedAndRemoveUntil(
-          context,
-          AppRoutes.home,
-          (route) => false,
-        ).ignore(),
-        icon: const Icon(Icons.home_outlined),
-        label: const I18nText('Kembali ke Beranda'),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -139,11 +163,9 @@ class _PickupMerchant extends StatelessWidget {
 
 /// Displays the fixture food and preview quantity.
 class _PickupProduct extends StatelessWidget {
-  const new({required this.food, required this.quantity});
-
-  final DemoFood food;
-  final int quantity;
-
+  const new({required this.line});
+  final MockLine line;
+  DemoFood get food => line.food;
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -163,7 +185,7 @@ class _PickupProduct extends StatelessWidget {
               food.title,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            I18nText('$quantity × ${food.price}'),
+            I18nText('${line.quantity} × ${formatRupiah(line.unitPrice)}'),
           ],
         ),
       ),
@@ -173,11 +195,8 @@ class _PickupProduct extends StatelessWidget {
 
 /// Shows illustrative pickup and payment information.
 class _PickupSummary extends StatelessWidget {
-  const new({required this.food, required this.quantity});
-
-  final DemoFood food;
-  final int quantity;
-
+  const new({required this.order});
+  final MockOrder order;
   @override
   Widget build(BuildContext context) => Card(
     color: Colors.white,
@@ -187,20 +206,22 @@ class _PickupSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _PickupMerchant(food: food),
+          _PickupMerchant(food: order.food),
           const SizedBox(height: 12),
-          _PickupProduct(food: food, quantity: quantity),
-          const Divider(height: 20),
-          const _SummaryRow(label: 'Kode pengambilan', value: 'Belum tersedia'),
-          const SizedBox(height: 12),
-          const _SummaryRow(
-            label: 'Waktu pengambilan',
-            value: 'Belum tersedia',
-          ),
+          for (final line in order.lines) _PickupProduct(line: line),
           const Divider(height: 20),
           _SummaryRow(
-            label: 'Total contoh',
-            value: formatRupiah(quantity * food.priceRupiah),
+            label: 'Kode pengambilan',
+            value:
+                '${order.displayCode} · '
+                '${translateDisplayText(context, 'Terpakai')}',
+          ),
+          const SizedBox(height: 12),
+          const _SummaryRow(label: 'Waktu pengambilan', value: '19.48 WIB'),
+          const Divider(height: 20),
+          _SummaryRow(
+            label: 'Total',
+            value: formatRupiah(order.total),
             emphasized: true,
           ),
         ],
@@ -226,11 +247,14 @@ class _SummaryRow extends StatelessWidget {
     children: [
       Expanded(child: I18nText(label)),
       const SizedBox(width: 8),
-      I18nText(
-        value,
-        style: emphasized
-            ? Theme.of(context).textTheme.titleLarge?.copyWith(color: _green)
-            : Theme.of(context).textTheme.bodyMedium?.copyWith(color: _ink),
+      Flexible(
+        child: I18nText(
+          value,
+          textAlign: TextAlign.end,
+          style: emphasized
+              ? Theme.of(context).textTheme.titleLarge?.copyWith(color: _green)
+              : Theme.of(context).textTheme.bodyMedium?.copyWith(color: _ink),
+        ),
       ),
     ],
   );

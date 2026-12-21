@@ -14,7 +14,8 @@ final int _samplePeak = _sampleWeek.reduce((a, b) => a > b ? a : b);
 final double _sampleShare = _sampleCollected / _sampleOffered;
 
 class _MerchantResultsWeek extends StatelessWidget {
-  const new();
+  const new(this.session);
+  final MerchantPreviewSession session;
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +25,19 @@ class _MerchantResultsWeek extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: PanganKitaSpacing.sm,
       children: [
-        _WeekDataNotice(copy.merchantResultsWeekDemo),
         const _WeekProgress(),
-        const _WeekUncollected(),
-        _WeekHeading(copy.merchantResultsWeekDaily),
-        _WeekChart(locale: locale),
+
+        _WeekPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: PanganKitaSpacing.sm,
+            children: [
+              _WeekHeading(copy.merchantResultsWeekDaily),
+              _WeekChart(locale: locale),
+            ],
+          ),
+        ),
+        _WeekUncollected(session),
         const _WeekSummary(),
       ],
     );
@@ -65,12 +74,12 @@ class _WeekHeading extends StatelessWidget {
 class _WeekProgress extends StatelessWidget {
   const new();
 
-  static const _countSize = 44.0;
+  static const _countSize = 28.0;
   static const _countLineHeight = 1.1;
 
   TextStyle? _countStyle(BuildContext context) =>
       Theme.of(context).textTheme.displayMedium?.copyWith(
-        color: _green,
+        color: Colors.white,
         fontSize: _countSize,
         height: _countLineHeight,
         fontWeight: FontWeight.w700,
@@ -86,51 +95,71 @@ class _WeekProgress extends StatelessWidget {
     final rate = NumberFormat.percentPattern(locale).format(_sampleShare);
 
     return _WeekPanel(
+      background: _green,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: PanganKitaSpacing.sm,
         children: [
-          _WeekHeading(copy.merchantResultsWeekAchievements),
-          Wrap(
-            spacing: PanganKitaSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(collected, style: _countStyle(context)),
-              Text(copy.merchantResultsWeekPicked),
-            ],
+          Semantics(
+            header: true,
+            child: Text(
+              copy.merchantResultsWeekValue,
+              style: const TextStyle(color: Colors.white),
+            ),
           ),
-          Row(
-            children: [
-              Expanded(
-                child: LinearProgressIndicator(
-                  value: _sampleShare,
-                  minHeight: PanganKitaSpacing.sm,
-                  borderRadius: _cardRadius,
-                  color: _green,
-                  backgroundColor: PanganKitaColors.borderNeutral,
-                  semanticsLabel: copy.merchantResultsWeekRate,
-                  semanticsValue: rate,
-                ),
-              ),
-              const SizedBox(width: PanganKitaSpacing.sm),
-              Text(rate, style: const TextStyle(color: _green)),
-            ],
+          Text(
+            formatRupiah(_sampleCollected * _sampleValuePerPickup),
+            style: _countStyle(context),
           ),
-          _WeekDataNotice(copy.merchantResultsWeekOffered(collected, offered)),
+          _WeeklyRate(
+            caption: copy.merchantResultsWeekOffered(collected, offered),
+            rate: rate,
+          ),
+          LinearProgressIndicator(
+            value: _sampleShare,
+            minHeight: PanganKitaSpacing.sm,
+            borderRadius: _cardRadius,
+            color: PanganKitaColors.brandPrimary,
+            backgroundColor: PanganKitaColors.borderNeutral,
+            semanticsLabel: copy.merchantResultsWeekRate,
+            semanticsValue: rate,
+          ),
         ],
       ),
     );
   }
 }
 
+class _WeeklyRate extends StatelessWidget {
+  const new({required this.caption, required this.rate});
+  final String caption;
+  final String rate;
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    spacing: PanganKitaSpacing.sm,
+    children: [
+      Text(caption, style: const TextStyle(color: Colors.white)),
+      Text(
+        rate,
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ],
+  );
+}
+
 class _WeekUncollected extends StatelessWidget {
-  const new();
+  const new(this.session);
+  final MerchantPreviewSession session;
 
   void _openSurplus(BuildContext context) {
     Navigator.pushReplacementNamed<void, void>(
       context,
       AppRoutes.merchantSurplusPreview,
-      arguments: MerchantPreviewSession.fromRoute(context),
+      arguments: session,
     ).ignore();
   }
 
@@ -321,37 +350,27 @@ class _WeekSummary extends StatelessWidget {
     final copy = _strings(context);
     final locale = Localizations.localeOf(context).languageCode;
 
-    return _WeekPanel(
-      child: Column(
-        children: [
-          _WeekSummaryRow(
-            icon: Icons.payments_outlined,
-            label: copy.merchantResultsWeekValue,
-            value: formatRupiah(_sampleCollected * _sampleValuePerPickup),
-          ),
-          const Divider(color: _border),
-          _WeekSummaryRow(
-            icon: Icons.donut_large_outlined,
-            label: copy.merchantResultsWeekRate,
-            value: NumberFormat.percentPattern(locale).format(_sampleShare),
-          ),
-          const Divider(color: _border),
-          _WeekSummaryRow(
-            icon: Icons.info_outline,
-            label: copy.merchantResultsWeekCarbon,
-            value: copy.merchantResultsWeekNotCalculated,
-          ),
-          _WeekDataNotice(copy.merchantResultsWeekCarbonExplanation),
-        ],
-      ),
+    return Column(
+      spacing: PanganKitaSpacing.sm,
+      children: [
+        _WeekSummaryRow(
+          label: copy.merchantResultsWeekRate,
+          value: NumberFormat.percentPattern(locale).format(_sampleShare),
+        ),
+
+        _WeekSummaryRow(
+          label: copy.merchantResultsWeekCarbon,
+          value: copy.merchantResultsWeekNotCalculated,
+        ),
+        _WeekDataNotice(copy.merchantResultsWeekCarbonExplanation),
+      ],
     );
   }
 }
 
 class _WeekSummaryRow extends StatelessWidget {
-  const new({required this.icon, required this.label, required this.value});
+  const new({required this.label, required this.value});
 
-  final IconData icon;
   final String label;
   final String value;
 
@@ -368,8 +387,6 @@ class _WeekSummaryRow extends StatelessWidget {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: PanganKitaSpacing.md, color: _ink),
-          const SizedBox(width: PanganKitaSpacing.sm),
           Expanded(
             child: compact
                 ? Column(

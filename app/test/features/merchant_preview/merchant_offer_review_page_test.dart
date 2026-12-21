@@ -12,10 +12,11 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
-const _entry = 'Tinjau draf contoh';
+const _entry = 'Tinjau draf';
 const _back = 'Kembali ke draf';
-const _draftSaved = 'Draf tersimpan untuk sesi ini';
+const _draftSaved = 'Draf tersimpan';
 const MerchantOfferReviewData _example = (
   name: 'A sample offering',
   category: 'Pastry',
@@ -257,6 +258,8 @@ void main() {
               find.text(labels.merchantFinalStep).hitTestable(),
               findsOneWidget,
             );
+            expect(find.text(labels.sellerCollapse), findsOneWidget);
+            await _tap(tester, find.text(labels.sellerCollapse));
             await _tap(tester, find.text(labels.sellerExpand));
             expect(find.text(labels.sellerCollapse), findsOneWidget);
             expect(find.text(labels.sellerOriginal), findsOneWidget);
@@ -272,7 +275,7 @@ void main() {
               expect(target.hitTestable(), findsOneWidget);
             }
             final save = find.widgetWithText(
-              OutlinedButton,
+              TextButton,
               labels.merchantFinalSave,
             );
             final publish = find.widgetWithText(
@@ -280,7 +283,7 @@ void main() {
               labels.merchantFinalPublish,
             );
             expect(save.hitTestable(), findsOneWidget);
-            expect(tester.widget<OutlinedButton>(save).onPressed, isNotNull);
+            expect(tester.widget<TextButton>(save).onPressed, isNotNull);
             expect(tester.widget<FilledButton>(publish).onPressed, isNull);
             expect(tester.takeException(), isNull);
           },
@@ -533,7 +536,7 @@ Future<void> _openHome(WidgetTester tester) async {
 
 Future<void> _openEditor(WidgetTester tester) async {
   await _openHome(tester);
-  await _tap(tester, find.text('Lihat pratinjau untuk toko'));
+  await openMerchantDashboard(tester);
   await _tap(tester, find.text('Tambah makanan'));
   expect(find.byType(MerchantOfferEditorPage), findsOneWidget);
 }

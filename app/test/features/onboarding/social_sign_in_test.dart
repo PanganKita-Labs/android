@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/onboarding/account_picker_page.dart';
 import 'package:pangankita/features/onboarding/social_sign_in.dart';
+
+import 'package:pangankita/shared/demo_session.dart';
 
 import '../../helpers/font_test_utils.dart';
 
@@ -12,18 +16,23 @@ void main() {
   testWidgets('social artwork matches the reference and stays demo-only', (
     tester,
   ) async {
+    final session = DemoSession();
+    addTearDown(session.dispose);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const Scaffold(
-          body: Center(
-            child: SizedBox(
-              width: 332,
-              height: 100,
-              child: RepaintBoundary(
-                child: ColoredBox(
-                  color: PanganKitaColors.surfaceWarm,
-                  child: SocialSignIn(),
+      session.wrap(
+        MaterialApp(
+          routes: {AppRoutes.chooseAccount: (_) => const AccountPickerPage()},
+          theme: PanganKitaTheme.light,
+          home: const Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 332,
+                height: 100,
+                child: RepaintBoundary(
+                  child: ColoredBox(
+                    color: PanganKitaColors.surfaceWarm,
+                    child: SocialSignIn(),
+                  ),
                 ),
               ),
             ),
@@ -81,9 +90,12 @@ void main() {
     );
     await tester.tap(google);
     await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Login Google belum terhubung.'),
-      findsOneWidget,
-    );
+    expect(find.byType(AccountPickerPage), findsOneWidget);
+    expect(find.text('vincent@example.com'), findsOneWidget);
+    expect(find.text('mawar@example.com'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    await tester.tap(find.text('Kembali ke pilihan masuk'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SocialSignIn), findsOneWidget);
   });
 }

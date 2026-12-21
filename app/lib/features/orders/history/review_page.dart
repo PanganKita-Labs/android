@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
@@ -21,13 +23,18 @@ const _tagRadius = 12.0;
 const _tagMinHeight = 48.0;
 const _merchantRadius = 24.0;
 
-/// Local review-form preview without a submitted or saved review.
+/// Collects a rating, feedback and optional local image for a pickup.
 class ReviewPage extends StatefulWidget {
-  /// Creates a review-form preview for [food] and [quantity].
+  /// Creates a review form for [food] and [quantity].
   ///
   /// The example quantity identifies the displayed pickup context; rating,
-  /// tags, and name visibility stay local. No review submission occurs.
-  const new({required this.food, required this.quantity, super.key});
+  /// tags, and name visibility stay in the app session.
+  const new({
+    required this.food,
+    required this.quantity,
+    this.order,
+    super.key,
+  });
 
   /// Example product to describe.
   final DemoFood food;
@@ -35,17 +42,50 @@ class ReviewPage extends StatefulWidget {
   /// Example quantity.
   final int quantity;
 
+  /// Specific completed order being reviewed.
+  final MockOrder? order;
+
   @override
   State<ReviewPage> createState() => _ReviewPageState();
 }
 
 /// Owns the example rating, selected tags, and name-visibility choice.
 ///
-/// No review is submitted, persisted, or associated with an account.
+/// Only the purchaser may post a review on a completed local order.
 class _ReviewPageState extends State<ReviewPage> {
   int _rating = 0;
   Set<String> _tags = {};
   bool _showName = true;
+  bool _photo = false;
+  String _comment = '';
+  void _toggleTag(String label) => setState(() {
+    _tags = _tags.contains(label)
+        ? _tags.difference(<String>{label})
+        : <String>{..._tags, label};
+  });
+  void _submit() {
+    if (ModalRoute.isCurrentOf(context) != true || _rating == 0) return;
+    final session = DemoSession.read(context);
+    final order = widget.order ?? session?.orderFor(widget.food);
+    if (session == null || order == null || session.reviewed(order.id)) return;
+    final text = [
+      ..._tags.map((key) => translateDisplayText(context, key)),
+      _comment.trim(),
+    ].where((item) => item.isNotEmpty).join(' · ');
+    session.review(
+      widget.food,
+      _rating,
+      text,
+      anonymous: !_showName,
+      photo: _photo ? widget.food.image : null,
+      orderId: order.id,
+    );
+    if (!session.reviewed(order.id)) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: I18nText('Ulasan terkirim')));
+    Navigator.maybePop(context).ignore();
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -59,7 +99,11 @@ class _ReviewPageState extends State<ReviewPage> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
-          _ReviewProduct(food: widget.food, quantity: widget.quantity),
+          _ReviewProduct(
+            food: widget.food,
+            quantity: widget.quantity,
+            order: widget.order,
+          ),
           const SizedBox(height: 20),
           I18nText(
             'Bagaimana makananmu?',
@@ -72,33 +116,31 @@ class _ReviewPageState extends State<ReviewPage> {
             onSelected: (rating) => setState(() => _rating = rating),
           ),
           const SizedBox(height: 12),
-          _TagPicker(
-            selected: _tags,
-            onToggled: (label) => setState(() {
-              _tags = _tags.contains(label)
-                  ? _tags.difference(<String>{label})
-                  : <String>{..._tags, label};
-            }),
-          ),
+          _TagPicker(selected: _tags, onToggled: _toggleTag),
           const SizedBox(height: 18),
-          const _ReviewNarrativeInput(),
+          _ReviewNarrativeInput(onChanged: (text) => _comment = text),
           const SizedBox(height: 6),
-          const _PhotoPicker(),
+          _PhotoPicker(
+            image: _photo ? widget.food.image : null,
+            onPressed: () => setState(() => _photo = !_photo),
+          ),
           _ReviewDisplayName(
             value: _showName,
             onChanged: (value) => setState(() => _showName = value ?? false),
           ),
           const SizedBox(height: 8),
-          const _ReviewSubmitButton(),
+          _ReviewSubmitButton(onPressed: _rating > 0 ? _submit : null),
         ],
       ),
     ),
   );
 }
 
-/// Displays the unavailable image-attachment affordance.
+/// Toggles the packaged image without accessing the device gallery.
 class _PhotoPicker extends StatelessWidget {
-  const new();
+  const new({required this.image, required this.onPressed});
+  final String? image;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -109,10 +151,17 @@ class _PhotoPicker extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 8),
+      if (image case final path?)
+        SizedBox.square(
+          dimension: _photoSize,
+          child: Image.asset(path, fit: BoxFit.cover),
+        ),
       OutlinedButton.icon(
-        onPressed: () => DemoNotice.unavailable(context),
-        icon: const Icon(Icons.add_a_photo_outlined),
-        label: const I18nText('Tambah foto'),
+        onPressed: onPressed,
+        icon: Icon(
+          image == null ? Icons.add_a_photo_outlined : Icons.delete_outline,
+        ),
+        label: I18nText(image == null ? 'Tambah foto' : 'Hapus foto'),
       ),
     ],
   );
@@ -149,7 +198,10 @@ class _RatingPicker extends StatelessWidget {
       ),
       if (rating > 0)
         Chip(
-          label: I18nText('$rating dari $_starCount bintang · contoh'),
+          label: Text(
+            '$rating ${translateDisplayText(context, 'dari')} '
+            '$_starCount ${translateDisplayText(context, 'bintang')}',
+          ),
           backgroundColor: const Color(0xFFFFF0DF),
         ),
     ],
@@ -210,7 +262,8 @@ class _TagPicker extends StatelessWidget {
 
 /// Collects optional review text without saving it.
 class _ReviewNarrativeInput extends StatelessWidget {
-  const new();
+  const new({required this.onChanged});
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -222,6 +275,7 @@ class _ReviewNarrativeInput extends StatelessWidget {
       ),
       const SizedBox(height: 8),
       TextField(
+        onChanged: onChanged,
         maxLines: _reviewTextMaxLines,
         maxLength: _maxReviewLength,
         decoration: InputDecoration(
@@ -247,20 +301,21 @@ class _ReviewDisplayName extends StatelessWidget {
     value: value,
     onChanged: onChanged,
     title: const I18nText('Tampilkan nama saya'),
-    subtitle: const I18nText('Pilihan ini hanya contoh dan tidak disimpan.'),
+
     controlAffinity: ListTileControlAffinity.leading,
     contentPadding: EdgeInsets.zero,
   );
 }
 
-/// Explains that submitting reviews is unavailable.
+/// Offers submission once the buyer selects a rating.
 class _ReviewSubmitButton extends StatelessWidget {
-  const new();
+  const new({required this.onPressed});
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => FilledButton.icon(
     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-    onPressed: () => DemoNotice.unavailable(context),
+    onPressed: onPressed,
     icon: const Icon(Icons.send_outlined),
     label: const I18nText('Kirim Ulasan'),
   );
@@ -298,11 +353,9 @@ class _ReviewMerchant extends StatelessWidget {
 
 /// Shows the product and quantity associated with the preview.
 class _ReviewFood extends StatelessWidget {
-  const new({required this.food, required this.quantity});
-
-  final DemoFood food;
-  final int quantity;
-
+  const new({required this.line});
+  final MockLine line;
+  DemoFood get food => line.food;
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -322,7 +375,7 @@ class _ReviewFood extends StatelessWidget {
               food.title,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            I18nText('$quantity × ${food.price}'),
+            I18nText('${line.quantity} × ${formatRupiah(line.unitPrice)}'),
           ],
         ),
       ),
@@ -332,7 +385,8 @@ class _ReviewFood extends StatelessWidget {
 
 /// Groups fixture product identity and pickup context.
 class _ReviewProduct extends StatelessWidget {
-  const new({required this.food, required this.quantity});
+  const new({required this.food, required this.quantity, required this.order});
+  final MockOrder? order;
 
   final DemoFood food;
   final int quantity;
@@ -350,7 +404,16 @@ class _ReviewProduct extends StatelessWidget {
         children: [
           _ReviewMerchant(food: food),
           const SizedBox(height: 12),
-          _ReviewFood(food: food, quantity: quantity),
+          for (final line
+              in order?.lines ??
+                  [
+                    MockLine(
+                      food: food,
+                      quantity: quantity,
+                      unitPrice: food.priceRupiah,
+                    ),
+                  ])
+            _ReviewFood(line: line),
         ],
       ),
     ),

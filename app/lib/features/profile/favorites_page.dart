@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const Color _orange = PanganKitaColors.brandAccent;
-const List<DemoFood> _foods = [
-  DemoFood.buns,
-  DemoFood.garlicBread,
-  DemoFood.roti,
-];
+const _labelGap = 6.0;
+const _lineGap = 4.0;
+const _badgeSize = 10.0;
 const _cornerRadius = 12.0;
 const _cardRadius = 16.0;
 const _tabIconSize = 19.0;
@@ -21,7 +21,7 @@ const _merchantAvatarRadius = 11.0;
 const _storeImageRadius = 10.0;
 const _storeImageSize = 64.0;
 
-/// Display-only favorites based on the supplied account design.
+/// Saved foods and merchants for the selected profile.
 class FavoritesPage extends StatefulWidget {
   /// Creates local example favorites without account storage.
   const new({super.key});
@@ -30,18 +30,44 @@ class FavoritesPage extends StatefulWidget {
   State<FavoritesPage> createState() => _FavoritesPageState();
 }
 
-/// Owns local favorite item visibility and the food/store tab.
-///
-/// Food removals update an ID set, while the example merchant has a
-/// separate visibility flag. Neither removal updates other pages or storage.
+/// The tab is local. Hearts follow the selected account across routes.
 class _FavoritesPageState extends State<FavoritesPage> {
-  final Set<String> _visibleFoodIds = {for (final food in _foods) food.id};
   bool _showStores = false;
-  bool _showExampleStore = true;
+  final _standalone = DemoAccount();
+
+  @override
+  void dispose() {
+    _standalone.dispose();
+    super.dispose();
+  }
+
+  ({Iterable<DemoFood> foods, Map<String, DemoFood> stores}) _saved(
+    DemoSession? session,
+    DemoAccount account,
+  ) {
+    final catalog = <String, DemoFood>{
+      for (final food in [
+        DemoFood.garlicBread,
+        ...DemoFood.examples,
+        ...?session?.catalog,
+      ])
+        food.id: food,
+    };
+    final foods = account.favorites
+        .map((id) => catalog[id])
+        .whereType<DemoFood>();
+    final stores = {
+      for (final food in catalog.values)
+        if (account.isFavoriteStore(food.merchant)) food.merchant: food,
+    };
+    return (foods: foods, stores: stores);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final foods = _foods.where((food) => _visibleFoodIds.contains(food.id));
+    final session = DemoSession.maybeOf(context);
+    final account = session?.account ?? _standalone;
+    final (:foods, :stores) = _saved(session, account);
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
       body: SafeArea(
@@ -56,25 +82,27 @@ class _FavoritesPageState extends State<FavoritesPage> {
             ),
             const SizedBox(height: 16),
             if (_showStores)
-              if (_showExampleStore)
-                _StoreCard(
-                  onRemove: () => setState(() => _showExampleStore = false),
-                )
+              if (stores.isEmpty)
+                const _EmptyFavorites(label: 'Tidak ada toko favorit.')
               else
-                const _EmptyFavorites(label: 'Tidak ada toko favorit contoh.')
+                for (final food in stores.values)
+                  _StoreCard(
+                    food: food,
+                    onRemove: () => setState(
+                      () => account.toggleFavoriteStore(food.merchant),
+                    ),
+                  )
             else if (foods.isEmpty)
-              const _EmptyFavorites(label: 'Tidak ada makanan favorit contoh.')
+              const _EmptyFavorites(label: 'Tidak ada makanan favorit.')
             else
               for (final food in foods) ...[
                 _FoodCard(
                   food: food,
                   onRemove: () =>
-                      setState(() => _visibleFoodIds.remove(food.id)),
+                      setState(() => account.toggleFavorite(food.id)),
                 ),
                 const SizedBox(height: 12),
               ],
-            const SizedBox(height: 12),
-            const _FavoritesDisclosure(),
           ],
         ),
       ),
@@ -156,32 +184,6 @@ class _FavoritesTabs extends StatelessWidget {
   );
 }
 
-/// Explains that favorites, prices and availability are sample data.
-class _FavoritesDisclosure extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.savingsSurface,
-      borderRadius: BorderRadius.all(Radius.circular(14)),
-    ),
-    child: const Row(
-      children: [
-        Icon(Icons.info_outline, color: _green),
-        SizedBox(width: 10),
-        Expanded(
-          child: I18nText(
-            'Favorit contoh. Harga dan ketersediaan belum terhubung.',
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Renders a selectable label for one favorites category.
 class _TabButton extends StatelessWidget {
   const new({
     required this.label,
@@ -278,7 +280,7 @@ class _FavoriteFoodDetails extends StatelessWidget {
           const Icon(Icons.star, size: 14, color: _orange),
           const SizedBox(width: 3),
           I18nText(
-            '${food.rating.split(' ').first} · contoh',
+            food.rating.split(' ').first,
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -288,7 +290,69 @@ class _FavoriteFoodDetails extends StatelessWidget {
         food.price,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _green),
       ),
+      if (food.savedRupiah > 0) _OfferLabels(food),
     ],
+  );
+}
+
+String _removeLabel(BuildContext context, String name) =>
+    (context.i18n ?? lookupAppLocalizations(const Locale('id')))
+        .uiRemoveValueFromDemoFavorites(name);
+
+/// Original price and the applicable badges remain attached to the card.
+class _OfferLabels extends StatelessWidget {
+  const new(this.food);
+
+  final DemoFood food;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: _labelGap,
+    runSpacing: _lineGap,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(
+        food.original,
+        style: const TextStyle(
+          fontSize: 11,
+          color: Colors.black54,
+          decoration: TextDecoration.lineThrough,
+        ),
+      ),
+      _OfferChip(
+        label:
+            context.i18n?.merchantOfferSavings(food.savingPercent) ??
+            food.saving,
+      ),
+      if (food.flash) const _OfferChip(label: 'Flash Sale', flash: true),
+    ],
+  );
+}
+
+class _OfferChip extends StatelessWidget {
+  const new({required this.label, this.flash = false});
+  final String label;
+  final bool flash;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: flash
+          ? PanganKitaColors.urgencySurface
+          : PanganKitaColors.savingsSurface,
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      child: I18nText(
+        label,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: _badgeSize,
+          color: flash ? PanganKitaColors.attentionText : _green,
+        ),
+      ),
+    ),
   );
 }
 
@@ -312,10 +376,7 @@ class _FavoriteFoodTitle extends StatelessWidget {
         ),
       ),
       IconButton.filledTonal(
-        tooltip: translateDisplayText(
-          context,
-          'Hapus ${food.title} dari favorit contoh',
-        ),
+        tooltip: _removeLabel(context, food.title),
         onPressed: onRemove,
         style: IconButton.styleFrom(
           backgroundColor: Colors.white,
@@ -341,7 +402,9 @@ class _FavoriteMerchant extends StatelessWidget {
         backgroundImage: food.merchant.startsWith('Mawar')
             ? const AssetImage('assets/prototype/mawar-mark.webp')
             : null,
-        child: food.merchant.startsWith('Mawar') ? null : const I18nText('R'),
+        child: food.merchant.startsWith('Mawar')
+            ? null
+            : Text(food.merchant.characters.first),
       ),
       const SizedBox(width: 5),
       Expanded(
@@ -358,7 +421,8 @@ class _FavoriteMerchant extends StatelessWidget {
 
 /// Shows an illustrative favorited merchant entry.
 class _StoreCard extends StatelessWidget {
-  const new({required this.onRemove});
+  const new({required this.food, required this.onRemove});
+  final DemoFood food;
 
   final VoidCallback onRemove;
 
@@ -375,25 +439,25 @@ class _StoreCard extends StatelessWidget {
         child: SizedBox.square(
           dimension: _storeImageSize,
           child: Image.asset(
-            'assets/prototype/store-croissants.webp',
+            food.merchant == DemoFood.buns.merchant
+                ? 'assets/prototype/store-croissants.webp'
+                : food.image,
             fit: BoxFit.cover,
           ),
         ),
       ),
       title: I18nText(
-        'Mawar Bakery & Cake',
+        food.merchant,
         style: Theme.of(context).textTheme.titleSmall,
       ),
-      subtitle: const I18nText('Toko favorit contoh'),
+      subtitle: const I18nText('Toko favorit'),
       trailing: IconButton(
-        tooltip: 'Hapus Mawar Bakery & Cake dari favorit contoh',
+        tooltip: _removeLabel(context, food.merchant),
         onPressed: onRemove,
         icon: const Icon(Icons.favorite, color: _orange),
       ),
-      onTap: () => Navigator.pushNamed(
-        context,
-        AppRoutes.store(DemoFood.buns.id),
-      ).ignore(),
+      onTap: () =>
+          Navigator.pushNamed(context, AppRoutes.store(food.id)).ignore(),
     ),
   );
 }

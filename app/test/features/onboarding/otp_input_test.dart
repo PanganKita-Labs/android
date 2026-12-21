@@ -62,7 +62,7 @@ void main() {
     await tester.ensureVisible(find.text('Verifikasi'));
     await tester.tap(find.text('Verifikasi'));
     await tester.pump();
-    expect(find.textContaining('Kode demo tidak cocok'), findsOneWidget);
+    expect(find.text('Kode tidak cocok. Coba lagi.'), findsOneWidget);
     await tester.enterText(fields.at(1), '1');
     await tester.ensureVisible(find.text('Verifikasi'));
     await tester.tap(find.text('Verifikasi'));
@@ -148,6 +148,7 @@ void main() {
     await tester.ensureVisible(find.text('Kirim Ulang'));
     await tester.tap(find.text('Kirim Ulang'));
     await tester.pumpAndSettle();
+    expect(find.text('Kode verifikasi: 5102'), findsOneWidget);
     expect([for (var i = 0; i < 4; i++) _digit(tester, i)], ['', '', '', '']);
     expect(_focused(tester, 0), isTrue);
   });

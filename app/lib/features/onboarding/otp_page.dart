@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/onboarding/account_flow.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 
 const _otpLength = 4;
 const _digitGap = 12.0;
@@ -15,8 +17,8 @@ const _emptyDigit = '\u200b';
 class OtpPage extends StatefulWidget {
   /// Creates the four-digit offline verification example.
   ///
-  /// [recovery] defaults to `false`, navigating to the demo home route on
-  /// success. When `true`, success opens the password-replacement preview.
+  /// [recovery] selects password replacement instead of continuing
+  /// registration to area selection or store setup.
   const new({this.recovery = false, super.key});
 
   /// Whether verification continues to password replacement.
@@ -55,16 +57,17 @@ class _OtpPageState extends State<OtpPage> {
   /// the route chosen by [OtpPage.recovery]; it does not verify an account.
   void _verify() {
     if (_values.join() != '5102') {
-      setState(() => _error = 'Kode demo tidak cocok. Gunakan 5102.');
+      setState(() => _error = 'Kode tidak cocok. Coba lagi.');
       return;
     }
-    Navigator.pushNamed<void>(
-      context,
-      widget.recovery ? AppRoutes.password : AppRoutes.home,
-    ).ignore();
+    if (widget.recovery) {
+      Navigator.pushNamed<void>(context, AppRoutes.password).ignore();
+    } else {
+      unawaited(AccountFlow.verified(context));
+    }
   }
 
-  /// Resets digits and focus, then explains that no message was sent.
+  /// Resets digits and focus, then displays the local code without sending it.
   void _resend() {
     for (final digit in _digits) {
       digit.text = _emptyDigit;
@@ -72,10 +75,9 @@ class _OtpPageState extends State<OtpPage> {
     _values.fillRange(0, _otpLength, '');
     setState(() => _error = null);
     _focusDigit(0);
-    DemoNotice.show(
+    final _ = ScaffoldMessenger.of(
       context,
-      'Kode demo masih 5102. Tidak ada SMS atau email yang dikirim.',
-    );
+    ).showSnackBar(const SnackBar(content: I18nText('Kode verifikasi: 5102')));
   }
 
   /// Edits the digit field at [index] using the supplied [value].
@@ -155,13 +157,7 @@ class _OtpPageState extends State<OtpPage> {
             ),
           const SizedBox(height: 26),
           FilledButton(onPressed: _verify, child: const I18nText('Verifikasi')),
-          const SizedBox(height: 12),
-          const I18nText(
-            'Mode demo: gunakan kode 5102.\nTidak ada email atau SMS '
-            'yang dikirim.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.blueGrey),
-          ),
+          const SizedBox(height: 28),
           _OtpResend(onPressed: _resend),
         ],
       ),

@@ -30,7 +30,7 @@ class _MerchantOfferTimingFields extends StatelessWidget {
       children: [
         _StageMeter(copy.merchantTimingStep),
         const SizedBox(height: _gap),
-        _Note(copy.merchantTimingNotice),
+
         const SizedBox(height: _gutter),
         _CalendarFields(
           current: current,
@@ -326,23 +326,8 @@ class _TimingNotes extends StatelessWidget {
   final TextEditingController customerNote;
   final ValueChanged<String> onNote;
 
-  static const _helperLines = 3;
   static const _noteMinLines = 2;
   static const _noteMaxLines = 4;
-
-  void _addExample(String example) {
-    final lines = customerNote.text.split('\n');
-    if (lines.contains(example)) return;
-    final text = [
-      if (customerNote.text.trim().isNotEmpty) customerNote.text.trimRight(),
-      example,
-    ].join('\n');
-    customerNote.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
-    onNote(text);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -371,49 +356,22 @@ class _TimingNotes extends StatelessWidget {
         ),
         const SizedBox(height: PanganKitaSpacing.lg),
         _TimingHeading(copy.sellerInstructions),
-        _Note(copy.merchantTimingExampleInstructions),
         const SizedBox(height: _gap),
-        _TimingExamples(onAdd: _addExample),
-        const SizedBox(height: PanganKitaSpacing.lg),
-        TextFormField(
-          controller: customerNote,
-          decoration: InputDecoration(
-            labelText: copy.sellerOptional,
-            floatingLabelBehavior: noteLabel,
-            helperText: copy.merchantTimingCustomerNote,
-            helperMaxLines: _helperLines,
+        Semantics(
+          label: copy.sellerInstructions,
+          child: TextFormField(
+            controller: customerNote,
+            decoration: InputDecoration(
+              floatingLabelBehavior: noteLabel,
+              hintText: copy.merchantTimingCustomerNote,
+              hintMaxLines: _noteMaxLines,
+            ),
+            minLines: _noteMinLines,
+            maxLines: _noteMaxLines,
+            textInputAction: TextInputAction.done,
+            onChanged: onNote,
           ),
-          minLines: _noteMinLines,
-          maxLines: _noteMaxLines,
-          textInputAction: TextInputAction.done,
-          onChanged: onNote,
         ),
-      ],
-    );
-  }
-}
-
-class _TimingExamples extends StatelessWidget {
-  const new({required this.onAdd});
-
-  final ValueChanged<String> onAdd;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = _copy(context);
-    return Wrap(
-      spacing: _gap,
-      runSpacing: PanganKitaSpacing.xs,
-      children: [
-        for (final example in [
-          copy.merchantTimingExampleRefrigerate,
-          copy.merchantTimingExampleConsume,
-        ])
-          OutlinedButton.icon(
-            icon: const Icon(Icons.add, color: _green),
-            label: Text(example),
-            onPressed: () => onAdd(example),
-          ),
       ],
     );
   }
@@ -564,16 +522,6 @@ class _TimingHeading extends StatelessWidget {
       style: Theme.of(context).textTheme.titleMedium?.copyWith(color: _ink),
     ),
   );
-}
-
-class _Note extends StatelessWidget {
-  const new(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) =>
-      Text(label, style: const TextStyle(color: _muted));
 }
 
 class _WindowError extends StatelessWidget {

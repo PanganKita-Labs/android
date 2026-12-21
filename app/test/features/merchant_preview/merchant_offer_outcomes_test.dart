@@ -8,10 +8,11 @@ import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
-const _published = 'Simulasi penawaran terbit';
-const _less = 'Kurangi stok contoh';
-const _more = 'Tambah stok contoh';
+const _published = 'Lihat penawaran';
+const _less = 'Kurangi stok';
+const _more = 'Tambah stok';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -23,7 +24,7 @@ void main() {
     await _openSurplus(tester);
     await _tap(tester, find.text('Ditutup'));
     final tab = find.widgetWithText(TextButton, 'Ditutup');
-    final menus = find.byTooltip('Opsi penawaran contoh');
+    final menus = find.byTooltip('Opsi penawaran');
     expect(menus, findsNWidgets(2));
     expect(find.descendant(of: tab, matching: find.text('2')), findsOneWidget);
 
@@ -95,17 +96,21 @@ void main() {
       find.byType(MerchantOfferCopyDraftPage),
     );
     expect(page.session, isNull);
-    expect(find.text('Berhasil disalin ke draf contoh'), findsNothing);
+    expect(find.text('Berhasil disalin ke draf'), findsNothing);
   });
 
-  testWidgets('published example isolates quantities and previews sharing', (
+  testWidgets('published stock updates unreserved quantities and sharing', (
     tester,
   ) async {
     await _openSurplus(tester);
     await _openPublication(tester);
     expect(find.text('Penawaran diterbitkan'), findsOneWidget);
-    expect(find.textContaining('tidak terlihat oleh pembeli'), findsOneWidget);
-    expect(find.text('0'), findsNWidgets(2));
+    expect(
+      find.textContaining('Penawaran tampil di beranda pembeli'),
+      findsOneWidget,
+    );
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
     expect(find.text('3'), findsNWidgets(2));
     await _tap(tester, find.byTooltip('Tutup pemberitahuan'));
     expect(find.text('Penawaran diterbitkan'), findsNothing);
@@ -116,20 +121,20 @@ void main() {
     expect(tester.widget<IconButton>(less).onPressed, isNull);
     await _tap(tester, find.byTooltip(_more));
     expect(find.text('2'), findsNWidgets(2));
-    await _tap(tester, find.text('Bagikan ke pelanggan'));
-    expect(find.textContaining('tidak ada yang dikirim'), findsOneWidget);
-    expect(find.text('2 paket tersedia dalam simulasi'), findsOneWidget);
+    await _tap(tester, find.text('Bagikan'));
+    expect(find.text('Bagikan produk'), findsOneWidget);
+    expect(find.text('Salin informasi produk'), findsOneWidget);
     await _back(tester);
     await _tap(tester, find.byType(PopupMenuButton<String>));
-    await _tap(tester, find.text('Atur ulang simulasi'));
+    await _tap(tester, find.text('Atur ulang stok'));
     expect(find.text('Penawaran diterbitkan'), findsOneWidget);
     expect(find.text('3'), findsNWidgets(2));
     await _tap(tester, find.byTooltip(_more));
     await _back(tester);
-    expect(find.text('3'), findsOneWidget);
-    expect(find.text('4'), findsOneWidget);
+    expect(find.text('3'), findsNothing);
+    expect(find.text('4'), findsNWidgets(2));
     await _tap(tester, find.byTooltip(_published));
-    expect(find.text('3'), findsNWidgets(2));
+    expect(find.text('4'), findsNWidgets(3));
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
@@ -151,7 +156,7 @@ void main() {
       await _tap(tester, find.byTooltip(_more));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await _tap(tester, find.text('Lihat tampilan pembeli'));
-      expect(find.text('4 paket tersedia dalam simulasi'), findsOneWidget);
+      expect(find.text('Sisa 4 paket'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -176,18 +181,18 @@ Future<void> _openSurplus(
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await _tap(tester, find.text('Lihat pratinjau untuk toko'));
+  await openMerchantDashboard(tester);
 }
 
 Future<void> _openPublication(WidgetTester tester) async {
-  await _tap(tester, find.byTooltip('Opsi penawaran contoh').first);
+  await _tap(tester, find.byTooltip('Opsi penawaran').first);
   await _tap(tester, find.text('Kelola penawaran'));
   expect(find.text('Penawaran diterbitkan'), findsNothing);
   await _tap(tester, find.byTooltip(_published));
 }
 
 Future<String> _quantity(WidgetTester tester) async {
-  final field = find.widgetWithText(TextFormField, 'Jumlah paket contoh');
+  final field = find.widgetWithText(TextFormField, 'Jumlah paket baru');
   await _show(tester, field);
   return tester.widget<TextFormField>(field).controller!.text;
 }
@@ -199,11 +204,11 @@ Future<void> _saveQuantity(
 ) async {
   expect(await _quantity(tester), before);
   await tester.enterText(
-    find.widgetWithText(TextFormField, 'Jumlah paket contoh'),
+    find.widgetWithText(TextFormField, 'Jumlah paket baru'),
     after,
   );
   await _tap(tester, find.text('Simpan draf'));
-  expect(find.textContaining('Draf contoh tersimpan'), findsOneWidget);
+  expect(find.textContaining('Draf salinan tersimpan'), findsOneWidget);
   await _back(tester);
 }
 
