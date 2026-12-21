@@ -7,7 +7,7 @@ this repository neither builds nor deploys a browser app. Restore web assets onl
 if browser support becomes an approved target (using `flutter create . --platforms web`
 from `app/` and reviewing the generated files).
 
-For the product story and screenshots, start with the [root README](../README.md). For all 58 distinct UI captures, browse the [screenshot catalog](../docs/screenshots/README.md).
+For the product story and screenshots, start with the [root README](../README.md). For individual UI captures, browse the [screenshot catalog](../docs/screenshots/README.md).
 
 ## Development environment
 
@@ -57,29 +57,28 @@ app/
 │   │   ├── messaging/         # Chat and support example screens
 │   │   ├── notifications/     # Sample notifications
 │   │   └── profile/           # Profile, favorites and settings
+│   ├── i18n/                  # Locale resources and generated lookups
 │   └── shared/
 │       ├── models/            # Cross-feature DemoFood and DemoAddon
 │       └── ...                # Existing presentation and format utilities
 ├── assets/                    # Brand, fonts and prototype artwork
 ├── test/                      # Widget and local behavior coverage
+├── integration_test/          # Launch and rendering checks
 ├── android/
 ├── pubspec.yaml
 └── pubspec.lock
 ```
 
-The folder organization matches **present demonstration responsibilities**.
-Screens and tests retain their existing behavior, route names, navigation,
-assets and local state. No backend, new state-management library or generic
-repository/service layer was introduced by this refactor.
-
 ### State and data boundaries
 
-- `PanganKitaApp` owns a session-only `DemoCart` and selected example area; no persistence is implied.
+- `PanganKitaApp` owns the session cart, selected area, one offer draft and two copy drafts.
+- Only the UI language preference is restored on launch. See [state and data](../docs/architecture/state-and-data.md).
+
 - `DemoFood` and other local examples provide fixed data for the screens.
 - Search, order filters, cart quantities, notification read markers and some form inputs are local interactions, not server operations.
 - Checkout screens, order previews, illustrative maps/directions, support and messaging are **not** evidence of real reservations, payments, GPS routes or external communications.
 
-Routing is centralized in `lib/app/app_routes.dart` and `lib/app/pangan_kita_app.dart`. Read the [architecture director](../docs/ARCHITECTURE.md) and applicable [architecture guidance](../docs/architecture/) before making cross-feature changes.
+Routing is centralized in `lib/app/app_routes.dart` and `lib/app/pangan_kita_app.dart`. Read the [architecture guide](../docs/ARCHITECTURE.md) and applicable [architecture guidance](../docs/architecture/) before making cross-feature changes.
 
 ## Validation
 
@@ -97,7 +96,7 @@ flutter test --coverage
 flutter build apk --debug
 ```
 
-For a quick targeted iteration, `flutter test test/orders_page_test.dart` is an example. Before declaring a code change ready, restore the full checks required by the repository rules and CI.
+For a quick targeted iteration, `flutter test test/features/orders/orders_page_test.dart` is an example. Before declaring a code change ready, restore the full checks required by the repository rules and CI.
 
 GitHub Actions uses the same pinned Flutter version, installs Satoshi separately and runs quality and Android debug-build jobs. Screenshot review complements tests: an image proves a particular UI render, **not** a server-side workflow.
 

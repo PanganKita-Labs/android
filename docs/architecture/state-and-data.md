@@ -5,8 +5,16 @@ Read `docs/ARCHITECTURE.md` first.
 This document defines state ownership, repository seams, mock-data rules, DTO
 policy, dependency injection, time handling, and potential data-source boundaries.
 
-**Current implementation:** no domain/data features, repositories, fixtures, or
-feature state exist. Examples below are hypothetical until implemented.
+## Current owners
+
+- `PanganKitaApp` owns the active locale. It disposes the selected area,
+  `DemoCart`, the merchant offer draft notifier and both copy draft notifiers
+  when the root widget is removed. Those values stay in memory.
+- `MerchantPreviewSession` carries setup choices and paused examples between
+  replacement seller tabs. A fresh entry without that session starts clean.
+- Pages own temporary interactions such as order search and favorite removal.
+  `DemoFood` and `DemoAddon` supply fixed examples. Server repositories and
+  the data layers discussed below remain prospective.
 
 ## State ownership
 
@@ -91,8 +99,8 @@ repository.
 
 ## Optional mock data and fixtures
 
-If a future approved task genuinely needs local-only demo data, keep it
-explicitly illustrative and deterministic. A possible shape is:
+Keep local examples illustrative and deterministic. If an approved feature
+needs a repository, it can use the following structure.
 
 ```text
 presentation
@@ -106,7 +114,7 @@ mock data source / fixtures
 
 Keep fixture values out of production widgets. Merchant, listing, price,
 quantity, pickup time and reservation examples must be clearly labeled demo
-content, not verified operations. No fixtures or such repositories exist now.
+content, not verified operations. Current fixtures need no repository.
 
 ## Models
 
@@ -195,7 +203,11 @@ Do not create a large time service solely for formatting.
 
 ## Persistence
 
-When state is needed, in-memory state may be sufficient for an approved UI-only demo.
+`main.dart` reads `pangankita.ui.locale` with `SharedPreferencesAsync` before
+launch. It restores English (`en`) or Simplified Chinese (`zh_Hans`) and uses
+Indonesian for missing, unknown or unreadable values. Settings applies a
+language change immediately through the app owner. A failed preference write
+leaves that choice active for this session.
 
 Do not add SQLite, Hive, Isar, or another persistence layer only to make the
 UI-only demo appear production-ready.
@@ -228,13 +240,10 @@ without redesigning feature widgets.
 
 ## Authentication boundary
 
-No authentication or authorization feature currently exists. When an approved
-reference includes Login, Daftar, or OTP, UI-only implementation is not proof
-of a real identity service. Do not invent fake JWTs, refresh-token machinery,
-OAuth providers, or secure-session claims to support a visual mockup.
-
-The previous local consumer/business role-switching demo was intentionally
-removed; do not recreate it merely because this architecture once described it.
+Login, registration, OTP and recovery screens are local demonstrations.
+They establish no user identity or authorization. Opening the merchant
+preview grants no privileges. Do not add fake tokens, OAuth providers,
+secure-session claims or the retired role switch to support these screens.
 
 ## Payment boundary
 
