@@ -84,7 +84,7 @@ Use a focused **Conventional Commit-compatible PR title**, especially when squas
 
 ## 6. Flutter implementation and screenshot fidelity
 
-The existing Flutter implementation is a **fresh-start baseline**. Do not resurrect old prototype features or navigation solely because they exist in Git history. Implement only current, approved requirements.
+The existing Flutter implementation is an **Android demonstration with tested consumer and seller flows**. Do not resurrect old prototype features or navigation solely because they exist in Git history. Implement only current, approved requirements.
 
 When the user supplies a screenshot or HTML reference **with the task**, use `docs/DESIGN.md` as the conversion contract. Recreate the **application UI** as close to 1:1 as practical at the reference viewport: geometry, hierarchy, colors, text treatment, icons, spacing, sizing, and content order. Do not redraw operating-system status bars, battery/Wi-Fi icons, or gesture navigation bars as Flutter widgets. Build responsively using idiomatic Flutter, `Scaffold`/`SafeArea`, relevant constraints, sensible scrolling, accessible semantics, keyboard insets, and supported text scaling. Visually compare actual Flutter output with the provided reference before claiming parity. Do not assume a screenshot alone proves runtime behavior.
 
@@ -113,7 +113,7 @@ dart run dart_code_linter:metrics analyze --fatal-style --fatal-performance --fa
 dart run dart_code_linter:metrics check-unused-code --analyze-private-members lib
 dart run dart_code_linter:metrics check-unused-files lib
 dart run dart_code_linter:metrics check-unnecessary-nullable lib
-dart run dartrics analyze lib
+dart run dartrics analyze --snapshot none --strict-dismiss --fatal-warnings lib
 flutter test --coverage
 ```
 

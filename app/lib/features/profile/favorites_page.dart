@@ -7,7 +7,11 @@ import 'package:pangankita/shared/models/demo_food.dart';
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const Color _orange = PanganKitaColors.brandAccent;
-const _foodIds = ['buns', 'garlic-bread', 'roti'];
+const List<DemoFood> _foods = [
+  DemoFood.buns,
+  DemoFood.garlicBread,
+  DemoFood.roti,
+];
 const _cornerRadius = 12.0;
 const _cardRadius = 16.0;
 const _tabIconSize = 19.0;
@@ -31,17 +35,13 @@ class FavoritesPage extends StatefulWidget {
 /// Food removals update an ID set, while the example merchant has a
 /// separate visibility flag. Neither removal updates other pages or storage.
 class _FavoritesPageState extends State<FavoritesPage> {
-  final Set<String> _visibleFoodIds = _foodIds.toSet();
+  final Set<String> _visibleFoodIds = {for (final food in _foods) food.id};
   bool _showStores = false;
   bool _showExampleStore = true;
 
   @override
   Widget build(BuildContext context) {
-    final foods = [
-      DemoFood.examples.first,
-      DemoFood.garlicBread,
-      DemoFood.examples[2],
-    ].where((food) => _visibleFoodIds.contains(food.id));
+    final foods = _foods.where((food) => _visibleFoodIds.contains(food.id));
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
       body: SafeArea(
@@ -392,7 +392,7 @@ class _StoreCard extends StatelessWidget {
       ),
       onTap: () => Navigator.pushNamed(
         context,
-        AppRoutes.store(DemoFood.examples.first.id),
+        AppRoutes.store(DemoFood.buns.id),
       ).ignore(),
     ),
   );
