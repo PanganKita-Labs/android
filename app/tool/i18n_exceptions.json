@@ -47,7 +47,7 @@
       "reason": "Merchant display name; do not translate proper names"
     },
     {
-      "path": "features/orders/canceled_orders_section.dart",
+      "path": "features/orders/history/canceled_orders_section.dart",
       "kind": "localized display",
       "value": "26 Oktober 2026 · contoh",
       "reason": "KNOWN TRANSLATION DEBT: demo date string requires locale-aware formatting"

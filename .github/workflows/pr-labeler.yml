@@ -77,6 +77,13 @@ jobs:
               app/lib/app/*|app/lib/shared/*|app/lib/main.dart|app/pubspec.yaml) add area:app ;;
               app/lib/features/discovery/*|app/test/features/discovery/*) add area:discovery ;;
               app/lib/features/merchants/*|app/test/features/merchants/*) add area:merchants ;;
+              # Seller previews share the merchant area. Keep chat under messaging.
+              app/lib/features/merchant_preview/*|app/test/features/merchant_preview/*|\
+              app/test/merchant_offer_*_test.dart|app/test/merchant_orders_page_test.dart|\
+              app/test/merchant_pickup_*_test.dart|app/test/merchant_results_page_test.dart|\
+              app/test/merchant_store_setup_page_test.dart|app/test/merchant_surplus_*_test.dart|\
+              app/test/surplus_page_test.dart|app/test/helpers/surplus_test_utils.dart)
+                add area:merchants ;;
               app/lib/features/messaging/*|app/test/features/messaging/*) add area:messaging ;;
               app/lib/features/notifications/*|app/test/features/notifications/*) add area:notifications ;;
               app/lib/features/onboarding/*|app/test/features/onboarding/*) add area:onboarding ;;
@@ -117,7 +124,7 @@ jobs:
                 area:docs) color='0075ca'; description='Project documentation and contribution guidance' ;;
                 area:onboarding) color='9b59b6'; description='Welcome, authentication UI, and account recovery' ;;
                 area:discovery) color='0e8a16'; description='Food discovery, search, and product presentation' ;;
-                area:merchants) color='25a18e'; description='Merchant profiles, maps, and store information' ;;
+                area:merchants) color='25a18e'; description='Merchant profiles, maps, store information, and seller previews' ;;
                 area:shopping) color='db6d28'; description='Cart, checkout, and payment preview flows' ;;
                 area:orders) color='b35b20'; description='Order previews, pickup, and review flows' ;;
                 area:profile) color='8066b4'; description='User profile, settings, and favorites' ;;

@@ -1,14 +1,14 @@
-# PanganKita Flutter From-Scratch Implementation Plan
+# PanganKita Flutter implementation
 
-**Status:** Local Flutter prototype imported from the user-supplied ZIP.
-This is not a continuation of the retired six development phases.
+The current Android prototype began with the supplied ZIP after the earlier
+six development phases were retired.
 
 ## Current application baseline
 
 The Flutter app includes splash/welcome, local login and registration forms,
 demo OTP verification (code `5102`), simulated password recovery, and a static
 food feed with local search, category filters, and read-only product pages. Named
-routes live in `app/app_routes.dart`; widgets own their local interaction state.
+routes live in `app/lib/app/app_routes.dart`. Pages own local interactions.
 The supplied images and licensed Geist fonts are bundled assets. Satoshi is
 downloaded during setup; text roles follow `docs/DESIGN.md`.
 
@@ -50,9 +50,11 @@ orders screen. Its two sample cards are clearly labeled as examples; pickup
 codes remain unavailable. The completed tab follows the supplied screenshot
 with two labeled sample cards and unavailable pickup/review history; the
 canceled tab follows its supplied screenshot with one labeled sample card,
-an unavailable cancellation reason, and a return-to-discovery action. Order search,
-merchant chat and completed/canceled order details give unavailable feedback. Checkout does not
-add entries to these tabs because it creates no order.
+an unavailable cancellation reason and a return-to-discovery action.
+Search filters the sample foods across all three tabs. Active cards open a
+local merchant chat. Completed cards link to pickup and review examples.
+Checkout creates no order and adds no entries to these tabs.
+
 The active card's Detail Pesanan button opens `/orders/detail` with its selected
 example product. Status, pickup code, payment method, and actual pickup time
 remain unavailable; the displayed price and pickup deadline are examples.
@@ -86,8 +88,8 @@ fetched, exchanged, or saved.
 The Home avatar opens `/profile`, a display-only example matching the first
 account-design panel. Its name, email, and photo are sample data. Order history
 and area selection open existing previews; confirming an example area from
-Profile updates the Home area for the current app session. Other account actions
-report that they are unavailable. No account record is loaded or changed.
+Profile updates the Home area for the current app session. Favorites and
+settings are local previews. No account record is loaded or changed.
 Edit Profil opens /profile/edit, an illustrative form. Inputs are not saved.
 Both Pusat Bantuan entries open `/profile/support`, a display-only example of
 the support conversation panel. The product photo, order status, messages, and
@@ -135,10 +137,8 @@ no review is uploaded or saved.
 7. Run complete CI quality gate; do not claim visual parity from code review.
 8. Report exactly what is working, still demo-only and not yet implemented.
 
-Possible future screen order **only when matching approved references are
-provided**: Splash -> Welcome -> Login/Register -> OTP/Reset -> Consumer Home.
-Do not assume these interfaces constitute real auth or a backend; do not invent
-screens or silently restore the obsolete Flutter implementation.
+Preserve the existing onboarding and recovery previews. They use local
+validation and sample values. They never authenticate a real account.
 
 ## Engineering quality gates
 
@@ -152,7 +152,7 @@ dart run dart_code_linter:metrics analyze --fatal-style --fatal-performance --fa
 dart run dart_code_linter:metrics check-unused-code --analyze-private-members lib
 dart run dart_code_linter:metrics check-unused-files lib
 dart run dart_code_linter:metrics check-unnecessary-nullable lib
-dart run dartrics analyze lib
+dart run dartrics analyze --snapshot none --strict-dismiss --fatal-warnings lib
 flutter test --coverage
 flutter build apk --debug
 ```
@@ -164,8 +164,8 @@ git diff --check
 git status --short
 ```
 
-Do not change CI/linter rules merely to suppress a failure. The bootstrap smoke
-test is not evidence for features that have not yet been implemented.
+Do not change CI/linter rules merely to suppress a failure. Host tests
+exercise local behavior. Check device launch and rendering separately.
 
 ## Git discipline
 
@@ -179,7 +179,9 @@ Review the full diff before staging. Commit or push only with explicit user
 authorization and after required validation. Keep external screenshots/HTML
 out of Git. Follow `.github/PULL_REQUEST_TEMPLATE.md` for every PR.
 
-Pengaturan opens /profile/settings. Notification switches are examples and are not persisted.
+Pengaturan opens `/profile/settings`. The UI language is the only saved
+preference. Notification switches, the cart, area, offer draft and two copy
+drafts stay in memory. See [state ownership](architecture/state-and-data.md).
 
 Favorit Saya opens /profile/favorites. Favorites are illustrative and are not saved.
 
