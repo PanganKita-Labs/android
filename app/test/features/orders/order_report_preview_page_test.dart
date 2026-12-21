@@ -5,7 +5,7 @@ import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/order_detail_page.dart';
-import 'package:pangankita/features/orders/order_report_preview_page.dart';
+import 'package:pangankita/features/orders/reports/order_report_preview_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';

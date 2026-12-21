@@ -125,6 +125,15 @@ Add another feature only when a current product capability needs it.
 A feature should keep related code close enough that its behavior can be
 understood without searching the entire repository.
 
+### Order lifecycle and reports
+
+Start in `features/orders/orders_page.dart` for active examples, search and tab
+selection. Detail and help stay beside it because they link to several flows.
+`history/` holds both query-filtered history sections and the pickup summary
+and review reached from completed orders. Canceled orders lead back to Home.
+`reports/` keeps the separate form and status simulations with their private
+parts. Neither updates the other.
+
 ## Lightweight layers
 
 A feature may contain:
