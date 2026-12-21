@@ -20,12 +20,18 @@ class MerchantOfferCopyDraft {
     final count = int.tryParse(quantity.trim(), radix: 10);
     if (count == null || count <= 0) return MerchantCopyIssue.incomplete;
     final issue = checkOfferSchedule(
-      preparedDay: days[MerchantCopyDay.prepared],
-      preparedTime: clocks[MerchantCopyClock.prepared],
-      limitDay: days[MerchantCopyDay.limit],
-      limitTime: clocks[MerchantCopyClock.limit],
-      pickupStart: clocks[MerchantCopyClock.pickupStart],
-      pickupEnd: clocks[MerchantCopyClock.pickupEnd],
+      preparation: (
+        day: days[MerchantCopyDay.prepared],
+        time: clocks[MerchantCopyClock.prepared],
+      ),
+      deadline: (
+        day: days[MerchantCopyDay.limit],
+        time: clocks[MerchantCopyClock.limit],
+      ),
+      pickup: (
+        start: clocks[MerchantCopyClock.pickupStart],
+        end: clocks[MerchantCopyClock.pickupEnd],
+      ),
     );
     return switch (issue) {
       MerchantOfferTimingIssue.incomplete => MerchantCopyIssue.incomplete,
