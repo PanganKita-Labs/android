@@ -7,14 +7,15 @@ changes should be evaluated.
 
 ## Current implementation boundary
 
-The active application is a **branded Flutter bootstrap** with a single smoke
-test. Previous feature UI, mock repositories, domain models, fixtures, local
-state transitions, and feature-specific tests were intentionally retired. No
-backend, real authentication, location integration, payment, analytics,
-merchant verification, or marketplace flow exists in the active source tree.
+The Android Flutter app demonstrates consumer and seller workflows with
+local fixtures, widget tests and device checks. Search, the session cart,
+merchant drafts and simulated pickup screens have working local state.
+There is no backend, real authentication, live location, payment processing,
+analytics service or merchant verification.
 
-Feature-first patterns and mock examples elsewhere in this documentation are
-**prospective engineering guidance**, not a record of currently working code.
+See [the current source layout](project-structure.md). Repository and service
+patterns for a future backend remain design guidance.
+
 Introduce only the features and supporting dependencies approved for the task;
 preserve the established brand, accessibility, product truth and quality gates.
 
@@ -83,10 +84,9 @@ construction.
 
 ## Persistence
 
-When a real feature needs state, a simple in-memory owner may be sufficient.
-
-Do not add persistent local storage unless restart durability becomes a current
-requirement.
+Only the UI language preference uses device storage. Keep the selected
+example area, cart and merchant drafts in memory. Further persistence needs
+an approved requirement for restart durability.
 
 ## Backend
 
@@ -124,7 +124,7 @@ not be scattered directly through UI widgets.
 ## WebSockets / real-time infrastructure
 
 Do not introduce WebSocket/event-stream infrastructure without an approved
-real-time requirement. No former local state transitions remain implemented.
+real-time requirement. Local preview transitions need no remote event stream.
 
 ## Significant architecture changes
 
