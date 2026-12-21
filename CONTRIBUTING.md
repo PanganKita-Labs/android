@@ -48,7 +48,9 @@ It records the original adapter's explicit subset. Adding an ARB key alone
 does not opt it in. Indonesian values supply the source text. Literal matches
 win, then patterns run in list order. Put specific patterns before broad
 ones and use nonempty captures with consecutive `{arg0}`, `{arg1}` placeholders
-in source order. Add a display test for any overlap.
+in source order. Keep the template ARB's placeholder declarations in that
+same order for positional calls. Translated sentences can display the values
+in any order. Add a display test for any overlap.
 
 ```powershell
 python app/tool/check_i18n.py --catalogs-only
@@ -62,10 +64,14 @@ flutter test test/i18n
 ```
 
 The generator runs `flutter gen-l10n` in a clean temporary package and formats
-the adapter with `dart format`. No previous output is an input. Without
-`--write` it prints SHA-256 hashes and fails on missing or changed bytes.
+the adapter with `dart format`. No previous output is an input.
+It checks the generated method signatures
+before installing outputs. Without `--write` it prints SHA-256 hashes and
+reports missing, changed and unexpected Dart files. Review unexpected files
+individually. Their presence blocks `--write` and the generator never deletes them.
 Review the generated diff alongside the catalogs and key list. Generated
-Dart uses LF on every platform. Never edit the outputs by hand.
+Dart uses LF on every platform. Flutter takes its line endings from
+`app/pubspec.yaml`, so Git pins that file to LF too. Never edit the outputs by hand.
 
 ## Before contributing
 

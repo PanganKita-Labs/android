@@ -132,25 +132,49 @@ def run_tool(root, name, *args):
     subprocess.run([executable, *args], cwd=root, check=True)
 
 
+def validate_signatures(spec, catalog, api):
+    """Check Flutter's template-derived argument order, independent of sentence order."""
+    methods = dict(re.findall(r"(?m)^[ \t]*String\s+(\w+)\s*\(([^()]*)\)\s*;", api))
+    for key in spec["patterns"]:
+        require(key in methods, f"Missing Flutter method for pattern {key}")
+        expected = [f"String arg{i}" for i in ARGUMENT.findall(catalog[key])]
+        parameters = methods[key].strip().removesuffix(",")
+        actual = [" ".join(param.split()) for param in parameters.split(",")]
+        require(
+            actual == expected,
+            f"Check template placeholders for {key}: expected ({', '.join(expected)}), "
+            f"got ({parameters})",
+        )
+
+
 def generate(root):
     """Build from repository inputs alone, without reading existing outputs."""
     for name in ("pubspec.yaml", "pubspec.lock", "l10n.yaml"):
         shutil.copyfile(APP / name, root / name)
     arb = Path("lib/i18n/arb")
     shutil.copytree(APP / arb, root / arb)
-    source = render(load_json(APP / "tool/presentation.json"), load_json(root / arb / "app_id.arb"))
+    spec = load_json(APP / "tool/presentation.json")
+    catalog = load_json(root / arb / "app_id.arb")
+    source = render(spec, catalog)
     run_tool(root, "flutter", "gen-l10n")
-    require((root / OUTPUT / "app_localizations.dart").is_file(), "Missing Flutter output")
+    api = root / OUTPUT / "app_localizations.dart"
+    require(api.is_file(), "Missing Flutter output")
+    validate_signatures(spec, catalog, api.read_text(encoding="utf-8"))
     lookup = root / OUTPUT / LOOKUP
     lookup.write_bytes(source.encode("utf-8"))
     run_tool(root, "dart", "format", str(OUTPUT / LOOKUP))
 
 
 def compare(fresh, existing, write):
-    """Return paths with missing or stale bytes. Only write on explicit request."""
-    stale = []
+    """Report drift in either direction. Refuse to overwrite an unexpected file set."""
     files = sorted(fresh.glob("*.dart"))
     require(files, "Empty localization output")
+    unexpected = sorted({p.name for p in existing.glob("*.dart")} - {p.name for p in files})
+    if unexpected:
+        message = "Unexpected Dart files in generated output: " + ", ".join(unexpected)
+        require(not write, message + ". Review them before using --write.")
+        print(message)
+    stale = []
     for file in files:
         data = file.read_bytes()
         print(hashlib.sha256(data).hexdigest(), file.name)
@@ -160,7 +184,7 @@ def compare(fresh, existing, write):
             if write:
                 existing.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(data)
-    return stale
+    return sorted(stale + unexpected)
 
 
 def main():
@@ -173,8 +197,11 @@ def main():
         generate(root)
         changed = compare(root / OUTPUT, APP / OUTPUT, args.write)
     if changed and not args.write:
-        raise SystemExit("Regenerate with --write: " + ", ".join(changed))
+        raise SystemExit("Localization output differs: " + ", ".join(changed))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as error:
+        raise SystemExit(str(error)) from error

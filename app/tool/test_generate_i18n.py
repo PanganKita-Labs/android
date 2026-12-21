@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from generate_i18n import compare, render, run_tool
+from generate_i18n import compare, render, run_tool, validate_signatures
 
 
 class PresentationTest(unittest.TestCase):
@@ -48,16 +48,57 @@ class PresentationTest(unittest.TestCase):
             with self.subTest(message=message), self.assertRaises(ValueError):
                 render(self.spec, {**self.catalog, "specific": message})
 
-    def test_drift_reports_changed_and_missing_files_without_repair(self):
-        with tempfile.TemporaryDirectory() as folder:
-            current = Path(folder)
-            fresh = current / "generated"
-            fresh.mkdir()
-            (fresh / "a.dart").write_bytes(b"expected")
-            (fresh / "b.dart").write_bytes(b"missing")
-            (current / "a.dart").write_bytes(b"changed")
-            self.assertEqual(compare(fresh, current, False), ["a.dart", "b.dart"])
-            self.assertEqual((current / "a.dart").read_bytes(), b"changed")
-            self.assertFalse((current / "b.dart").exists())
+    def test_translated_sentence_can_reverse_display_order(self):
+        api = """
+          /// **'{arg1} from {arg0}'**
+          String specific(
+            String arg0,
+            String arg1,
+          );
+          String generic(String arg0);
+        """
+        validate_signatures(self.spec, self.catalog, api)
+
+    def test_reject_reordered_or_missing_template_parameters(self):
+        for method in (
+            "String specific(String arg1, String arg0);",
+            "String specific(String arg0);",
+            "String specific(String arg0, String other);",
+            "String get specific;",
+        ):
+            with self.subTest(method=method), self.assertRaisesRegex(ValueError, "specific"):
+                api = method + "\nString generic(String arg0);"
+                validate_signatures(self.spec, self.catalog, api)
+
+    def drift_fixture(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        current = Path(folder.name)
+        fresh = current / "generated"
+        fresh.mkdir()
+        (fresh / "a.dart").write_bytes(b"expected")
+        (fresh / "b.dart").write_bytes(b"missing")
+        (current / "a.dart").write_bytes(b"changed")
+        (current / "notes.txt").write_bytes(b"keep")
+        return fresh, current
+
+    def test_unexpected_output_blocks_writes_without_removing_files(self):
+        fresh, current = self.drift_fixture()
+        obsolete = current / "app_localizations_removed.dart"
+        obsolete.write_bytes(b"obsolete")
+        self.assertEqual(compare(fresh, current, False), ["a.dart", obsolete.name, "b.dart"])
+        with self.assertRaisesRegex(ValueError, obsolete.name):
             compare(fresh, current, True)
-            self.assertEqual(compare(fresh, current, False), [])
+        self.assertEqual((current / "a.dart").read_bytes(), b"changed")
+        self.assertFalse((current / "b.dart").exists())
+        self.assertEqual(obsolete.read_bytes(), b"obsolete")
+        self.assertEqual((current / "notes.txt").read_bytes(), b"keep")
+
+    def test_drift_reports_changed_and_missing_files_without_repair(self):
+        fresh, current = self.drift_fixture()
+        self.assertEqual(compare(fresh, current, False), ["a.dart", "b.dart"])
+        self.assertEqual((current / "a.dart").read_bytes(), b"changed")
+        self.assertFalse((current / "b.dart").exists())
+        compare(fresh, current, True)
+        self.assertEqual(compare(fresh, current, False), [])
+        self.assertEqual((current / "notes.txt").read_bytes(), b"keep")

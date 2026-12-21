@@ -49,6 +49,7 @@ void main() {
     expect(find.text('2 items · Rp30.000'), findsOneWidget);
     final strings = AppLocalizations.of(tester.element(find.byType(I18nText)))!;
     String translate(String text) => translateI18nPresentation(strings, text);
+    expect(translate('Jumlah Roti: 2'), 'Quantity of Roti: 2');
     expect(translate('unknown-xyz'), 'unknown-xyz');
     expect(translate('Hapus '), 'Hapus ');
     expect(
