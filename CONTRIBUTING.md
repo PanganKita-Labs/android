@@ -38,6 +38,35 @@ food eligibility, location data, legal compliance, or country-specific
 formatting are ready in that country. Present any regional behavior as a
 proposal until it is implemented and tested; do not invent regulatory claims.
 
+### Regenerate localization
+
+Use Python 3.10+ and the Flutter and Dart versions in [Local setup](#local-setup-windows--powershell).
+From the repository root, update the four ARBs together and keep their
+placeholder metadata consistent. Prefer direct localization getters for new UI.
+For display text routed through `I18nText`, review [the ordered key list](app/tool/presentation.json).
+It records the original adapter's explicit subset. Adding an ARB key alone
+does not opt it in. Indonesian values supply the source text. Literal matches
+win, then patterns run in list order. Put specific patterns before broad
+ones and use nonempty captures with consecutive `{arg0}`, `{arg1}` placeholders
+in source order. Add a display test for any overlap.
+
+```powershell
+python app/tool/check_i18n.py --catalogs-only
+python app/tool/generate_i18n.py --write
+python app/tool/generate_i18n.py
+python app/tool/check_i18n.py
+python -m unittest discover -s app/tool
+git diff -- app/lib/i18n/generated
+cd app
+flutter test test/i18n
+```
+
+The generator runs `flutter gen-l10n` in a clean temporary package and formats
+the adapter with `dart format`. No previous output is an input. Without
+`--write` it prints SHA-256 hashes and fails on missing or changed bytes.
+Review the generated diff alongside the catalogs and key list. Generated
+Dart uses LF on every platform. Never edit the outputs by hand.
+
 ## Before contributing
 
 - Read [the project overview](README.md), [product requirements](PRD.md), and

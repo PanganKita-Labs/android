@@ -6,6 +6,12 @@ on:
     paths:
       - '.github/workflows/i18n.yml'
       - 'app/tool/check_i18n.py'
+      - 'app/tool/generate_i18n.py'
+      - 'app/tool/test_generate_i18n.py'
+      - 'app/tool/presentation.json'
+      - 'app/pubspec.yaml'
+      - 'app/pubspec.lock'
+      - '.gitattributes'
       - 'app/tool/test_check_i18n.py'
       - 'app/tool/i18n_exceptions.json'
       - 'app/l10n.yaml'
@@ -16,6 +22,12 @@ on:
     paths:
       - '.github/workflows/i18n.yml'
       - 'app/tool/check_i18n.py'
+      - 'app/tool/generate_i18n.py'
+      - 'app/tool/test_generate_i18n.py'
+      - 'app/tool/presentation.json'
+      - 'app/pubspec.yaml'
+      - 'app/pubspec.lock'
+      - '.gitattributes'
       - 'app/tool/test_check_i18n.py'
       - 'app/tool/i18n_exceptions.json'
       - 'app/l10n.yaml'
@@ -34,7 +46,7 @@ jobs:
   i18n:
     name: Indonesian source / EN / Chinese parity
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -42,4 +54,12 @@ jobs:
         run: python3 app/tool/check_i18n.py
       - name: Test the i18n checker
         working-directory: app
-        run: python3 -m unittest discover -s tool -p 'test_check_i18n.py' -v
+        run: python3 -m unittest discover -s tool -p 'test_*.py' -v
+      - name: Set up Flutter for clean generation
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.4
+          cache: true
+      - name: Check generated localization bytes
+        run: python3 app/tool/generate_i18n.py
