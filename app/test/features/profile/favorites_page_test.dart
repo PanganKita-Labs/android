@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
+import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchants/store_detail_page.dart';
 import 'package:pangankita/features/profile/favorites_page.dart';
 import 'package:pangankita/features/profile/profile_page.dart';
 
@@ -44,12 +46,24 @@ void main() {
   });
 
   testWidgets('Makanan and Toko tabs show local examples', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(theme: PanganKitaTheme.light, home: const FavoritesPage()),
-    );
+    await tester.pumpWidget(const PanganKitaApp());
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    nav.pushNamed<void>(AppRoutes.favorites).ignore();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Toko'));
     await tester.pumpAndSettle();
     expect(find.text('Toko favorit contoh'), findsOneWidget);
+    await tester.tap(find.text('Mawar Bakery & Cake'));
+    await tester.pumpAndSettle();
+    final store = find.byType(StoreDetailPage);
+    expect(tester.widget<StoreDetailPage>(store).food.id, 'buns');
+    expect(
+      ModalRoute.settingsOf(tester.element(store))?.name,
+      AppRoutes.store('buns'),
+    );
+    nav.pop();
+    await tester.pumpAndSettle();
     await tester.tap(
       find.byTooltip('Hapus Mawar Bakery & Cake dari favorit contoh'),
     );
@@ -66,6 +80,8 @@ void main() {
         theme: PanganKitaTheme.light,
         home: const FavoritesPage(),
         routes: {
+          for (final id in ['garlic-bread', 'roti'])
+            AppRoutes.product(id): (_) => Scaffold(body: Text(id)),
           AppRoutes.product('buns'): (_) =>
               const Scaffold(body: Text('Detail produk contoh')),
         },
@@ -74,6 +90,18 @@ void main() {
     await tester.tap(find.text('Mawar Coconut Buns (Isi 5 pcs)'));
     await tester.pumpAndSettle();
     expect(find.text('Detail produk contoh'), findsOneWidget);
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    for (final (title, id) in [
+      ('Best Cheesy Garlic Bread', 'garlic-bread'),
+      ('Roti Abon Ayam', 'roti'),
+    ]) {
+      nav.pop();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(title));
+      await tester.tap(find.text(title));
+      await tester.pumpAndSettle();
+      expect(find.text(id), findsOneWidget);
+    }
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {

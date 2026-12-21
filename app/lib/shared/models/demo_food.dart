@@ -133,23 +133,40 @@ class DemoFood {
     'Kue & Dessert',
   ];
 
+  /// Mawar product used for its store route and the first promotion.
+  static const buns = DemoFood(
+    id: 'buns',
+    category: 'Kue & Dessert',
+    merchant: 'Mawar Bakery & Cake',
+    pickupAddress: 'Mandala by Pass, Medan',
+    title: 'Mawar Coconut Buns (Isi 5 pcs)',
+    searchTerms: 'roti',
+    rating: '4.8 (106+ ratings)',
+    priceRupiah: 32000,
+    originalRupiah: 65000,
+    pickupTime: '20.30',
+    distance: '30 menit lagi',
+    stock: 'Sisa 2 kotak',
+    flash: true,
+  );
+
+  /// Raihan bread shared by discovery and favorites.
+  static const roti = DemoFood(
+    id: 'roti',
+    category: 'Roti & Pastry',
+    merchant: 'Raihan Bakery & Cake',
+    title: 'Roti Abon Ayam',
+    rating: '4.7 (84+ ratings)',
+    priceRupiah: 18500,
+    originalRupiah: 38000,
+    pickupTime: '19.20',
+    distance: '800 m',
+    stock: 'Tersisa 3 kotak',
+  );
+
   /// Deterministic visual examples from the HTML; no inventory mutations.
-  static const examples = [
-    DemoFood(
-      id: 'buns',
-      category: 'Kue & Dessert',
-      merchant: 'Mawar Bakery & Cake',
-      pickupAddress: 'Mandala by Pass, Medan',
-      title: 'Mawar Coconut Buns (Isi 5 pcs)',
-      searchTerms: 'roti',
-      rating: '4.8 (106+ ratings)',
-      priceRupiah: 32000,
-      originalRupiah: 65000,
-      pickupTime: '20.30',
-      distance: '30 menit lagi',
-      stock: 'Sisa 2 kotak',
-      flash: true,
-    ),
+  static const List<DemoFood> examples = [
+    buns,
     DemoFood(
       id: 'soto',
       category: 'Aneka Nasi',
@@ -163,18 +180,7 @@ class DemoFood {
       stock: 'Tersisa 1 porsi',
       flash: true,
     ),
-    DemoFood(
-      id: 'roti',
-      category: 'Roti & Pastry',
-      merchant: 'Raihan Bakery & Cake',
-      title: 'Roti Abon Ayam',
-      rating: '4.7 (84+ ratings)',
-      priceRupiah: 18500,
-      originalRupiah: 38000,
-      pickupTime: '19.20',
-      distance: '800 m',
-      stock: 'Tersisa 3 kotak',
-    ),
+    roti,
     DemoFood(
       id: 'chicken',
       category: 'Aneka Nasi',
