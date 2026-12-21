@@ -33,11 +33,13 @@ MerchantOfferReviewData? offerReviewSnapshot(
 }) {
   final categories = offerCategoryLabels(strings);
   final index = details.category;
-  if (index == null || index < 0 || index >= categories.length) return null;
+  if (index == null) return null;
+  if (index < 0 || index >= categories.length) return null;
   final photo = details.alternatePhoto;
+  if (photo == null) return null;
   final original = positiveOfferPrice(details.originalPrice);
   final surplus = positiveOfferPrice(details.surplusPrice);
-  if (original == null || surplus == null || photo == null) return null;
+  if (original == null || surplus == null) return null;
   return merchantOfferReviewData((
     name: details.name.trim(),
     category: categories[index],

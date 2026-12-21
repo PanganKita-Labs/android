@@ -17,12 +17,14 @@ app/lib/
 ├── features/
 │   ├── onboarding/             # local authentication demonstrations
 │   ├── discovery/              # home, search, product and area selection
+│   ├── merchant_preview/       # seller tabs, offers, setup and pickup previews
 │   ├── merchants/              # nearby stores, map, directions, store details
 │   ├── shopping/               # session cart, checkout and payment previews
 │   ├── orders/                 # illustrative orders, pickup and reviews
 │   ├── messaging/              # conversations and support previews
 │   ├── notifications/          # display-only notification examples
 │   └── profile/                # profile, settings, favorites and terms UI
+├── i18n/                       # locale resources and generated lookups
 └── shared/
     ├── models/                 # reused DemoFood and DemoAddon examples
     └── ...                     # existing common UI and formatting helpers
@@ -34,10 +36,12 @@ They remain typed **local example models**, not an API or persistence layer.
 by `PanganKitaApp`. Other features accept the existing cart reference where
 required; no global state, new dependency, or business logic is introduced.
 
-Routes and observable behavior are unchanged by this source relocation.
-Merchant pages remain in `features/merchants/` from the initial extraction.
-Tests remain directly under `app/test/`; moving the tests into subdirectories
-is not necessary to establish the feature ownership boundaries.
+The consumer store pages live in `features/merchants/`. Seller previews
+belong in `features/merchant_preview/`. Look under `app/test/features/` for
+feature suites, `app/test/app/` for composition and `app/test/helpers/` for
+test utilities. The bundle contract lives at `app/test/preview_assets_test.dart`.
+Run `flutter test` from `app/` to include root and nested suites. Android
+device checks live in `app/integration_test/`.
 
 Do not add `data/`, `domain/`, `presentation/`, services or repositories until
 current behavior demonstrates a need for them. Avoid feature dependency cycles.
@@ -46,13 +50,8 @@ current behavior demonstrates a need for them. Avoid feature dependency cycles.
 
 Keep `main.dart` small.
 
-Typical responsibility:
-
-```dart
-void main() {
-  runApp(const PanganKitaApp());
-}
-```
+Initialize the Flutter binding, restore the language preference, register
+font licenses and pass the initial locale to `PanganKitaApp`.
 
 Do not put:
 
@@ -76,7 +75,7 @@ May own:
 - `MaterialApp`;
 - router hookup;
 - theme hookup;
-- localization hookup later;
+- localization delegates and locale selection;
 - genuinely top-level state dependencies.
 
 Do not put feature business logic here.
@@ -84,16 +83,14 @@ Do not put feature business logic here.
 ### `app/navigation/`
 
 `app/navigation/app_bottom_navigation.dart` owns the bottom destinations used
-by Home, Orders, Chat and Notifications. Feature screens depend on this app
-widget instead of importing another feature's navigation implementation.
-Notifications opens Orders via `AppRoutes.orders` with a typed `OrdersTab`
-argument; the app route factory selects the target tab and defaults to Active.
+by Home, Orders, Chat and Map. Notifications open separately via the Home
+bell. They can open Orders with a typed `OrdersTab` argument. The route
+factory defaults to Active.
 
-### Optional `app/routing/` (not created yet)
+### `app/app_routes.dart`
 
-When routing becomes necessary, own route definitions and application navigation composition.
-
-Feature internals should not need the entire application route graph.
+Find named route constants and path builders here. `app/pangan_kita_app.dart`
+connects them to screens and supplies session state.
 
 ### Theme ownership: `app/pangan_kita_theme.dart`
 
@@ -124,6 +121,15 @@ Add another feature only when a current product capability needs it.
 
 A feature should keep related code close enough that its behavior can be
 understood without searching the entire repository.
+
+### Order lifecycle and reports
+
+Start in `features/orders/orders_page.dart` for active examples, search and tab
+selection. Detail and help stay beside it because they link to several flows.
+`history/` holds both query-filtered history sections and the pickup summary
+and review reached from completed orders. Canceled orders lead back to Home.
+`reports/` keeps the separate form and status simulations with their private
+parts. Neither updates the other.
 
 ## Lightweight layers
 
@@ -253,6 +259,15 @@ Before sharing a concept:
 2. determine whether one feature actually owns it;
 3. prefer a narrow contract/model;
 4. avoid moving it to `shared/` only to shorten imports.
+
+### Shopping and the session cart
+
+`features/shopping/demo_cart.dart` remains the shared session contract. The app
+passes one cart to product, store and shopping pages. Use `cart/` for the basket
+and line cards, `checkout/` for the order summary and pickup agreement, and
+`payment/` for method selection, status and both simulated outcomes. Checkout
+and the failure page both open the payment sheet. A preview never charges a
+customer or creates an order.
 
 ## `core/`
 

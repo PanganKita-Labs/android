@@ -53,6 +53,12 @@ class MerchantFinalReview {
   }
 }
 
+/// Unsaved ingredient answers returned when editing an earlier step.
+typedef MerchantOfferEdit = ({
+  MerchantReviewAction action,
+  MerchantOfferIngredientsDraft answers,
+});
+
 /// Outcomes available from the local final review. Back has no result.
 enum MerchantReviewAction {
   /// Return to Step 1, retaining unsaved values.

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/shopping/checkout_page.dart';
+import 'package:pangankita/features/shopping/checkout/checkout_page.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
-import 'package:pangankita/features/shopping/payment_status_page.dart';
+import 'package:pangankita/features/shopping/payment/payment_status_page.dart';
 import 'package:pangankita/shared/models/demo_addon.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
