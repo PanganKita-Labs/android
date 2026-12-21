@@ -104,6 +104,22 @@ void main() {
         MerchantOfferAllergen.wheat,
         MerchantOfferAllergen.milk,
       });
+
+      // A later edit returns answers to Timing without another implicit save.
+      await _tap(tester, find.text(_review));
+      await _tap(tester, find.text('Edit').at(1));
+      _expectRoute(
+        tester,
+        MerchantOfferTimingPage,
+        AppRoutes.merchantOfferTimingPreview,
+      );
+      expect(owner.value, same(saved));
+      await _tap(tester, find.text(_ingredients));
+      await _expectCurrentAnswers(tester);
+      expect(find.text('Catatan tambahan'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(owner.value, same(saved));
     },
   );
 

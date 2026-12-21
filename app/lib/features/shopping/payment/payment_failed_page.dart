@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
-import 'package:pangankita/features/shopping/payment_method_sheet.dart';
+import 'package:pangankita/features/shopping/payment/payment_method_sheet.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 

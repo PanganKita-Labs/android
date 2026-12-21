@@ -138,25 +138,25 @@ app/lib/features/orders/           # sample orders, pickup, reviews and reports
 app/lib/features/messaging/        # local messaging/support examples
 app/lib/features/notifications/    # illustrative notices
 app/lib/features/profile/          # account/settings demonstrations
+app/lib/i18n/                      # translations and generated lookups
 app/lib/shared/models/             # reused DemoFood, DemoAddon types
 app/lib/shared/                    # common UI and formatting
-app/test/                          # existing widget tests
+app/test/                          # host suites, feature tests and helpers
+app/integration_test/              # Android launch and rendering checks
 ```
 
-Application composition still owns named routes, theme, the selected example
-area and the lifecycle of a single session-only `DemoCart`. `DemoCart` remains
-the same notifier, now located in `features/shopping/`. Product and merchant
-screens consume it through the existing constructor contracts. `DemoFood` and
-`DemoAddon` remain typed local examples, shared by several features.
+`PanganKitaApp` owns named route composition, theme and UI language. Only the
+language preference survives a restart. The app creates and disposes one
+`DemoCart`, the example area, one offer draft notifier and two copy draft
+notifiers. Product and store pages receive the same cart. `DemoFood` and
+`DemoAddon` are local fixtures. See [state ownership](architecture/state-and-data.md)
+for the shorter lifetime of merchant tab state.
 
-Checkout, orders, pickup, payment, messaging, merchant-map and notification
-screens are **demonstrations only**. Order previews are not backed by cart
-reservations or transactions. Quantity limits are UI bounds rather than
-inventory rules. The move does not change behavior, routes, widgets or tests.
-
-There is no server authentication, persistence, live location, reservation,
-payment or backend integration. Tests exercise local navigation, validation,
-responsive layouts, and rendering; they do not establish production behavior.
+Consumer tabs open Home, Orders, Chat and Map. The Home bell opens notifications.
+The seller preview has separate navigation. Checkout, payments, order history,
+pickup, reporting, messages and maps are local demonstrations. Cart quantity
+bounds do not represent inventory. There is no server authentication, live
+location, reservation, payment processing or backend integration.
 
 Brand foundations, Android/Flutter configuration, lint/complexity rules, CI,
 and the scoped engineering and architecture contracts remain in force.

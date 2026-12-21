@@ -474,6 +474,31 @@ void main() {
     await _tapText(tester, _next);
     expect(find.text('ingredients route'), findsOneWidget);
     expect(data.value, same(prior));
+    final route = tester.element(find.text('ingredients route'));
+    final args =
+        ModalRoute.settingsOf(route)!.arguments!
+            as MerchantOfferIngredientsEntry;
+    expect(args.owner, same(data));
+    expect(args.details, _details);
+
+    // Dismiss the route after the awaiting page has been disposed.
+    final timing = tester.element(
+      find.byType(MerchantOfferTimingPage, skipOffstage: false),
+    );
+    final navigator = Navigator.of(route)..removeRoute(ModalRoute.of(timing)!);
+    await tester.pumpAndSettle();
+    expect(
+      find.byType(MerchantOfferTimingPage, skipOffstage: false),
+      findsNothing,
+    );
+    navigator
+        .pushReplacement<void, void>(
+          MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(data.value, same(prior));
   });
 
   testWidgets('uses the calendar and clock dialogs for example inputs', (

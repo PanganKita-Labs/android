@@ -80,33 +80,27 @@ class MerchantOfferTimingDraft {
   MerchantOfferTimingIssue? get issue {
     if (storage == null) return MerchantOfferTimingIssue.incomplete;
     return checkOfferSchedule(
-      preparedDay: preparedDay,
-      preparedTime: preparedTime,
-      limitDay: limitDay,
-      limitTime: limitTime,
-      pickupStart: pickupStart,
-      pickupEnd: pickupEnd,
+      preparation: (day: preparedDay, time: preparedTime),
+      deadline: (day: limitDay, time: limitTime),
+      pickup: (start: pickupStart, end: pickupEnd),
     );
   }
 }
 
 /// Compares civil minutes for both merchant previews, in feedback order.
 ///
-/// The pickup window belongs to [preparedDay]. Starting at preparation is
+/// Both pickup times use the preparation day. Starting at preparation is
 /// allowed, but the end must be strictly earlier than the entered limit.
 MerchantOfferTimingIssue? checkOfferSchedule({
-  required DateTime? preparedDay,
-  required TimeOfDay? preparedTime,
-  required DateTime? limitDay,
-  required TimeOfDay? limitTime,
-  required TimeOfDay? pickupStart,
-  required TimeOfDay? pickupEnd,
+  required ({DateTime? day, TimeOfDay? time}) preparation,
+  required ({DateTime? day, TimeOfDay? time}) deadline,
+  required ({TimeOfDay? start, TimeOfDay? end}) pickup,
 }) {
   final times = (
-    prepared: _onDay(preparedDay, preparedTime),
-    limit: _onDay(limitDay, limitTime),
-    start: _onDay(preparedDay, pickupStart),
-    end: _onDay(preparedDay, pickupEnd),
+    prepared: _onDay(preparation.day, preparation.time),
+    limit: _onDay(deadline.day, deadline.time),
+    start: _onDay(preparation.day, pickup.start),
+    end: _onDay(preparation.day, pickup.end),
   );
   if (times case (
     :final DateTime prepared,
