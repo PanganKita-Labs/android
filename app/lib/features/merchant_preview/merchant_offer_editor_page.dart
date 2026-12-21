@@ -214,6 +214,13 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
     ).ignore();
   }
 
+  Future<Object?> _pushTiming(MerchantOfferTimingEntry entry) =>
+      Navigator.pushNamed<Object?>(
+        context,
+        AppRoutes.merchantOfferTimingPreview,
+        arguments: entry,
+      );
+
   Future<void> _openTiming() async {
     final owner = widget.draft;
     if (owner == null) {
@@ -224,17 +231,12 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       return;
     }
     final previous = owner.value;
-    final args = (
+    final revision = await _pushTiming((
       owner: owner,
       details: _details,
       resume: _pending,
       startFresh: _startingFresh,
-    );
-    final revision = await Navigator.pushNamed<Object?>(
-      context,
-      AppRoutes.merchantOfferTimingPreview,
-      arguments: args,
-    );
+    ));
     if (!mounted) return;
     final saved = !identical(owner.value, previous);
     if (revision is MerchantOfferRevision) {

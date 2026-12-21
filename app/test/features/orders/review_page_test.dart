@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/orders/pickup_page.dart';
-import 'package:pangankita/features/orders/review_page.dart';
+import 'package:pangankita/features/orders/history/pickup_page.dart';
+import 'package:pangankita/features/orders/history/review_page.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 import '../../helpers/font_test_utils.dart';

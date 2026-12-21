@@ -19,6 +19,7 @@ void main() {
       'assets/brand/logo-primary.png',
       '${_assets}preview-food-grid.png',
       '${_assets}support-coconut-buns.png',
+      '${_assets}hero.png',
       '${_assets}icon-back.png',
       '${_assets}icon-truck.png',
     ]) {
