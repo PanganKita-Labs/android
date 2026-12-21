@@ -10,6 +10,10 @@ widget tests under `app/test/` and an Android launch smoke test under
 `app/integration_test/`. They validate local prototype behavior, not live
 backend transactions or production integrations.
 
+Run the seller suites with `flutter test test/features/merchant_preview`
+from `app/`. Shared setup stays in `test/helpers/` and the bundle-wide
+asset contract stays at `test/preview_assets_test.dart`.
+
 ## Testing principle
 
 Test behavior at the narrowest useful level.

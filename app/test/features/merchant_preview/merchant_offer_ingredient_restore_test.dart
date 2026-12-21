@@ -9,7 +9,7 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_revie
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 const _editor = 'Tambah makanan';
 const _timing = 'Lanjut ke waktu & penyimpanan';

@@ -7,7 +7,7 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_edito
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 void main() {
   testWidgets('Home opens the merchant Editor and can reopen its local draft', (

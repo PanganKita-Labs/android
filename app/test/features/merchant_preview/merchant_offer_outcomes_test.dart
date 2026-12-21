@@ -7,7 +7,7 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_
 import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 const _published = 'Simulasi penawaran terbit';
 const _less = 'Kurangi stok contoh';

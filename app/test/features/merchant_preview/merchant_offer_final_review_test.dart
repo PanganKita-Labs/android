@@ -12,7 +12,7 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timin
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-import 'helpers/font_test_utils.dart';
+import '../../helpers/font_test_utils.dart';
 
 const _timing = 'Lanjut ke waktu & penyimpanan';
 const _ingredients = 'Lanjut ke bahan & alergen';
