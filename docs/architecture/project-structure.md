@@ -260,6 +260,15 @@ Before sharing a concept:
 3. prefer a narrow contract/model;
 4. avoid moving it to `shared/` only to shorten imports.
 
+### Shopping and the session cart
+
+`features/shopping/demo_cart.dart` remains the shared session contract. The app
+passes one cart to product, store and shopping pages. Use `cart/` for the basket
+and line cards, `checkout/` for the order summary and pickup agreement, and
+`payment/` for method selection, status and both simulated outcomes. Checkout
+and the failure page both open the payment sheet. A preview never charges a
+customer or creates an order.
+
 ## `core/`
 
 Use `core/` for truly application-wide technical primitives.
