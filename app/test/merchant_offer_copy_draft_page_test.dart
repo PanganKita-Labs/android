@@ -48,6 +48,38 @@ void main() {
       );
       expect(_filled(end: const TimeOfDay(hour: 20, minute: 59)).issue, isNull);
       expect(_filled().issue, isNull);
+
+      const two = TimeOfDay(hour: 14, minute: 0);
+      const three = TimeOfDay(hour: 15, minute: 0);
+      const midnight = TimeOfDay(hour: 0, minute: 0);
+      final day = DateTime(2026, 12, 31);
+      final next = DateTime(2027);
+      for (final (prepared, limitDay, limit, start, end, expected) in [
+        (null, day, two, three, two, MerchantCopyIssue.incomplete),
+        (day, day, two, three, two, MerchantCopyIssue.limit),
+        (day, day, three, three, three, MerchantCopyIssue.pickupOrder),
+        (day, day, three, two, three, MerchantCopyIssue.pickupBounds),
+        (day, next, midnight, two, three, null),
+      ]) {
+        final draft = MerchantOfferCopyDraft(
+          quantity: '1',
+          days: {
+            MerchantCopyDay.prepared: ?prepared,
+            MerchantCopyDay.limit: limitDay,
+          },
+          clocks: {
+            MerchantCopyClock.prepared: two,
+            MerchantCopyClock.limit: limit,
+            MerchantCopyClock.pickupStart: start,
+            MerchantCopyClock.pickupEnd: end,
+          },
+        );
+        expect(
+          draft.issue,
+          expected,
+          reason: '$prepared, $limitDay, $limit, $start, $end',
+        );
+      }
     },
   );
 

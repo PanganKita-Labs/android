@@ -178,7 +178,10 @@ class _MerchantOfferIngredientsPageState
       _save();
       return;
     }
-    Navigator.pop(context, (action: action, answers: _current));
+    Navigator.pop<MerchantOfferEdit>(context, (
+      action: action,
+      answers: _current,
+    ));
   }
 
   String? _reviewFeedback(AppLocalizations copy) {
