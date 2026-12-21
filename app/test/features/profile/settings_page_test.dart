@@ -8,27 +8,33 @@ import 'package:pangankita/features/profile/settings_document_page.dart';
 import 'package:pangankita/features/profile/settings_page.dart';
 import 'package:pangankita/features/profile/terms_page.dart';
 
+import 'package:pangankita/shared/demo_session.dart';
+
 import '../../helpers/font_test_utils.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  testWidgets('profile opens settings and switches reset on return', (
+  testWidgets('profile opens settings and preserves switches on return', (
     tester,
   ) async {
+    final session = DemoSession();
+    addTearDown(session.dispose);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const ProfilePage(),
-        routes: {AppRoutes.settings: (_) => const SettingsPage()},
+      session.wrap(
+        MaterialApp(
+          theme: PanganKitaTheme.light,
+          home: const ProfilePage(),
+          routes: {AppRoutes.settings: (_) => const SettingsPage()},
+        ),
       ),
     );
     await tester.tap(find.byTooltip('Buka Pengaturan'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
     expect(
-      find.text('Pilihan diatur ulang saat halaman ini dibuka kembali.'),
+      find.text('Pilih notifikasi yang ingin kamu terima.'),
       findsOneWidget,
     );
     expect(
@@ -55,7 +61,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).at(2)).value,
-      isFalse,
+      isTrue,
     );
   });
 
@@ -87,16 +93,13 @@ void main() {
     await tester.tap(find.text('Syarat & Ketentuan'));
     await tester.pumpAndSettle();
     expect(find.byType(TermsPage), findsOneWidget);
-    expect(
-      find.textContaining('Dokumen resmi belum tersedia.'),
-      findsOneWidget,
-    );
+    expect(find.text('Tentang layanan'), findsOneWidget);
     Navigator.of(tester.element(find.byType(TermsPage))).pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Kebijakan Privasi'));
     await tester.tap(find.text('Kebijakan Privasi'));
     await tester.pumpAndSettle();
-    expect(find.text('Kebijakan Privasi belum tersedia'), findsOneWidget);
+    expect(find.text('Data di aplikasi'), findsOneWidget);
   });
 
   testWidgets('language selection returns Simplified Chinese locale', (
@@ -167,10 +170,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(
-      find.text('Pembayaran dan pengambilan'),
-      120,
-    );
+    await tester.scrollUntilVisible(find.text('Pesanan dan pembayaran'), 120);
     expect(tester.takeException(), isNull);
   });
 }

@@ -121,7 +121,7 @@ class _ClosedOfferHeader extends StatelessWidget {
           ),
         ),
         PopupMenuButton<MerchantCopyExample>(
-          tooltip: labels.uiDemoOfferOptions,
+          tooltip: translateDisplayText(context, 'Opsi penawaran'),
           onSelected: onCopy,
           itemBuilder: (_) => [
             PopupMenuItem(value: example, child: Text(action)),

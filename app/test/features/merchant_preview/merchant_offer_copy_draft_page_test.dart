@@ -10,12 +10,13 @@ import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const _copyEntry = 'Tawarkan lagi';
-const _quantity = 'Jumlah paket contoh';
+const _quantity = 'Jumlah paket baru';
 const _save = 'Simpan draf';
 const _check = 'Periksa draf';
-const _banner = 'Berhasil disalin ke draf contoh';
+const _banner = 'Berhasil disalin ke draf';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -96,7 +97,7 @@ void main() {
           .ignore();
       await tester.pumpAndSettle();
 
-      await _tap(tester, find.text('Lihat pratinjau untuk toko'));
+      await openMerchantDashboard(tester);
       expect(find.byType(SurplusPage), findsOneWidget);
       await _tap(tester, find.text('Ditutup'));
       await _tap(tester, find.text(_copyEntry));
@@ -139,8 +140,8 @@ void main() {
 
       await _show(tester, quantity);
       await tester.enterText(quantity, '9');
-      await _tap(tester, find.widgetWithText(TextButton, _save));
-      expect(find.textContaining('Draf contoh tersimpan'), findsOneWidget);
+      await _tap(tester, find.widgetWithText(OutlinedButton, _save));
+      expect(find.textContaining('Draf salinan tersimpan'), findsOneWidget);
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
@@ -181,10 +182,10 @@ void main() {
             .ignore();
         await tester.pumpAndSettle();
         expect(find.text(_banner), findsNothing);
-        final save = find.widgetWithText(TextButton, _save);
+        final save = find.widgetWithText(OutlinedButton, _save);
         await _show(tester, save);
-        expect(tester.widget<TextButton>(save).onPressed, isNull);
-        expect(find.textContaining('Draf contoh tersimpan'), findsNothing);
+        expect(tester.widget<OutlinedButton>(save).onPressed, isNull);
+        expect(find.textContaining('Draf salinan tersimpan'), findsNothing);
         expect(rogue.value, same(original));
       },
     );
@@ -246,9 +247,7 @@ void main() {
     expect(find.text(_banner), findsNothing);
     final check = find.widgetWithText(FilledButton, _check);
     await _tap(tester, check);
-    final message = find.text(
-      'Penawaran tidak diterbitkan. Tombol ini hanya pratinjau.',
-    );
+    final message = find.text('Draf sudah lengkap.');
     await _show(tester, message);
     expect(message, findsOneWidget);
     expect(find.byType(MerchantOfferCopyDraftPage), findsOneWidget);
@@ -264,7 +263,7 @@ void main() {
       await _pump(tester, session: session);
       await _tap(tester, find.widgetWithText(FilledButton, _check));
       final message = find.text(
-        'Isi jumlah paket positif serta tanggal dan jam batch contoh.',
+        'Isi jumlah paket positif serta tanggal dan jam batch.',
       );
       await _show(tester, message);
       expect(message, findsOneWidget);
@@ -289,7 +288,7 @@ void main() {
       await tester.enterText(quantity, '7');
       tester.view.resetViewInsets();
       await tester.pumpAndSettle();
-      final button = find.widgetWithText(TextButton, _save);
+      final button = find.widgetWithText(OutlinedButton, _save);
       await _show(tester, button);
       expect(button.hitTestable(), findsOneWidget);
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
@@ -315,7 +314,7 @@ void main() {
       await _pump(tester, locale: locale);
       expect(find.text(title), findsOneWidget);
       await _show(tester, find.text(buttonText));
-      expect(find.widgetWithText(TextButton, buttonText), findsOneWidget);
+      expect(find.widgetWithText(OutlinedButton, buttonText), findsOneWidget);
     });
   }
 }

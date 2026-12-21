@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/results/merchant_results_page.dart';
@@ -10,6 +11,7 @@ import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -27,18 +29,20 @@ void main() {
           locale: const Locale('id'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MerchantResultsPage(),
+          home: MerchantResultsPage(session: MerchantPreviewSession()),
         ),
       );
       await tester.pumpAndSettle();
       final ctx = tester.element(find.byType(MerchantResultsPage));
       final labels = AppLocalizations.of(ctx)!;
+      expect(find.text(labels.merchantResultsWeekValue), findsOneWidget);
+      await _tapText(tester, labels.merchantResultsDay);
       expect(
         find.text(labels.merchantResultsChangePeriod).hitTestable(),
         findsOneWidget,
       );
       expect(
-        tester.getBottomLeft(find.text(labels.merchantResultsDemoNotice)).dy,
+        tester.getBottomLeft(find.text(labels.merchantResultsChangePeriod)).dy,
         lessThan(tester.getTopLeft(find.byType(NavigationBar)).dy),
       );
       expect(
@@ -95,25 +99,27 @@ void main() {
         locale: const Locale('id'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const MerchantResultsPage(),
+        home: MerchantResultsPage(session: MerchantPreviewSession()),
         routes: {
           AppRoutes.merchantOrdersPreview: (context) =>
-              const MerchantOrdersPage(),
+              MerchantOrdersPage(session: MerchantPreviewSession()),
         },
       ),
     );
 
     expect(find.text('Hasil toko'), findsOneWidget);
+    expect(find.text('Rp1.290.000'), findsOneWidget);
+    await _tapText(tester, 'Hari');
     expect(find.text('Belum ada data'), findsNWidgets(3));
     expect(find.text('Belum ada pengambilan pada periode ini'), findsOneWidget);
 
-    await tester.tap(find.text('Periode contoh · pilih rentang'));
+    await tester.tap(find.text('Pilih rentang'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Minggu').last);
     await tester.pumpAndSettle();
     expect(
       find.text('Data simulasi. Ini bukan hasil toko yang nyata.'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.text('Belum ada data'), findsNothing);
 
@@ -133,10 +139,10 @@ void main() {
         locale: const Locale('id'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const MerchantOrdersPage(),
+        home: MerchantOrdersPage(session: MerchantPreviewSession()),
         routes: {
           AppRoutes.merchantResultsPreview: (context) =>
-              const MerchantResultsPage(),
+              MerchantResultsPage(session: MerchantPreviewSession()),
         },
       ),
     );
@@ -157,7 +163,7 @@ void main() {
         .pushNamed<void>(AppRoutes.home)
         .ignore();
     await tester.pumpAndSettle();
-    await _tapText(tester, 'Lihat pratinjau untuk toko');
+    await openMerchantDashboard(tester);
     expect(find.byType(SurplusPage), findsOneWidget);
     await _tapText(tester, 'Hasil');
     expect(find.byType(MerchantResultsPage), findsOneWidget);
@@ -180,18 +186,18 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(find.text('86 dari 112 paket contoh ditawarkan'), findsOneWidget);
+    expect(find.text('86 dari 112 paket diambil'), findsOneWidget);
     final progress = tester.widget<LinearProgressIndicator>(
       find.byType(LinearProgressIndicator).first,
     );
     expect(progress.value, closeTo(86 / 112, 0.0001));
-    expect(find.text('26 paket contoh belum tercatat diambil'), findsOneWidget);
-    await _show(tester, find.text('Pengambilan per hari (contoh)'));
+    expect(find.text('26 paket belum diambil'), findsOneWidget);
+    await _show(tester, find.text('Paket diambil per hari'));
     final semantics = tester.ensureSemantics();
     try {
       await tester.pumpAndSettle();
       expect(
-        find.bySemanticsLabel(RegExp('Senin: 12 pengambilan contoh')),
+        find.bySemanticsLabel(RegExp('Senin: 12 pengambilan')),
         findsOneWidget,
       );
     } finally {
@@ -225,17 +231,19 @@ void main() {
           theme: PanganKitaTheme.light,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MerchantResultsPage(),
+          home: MerchantResultsPage(session: MerchantPreviewSession()),
         ),
       );
       final context = tester.element(find.byType(MerchantResultsPage));
       final strings = AppLocalizations.of(context)!;
       expect(find.text(strings.merchantResultsTitle), findsOneWidget);
       expect(find.text(strings.merchantSurplusResultsNav), findsOneWidget);
+      expect(find.text(strings.merchantResultsWeekValue), findsOneWidget);
+      await _tapText(tester, strings.merchantResultsDay);
       expect(find.text(strings.merchantResultsUnavailable), findsNWidgets(3));
       expect(find.text('Hasil'), findsNothing);
       await _tapText(tester, strings.merchantResultsWeek);
-      expect(find.text(strings.merchantResultsWeekDemo), findsOneWidget);
+      expect(find.text(strings.merchantResultsWeekDemo), findsNothing);
       await _show(tester, find.text(strings.merchantResultsWeekDaily));
       expect(find.text(strings.merchantResultsWeekDaily), findsOneWidget);
       await _show(tester, find.text(strings.merchantResultsWeekNotCalculated));
@@ -255,13 +263,13 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       await tester.pumpWidget(
-        const MaterialApp(
-          locale: Locale('id'),
+        MaterialApp(
+          locale: const Locale('id'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: MediaQuery(
-            data: MediaQueryData(textScaler: TextScaler.linear(1.6)),
-            child: MerchantResultsPage(),
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
+            child: MerchantResultsPage(session: MerchantPreviewSession()),
           ),
         ),
       );

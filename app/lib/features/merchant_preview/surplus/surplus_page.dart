@@ -5,23 +5,35 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_catalog.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_example.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_management_page.dart';
 import 'package:pangankita/features/merchant_preview/orders/merchant_order_example.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
-import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/market_fixtures.dart';
+import 'package:pangankita/shared/models/mock_listing.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
-part 'surplus_load_failure_preview.dart';
-part 'surplus_empty_preview.dart';
-part 'surplus_list_preview.dart';
-part 'surplus_offline_preview.dart';
 part 'merchant_surplus_listing.dart';
 part 'surplus_closed_offers.dart';
+part 'surplus_empty_preview.dart';
+part 'surplus_list_preview.dart';
+part 'surplus_load_failure_preview.dart';
+part 'surplus_offline_preview.dart';
 
-enum _Preview { failure, empty, loading, offline }
+enum _Preview { failure, empty, loading, offline, online, role }
+
+List<MockListing> _listings(BuildContext context) {
+  final store = DemoSession.maybeOf(context);
+  if (store != null) return store.listings;
+  final fixtures = MarketFixtures.inventory();
+  return [fixtures['croissant']!, fixtures['chocolate']!];
+}
 
 const _ink = Color(0xFF102638);
 const _muted = Color(0xFF5F6874);
@@ -39,7 +51,15 @@ AppLocalizations _labels(BuildContext context) =>
 /// A storefront-side surplus screen using local examples only.
 class SurplusPage extends StatefulWidget {
   /// Creates the merchant preview without loading real listings or orders.
-  const new({required this.offerDraft, required this.copyDraft, super.key});
+  const new({
+    required this.offerDraft,
+    required this.copyDraft,
+    required this.session,
+    super.key,
+  });
+
+  /// Store state shared across role switches.
+  final MerchantPreviewSession session;
 
   /// Session draft owned by the application.
   final ValueNotifier<MerchantOfferDraft?> offerDraft;
@@ -51,9 +71,7 @@ class SurplusPage extends StatefulWidget {
 }
 
 class _SurplusPageState extends State<SurplusPage> {
-  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
-    context,
-  );
+  MerchantPreviewSession get _session => widget.session;
 
   static const _closedTab = 2;
 
@@ -86,7 +104,51 @@ class _SurplusPageState extends State<SurplusPage> {
     return true;
   }
 
-  void _openPreview(_Preview value) => setState(() => _preview = value);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final store = DemoSession.read(context);
+    if (_session.initialized || store == null) return;
+    _session.initialized = true;
+    final listing = store.listings
+        .where((item) => item.food.id == 'croissant')
+        .firstOrNull;
+    if (listing == null) return;
+    final draft = merchantCatalogDraft(listing);
+    widget.offerDraft.value ??= (
+      details: draft.details,
+      timing: null,
+      ingredients: null,
+      savedAt: draft.savedAt,
+    );
+  }
+
+  void _openPreview(_Preview value) {
+    if (value == _Preview.role) {
+      _chooseRole();
+      return;
+    }
+    if (value == _Preview.online) {
+      _restoreTab(0);
+      return;
+    }
+    _session.offline = value == _Preview.offline;
+    setState(() => _preview = value);
+  }
+
+  void _chooseRole() {
+    final dual = DemoSession.read(context)?.account.canSwitch ?? false;
+    if (dual) {
+      Navigator.pushNamed<void>(context, AppRoutes.chooseRole).ignore();
+      return;
+    }
+    DemoSession.read(context)?.account.signOut();
+    Navigator.pushNamedAndRemoveUntil<void>(
+      context,
+      AppRoutes.login,
+      (_) => false,
+    ).ignore();
+  }
 
   void _openFreshOffer() => Navigator.pushNamed<void>(
     context,
@@ -94,9 +156,10 @@ class _SurplusPageState extends State<SurplusPage> {
     arguments: (owner: widget.offerDraft, startFresh: true),
   ).ignore();
 
-  void _closePreview() => setState(() => _preview = null);
+  void _closePreview() => _restoreTab(_tab);
 
   void _restoreTab(int tab) => setState(() {
+    _session.offline = false;
     _tab = tab;
     _preview = null;
   });
@@ -104,8 +167,10 @@ class _SurplusPageState extends State<SurplusPage> {
   void _handleBack() {
     if (_preview != null) {
       _closePreview();
-    } else {
+    } else if (Navigator.canPop(context)) {
       Navigator.pop(context);
+    } else {
+      _chooseRole();
     }
   }
 
@@ -126,7 +191,8 @@ class _SurplusPageState extends State<SurplusPage> {
         onPreview: _openPreview,
       ),
       body: SafeArea(
-        child: switch (_preview) {
+        child: switch (_preview ??
+            (_tab == 0 && _listings(context).isEmpty ? _Preview.empty : null)) {
           _Preview.empty => _SurplusEmptyPreview(
             drafts: widget.offerDraft,
             onAdd: _openFreshOffer,
@@ -146,7 +212,7 @@ class _SurplusPageState extends State<SurplusPage> {
             onResume: _openOfferEditor,
             onTab: _restoreTab,
           ),
-          null => _SurplusNormalPanel(
+          null || _Preview.online || _Preview.role => _SurplusNormalPanel(
             session: _session,
             drafts: widget.offerDraft,
             selected: _tab,
@@ -194,12 +260,12 @@ class _SurplusHeader extends StatelessWidget implements PreferredSizeWidget {
     actions: [
       if (!simulating) ...[
         IconButton(
-          tooltip: translateDisplayText(context, 'Toko contoh'),
+          tooltip: translateDisplayText(context, 'Toko'),
           onPressed: onStore,
           icon: const Icon(Icons.storefront_outlined),
         ),
-        _SurplusPreviewMenu(onOpen: onPreview),
       ],
+      _SurplusPreviewMenu(onOpen: onPreview, active: simulating),
     ],
     toolbarHeight: toolbarHeight,
     titleSpacing: 0,
@@ -294,39 +360,43 @@ class _SurplusOverview extends StatefulWidget {
 }
 
 class _SurplusOverviewState extends State<_SurplusOverview> {
-  late bool _paused = widget.session.paused.contains(
-    MerchantOfferExample.croissant,
-  );
-
   void _openOrders() => Navigator.pushReplacementNamed(
     context,
     AppRoutes.merchantOrdersPreview,
     arguments: widget.session,
   ).ignore();
 
-  Future<void> _manage(MerchantOfferExample example) async {
-    await Navigator.pushNamed<void>(
-      context,
-      AppRoutes.merchantOfferManagementPreview,
-      arguments: (example: example, session: widget.session),
-    );
-    if (mounted) {
-      setState(() => _paused = widget.session.paused.contains(example));
+  void _manage(MockListing item) {
+    if (item.food.id == 'croissant') {
+      Navigator.pushNamed<void>(
+        context,
+        AppRoutes.merchantOfferManagementPreview,
+        arguments: (
+          example: MerchantOfferExample.croissant,
+          session: widget.session,
+        ),
+      ).ignore();
+      return;
     }
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => MerchantOfferManagementPage(
+          example: null,
+          listingId: item.food.id,
+          session: widget.session,
+        ),
+      ),
+    ).ignore();
   }
 
   @override
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
     children: [
-      const I18nText(
-        'Toko Roti Sore · Medan',
-        style: TextStyle(color: _muted, fontSize: 16),
-      ),
-      const SizedBox(height: PanganKitaSpacing.xs),
-      const I18nText(
-        'Pratinjau toko · data dan stok contoh',
-        style: TextStyle(color: _muted, fontSize: 12),
+      Text(
+        merchantSubtitle(context),
+        style: const TextStyle(color: _muted, fontSize: 16),
       ),
       const SizedBox(height: PanganKitaSpacing.sm),
       I18nText(
@@ -340,18 +410,18 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
         const SizedBox(height: PanganKitaSpacing.sm),
         const SizedBox(height: PanganKitaSpacing.xs),
       ],
-      _SurplusTabs(
-        selected: widget.selected,
-        onSelected: widget.onSelected,
-        hasPaused: _paused,
+      ValueListenableBuilder(
+        valueListenable: widget.drafts,
+        builder: (context, value, _) => _SurplusTabs(
+          selected: widget.selected,
+          onSelected: widget.onSelected,
+          listings: _listings(context),
+          hasDraft: value != null,
+        ),
       ),
-      const Divider(height: 1, color: PanganKitaColors.borderNeutral),
       const SizedBox(height: PanganKitaSpacing.md),
       if (widget.selected == 0)
-        _ActiveListings(
-          paused: _paused,
-          onManage: (example) => _manage(example).ignore(),
-        )
+        _ActiveListings(onManage: _manage)
       else if (widget.selected == 1)
         ValueListenableBuilder(
           valueListenable: widget.drafts,
@@ -366,74 +436,35 @@ class _SurplusOverviewState extends State<_SurplusOverview> {
 }
 
 class _ActiveListings extends StatelessWidget {
-  const new({required this.paused, required this.onManage});
-  final bool paused;
-  final ValueChanged<MerchantOfferExample> onManage;
-  static const MerchantOfferExample _croissant = MerchantOfferExample.croissant;
-  static const ({int available, int reserved}) _bread = (
-    available: 5,
-    reserved: 2,
-  );
-
+  const new({required this.onManage});
+  final ValueChanged<MockListing> onManage;
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
+    final copy = _labels(context);
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StockSummary(
-          paused
-              ? labels.merchantManagePausedStock
-              : labels.sellerAvailable(
-                  (_croissant.available + _bread.available).toString(),
-                ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.md),
-        MerchantSurplusListing(
-          name: labels.merchantSurplusCroissant,
-          symbol: PreviewPhoto.croissant,
-          example: _croissant,
-          onManage: onManage,
-          price: formatRupiah(_croissant.priceRupiah),
-          oldPrice: formatRupiah(_croissant.originalPriceRupiah),
-          count: labels.merchantSurplusStock(
-            _croissant.available,
-            _croissant.reserved,
+        for (final item in _listings(context)) ...[
+          MerchantSurplusListing(
+            name: item.food.title,
+            symbol: merchantPhoto(item.food),
+            onOpen: () => onManage(item),
+            price: item.food.price,
+            oldPrice: item.food.original,
+            pickup: item.pickup,
+            savings: item.food.savingPercent,
+            count: copy.merchantSurplusStock(item.available, item.reserved),
           ),
-        ),
-        if (paused)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              labels.merchantManagePaused,
+          if (item.paused)
+            Text(
+              copy.merchantManagePaused,
               style: Theme.of(context).textTheme.labelLarge,
             ),
-          ),
-        const SizedBox(height: PanganKitaSpacing.md),
-        MerchantSurplusListing(
-          name: labels.merchantSurplusChocolateBread,
-          symbol: PreviewPhoto.chocolate,
-          price: 'Rp10.000',
-          oldPrice: 'Rp20.000',
-          count: labels.merchantSurplusStock(_bread.available, _bread.reserved),
-        ),
+          const SizedBox(height: PanganKitaSpacing.md),
+        ],
       ],
     );
   }
-}
-
-class _StockSummary extends StatelessWidget {
-  const new(this.message);
-  final String message;
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const Icon(Icons.inventory_2, color: _green, size: 18),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Text(message, style: const TextStyle(color: _green)),
-      ),
-    ],
-  );
 }
 
 class _OrderAlert extends StatelessWidget {
@@ -443,24 +474,76 @@ class _OrderAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xFFFFF0C7),
+    color: const Color(0xFF105735),
     borderRadius: _cardRadius,
     child: InkWell(
       onTap: onTap,
       borderRadius: _cardRadius,
       child: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        child: Row(
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.schedule, color: Color(0xFF884316)),
-            SizedBox(width: 8),
-            Expanded(child: _OrderAlertMessage()),
-            Icon(Icons.arrow_forward, size: 18, color: Color(0xFF884316)),
+            _StockSummary(),
+            Divider(color: Colors.white38, height: 14),
+            Row(
+              children: [
+                Expanded(child: _OrderAlertMessage()),
+                Icon(Icons.arrow_forward, color: Colors.white, size: 18),
+              ],
+            ),
           ],
         ),
       ),
     ),
   );
+}
+
+class _StockSummary extends StatelessWidget {
+  const new();
+  @override
+  Widget build(BuildContext context) {
+    final active = _listings(context)
+        .where((item) => !item.paused && item.available > 0);
+    final productLabel = translateDisplayText(context, 'produk aktif');
+    final available = active.fold<int>(0, (sum, item) => sum + item.available);
+    final deadlines = active.map((item) => item.food.pickupTime).toList()
+      ..sort();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${active.length} $productLabel',
+                style: const TextStyle(fontSize: 13, color: Colors.white),
+              ),
+            ),
+            const Icon(
+              Icons.inventory_2_outlined,
+              color: Colors.white,
+              size: 18,
+            ),
+          ],
+        ),
+        Text(
+          _labels(context).publishedAvailable(available),
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            fontSize: 21,
+          ),
+        ),
+        if (deadlines.isNotEmpty)
+          Text(
+            "${translateDisplayText(context, 'Ambil hingga')} "
+            '${deadlines.last} WIB',
+            style: const TextStyle(color: Colors.white),
+          ),
+      ],
+    );
+  }
 }
 
 class _OrderAlertMessage extends StatelessWidget {
@@ -469,7 +552,12 @@ class _OrderAlertMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labels = context.i18n ?? lookupAppLocalizations(const Locale('id'));
-    const queue = MerchantOrderExample.values;
+    final orders =
+        DemoSession.maybeOf(context)?.merchantOrders ??
+        MarketFixtures.initialOrders().where((o) => o.id.startsWith('TRS-'));
+    final queue = merchantQueue(orders, OrderStage.preparing);
+    final packages = queue.fold<int>(0, (sum, item) => sum + item.quantity);
+    final earliest = queue.firstOrNull?.deadlineLabel(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -478,13 +566,15 @@ class _OrderAlertMessage extends StatelessWidget {
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF884316),
+            color: Colors.white,
           ),
         ),
-        Text(
-          labels.merchantOrdersEarliest(queue.first.deadlineLabel(context)),
-          style: const TextStyle(color: Color(0xFF884316)),
-        ),
+        if (earliest != null)
+          Text(
+            '${labels.merchantFinalPackages(packages)} · '
+            '${labels.merchantOrdersEarliest(earliest)}',
+            style: const TextStyle(color: Colors.white),
+          ),
       ],
     );
   }
@@ -494,9 +584,11 @@ class _SurplusTabs extends StatelessWidget {
   const new({
     required this.selected,
     required this.onSelected,
-    required this.hasPaused,
+    required this.listings,
+    required this.hasDraft,
   });
-  final bool hasPaused;
+  final List<MockListing> listings;
+  final bool hasDraft;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -504,12 +596,17 @@ class _SurplusTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
+    final paused = listings.where((e) => e.paused).length;
+    final active = listings.length - paused;
+    final mixed =
+        '${labels.merchantManageActive} $active · '
+        '${labels.merchantManagePaused} $paused';
     final tabs = [
-      if (hasPaused)
-        labels.merchantManageMixed
+      if (paused == 0) '${labels.merchantManageActive} ($active)' else mixed,
+      if (!hasDraft)
+        labels.merchantEmptyTabDraft
       else
-        labels.merchantSurplusActiveTab,
-      labels.merchantSurplusDraftTab,
+        labels.merchantSurplusDraftTab,
       labels.merchantSurplusClosedTab,
     ];
     final buttons = [
@@ -533,6 +630,16 @@ class _SurplusTabs extends StatelessWidget {
   }
 }
 
+BoxDecoration _tabDecoration({required bool selected}) => BoxDecoration(
+  color: selected ? PanganKitaColors.positiveSurface : null,
+  border: Border(
+    bottom: BorderSide(
+      color: selected ? _green : Colors.transparent,
+      width: _selectedIndicatorHeight,
+    ),
+  ),
+);
+
 class _SurplusTabButton extends StatelessWidget {
   const new({
     required this.label,
@@ -552,14 +659,7 @@ class _SurplusTabButton extends StatelessWidget {
     child: Semantics(
       selected: selected,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: selected ? _green : Colors.transparent,
-              width: _selectedIndicatorHeight,
-            ),
-          ),
-        ),
+        decoration: _tabDecoration(selected: selected),
         child: TextButton(
           onPressed: onTap,
           style: TextButton.styleFrom(
@@ -611,7 +711,8 @@ class _TabMessage extends StatelessWidget {
 }
 
 class _SurplusPreviewMenu extends StatelessWidget {
-  const new({required this.onOpen});
+  const new({required this.onOpen, required this.active});
+  final bool active;
   final ValueChanged<_Preview> onOpen;
   @override
   Widget build(BuildContext context) {
@@ -620,22 +721,31 @@ class _SurplusPreviewMenu extends StatelessWidget {
       tooltip: copy.merchantFailureMenu,
       onSelected: onOpen,
       itemBuilder: (context) => [
-        PopupMenuItem(
-          value: _Preview.failure,
-          child: Text(copy.merchantFailureEntry),
-        ),
-        PopupMenuItem(
-          value: _Preview.empty,
-          child: Text(copy.merchantEmptyEntry),
-        ),
-        PopupMenuItem(
-          value: _Preview.loading,
-          child: Text(copy.merchantLoadingEntry),
-        ),
-        PopupMenuItem(
-          value: _Preview.offline,
-          child: Text(copy.merchantOfflineEntry),
-        ),
+        if (active)
+          const PopupMenuItem(value: _Preview.online, child: I18nText('Online'))
+        else ...[
+          if (DemoSession.read(context)?.account.canSwitch ?? false)
+            const PopupMenuItem(
+              value: _Preview.role,
+              child: I18nText('Ganti peran'),
+            ),
+          PopupMenuItem(
+            value: _Preview.failure,
+            child: Text(copy.merchantFailureEntry),
+          ),
+          PopupMenuItem(
+            value: _Preview.empty,
+            child: Text(copy.merchantEmptyEntry),
+          ),
+          PopupMenuItem(
+            value: _Preview.loading,
+            child: Text(copy.merchantLoadingEntry),
+          ),
+          PopupMenuItem(
+            value: _Preview.offline,
+            child: Text(copy.merchantOfflineEntry),
+          ),
+        ],
       ],
     );
   }

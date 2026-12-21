@@ -8,19 +8,19 @@ import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/messaging/merchant_chat_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
-import 'package:pangankita/shared/preview_thumbnail.dart';
+import 'package:pangankita/shared/models/market_fixtures.dart';
 
 import '../../helpers/font_test_utils.dart';
 
 const _entry = 'Informasi makanan';
-const _ask = 'Tanyakan ke toko (contoh)';
-const _warning = 'Alergen dan kontak silang belum diketahui';
+const _ask = 'Tanya Toko';
+const _warning = 'Kontak silang mungkin terjadi.';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  testWidgets('home product opens its information and existing offline chat', (
+  testWidgets('home product opens its information and pre-filled store chat', (
     tester,
   ) async {
     final food = DemoFood.examples[2];
@@ -36,16 +36,22 @@ void main() {
       AppRoutes.foodInformation(food.id),
     );
     expect(find.text(food.title), findsOneWidget);
-    expect(find.text(food.merchant), findsOneWidget);
-    expect(find.text(food.pickupTime), findsOneWidget);
+    expect(find.textContaining(food.merchant), findsOneWidget);
+    expect(find.textContaining(food.pickupTime), findsOneWidget);
 
     await _tap(tester, _ask);
     final chat = find.byType(MerchantChatPage);
     expect(chat, findsOneWidget);
     expect(tester.widget<MerchantChatPage>(chat).food, same(food));
-    expect(find.text('Belum ada contoh pesan untuk toko ini.'), findsOneWidget);
+    expect(find.text('Tanya toko'), findsOneWidget);
     expect(
-      find.text('Percakapan contoh. Pesan tidak dikirim atau disimpan.'),
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      contains('kacang'),
+    );
+    await tester.tap(find.byTooltip('Kirim pesan'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Terima kasih, Kak. Kami akan memeriksanya.'),
       findsOneWidget,
     );
     navigator.pop();
@@ -68,7 +74,7 @@ void main() {
       await _tap(tester, _entry);
       final page = find.byType(FoodInformationPage);
       expect(tester.widget<FoodInformationPage>(page).food, same(food));
-      expect(find.text(food.pickupTime), findsOneWidget);
+      expect(find.textContaining(food.pickupTime), findsOneWidget);
       navigator
         ..pop()
         ..pop();
@@ -76,104 +82,48 @@ void main() {
     }
   });
 
-  testWidgets('offline page never implies verified food data or safety', (
+  testWidgets('allergen disclosures precede timing, storage and handling', (
     tester,
   ) async {
     await _pumpInformation(tester);
-    expect(find.text('Batas konsumsi'), findsOneWidget);
-    expect(find.text('Belum tersedia'), findsNWidgets(5));
-    expect(find.text(_warning), findsOneWidget);
+    expect(find.text('Alergen · Gandum, susu, telur'), findsOneWidget);
     expect(
-      find.text('Tidak ada data bukan berarti bebas alergen.'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('0–4'), findsNothing);
-    expect(find.textContaining('14 Des'), findsNothing);
-    expect(
-      tester.widget<PreviewThumbnail>(find.byType(PreviewThumbnail)).photo,
-      PreviewPhoto.buns,
-    );
-    expect(find.text('Croissant isi krim'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(
-      find.text('Pratinjau offline · data toko tidak terhubung'),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('example details never become the selected product data', (
-    tester,
-  ) async {
-    await _pumpInformation(tester);
-    await tester.tap(find.byTooltip('Contoh informasi makanan'));
-    await tester.pumpAndSettle();
-    await _tap(tester, 'Contoh lengkap');
-    expect(find.text('Croissant isi krim'), findsOneWidget);
-    expect(find.text(DemoFood.examples.first.title), findsNothing);
-    expect(find.text('Kontak silang belum diinformasikan.'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('Kontak silang belum diinformasikan.')).dy,
+      tester.getTopLeft(find.text(_warning)).dy,
       lessThan(tester.getTopLeft(find.text('Pengambilan')).dy),
     );
     expect(
       tester.getTopLeft(find.text('Batas konsumsi')).dy,
       greaterThan(tester.getTopLeft(find.text('Pengambilan')).dy),
     );
-    await _tap(tester, _ask);
-    expect(find.byType(MerchantChatPage), findsNothing);
-    expect(
-      find.text('Contoh terpisah. Toko ini tidak terhubung.'),
-      findsOneWidget,
-    );
-    await tester.pump(const Duration(seconds: 5));
-    await tester.tap(find.byTooltip('Contoh informasi makanan'));
-    await tester.pumpAndSettle();
-    await _tap(tester, 'Produk ini · data belum tersedia');
-    expect(find.text(_warning), findsOneWidget);
-    expect(find.textContaining('14 Des'), findsNothing);
+    expect(find.textContaining('terverifikasi'), findsNothing);
+    expect(find.textContaining('aman dikonsumsi'), findsNothing);
+    await _show(tester, find.text('Bahan utama'));
+    expect(find.textContaining('kelapa'), findsOneWidget);
+    expect(find.textContaining('krim susu'), findsNothing);
   });
 
-  testWidgets('retry returns to offline and leaving cancels the simulation', (
+  testWidgets('store-specific facts never leak from a different listing', (
     tester,
   ) async {
-    await _pumpInformation(tester);
-    await tester.tap(find.byTooltip('Contoh informasi makanan'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Contoh memuat'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.text('Memuat informasi makanan…'), findsOneWidget);
-    expect(find.text('Bahan'), findsOneWidget);
-    expect(find.text('Alergen'), findsOneWidget);
-    expect(find.text('Gandum'), findsNothing);
-    expect(find.textContaining('0–4'), findsNothing);
-    expect(find.textContaining('14 Des'), findsNothing);
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pumpAndSettle();
-    expect(find.text('Informasi tersimpan'), findsOneWidget);
-    for (final allergen in ['Gandum', 'Susu', 'Telur']) {
-      expect(find.text(allergen), findsOneWidget);
+    final navigator = await _pumpAppHome(tester);
+    for (final item in MarketFixtures.inventory().values) {
+      navigator
+          .pushNamed<void>(AppRoutes.foodInformation(item.food.id))
+          .ignore();
+      await tester.pumpAndSettle();
+      expect(find.textContaining(item.allergens), findsOneWidget);
+      expect(find.text(item.contact), findsOneWidget);
+      expect(find.text(item.pickup), findsOneWidget);
+      await _show(tester, find.text(item.ingredients));
+      expect(
+        tester.getBottomLeft(find.text(item.ingredients)).dy,
+        lessThan(tester.getTopLeft(find.text('Penyimpanan & penanganan')).dy),
+      );
+      await _show(tester, find.text(item.handling));
+      expect(find.text(item.handling), findsOneWidget);
+      navigator.pop();
+      await tester.pumpAndSettle();
     }
-    expect(find.text('Kontak silang belum diinformasikan.'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('Kontak silang belum diinformasikan.')).dy,
-      lessThan(tester.getTopLeft(find.text('Pengambilan')).dy),
-    );
-    expect(
-      tester.getTopLeft(find.text('Batas konsumsi')).dy,
-      greaterThan(tester.getTopLeft(find.text('Pengambilan')).dy),
-    );
-    expect(find.text('Perubahan belum dapat diperiksa.'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    final retry = find.text('Coba sambungkan lagi');
-    await _show(tester, retry);
-    await tester.tap(retry);
-    await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 4));
-    expect(tester.takeException(), isNull);
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
@@ -189,12 +139,8 @@ void main() {
       await _show(tester, action);
       expect(action.hitTestable(), findsOneWidget);
       expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
-      await tester.tap(find.byTooltip('Contoh informasi makanan'));
-      await tester.pumpAndSettle();
-      await _tap(tester, 'Contoh offline');
-      final retry = find.text('Coba sambungkan lagi');
-      await _show(tester, retry);
-      expect(retry.hitTestable(), findsOneWidget);
+      await _show(tester, find.text('Bahan utama'));
+      expect(find.textContaining('kelapa'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -203,14 +149,14 @@ void main() {
     (
       const Locale('en'),
       'Food information',
-      'Allergens and cross-contact are unknown',
-      'Ask the store (preview)',
+      'Cross-contact is possible.',
+      'Ask the shop',
     ),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
       '食品信息',
-      '过敏原和交叉接触情况未知',
-      '询问店铺（预览）',
+      '可能发生交叉接触。',
+      '询问店铺',
     ),
   ]) {
     testWidgets('food safety labels and chat are localized in $locale', (
@@ -221,13 +167,14 @@ void main() {
       expect(find.text(unknown), findsOneWidget);
       await _show(tester, find.text(chat));
       expect(find.text(chat), findsOneWidget);
-      final labels = lookupAppLocalizations(locale);
-      await tester.tap(find.byTooltip(labels.foodPreviewMenu));
+      await tester.drag(find.byType(ListView), const Offset(0, 1000));
       await tester.pumpAndSettle();
-      await _tap(tester, labels.foodPreviewOffline);
-      expect(find.text(labels.foodDemoWheat), findsOneWidget);
-      expect(find.text(labels.foodDemoMilk), findsOneWidget);
-      expect(find.text(labels.foodDemoEggs), findsOneWidget);
+      expect(
+        find.textContaining(
+          locale.languageCode == 'en' ? 'Wheat, milk, eggs' : '小麦、牛奶、鸡蛋',
+        ),
+        findsOneWidget,
+      );
     });
   }
 }

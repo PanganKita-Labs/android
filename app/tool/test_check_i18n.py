@@ -171,11 +171,17 @@ class I18nCheckerTests(unittest.TestCase):
 
     def test_missing_source_exception_fails(self) -> None:
         """Rejects removal of a necessary source exception."""
-        self.config["source_exceptions"] = [
+        # The selected pickup area is now session data. Mutate a static
+        # product name, which remains intentionally untranslated.
+        entry = next(
             item for item in self.config["source_exceptions"]
-            if item["value"] != "Mandala by Pass, Medan"
-        ]
-        self.assertTrue(any("Mandala by Pass" in e for e in self.check()))
+            if item["value"] == "Mawar Coconut Buns"
+        )
+        self.config["source_exceptions"].remove(entry)
+        self.assertTrue(any(
+            entry["path"] in error and entry["value"] in error and entry["kind"] in error
+            for error in self.check()
+        ))
 
 
 if __name__ == "__main__":

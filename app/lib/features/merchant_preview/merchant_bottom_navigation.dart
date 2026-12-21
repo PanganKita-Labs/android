@@ -64,6 +64,7 @@ class MerchantBottomNavigation extends StatelessWidget {
       _ => null,
     };
     if (route != null) {
+      session.offline = false;
       Navigator.pushReplacementNamed<void, void>(
         context,
         route,

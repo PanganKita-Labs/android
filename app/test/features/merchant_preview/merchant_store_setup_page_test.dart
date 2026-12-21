@@ -9,6 +9,7 @@ import 'package:pangankita/features/merchant_preview/store_setup/merchant_store_
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -30,7 +31,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(MerchantStoreSetupPage), findsOneWidget);
-      expect(find.text('Langkah 2 dari 3 selesai'), findsOneWidget);
+      expect(find.text('2 dari 3 bagian selesai'), findsOneWidget);
       final note = find.byType(TextField);
       await _show(tester, note);
       await tester.enterText(note, 'Ambil contoh di meja depan.');
@@ -46,7 +47,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Toko'));
       await tester.pumpAndSettle();
-      expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
+      expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
       await _show(tester, note);
       expect(
         tester.widget<TextField>(note).controller?.text,
@@ -63,9 +64,11 @@ void main() {
         'Ambil contoh di meja depan.',
       );
       await _leaveSetup(tester);
-      await tester.tap(find.byTooltip('Toko contoh'));
+      await tester.tap(
+        find.widgetWithIcon(IconButton, Icons.storefront_outlined).first,
+      );
       await tester.pumpAndSettle();
-      expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
+      expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
       expect(
         tester.widget<TextField>(note).controller?.text,
         'Ambil contoh di meja depan.',
@@ -77,8 +80,8 @@ void main() {
       await _openSurplus(tester);
       await tester.tap(find.text('Toko'));
       await tester.pumpAndSettle();
-      expect(find.text('Langkah 2 dari 3 selesai'), findsOneWidget);
-      expect(find.text('Ambil contoh di meja depan.'), findsNothing);
+      expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
+      expect(find.text('Ambil contoh di meja depan.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -102,10 +105,7 @@ void main() {
     await tester.enterText(name, 'Roti draf integrasi');
     await tester.tap(find.text('Simpan draf'));
     await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
@@ -125,46 +125,56 @@ void main() {
     await tester.tap(add);
     await tester.pumpAndSettle();
     expect(find.text('Roti draf integrasi'), findsOneWidget);
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
   });
 
   for (final arguments in <Object?>[null, 'not a setup draft']) {
-    testWidgets('direct setup without a valid draft cannot save ($arguments)', (
-      tester,
-    ) async {
-      await tester.pumpWidget(const PanganKitaApp());
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pumpAndSettle();
-      tester
-          .state<NavigatorState>(find.byType(Navigator))
-          .pushNamed<void>(
-            AppRoutes.merchantStoreSetupPreview,
-            arguments: arguments,
-          )
-          .ignore();
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Simpan'));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'direct setup accepts registration but rejects invalid args ($arguments)',
+      (tester) async {
+        await tester.pumpWidget(const PanganKitaApp());
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+        tester
+            .state<NavigatorState>(find.byType(Navigator))
+            .pushNamed<void>(
+              AppRoutes.merchantStoreSetupPreview,
+              arguments: arguments,
+            )
+            .ignore();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Simpan'));
+        await tester.pumpAndSettle();
 
-      const unavailable =
-          'Buka persiapan dari pratinjau toko untuk menyimpan contoh.';
-      expect(find.text(unavailable), findsOneWidget);
-      expect(find.text('Langkah 3 dari 3 selesai'), findsNothing);
+        if (arguments == null) {
+          expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
+          final page = tester.widget<MerchantStoreSetupPage>(
+            find.byType(MerchantStoreSetupPage),
+          );
+          expect(page.session?.setup, isNotNull);
+          expect(page.session?.storeName, 'Toko Roti Sore');
+          await _show(tester, find.text('Simpan dan lanjutkan'));
+          await tester.tap(find.text('Simpan dan lanjutkan'));
+          await tester.pumpAndSettle();
+          expect(find.byType(MerchantStoreSetupPage), findsNothing);
+          return;
+        }
+        const unavailable = 'Buka persiapan dari halaman toko.';
+        expect(find.text(unavailable), findsOneWidget);
+        expect(find.text('3 dari 3 bagian selesai'), findsNothing);
 
-      final setup = find.byType(MerchantStoreSetupPage);
-      ScaffoldMessenger.of(tester.element(setup)).removeCurrentSnackBar();
-      await tester.pumpAndSettle();
-      final next = find.text('Simpan dan lanjutkan');
-      await _show(tester, next);
-      await tester.tap(next);
-      await tester.pumpAndSettle();
-      expect(setup, findsOneWidget);
-      expect(find.text(unavailable), findsOneWidget);
-      expect(find.text('Langkah 3 dari 3 selesai'), findsNothing);
-    });
+        final setup = find.byType(MerchantStoreSetupPage);
+        ScaffoldMessenger.of(tester.element(setup)).removeCurrentSnackBar();
+        await tester.pumpAndSettle();
+        final next = find.text('Simpan dan lanjutkan');
+        await _show(tester, next);
+        await tester.tap(next);
+        await tester.pumpAndSettle();
+        expect(setup, findsOneWidget);
+        expect(find.text(unavailable), findsOneWidget);
+        expect(find.text('3 dari 3 bagian selesai'), findsNothing);
+      },
+    );
   }
 
   testWidgets(
@@ -188,45 +198,110 @@ void main() {
       await tester.pumpAndSettle();
       expect(draft.setup?.start, const TimeOfDay(hour: 19, minute: 0));
       expect(draft.setup?.end, const TimeOfDay(hour: 20, minute: 0));
-      expect(find.text('Langkah 3 dari 3 selesai'), findsOneWidget);
+      expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
     },
   );
 
   testWidgets(
-    'sample identity stays non-editable; Later does not save changes',
+    'new store setup counts only valid sections and respects cancel',
     (tester) async {
-      final draft = MerchantPreviewSession();
+      final draft = MerchantPreviewSession()
+        ..storeName = ''
+        ..location = '';
+      addTearDown(draft.dispose);
       await _pumpSetup(tester, draft: draft);
-      final edits = tester.widgetList<TextButton>(
-        find.widgetWithText(TextButton, 'Ubah'),
+      expect(find.text('0 dari 3 bagian selesai'), findsOneWidget);
+      expect(find.text('1. Profil toko'), findsOneWidget);
+      expect(find.text('2. Lokasi pengambilan'), findsOneWidget);
+      expect(find.text('3. Jam pengambilan'), findsOneWidget);
+      final fill = find.widgetWithText(TextButton, 'Isi');
+      expect(fill, findsNWidgets(2));
+      await tester.tap(fill.first);
+      await tester.pumpAndSettle();
+      final fields = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextFormField),
       );
-      expect(edits, hasLength(2));
-      expect(edits.every((button) => button.onPressed != null), isTrue);
-      for (var index = 0; index < 2; index++) {
-        final button = find.widgetWithText(TextButton, 'Ubah').at(index);
-        await _show(tester, button);
-        await tester.tap(button);
+      expect(fields, findsNWidgets(2));
+      expect(
+        tester.getTopLeft(fields.last).dy -
+            tester.getBottomLeft(fields.first).dy,
+        closeTo(18, 0.01),
+      );
+      final save = find.widgetWithText(FilledButton, 'Simpan');
+      expect(tester.widget<FilledButton>(save).onPressed, isNull);
+      await tester.enterText(fields.first, 'Toko awal');
+      await tester.tap(find.byType(OutlinedButton).last);
+      await tester.pumpAndSettle();
+      expect(find.text('0 dari 3 bagian selesai'), findsOneWidget);
+      expect(draft.storeName, isEmpty);
+      for (final (index, text) in ['Toko roti', 'Medan'].indexed) {
+        await tester.tap(fill.first);
         await tester.pumpAndSettle();
-        expect(
-          find.textContaining('Anda dapat mengubah jam pengambilan'),
-          findsOneWidget,
-        );
-        await tester.pump(const Duration(seconds: 6));
+        await tester.enterText(fields.first, text);
         await tester.pumpAndSettle();
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        expect(find.text('${index + 1} dari 3 bagian selesai'), findsOneWidget);
       }
-      expect(find.textContaining('Jl.'), findsNothing);
-      final note = find.byType(TextField);
-      await _show(tester, note);
-      await tester.enterText(note, 'Jangan simpan catatan uji ini.');
-      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.tap(find.text('Simpan'));
       await tester.pumpAndSettle();
-      final later = find.text('Lanjut nanti');
-      await _show(tester, later);
-      await tester.tap(later);
-      await tester.pumpAndSettle();
-      expect(draft.setup, isNull);
+      expect(find.text('3 dari 3 bagian selesai'), findsOneWidget);
+      expect(draft.storeName, 'Toko roti');
+      expect(draft.location, 'Medan');
     },
   );
+
+  testWidgets('profile and pickup edits are discarded by Later', (
+    tester,
+  ) async {
+    final draft = MerchantPreviewSession();
+    await _pumpSetup(tester, draft: draft);
+    final edits = tester.widgetList<TextButton>(
+      find.widgetWithText(TextButton, 'Ubah'),
+    );
+    expect(edits, hasLength(2));
+    expect(edits.every((button) => button.onPressed != null), isTrue);
+    for (var index = 0; index < 2; index++) {
+      final button = find.widgetWithText(TextButton, 'Ubah').at(index);
+      await _show(tester, button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      final dialog = find.byType(AlertDialog);
+      final field = find
+          .descendant(of: dialog, matching: find.byType(TextFormField))
+          .first;
+      final value = index == 0 ? 'Roti lokal' : 'Medan Barat';
+      await tester.enterText(field, value);
+      await tester.tap(
+        find.descendant(of: dialog, matching: find.text('Simpan')),
+      );
+      await tester.pumpAndSettle();
+      tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await tester.pumpAndSettle();
+      expect(find.text(value), findsOneWidget);
+      expect(draft.storeName, isNull);
+      expect(draft.location, isNull);
+    }
+    expect(find.textContaining('Jl.'), findsNothing);
+    final note = find.byType(TextField);
+    await _show(tester, note);
+    await tester.enterText(note, 'Jangan simpan catatan uji ini.');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    final later = find.text('Lanjut nanti');
+    await _show(tester, later);
+    await tester.tap(later);
+    await tester.pumpAndSettle();
+    expect(find.text('Kelola surplus'), findsOneWidget);
+    expect(draft.storeName, isNull);
+    expect(draft.location, isNull);
+    expect(draft.setup, isNull);
+  });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
     testWidgets('setup fits width $width, 1.6x text and keyboard insets', (
@@ -267,13 +342,13 @@ void main() {
     (
       const Locale('en'),
       'Set up shop',
-      '2 of 3 steps complete',
+      '2 of 3 sections complete',
       'Save and continue',
     ),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
       '设置店铺',
-      '已完成 3 个步骤中的 2 个',
+      '已完成 2 项，共 3 项',
       '保存并继续',
     ),
   ]) {
@@ -301,6 +376,10 @@ Future<void> _chooseStart(
   final dialog = find.byType(TimePickerDialog);
   final fields = find.descendant(of: dialog, matching: find.byType(TextField));
   expect(fields, findsNWidgets(2));
+  for (final field in tester.widgetList<TextField>(fields)) {
+    expect(field.decoration?.enabledBorder, isA<OutlineInputBorder>());
+    expect(field.decoration?.focusedBorder, isA<OutlineInputBorder>());
+  }
   await tester.enterText(fields.first, hour);
   await tester.enterText(fields.last, '00');
   final ok = MaterialLocalizations.of(tester.element(dialog)).okButtonLabel;
@@ -309,10 +388,7 @@ Future<void> _chooseStart(
 }
 
 Future<void> _openSurplus(WidgetTester tester) async {
-  final entry = find.text('Lihat pratinjau untuk toko');
-  await _show(tester, entry);
-  await tester.tap(entry);
-  await tester.pumpAndSettle();
+  await openMerchantDashboard(tester);
 }
 
 Future<void> _leaveSetup(WidgetTester tester) async {
@@ -349,6 +425,10 @@ Future<void> _pumpSetup(
             .copyWith(textScaler: TextScaler.linear(scale)),
         child: child!,
       ),
+      routes: {
+        AppRoutes.merchantSurplusPreview: (context) =>
+            const Scaffold(body: Text('Kelola surplus')),
+      },
       home: MerchantStoreSetupPage(session: draft),
     ),
   );

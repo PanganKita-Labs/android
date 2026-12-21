@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 const _paleGreen = Color(0xFFEAF7F0);
@@ -15,25 +17,31 @@ class OrderHelpSheet extends StatelessWidget {
   /// Shows static FAQ content for the order fixture [food].
   ///
   /// The page does not load case details or contact customer support.
-  const new({required this.food, super.key});
+  const new({required this.food, required this.order, super.key});
 
   /// Example item displayed in the order detail.
   final DemoFood food;
+
+  /// Receipt associated with this help panel.
+  final MockOrder order;
 
   /// Opens a local order-help sheet for [food] using [context].
   ///
   /// The returned [Future] completes after dismissal. The sheet's content
   /// is illustrative; opening it does not create a support request.
-  static Future<void> show(BuildContext context, {required DemoFood food}) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        showDragHandle: true,
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * _sheetHeightFactor,
-        ),
-        builder: (context) => OrderHelpSheet(food: food),
-      );
+  static Future<void> show(
+    BuildContext context, {
+    required DemoFood food,
+    required MockOrder order,
+  }) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * _sheetHeightFactor,
+    ),
+    builder: (context) => OrderHelpSheet(food: food, order: order),
+  );
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -50,9 +58,9 @@ class OrderHelpSheet extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 18),
-              _ExampleOrder(food: food),
+              _ExampleOrder(food: food, order: order),
               const SizedBox(height: 20),
-              const _HelpQuestions(),
+              _HelpQuestions(order: order, food: food),
             ],
           ),
         ),
@@ -62,9 +70,10 @@ class OrderHelpSheet extends StatelessWidget {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
             ),
-            onPressed: () => DemoNotice.unavailable(context),
+            onPressed: () =>
+                Navigator.pushNamed<void>(context, AppRoutes.support),
             icon: const Icon(Icons.support_agent_outlined),
-            label: const I18nText('Hubungi Customer Service'),
+            label: const I18nText('Hubungi CS'),
           ),
         ),
       ],
@@ -97,9 +106,12 @@ class _OrderHelpHeader extends StatelessWidget {
 
 /// Provides fixture product context to the local help panel.
 class _ExampleOrder extends StatelessWidget {
-  const new({required this.food});
+  const new({required this.food, required this.order});
 
   final DemoFood food;
+
+  /// Receipt associated with this help panel.
+  final MockOrder order;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -124,7 +136,11 @@ class _ExampleOrder extends StatelessWidget {
                   food.merchant,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
-                const I18nText('ID pesanan belum tersedia'),
+
+                Text(
+                  '${order.id} · '
+                  '${order.stageLabel(context)}',
+                ),
               ],
             ),
           ),
@@ -136,50 +152,49 @@ class _ExampleOrder extends StatelessWidget {
 
 /// Lists demonstration questions without contacting support.
 class _HelpQuestions extends StatelessWidget {
-  const new();
+  const new({required this.order, required this.food});
+  final MockOrder order;
+  final DemoFood food;
+  String _guidance(BuildContext context) {
+    final receipt = order;
+    if (receipt.status != OrderStage.ready) {
+      return 'Tunjukkan kode pengambilan di kasir.';
+    }
+    final prefix = translateDisplayText(context, 'Tunjukkan kode');
+    final suffix = translateDisplayText(context, 'di kasir sebelum');
+    return '$prefix ${receipt.displayCode} $suffix ${food.pickupTime} WIB.';
+  }
 
   @override
-  Widget build(BuildContext context) => const Column(
+  Widget build(BuildContext context) => Column(
+    spacing: PanganKitaSpacing.sm,
     children: [
       _HelpQuestion(
         title: 'Bagaimana cara mengambil pesanan?',
-        answer:
-            'Pengambilan belum tersedia dalam demo ini. Belum ada kode '
-            'atau pesanan nyata untuk ditunjukkan ke toko.',
+        answer: _guidance(context),
         initiallyExpanded: true,
       ),
-      SizedBox(height: 8),
-      _HelpQuestion(
+      const _HelpQuestion(
         title: 'Pesanan belum siap',
-        answer:
-            'Status persiapan belum tersedia karena contoh pesanan '
-            'tidak terhubung ke toko.',
+        answer: 'Periksa status pesanan atau hubungi toko melalui chat.',
       ),
-      SizedBox(height: 8),
-      _HelpQuestion(
+      const _HelpQuestion(
         title: 'Toko tutup atau sulit ditemukan',
-        answer:
-            'Alamat yang tampil adalah contoh. Lokasi dan jam buka toko '
-            'belum terhubung ke layanan langsung.',
+        answer: 'Periksa alamat pengambilan lalu hubungi toko.',
       ),
-      SizedBox(height: 8),
       _HelpQuestion(
         title: 'Pesanan tidak sesuai',
-        answer: 'Pelaporan masalah pesanan belum tersedia dalam demo offline.',
-        action: _OpenReportPreview(),
+        answer: 'Laporkan masalah dan sertakan rincian pesanan.',
+        action: _OpenReportPreview(order: order),
       ),
-      SizedBox(height: 8),
-      _HelpQuestion(
+      const _HelpQuestion(
         title: 'Kendala pembayaran',
-        answer:
-            'Pembayaran belum tersedia; tidak ada tagihan atau transaksi '
-            'yang dibuat.',
+        answer: 'Periksa riwayat transaksi sebelum mencoba lagi.',
       ),
     ],
   );
 }
 
-/// Displays an FAQ item and its static response.
 class _HelpQuestion extends StatelessWidget {
   const new({
     required this.title,
@@ -217,18 +232,23 @@ class _HelpQuestion extends StatelessWidget {
 }
 
 class _OpenReportPreview extends StatelessWidget {
-  const new();
-
+  const new({required this.order});
+  final MockOrder order;
   @override
-  Widget build(BuildContext context) => TextButton(
-    onPressed: () => _openStatus(context).ignore(),
-    child: const I18nText('Lihat contoh status laporan'),
-  );
+  Widget build(BuildContext context) {
+    final filed =
+        DemoSession.maybeOf(context)?.reports.containsKey(order.id) ?? false;
+    return TextButton(
+      onPressed: () => _openStatus(context, filed).ignore(),
+      child: I18nText(filed ? 'Lihat status laporan' : 'Laporkan masalah'),
+    );
+  }
 
-  Future<void> _openStatus(BuildContext context) async {
+  Future<void> _openStatus(BuildContext context, bool filed) async {
     final returnToOrder = await Navigator.pushNamed<Object?>(
       context,
-      AppRoutes.orderReportStatusPreview,
+      filed ? AppRoutes.orderReportStatusPreview : AppRoutes.orderReportPreview,
+      arguments: order,
     );
     if (returnToOrder == true &&
         context.mounted &&

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
+const _photoRadius = 92.0;
 const _labelStyle = TextStyle(
   fontFamily: PanganKitaTheme.bodyFontFamily,
   fontSize: 14,
@@ -20,7 +23,7 @@ const _focusedFieldBorder = OutlineInputBorder(
 );
 final _emailShape = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-/// Local edit-form preview; no account data is loaded or saved.
+/// Edits a profile in the current app session.
 class EditProfilePage extends StatefulWidget {
   /// Creates the illustrative form.
   const new({super.key});
@@ -29,21 +32,73 @@ class EditProfilePage extends StatefulWidget {
   State<EditProfilePage> createState() => _EditProfilePageState();
 }
 
-/// Owns temporary profile form inputs and validation state.
-///
-/// Saving does not update an account or persist an identity.
+/// Keeps a draft separate from the session until validation succeeds.
 class _EditProfilePageState extends State<EditProfilePage> {
   final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _email = TextEditingController();
+  final _phone = TextEditingController();
+  String _avatar = DemoAccount.defaultAvatar;
 
-  /// Validates the local form, then explains that profile saving is
-  /// unavailable.
+  @override
+  void initState() {
+    super.initState();
+    final account = DemoSession.read(context)?.account;
+    _name.text = account?.name ?? 'Vincent';
+    _email.text = account?.email ?? 'vincent@example.com';
+    _phone.text = account?.phone ?? '';
+    _avatar = account?.avatar ?? DemoAccount.defaultAvatar;
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _phone.dispose();
+    super.dispose();
+  }
+
   void _save() {
-    if (_formKey.currentState?.validate() ?? false) {
-      DemoNotice.show(
-        context,
-        'Perubahan contoh belum dapat disimpan ke akun.',
-      );
-    }
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    DemoSession.read(context)?.account.updateProfile((
+      name: _name.text.trim(),
+      email: _email.text.trim(),
+      phone: _phone.text.trim(),
+      avatar: _avatar,
+    ));
+    Navigator.maybePop(context).ignore();
+  }
+
+  Future<void> _choosePhoto() async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: [
+              for (final asset in [
+                DemoAccount.defaultAvatar,
+                'assets/prototype/welcome.webp',
+                'assets/prototype/buns.webp',
+              ])
+                IconButton(
+                  tooltip: translateDisplayText(sheet, 'Ubah Foto'),
+                  onPressed: () => Navigator.pop(sheet, asset),
+                  icon: CircleAvatar(
+                    radius: 34,
+                    backgroundImage: AssetImage(asset),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (mounted && choice != null) setState(() => _avatar = choice);
   }
 
   @override
@@ -55,7 +110,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
         children: [
           const _EditProfileHeader(),
           const SizedBox(height: 36),
-          const _EditPhotoControls(),
+          _EditPhotoControls(
+            avatar: _avatar,
+            onTap: () => _choosePhoto().ignore(),
+          ),
           const SizedBox(height: 28),
           Theme(
             data: Theme.of(context).copyWith(
@@ -67,7 +125,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 focusedBorder: _focusedFieldBorder,
               ),
             ),
-            child: Form(key: _formKey, child: const _ProfileFields()),
+            child: Form(
+              key: _formKey,
+              child: _ProfileFields(name: _name, email: _email, phone: _phone),
+            ),
           ),
           const SizedBox(height: 26),
           I18nText('Keamanan', style: Theme.of(context).textTheme.titleLarge),
@@ -116,9 +177,11 @@ class _EditProfileHeader extends StatelessWidget {
   );
 }
 
-/// Displays the static profile image and unavailable change actions.
+/// Shows the draft photo and opens the local picker.
 class _EditPhotoControls extends StatelessWidget {
-  const new();
+  const new({required this.avatar, required this.onTap});
+  final String avatar;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -128,19 +191,16 @@ class _EditPhotoControls extends StatelessWidget {
       Center(
         child: Stack(
           children: [
-            const CircleAvatar(
-              radius: 92,
-              backgroundImage: AssetImage('assets/prototype/avatar.webp'),
+            CircleAvatar(
+              radius: _photoRadius,
+              backgroundImage: AssetImage(avatar),
             ),
             Positioned(
               right: 0,
               bottom: 0,
               child: IconButton.filled(
-                tooltip: translateDisplayText(
-                  context,
-                  'Ubah foto belum tersedia',
-                ),
-                onPressed: () => DemoNotice.unavailable(context),
+                tooltip: translateDisplayText(context, 'Ubah Foto'),
+                onPressed: onTap,
                 icon: const Icon(Icons.camera_alt_outlined),
               ),
             ),
@@ -149,7 +209,7 @@ class _EditPhotoControls extends StatelessWidget {
       ),
       Center(
         child: TextButton(
-          onPressed: () => DemoNotice.unavailable(context),
+          onPressed: onTap,
           child: const I18nText(
             'Ubah Foto',
             style: TextStyle(decoration: TextDecoration.underline),
@@ -160,7 +220,7 @@ class _EditPhotoControls extends StatelessWidget {
   );
 }
 
-/// Shows a password-change option that is not connected to an account.
+/// Links the editor to the recovery flow.
 class _EditSecurityLink extends StatelessWidget {
   const new();
 
@@ -176,14 +236,29 @@ class _EditSecurityLink extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => DemoNotice.unavailable(context),
+      onTap: () =>
+          Navigator.pushNamed<void>(context, AppRoutes.recover).ignore(),
     ),
   );
 }
 
 /// Displays editable example profile fields without account persistence.
 class _ProfileFields extends StatelessWidget {
-  const new();
+  const new({required this.name, required this.email, required this.phone});
+  final TextEditingController name;
+  final TextEditingController email;
+  final TextEditingController phone;
+
+  String? _validateEmail(BuildContext context, String? value) {
+    if (value == null || !_emailShape.hasMatch(value.trim())) {
+      return translateDisplayText(context, 'Masukkan email yang valid.');
+    }
+    if (DemoSession.read(context)?.account.emailInUse(AccountEmail(value)) ??
+        false) {
+      return translateDisplayText(context, 'Email sudah digunakan.');
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -192,32 +267,31 @@ class _ProfileFields extends StatelessWidget {
       const I18nText('Nama lengkap', style: _labelStyle),
       const SizedBox(height: 8),
       TextFormField(
-        initialValue: 'Vincent',
+        controller: name,
         textCapitalization: TextCapitalization.words,
         decoration: InputDecoration(
           hintText: translateDisplayText(context, 'Nama lengkap'),
         ),
         validator: (value) => value == null || value.trim().isEmpty
-            ? 'Masukkan nama lengkap.'
+            ? translateDisplayText(context, 'Masukkan nama lengkap.')
             : null,
       ),
       const SizedBox(height: 24),
       const I18nText('Email', style: _labelStyle),
       const SizedBox(height: 8),
       TextFormField(
-        initialValue: 'vincent@example.com',
+        controller: email,
         keyboardType: TextInputType.emailAddress,
         decoration: InputDecoration(
-          hintText: translateDisplayText(context, 'Email contoh'),
+          hintText: translateDisplayText(context, 'Email'),
         ),
-        validator: (value) => value == null || !_emailShape.hasMatch(value)
-            ? 'Masukkan email yang valid.'
-            : null,
+        validator: (value) => _validateEmail(context, value),
       ),
       const SizedBox(height: 24),
       const I18nText('Nomor telepon', style: _labelStyle),
       const SizedBox(height: 8),
       TextFormField(
+        controller: phone,
         keyboardType: TextInputType.phone,
         decoration: InputDecoration(
           hintText: translateDisplayText(context, 'Tambahkan nomor telepon'),

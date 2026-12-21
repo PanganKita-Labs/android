@@ -5,6 +5,8 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/profile/edit_profile_page.dart';
 import 'package:pangankita/features/profile/profile_page.dart';
 
+import 'package:pangankita/shared/demo_session.dart';
+
 import '../../helpers/font_test_utils.dart';
 
 void main() {
@@ -34,12 +36,23 @@ void main() {
     expect(find.text('Contoh Baru'), findsNothing);
   });
 
-  testWidgets('save validates input and reports unavailable persistence', (
+  testWidgets('save validates input and updates only the active profile', (
     tester,
   ) async {
+    final session = DemoSession();
+    addTearDown(session.dispose);
     await tester.pumpWidget(
-      MaterialApp(theme: PanganKitaTheme.light, home: const EditProfilePage()),
+      session.wrap(
+        MaterialApp(
+          theme: PanganKitaTheme.light,
+          home: const ProfilePage(),
+          routes: {AppRoutes.editProfile: (_) => const EditProfilePage()},
+        ),
+      ),
     );
+    await tester.tap(find.text('Edit Profil'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Rani');
     await tester.enterText(find.byType(TextFormField).at(1), 'invalid');
     await tester.scrollUntilVisible(
       find.text('Simpan Perubahan'),
@@ -60,10 +73,10 @@ void main() {
     );
     await tester.tap(find.text('Simpan Perubahan'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Perubahan contoh belum dapat disimpan ke akun.'),
-      findsOneWidget,
-    );
+    expect(find.byType(ProfilePage), findsOneWidget);
+    expect(find.text('Rani'), findsOneWidget);
+    expect(session.account.name, 'Rani');
+    expect(session.account.identity, 'vincent');
   });
 
   testWidgets('email rejects missing local and domain parts', (tester) async {

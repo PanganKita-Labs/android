@@ -18,6 +18,7 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const List<MerchantOrderExample> _orders = MerchantOrderExample.values;
 
@@ -31,10 +32,10 @@ void main() {
     final semantics = tester.ensureSemantics();
     try {
       await _openSurplus(tester, const Locale('id'));
-      expect(find.text('2 pesanan perlu disiapkan · contoh'), findsOneWidget);
-      expect(find.text('Batas terdekat 19.00 WIB'), findsOneWidget);
+      expect(find.text('2 pesanan perlu disiapkan'), findsOneWidget);
+      expect(find.text('3 paket · Batas terdekat 19.00 WIB'), findsOneWidget);
       expect(_cubeIs(tester, selected: true), isTrue);
-      await _tap(tester, find.text('2 pesanan perlu disiapkan · contoh'));
+      await _tap(tester, find.text('2 pesanan perlu disiapkan'));
       final page = find.byType(MerchantOrdersPage);
       expect(page, findsOneWidget);
       final context = tester.element(page);
@@ -100,7 +101,7 @@ void main() {
           theme: PanganKitaTheme.light,
           routes: {
             AppRoutes.merchantResultsPreview: (context) =>
-                const MerchantResultsPage(),
+                MerchantResultsPage(session: MerchantPreviewSession()),
           },
           home: Scaffold(
             bottomNavigationBar: MerchantBottomNavigation(
@@ -169,26 +170,35 @@ void main() {
     });
   }
 
-  testWidgets('ready action does not change example order state', (
+  testWidgets('ready action moves exactly one order into the pickup queue', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: PanganKitaTheme.light,
-        home: const MerchantOrdersPage(),
+        home: MerchantOrdersPage(session: MerchantPreviewSession()),
       ),
     );
-    await _tap(tester, find.text('Tandai siap diambil'));
+    final prepare = find.widgetWithText(FilledButton, 'Tandai siap diambil');
+    expect(prepare, findsNWidgets(2));
     expect(
-      find.text('Status pesanan tidak dapat diubah dalam pratinjau offline.'),
-      findsOneWidget,
+      find.widgetWithText(OutlinedButton, 'Tandai siap diambil'),
+      findsNothing,
     );
+    expect(find.byType(Badge), findsOneWidget);
+    expect(find.widgetWithText(Badge, '2'), findsOneWidget);
+    expect(find.widgetWithText(Badge, '0'), findsNothing);
+    await _tap(tester, prepare.first);
+    expect(find.widgetWithText(Badge, '1'), findsNWidgets(2));
+    expect(find.widgetWithText(Badge, '0'), findsNothing);
+    expect(find.byKey(const ValueKey('TRS-1042')), findsNothing);
+    expect(find.byKey(const ValueKey('TRS-1043')), findsOneWidget);
     await _tap(tester, find.text('Siap Diambil'));
-    expect(
-      find.text('Belum ada pesanan siap diambil dalam contoh ini.'),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('DEMO-1042')), findsNothing);
+    expect(find.text('Belum ada pesanan siap diambil saat ini.'), findsNothing);
+    expect(find.byKey(const ValueKey('TRS-1042')), findsOneWidget);
+    expect(find.byKey(const ValueKey('TRS-1043')), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Cek kode'), findsOneWidget);
+    expect(prepare, findsNothing);
   });
 
   for (final locale in const [
@@ -221,10 +231,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(
-          find.text(copy.merchantOrdersPayment('Rp30.000')),
-          findsOneWidget,
-        );
+        expect(find.text('Rp30.000 · QRIS'), findsOneWidget);
         expect(find.text(copy.merchantOrdersColdNote), findsOneWidget);
         expect(find.text('Disiapkan'), findsNothing);
         expect(find.text('Bayar di toko (contoh)'), findsNothing);
@@ -248,9 +255,9 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: PanganKitaTheme.light,
-          home: const MediaQuery(
-            data: MediaQueryData(textScaler: TextScaler.linear(1.6)),
-            child: MerchantOrdersPage(),
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
+            child: MerchantOrdersPage(session: MerchantPreviewSession()),
           ),
         ),
       );
@@ -290,10 +297,11 @@ Future<void> _openSurplus(WidgetTester tester, Locale locale) async {
       .ignore();
   await tester.pumpAndSettle();
   final context = tester.element(find.byType(HomePage));
-  await _tap(
-    tester,
+  expect(
     find.text(AppLocalizations.of(context)!.uiMerchantPreviewLink),
+    findsNothing,
   );
+  await openMerchantDashboard(tester);
   expect(find.byType(SurplusPage), findsOneWidget);
 }
 

@@ -26,12 +26,14 @@ class _SurplusEmptyPreview extends StatelessWidget {
       return ListView(
         padding: const EdgeInsets.all(_emptyGutter),
         children: [
-          Text(copy.uiDemoStoreMedan, style: const TextStyle(color: _muted)),
+          Text(
+            merchantSubtitle(context),
+            style: const TextStyle(color: _muted),
+          ),
           const SizedBox(height: _emptyGap),
           Text(copy.uiDemoDate, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: _emptyGap),
           _ActivePreviewTabs(onResume: resume, onClosed: onClosed),
-          const Divider(height: 1),
           const SizedBox(height: _emptyGutter),
           const _EmptyPreviewHeading(),
           const SizedBox(height: _emptyGap),
@@ -63,9 +65,7 @@ class _ActivePreviewTabs extends StatelessWidget {
           child: Semantics(
             selected: true,
             child: DecoratedBox(
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: _green, width: 2)),
-              ),
+              decoration: _tabDecoration(selected: true),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: _emptyGap),
                 child: Text(
@@ -185,29 +185,31 @@ class _EmptyPreviewActions extends StatelessWidget {
     final copy = _labels(context);
     final resume = onResume;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _emptyGap,
-      children: [
-        FilledButton.icon(
-          onPressed: onAdd,
-          icon: const Icon(Icons.add),
-          label: Text(copy.merchantEmptyAdd, textAlign: TextAlign.center),
-        ),
-        if (resume != null) ...[
-          _ResumeDraft(onResume: resume),
-          Text(
-            copy.merchantEmptyReplacementNote,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: _muted),
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: _emptyGap,
+        children: [
+          FilledButton.icon(
+            onPressed: onAdd,
+            icon: const Icon(Icons.add),
+            label: Text(copy.merchantEmptyAdd, textAlign: TextAlign.center),
           ),
-        ] else
-          Text(
-            copy.merchantEmptyNoDraft,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: _muted),
-          ),
-      ],
+          if (resume != null) ...[
+            _ResumeDraft(onResume: resume),
+            Text(
+              copy.merchantEmptyReplacementNote,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: _muted),
+            ),
+          ] else
+            Text(
+              copy.merchantEmptyNoDraft,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: _muted),
+            ),
+        ],
+      ),
     );
   }
 }

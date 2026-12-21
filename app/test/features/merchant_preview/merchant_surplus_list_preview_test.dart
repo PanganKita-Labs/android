@@ -53,6 +53,8 @@ void main() {
     tester,
   ) async {
     await _openSurplus(tester);
+    tester.widget<SurplusPage>(find.byType(SurplusPage)).offerDraft.value =
+        null;
     await _show(tester, _id.merchantOfflineEntry);
     expect(find.text(_id.merchantOfflineUpdated), findsOneWidget);
     expect(find.text(_id.merchantOfflineCount(3)), findsOneWidget);

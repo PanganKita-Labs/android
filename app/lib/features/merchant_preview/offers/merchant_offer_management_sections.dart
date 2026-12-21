@@ -14,18 +14,19 @@ class _MerchantOfferManagementSections extends StatelessWidget {
     required this.scroll,
     required this.onDismiss,
     required this.onToggle,
+    required this.onEdit,
   });
 
-  final MerchantOfferExample example;
+  final MockListing example;
   final bool paused;
   final bool noticeVisible;
   final ScrollController scroll;
   final VoidCallback onDismiss;
   final VoidCallback onToggle;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
-    final labels = context._offerLabels;
     return ListView(
       controller: scroll,
       padding: const EdgeInsets.symmetric(
@@ -33,7 +34,10 @@ class _MerchantOfferManagementSections extends StatelessWidget {
         vertical: PanganKitaSpacing.sm,
       ),
       children: [
-        _OfferContext(labels: labels),
+        Text(
+          merchantSubtitle(context),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         if (noticeVisible)
           _OfferNotice(
             status: paused ? _OfferStatus.paused : _OfferStatus.active,
@@ -47,55 +51,13 @@ class _MerchantOfferManagementSections extends StatelessWidget {
           ),
         ),
         _OfferCounts(example: example),
-        const _MerchantOfferManagementDetails(),
+        _MerchantOfferManagementDetails(example),
         const SizedBox(height: PanganKitaSpacing.md),
-        FilledButton(
-          onPressed: onToggle,
-          child: Text(
-            paused ? labels.merchantManageResume : labels.merchantManagePause,
-            textAlign: TextAlign.center,
-          ),
-        ),
-        const SizedBox(height: PanganKitaSpacing.sm),
-        OutlinedButton(
-          onPressed: () =>
-              DemoNotice.show(context, labels.merchantManageEditHint),
-          child: Text(labels.merchantManageEdit, textAlign: TextAlign.center),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(labels.merchantManageBack, textAlign: TextAlign.center),
-        ),
+        _ManagementActions(paused: paused, onToggle: onToggle, onEdit: onEdit),
         const SizedBox(height: PanganKitaSpacing.md),
       ],
     );
   }
-}
-
-class _OfferContext extends StatelessWidget {
-  const new({required this.labels});
-
-  final AppLocalizations labels;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: PanganKitaSpacing.sm),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          labels.merchantManageMerchant,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: PanganKitaSpacing.xs),
-        Text(
-          labels.merchantManageDemo,
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: PanganKitaColors.textSecondaryCool),
-        ),
-      ],
-    ),
-  );
 }
 
 enum _OfferStatus { active, paused, published }
@@ -175,8 +137,9 @@ class _NoticeText extends StatelessWidget {
 
 class _OfferSummary extends StatelessWidget {
   const new({required this.example, required this.paused});
+  static const _imageSize = 78.0;
 
-  final MerchantOfferExample example;
+  final MockListing example;
   final bool paused;
 
   @override
@@ -185,7 +148,7 @@ class _OfferSummary extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const PreviewThumbnail(PreviewPhoto.croissant, size: 78),
+        PreviewThumbnail(merchantPhoto(example.food), size: _imageSize),
         const SizedBox(width: 15),
         Expanded(
           child: _OfferSummaryText(example: example, paused: paused),
@@ -198,7 +161,7 @@ class _OfferSummary extends StatelessWidget {
 class _OfferSummaryText extends StatelessWidget {
   const new({required this.example, required this.paused});
 
-  final MerchantOfferExample example;
+  final MockListing example;
   final bool paused;
 
   @override
@@ -209,7 +172,8 @@ class _OfferSummaryText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PanganKitaSpacing.xs,
       children: [
-        Text(labels.merchantSurplusCroissant, style: type.titleMedium),
+        Text(example.food.title, style: type.titleMedium),
+        Text(merchantSubtitle(context)),
         _OfferPrices(example: example),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -243,7 +207,7 @@ class _OfferSummaryText extends StatelessWidget {
 class _OfferPrices extends StatelessWidget {
   const new({required this.example});
 
-  final MerchantOfferExample example;
+  final MockListing example;
 
   @override
   Widget build(BuildContext context) {
@@ -253,13 +217,13 @@ class _OfferPrices extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
-          formatRupiah(example.priceRupiah),
+          formatRupiah(example.food.priceRupiah),
           style: type.titleMedium?.copyWith(
             color: PanganKitaColors.brandPrimaryStrong,
           ),
         ),
         Text(
-          formatRupiah(example.originalPriceRupiah),
+          formatRupiah(example.food.originalRupiah),
           style: type.bodySmall?.copyWith(
             color: PanganKitaColors.textSecondaryCool,
             decoration: TextDecoration.lineThrough,
@@ -276,8 +240,10 @@ class _OfferPrices extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: PanganKitaSpacing.xs,
             ),
-            child: I18nText(
-              'Hemat 50%',
+            child: Text(
+              context._offerLabels.merchantOfferSavings(
+                example.food.savingPercent,
+              ),
               style: type.labelMedium?.copyWith(
                 color: PanganKitaColors.brandPrimaryStrong,
                 fontWeight: FontWeight.w700,
@@ -286,6 +252,45 @@ class _OfferPrices extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ManagementActions extends StatelessWidget {
+  const new({
+    required this.paused,
+    required this.onToggle,
+    required this.onEdit,
+  });
+  final bool paused;
+  final VoidCallback onToggle;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = context._offerLabels;
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton(
+            onPressed: onToggle,
+            child: Text(
+              paused ? labels.merchantManageResume : labels.merchantManagePause,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: PanganKitaSpacing.sm),
+          OutlinedButton(
+            onPressed: onEdit,
+            child: Text(labels.merchantManageEdit, textAlign: TextAlign.center),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(labels.merchantManageBack, textAlign: TextAlign.center),
+          ),
+        ],
+      ),
     );
   }
 }

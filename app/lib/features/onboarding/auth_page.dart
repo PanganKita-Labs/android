@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/onboarding/account_flow.dart';
 import 'package:pangankita/features/onboarding/auth_field.dart';
 import 'package:pangankita/features/onboarding/auth_validation.dart';
 import 'package:pangankita/features/onboarding/social_sign_in.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 
 const _loginTop = 70.0;
 const _formTop = 16.0;
@@ -26,20 +28,10 @@ enum _AuthMode {
     register => labels.authCreate,
     password => labels.authReset,
   };
-  String subtitle(AppLocalizations labels) => switch (this) {
-    login => labels.authWelcomeHint,
-    register => labels.authCreateHint,
-    password => labels.authResetHint,
-  };
   String submitLabel(AppLocalizations labels) => switch (this) {
     login => labels.uiSignIn,
     register => labels.uiSignUp,
     password => labels.authFinish,
-  };
-  String get nextRoute => switch (this) {
-    login => AppRoutes.home,
-    register => AppRoutes.verify,
-    password => AppRoutes.success,
   };
 }
 
@@ -82,7 +74,7 @@ class AuthPage extends StatelessWidget {
                   _AuthForm(mode: _mode),
                   if (_mode != _AuthMode.password) ...[
                     const SizedBox(height: 14),
-                    const SocialSignIn(),
+                    SocialSignIn(registration: _mode == _AuthMode.register),
                     const Spacer(),
                     const SizedBox(height: 12),
                     _AuthFooter(register: _mode == _AuthMode.register),
@@ -115,11 +107,6 @@ class _AuthHeading extends StatelessWidget {
           fontWeight: FontWeight.w700,
           letterSpacing: -.55,
         ),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        mode.subtitle(_labels(context)),
-        style: const TextStyle(fontSize: 16, height: 1.38),
       ),
     ],
   );
@@ -189,21 +176,37 @@ class _AuthFormState extends State<_AuthForm> {
     return value == _password.text ? null : _labels(context).authMismatch;
   }
 
-  /// Validates local fields before navigating to the next demo screen.
-  ///
-  /// Invalid input leaves the route unchanged. Valid input clears password
-  /// controllers, shows a demo notice, then awaits the destination route.
-  /// This does not submit credentials or create an account.
+  String? _validateEmail(String? value) {
+    final error = AuthValidation.email(value);
+    if (error != null || !_register || value == null) return error;
+    final account = DemoSession.read(context)?.account;
+    return (account?.registered(AccountEmail(value)) ?? false)
+        ? 'Email sudah digunakan.'
+        : null;
+  }
+
+  /// Clears both password fields before local navigation.
   Future<void> _submit() async {
     if (!(_form.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
     _password.clear();
     _confirm.clear();
-    DemoNotice.show(
-      context,
-      'Mode demo. Tidak ada autentikasi atau akun server.',
-    );
-    await Navigator.pushNamed<void>(context, widget.mode.nextRoute);
+    if (_login) {
+      await AccountFlow.signIn(context, _email.text);
+    } else if (_register) {
+      final details = (
+        name: _name.text.trim(),
+        email: _email.text.trim(),
+        role: AccountFlow.registrationRole(context) ?? AccountRole.buyer,
+      );
+      await Navigator.pushNamed<void>(
+        context,
+        AppRoutes.verify,
+        arguments: details,
+      );
+    } else {
+      await Navigator.pushNamed<void>(context, AppRoutes.success);
+    }
   }
 
   @override
@@ -215,7 +218,9 @@ class _AuthFormState extends State<_AuthForm> {
       children: [
         if (_register)
           AuthField(
-            label: _labels(context).uiFullName,
+            label: AccountFlow.registrationRole(context) == AccountRole.merchant
+                ? translateDisplayText(context, 'Nama toko')
+                : _labels(context).uiFullName,
             controller: _name,
             validator: AuthValidation.requiredValue,
           ),
@@ -224,7 +229,7 @@ class _AuthFormState extends State<_AuthForm> {
             label: _labels(context).uiEmail,
             email: true,
             controller: _email,
-            validator: AuthValidation.email,
+            validator: _validateEmail,
           ),
         AuthField(
           label: widget.mode == _AuthMode.password
@@ -247,9 +252,7 @@ class _AuthFormState extends State<_AuthForm> {
         if (_login) const _ForgotPasswordLink(),
         if (!_login) const SizedBox(height: 10),
         FilledButton(
-          onPressed: () {
-            unawaited(_submit());
-          },
+          onPressed: () => unawaited(_submit()),
           child: Text(widget.mode.submitLabel(_labels(context))),
         ),
       ],

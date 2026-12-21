@@ -1,7 +1,8 @@
 part of 'merchant_offer_management_page.dart';
 
 class _MerchantOfferManagementDetails extends StatelessWidget {
-  const new();
+  const new(this.listing);
+  final MockListing listing;
 
   @override
   Widget build(BuildContext context) {
@@ -17,16 +18,16 @@ class _MerchantOfferManagementDetails extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
-        _DetailRow(icon: Icons.schedule, label: labels.merchantManagePickup),
+        _DetailRow(
+          icon: Icons.schedule,
+          label: '${labels.merchantFinalPickup} · ${listing.pickup}',
+        ),
         _DetailRow(
           icon: Icons.event_outlined,
-          label: labels.merchantManageConsume,
+          label: '${labels.sellerLimit} · ${listing.limit}',
         ),
-        _DetailRow(icon: Icons.ac_unit, label: labels.merchantManageStorage),
-        _DetailRow(
-          icon: Icons.restaurant_outlined,
-          label: labels.merchantManageHandling,
-        ),
+        _DetailRow(icon: Icons.ac_unit, label: listing.storage),
+        _DetailRow(icon: Icons.restaurant_outlined, label: listing.handling),
       ],
     );
   }
@@ -35,7 +36,7 @@ class _MerchantOfferManagementDetails extends StatelessWidget {
 class _OfferCounts extends StatelessWidget {
   const new({required this.example});
 
-  final MerchantOfferExample example;
+  final MockListing example;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +56,11 @@ class _OfferCounts extends StatelessWidget {
             ),
             const Divider(color: PanganKitaColors.borderNeutral),
             TextButton.icon(
-              onPressed: () =>
-                  DemoNotice.show(context, labels.merchantManageOrdersHint),
+              onPressed: () => Navigator.pushNamed<void>(
+                context,
+                AppRoutes.merchantOrdersPreview,
+                arguments: example.food.id,
+              ).ignore(),
               icon: const Icon(Icons.arrow_forward),
               iconAlignment: IconAlignment.end,
               label: Text(
@@ -160,8 +164,8 @@ class _DetailRow extends StatelessWidget {
 }
 
 class _PauseConfirmation extends StatelessWidget {
-  const new({required this.reserved});
-  final int reserved;
+  const new(this.offer);
+  final MockListing offer;
 
   static const _confirmAccent = Color(0xFFB53D0E);
   static const _minimumActionHeight = 48.0;
@@ -173,43 +177,45 @@ class _PauseConfirmation extends StatelessWidget {
       top: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(PanganKitaSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: PanganKitaSpacing.sm,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                labels.merchantManagePauseQuestion,
-                style: Theme.of(context).textTheme.titleLarge,
+        child: PairedActions(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: PanganKitaSpacing.sm,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  labels.merchantManagePauseQuestion,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
-            ),
-            Text(labels.merchantManagePauseExplanation),
-            _PauseContextPanel(reserved: reserved),
-            FilledButton.icon(
-              onPressed: () => Navigator.of(context).pop(true),
-              style: FilledButton.styleFrom(
-                backgroundColor: _confirmAccent,
-                foregroundColor: Colors.white,
-                minimumSize: const Size.fromHeight(_minimumActionHeight),
+              Text(labels.merchantManagePauseExplanation),
+              _PauseContextPanel(offer),
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _confirmAccent,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(_minimumActionHeight),
+                ),
+                icon: const Icon(Icons.pause_circle_outline),
+                label: Text(
+                  labels.merchantManagePause,
+                  textAlign: TextAlign.center,
+                ),
               ),
-              icon: const Icon(Icons.pause_circle_outline),
-              label: Text(
-                labels.merchantManagePause,
-                textAlign: TextAlign.center,
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(_minimumActionHeight),
+                ),
+                child: Text(
+                  labels.merchantManageCancel,
+                  textAlign: TextAlign.center,
+                ),
               ),
-            ),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(_minimumActionHeight),
-              ),
-              child: Text(
-                labels.merchantManageCancel,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -217,8 +223,8 @@ class _PauseConfirmation extends StatelessWidget {
 }
 
 class _PauseContextPanel extends StatelessWidget {
-  const new({required this.reserved});
-  final int reserved;
+  const new(this.offer);
+  final MockListing offer;
 
   @override
   Widget build(BuildContext context) {
@@ -237,12 +243,16 @@ class _PauseContextPanel extends StatelessWidget {
         children: [
           _DetailRow(
             icon: Icons.warning_amber_outlined,
-            label: labels.merchantManagePauseOrders(reserved),
+            label: labels.merchantManagePauseOrders(offer.reserved),
           ),
           const Divider(color: PanganKitaColors.borderNeutral),
           _DetailRow(
             icon: Icons.schedule_outlined,
-            label: labels.merchantManagePauseSchedule,
+            label: labels.merchantManagePauseSchedule(
+              Localizations.localeOf(context).languageCode == 'id'
+                  ? offer.food.pickupTime
+                  : offer.food.pickupTime.replaceAll('.', ':'),
+            ),
           ),
         ],
       ),

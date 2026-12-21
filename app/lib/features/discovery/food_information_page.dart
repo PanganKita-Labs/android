@@ -1,109 +1,82 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/discovery/offer_price.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
-import 'package:pangankita/shared/preview_thumbnail.dart';
+import 'package:pangankita/shared/models/market_fixtures.dart';
+import 'package:pangankita/shared/models/mock_listing.dart';
 
-const double _gutter = PanganKitaSpacing.md;
-const double _gap = PanganKitaSpacing.sm;
-const Color _green = PanganKitaColors.brandPrimaryStrong;
-const Color _muted = PanganKitaColors.textSecondaryCool;
-const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
-const _exampleDelay = Duration(seconds: 3);
-const _tagIconSize = 16.0;
-const _placeholderHeight = 14.0;
-const _iconSize = 20.0;
-const _photoSize = 94.0;
-const Color _ink = PanganKitaColors.inkDeep;
-const _ice = Color(0xFFE2F3FC);
-const _iceText = Color(0xFF185877);
-const _amber = Color(0xFF854409);
-const _cream = Color(0xFFFFF0C9);
+const _photoSide = 76.0;
+const _factGap = 4.0;
+const _warningGap = 5.0;
+const _iconSize = 17.0;
 
-enum _View { product, example, loading, offline }
-
-AppLocalizations _labels(BuildContext context) =>
-    context.i18n ?? lookupAppLocalizations(const Locale('id'));
-
-/// Opens on the actual selected fixture with unknown merchant information.
-///
-/// The menu shows a separate fictional bakery example. Its values must never
-/// be presented as ingredients, storage advice or a deadline for [food].
-class FoodInformationPage extends StatefulWidget {
-  /// Creates a local preview for [food] without network or disk storage.
+/// Store-supplied food details. The allergen warning stays above handling data.
+class FoodInformationPage extends StatelessWidget {
+  /// Opens the information for the selected listing.
   const new({required this.food, super.key});
 
-  /// Product used only for the default view and its example chat.
+  /// Product being considered.
   final DemoFood food;
 
-  @override
-  State<FoodInformationPage> createState() => _FoodInformationPageState();
-}
-
-class _FoodInformationPageState extends State<FoodInformationPage> {
-  _View _view = _View.product;
-  Timer? _attempt;
-
-  void _select(_View view) {
-    _attempt?.cancel();
-    setState(() => _view = view);
-    if (view == _View.loading) {
-      _attempt = Timer(_exampleDelay, () => _select(_View.offline));
-    }
-  }
-
-  @override
-  void dispose() {
-    _attempt?.cancel();
-    super.dispose();
-  }
+  void _ask(BuildContext context) => Navigator.pushNamed<void>(
+    context,
+    AppRoutes.merchantChat,
+    arguments: (
+      food: food,
+      message: translateDisplayText(
+        context,
+        food.id == 'croissant'
+            ? 'Apakah croissant ini dibuat di area yang '
+                  'juga digunakan untuk mengolah kacang?'
+            : 'Apakah produk ini dibuat di area yang '
+                  'juga digunakan untuk mengolah kacang?',
+      ),
+    ),
+  ).ignore();
 
   @override
   Widget build(BuildContext context) {
-    final labels = _labels(context);
-    final product = _view == _View.product ? widget.food : null;
+    final item =
+        DemoSession.maybeOf(context)?.listingFor(food.id) ??
+        MarketFixtures.inventory()[food.id] ??
+        MarketFixtures.details(food);
+    final title = Theme.of(context).textTheme.titleLarge;
     return Scaffold(
+      appBar: AppBar(title: const I18nText('Informasi makanan')),
       body: SafeArea(
-        child: Column(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 4, 18, 22),
           children: [
-            _Header(view: _view, onSelected: _select),
-            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-            Expanded(
-              child: SingleChildScrollView(
-                key: ValueKey(_view),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: _gutter,
-                  vertical: _gap,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: _gap,
-                  children: [
-                    if (_view == _View.offline)
-                      _Notice(
-                        text: labels.foodPreviewCached,
-                        warning: true,
-                        icon: Icons.wifi_off,
-                      ),
-                    _Identity(product: product),
-                    switch (_view) {
-                      _View.offline => const _SavedInformation(),
-                      _View.loading => const _LoadingExample(),
-                      _ => _Information(product: product),
-                    },
-                    if (_view != _View.loading)
-                      _Action(
-                        view: _view,
-                        food: product,
-                        onRetry: () => _select(_View.loading),
-                      ),
-                  ],
-                ),
+            _Summary(food: food),
+            const SizedBox(height: 14),
+            _Allergens(item: item),
+            const SizedBox(height: 16),
+            I18nText('Informasi dari toko', style: title),
+            const SizedBox(height: 12),
+            _Fact(Icons.soup_kitchen_outlined, 'Dibuat', item.made),
+            _Fact(Icons.calendar_today_outlined, 'Pengambilan', item.pickup),
+            _Fact(Icons.schedule, 'Batas konsumsi', item.limit),
+            if (food.id == 'croissant')
+              const I18nText(
+                'Jika tetap didinginkan sesuai petunjuk toko.',
+                style: TextStyle(color: Colors.black54),
               ),
+            const SizedBox(height: 16),
+            I18nText('Bahan utama', style: title),
+            const SizedBox(height: 8),
+            I18nText(item.ingredients),
+            const SizedBox(height: 16),
+            I18nText('Penyimpanan & penanganan', style: title),
+            const SizedBox(height: 10),
+            _Storage(item: item),
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              onPressed: () => _ask(context),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: const I18nText('Tanya Toko'),
             ),
           ],
         ),
@@ -112,238 +85,31 @@ class _FoodInformationPageState extends State<FoodInformationPage> {
   }
 }
 
-class _Header extends StatelessWidget {
-  const new({required this.view, required this.onSelected});
-
-  final _View view;
-  final ValueChanged<_View> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    final options = {
-      _View.product: labels.foodPreviewMissing,
-      _View.example: labels.foodPreviewLoaded,
-      _View.loading: labels.foodPreviewLoading,
-      _View.offline: labels.foodPreviewOffline,
-    };
-    return Padding(
-      padding: const EdgeInsets.all(_gap),
-      child: Row(
-        children: [
-          const BackButton(),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _Heading(labels.uiFoodInformationTitle, title: true),
-                Text(
-                  view == _View.product
-                      ? labels.uiFoodInformationSubtitle
-                      : labels.foodPreviewDemo,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: _muted),
-                ),
-              ],
-            ),
-          ),
-          PopupMenuButton<_View>(
-            tooltip: labels.foodPreviewMenu,
-            initialValue: view,
-            onSelected: onSelected,
-            itemBuilder: (_) => [
-              for (final entry in options.entries)
-                PopupMenuItem(value: entry.key, child: Text(entry.value)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Identity extends StatelessWidget {
-  const new({required this.product});
-  final DemoFood? product;
-
-  @override
-  Widget build(BuildContext context) {
-    final food = product;
-    final labels = _labels(context);
-    return Row(
-      children: [
-        PreviewThumbnail(
-          food == null
-              ? PreviewPhoto.croissant
-              : PreviewPhoto.forProduct(food.id),
-          size: _photoSize,
-        ),
-        const SizedBox(width: _gutter),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              I18nText(
-                food?.title ?? labels.merchantOfferCroissant,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: PanganKitaSpacing.xs),
-              I18nText(
-                food?.merchant ?? labels.foodDemoBakery,
-                style: const TextStyle(color: _muted),
-              ),
-              if (food == null)
-                const _BakeryLocation()
-              else
-                const I18nText(
-                  'Produk contoh',
-                  style: TextStyle(color: _green),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _BakeryLocation extends StatelessWidget {
-  const new();
-
+class _Summary extends StatelessWidget {
+  const new({required this.food});
+  final DemoFood food;
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      const Icon(Icons.location_on_outlined, size: _tagIconSize, color: _muted),
-      const SizedBox(width: PanganKitaSpacing.xs),
-      Flexible(
-        child: Text(
-          _labels(context).foodDemoCity,
-          style: const TextStyle(color: _muted),
+      ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        child: SizedBox.square(
+          dimension: _photoSide,
+          child: Image.asset(food.image, fit: BoxFit.cover),
         ),
       ),
-    ],
-  );
-}
-
-class _Information extends StatelessWidget {
-  const new({required this.product});
-  final DemoFood? product;
-
-  String _source(AppLocalizations labels) {
-    return product == null
-        ? labels.foodPreviewUpdated
-        : labels.uiFoodInformationOffline;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    final sample = product == null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _gap,
-      children: [
-        _Notice(
-          text: sample
-              ? labels.foodPreviewAllergens
-              : labels.uiFoodInformationAllergenUnknown,
-          detail: sample
-              ? labels.foodPreviewContact
-              : labels.uiFoodInformationNoAssumption,
-          warning: true,
-        ),
-        _Fact(
-          Icons.bakery_dining_outlined,
-          labels.uiFoodInformationPrepared,
-          sample ? labels.foodPreviewMade : labels.uiUnavailable,
-        ),
-        _Fact(
-          Icons.shopping_bag_outlined,
-          sample ? labels.uiPickup : labels.uiFoodInformationExamplePickup,
-          product?.pickupTime ?? labels.foodPreviewWindow,
-        ),
-        _ConsumptionLimit(sample: sample),
-        _Heading(labels.uiFoodInformationStorage),
-        _StorageDetails(sample: sample),
-        _Heading(labels.uiFoodInformationMainIngredients),
-        _Ingredients(sample: sample),
-        Text(_source(labels), style: Theme.of(context).textTheme.bodySmall),
-      ],
-    );
-  }
-}
-
-class _ConsumptionLimit extends StatelessWidget {
-  const new({required this.sample});
-  final bool sample;
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Fact(
-          Icons.schedule_outlined,
-          labels.discoveryUseBy,
-          sample ? labels.foodPreviewLimit : labels.uiUnavailable,
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: _iconSize + _gap, top: 2),
-          child: Text(
-            sample
-                ? labels.foodPreviewCondition
-                : labels.uiFoodInformationNoLimit,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: _muted),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _Ingredients extends StatelessWidget {
-  const new({required this.sample});
-  final bool sample;
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return _Panel(
-      children: [
-        Text(sample ? labels.foodPreviewIngredients : labels.uiUnavailable),
-      ],
-    );
-  }
-}
-
-class _Fact extends StatelessWidget {
-  const new(this.icon, this.label, this.value);
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Icon(icon, color: _green, size: _iconSize),
-      const SizedBox(width: _gap),
+      const SizedBox(width: 12),
       Expanded(
-        child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          spacing: _gap,
+        child: Column(
+          spacing: _factGap,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: Theme.of(context).textTheme.titleSmall
-                  ?.copyWith(color: _ink),
+            I18nText(
+              food.title,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-            Text(
-              value,
-              style: const TextStyle(color: _ink, fontWeight: FontWeight.w500),
-            ),
+            Text('${food.merchant} · Medan'),
+            OfferPrice(food: food, showSavings: true),
           ],
         ),
       ),
@@ -351,444 +117,96 @@ class _Fact extends StatelessWidget {
   );
 }
 
-class _Heading extends StatelessWidget {
-  const new(this.label, {this.title = false});
-  final String label;
-  final bool title;
-
+class _Allergens extends StatelessWidget {
+  const new({required this.item});
+  final MockListing item;
   @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(
-      label,
-      style:
-          (title
-                  ? Theme.of(context).textTheme.headlineMedium
-                  : Theme.of(context).textTheme.headlineSmall)
-              ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(14),
+    decoration: const BoxDecoration(
+      color: PanganKitaColors.urgencySurface,
+      borderRadius: BorderRadius.all(Radius.circular(14)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: _warningGap,
+      children: [
+        Text(
+          "${translateDisplayText(context, 'Alergen')} · "
+          '${translateDisplayText(context, item.allergens)}',
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        I18nText(item.contact),
+      ],
     ),
   );
 }
 
-class _Panel extends StatelessWidget {
-  const new({required this.children});
-  final List<Widget> children;
-
+class _Storage extends StatelessWidget {
+  const new({required this.item});
+  final MockListing item;
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(_gap),
+      padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: _gap,
-        children: children,
-      ),
-    ),
-  );
-}
-
-class _Notice extends StatelessWidget {
-  const new({required this.text, this.detail, this.warning = false, this.icon});
-  final String text;
-  final String? detail;
-  final bool warning;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = warning ? _amber : _iceText;
-    return Container(
-      padding: const EdgeInsets.all(_gap),
-      decoration: BoxDecoration(
-        borderRadius: _radius,
-        color: warning ? _cream : _ice,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon ?? (warning ? Icons.warning_amber_rounded : Icons.ac_unit),
-            color: color,
-            size: _iconSize,
-          ),
-          const SizedBox(width: _gap),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  text,
-                  style: TextStyle(color: color, fontWeight: FontWeight.w700),
-                ),
-                if (detail case final note?)
-                  Text(
-                    note,
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: color),
-                  ),
-              ],
+          _Fact(Icons.storefront, 'Di toko', item.storage),
+          const Divider(),
+          _Fact(Icons.ac_unit, 'Setelah diambil', item.handling, stack: true),
+          if (item.note.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: const BoxDecoration(
+                color: Color(0xFFE0F5FF),
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.ac_unit, size: 16),
+                  const SizedBox(width: 6),
+                  Expanded(child: I18nText(item.note)),
+                ],
+              ),
             ),
-          ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
 
-class _SavedInformation extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _gap,
-      children: [
-        const _SavedAllergens(),
-        const _SavedFacts(),
-        Text(
-          labels.foodPreviewStale,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
-    );
-  }
-}
-
-class _SavedFacts extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return _Panel(
-      children: [
-        _Heading(labels.foodPreviewSaved),
-        _Fact(
-          Icons.bakery_dining_outlined,
-          labels.uiFoodInformationPrepared,
-          labels.foodPreviewMade,
-        ),
-        _Fact(
-          Icons.shopping_bag_outlined,
-          labels.uiPickup,
-          labels.foodPreviewWindow,
-        ),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Fact(
-          Icons.schedule_outlined,
-          labels.discoveryUseBy,
-          labels.foodPreviewLimit,
-        ),
-        Text(
-          labels.foodPreviewCondition,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Fact(
-          Icons.ac_unit,
-          labels.uiFoodInformationStorage,
-          labels.foodPreviewChilled,
-        ),
-        Text(labels.foodPreviewCarry),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Fact(
-          Icons.thermostat,
-          labels.foodDemoHandling,
-          labels.foodPreviewCream,
-        ),
-      ],
-    );
-  }
-}
-
-class _SavedAllergens extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return _Panel(
-      children: [
-        Text(
-          labels.foodDemoAllergyHeading,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(color: _ink),
-        ),
-        Wrap(
-          spacing: _gap,
-          runSpacing: PanganKitaSpacing.xs,
-          children: [
-            _AllergenTag(Icons.grass, labels.foodDemoWheat),
-            _AllergenTag(Icons.local_drink_outlined, labels.foodDemoMilk),
-            _AllergenTag(Icons.egg_outlined, labels.foodDemoEggs),
-          ],
-        ),
-        Text(labels.foodPreviewContact),
-      ],
-    );
-  }
-}
-
-class _AllergenTag extends StatelessWidget {
-  const new(this.icon, this.label);
-
+class _Fact extends StatelessWidget {
+  const new(this.icon, this.label, this.value, {this.stack = false});
   final IconData icon;
   final String label;
-
+  final String value;
+  final bool stack;
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: const BoxDecoration(color: _cream, borderRadius: _radius),
-    padding: const EdgeInsets.symmetric(
-      horizontal: _gap,
-      vertical: PanganKitaSpacing.xs,
-    ),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
     child: Row(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: _amber, size: _tagIconSize),
-        const SizedBox(width: PanganKitaSpacing.xs),
-        Flexible(
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.titleSmall
-                ?.copyWith(color: _amber),
+        Icon(icon, size: _iconSize, color: PanganKitaColors.brandPrimary),
+        const SizedBox(width: 7),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: _factGap,
+            children: [
+              I18nText(
+                label,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              if (stack) I18nText(value),
+            ],
           ),
         ),
+        if (!stack)
+          Flexible(flex: 2, child: I18nText(value, textAlign: TextAlign.end)),
       ],
     ),
   );
-}
-
-class _LoadingExample extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _gutter,
-      children: [
-        const _LoadingBanner(),
-        _PlaceholderRow(
-          Icons.warning_amber,
-          labels.foodDemoAllergensHeading,
-          inline: true,
-        ),
-        _PlaceholderRow(
-          Icons.bakery_dining_outlined,
-          labels.uiFoodInformationPrepared,
-          inline: true,
-        ),
-        _PlaceholderRow(
-          Icons.shopping_bag_outlined,
-          labels.uiPickup,
-          inline: true,
-        ),
-        _PlaceholderRow(
-          Icons.schedule_outlined,
-          labels.discoveryUseBy,
-          inline: true,
-        ),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Heading(labels.uiFoodInformationStorage),
-        const _SkeletonLines(Icons.thermostat),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Heading(labels.foodDemoIngredientsHeading),
-        const _SkeletonLines(Icons.rice_bowl_outlined),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        Text(
-          labels.foodDemoLoadingHint,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: _muted),
-        ),
-      ],
-    );
-  }
-}
-
-class _LoadingBanner extends StatelessWidget {
-  const new();
-
-  static const _stillProgress = 0.5;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: _gutter, vertical: _gap),
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.positiveSurface,
-      borderRadius: _radius,
-    ),
-    child: Row(
-      children: [
-        CircularProgressIndicator(
-          value: MediaQuery.disableAnimationsOf(context)
-              ? _stillProgress
-              : null,
-          color: _green,
-        ),
-        const SizedBox(width: _gutter),
-        Expanded(
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              _labels(context).foodPreviewFetching,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(color: _green),
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _PlaceholderRow extends StatelessWidget {
-  const new(this.icon, this.label, {this.inline = false});
-
-  final IconData icon;
-  final String label;
-  final bool inline;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Text(
-      label,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: _ink),
-    );
-    return Row(
-      crossAxisAlignment: inline
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: _ink),
-        const SizedBox(width: _gutter),
-        Expanded(
-          child: inline
-              ? Row(
-                  spacing: _gap,
-                  children: [
-                    Expanded(child: text),
-                    const Expanded(child: _PlaceholderBar()),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: _gap,
-                  children: [text, const _PlaceholderBar()],
-                ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SkeletonLines extends StatelessWidget {
-  const new(this.icon);
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(icon, color: _ink),
-      const SizedBox(width: _gutter),
-      const Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: _gap,
-          children: [
-            _PlaceholderBar(),
-            FractionallySizedBox(widthFactor: 0.72, child: _PlaceholderBar()),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
-class _PlaceholderBar extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Container(
-      height: _placeholderHeight,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFFE1E5EA), Color(0xFFF1F2F4)],
-        ),
-        borderRadius: _radius,
-      ),
-    ),
-  );
-}
-
-class _Action extends StatelessWidget {
-  const new({required this.view, required this.food, required this.onRetry});
-  final _View view;
-  final DemoFood? food;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    if (view == _View.offline) {
-      return FilledButton.icon(
-        style: FilledButton.styleFrom(
-          textStyle: Theme.of(context).textTheme.titleMedium
-              ?.copyWith(fontWeight: FontWeight.w700),
-          padding: const EdgeInsets.symmetric(horizontal: _gap, vertical: 12),
-        ),
-        onPressed: onRetry,
-        icon: const Icon(Icons.refresh),
-        label: Text(labels.foodPreviewRetry, textAlign: TextAlign.center),
-      );
-    }
-    return OutlinedButton.icon(
-      onPressed: () => _ask(context),
-      icon: const Icon(Icons.chat_bubble_outline),
-      label: Text(labels.uiFoodInformationAsk, textAlign: TextAlign.center),
-    );
-  }
-
-  void _ask(BuildContext context) {
-    final selected = food;
-    if (selected == null) {
-      DemoNotice.show(context, _labels(context).foodPreviewAsk);
-      return;
-    }
-    Navigator.pushNamed<void>(
-      context,
-      AppRoutes.merchantChat,
-      arguments: (food: selected, message: null),
-    ).ignore();
-  }
-}
-
-class _StorageDetails extends StatelessWidget {
-  const new({required this.sample});
-  final bool sample;
-  @override
-  Widget build(BuildContext context) {
-    final labels = _labels(context);
-    return _Panel(
-      children: [
-        _Fact(
-          Icons.storefront_outlined,
-          labels.uiFoodInformationAtStore,
-          sample ? labels.foodPreviewChilled : labels.uiUnavailable,
-        ),
-        const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-        _Fact(
-          Icons.ac_unit,
-          labels.uiFoodInformationAfterPickup,
-          sample ? labels.foodPreviewCarry : labels.uiUnavailable,
-        ),
-        if (sample) _Notice(text: labels.foodPreviewCream),
-      ],
-    );
-  }
 }

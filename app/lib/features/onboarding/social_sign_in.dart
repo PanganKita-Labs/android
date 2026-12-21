@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/onboarding/account_flow.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/models/demo_account.dart';
 
 const _providerGap = 9.0;
 const _providerIconSize = 26.0;
@@ -9,14 +11,22 @@ const _facebookIconHeight = 30.0;
 const _socialBorder = Color(0xFFDADBD9);
 const _dividerColor = Color(0xFFE4E8EB);
 
-/// Shows provider-branded placeholders using reference artwork.
-///
-/// These buttons display a notice; they do not authenticate users.
+/// The original three providers share the local account picker.
 class SocialSignIn extends StatelessWidget {
-  /// Creates provider-branded demonstration buttons.
-  ///
-  /// Provider taps only show an unavailable-feature notice, not OAuth.
-  const new({super.key});
+  /// Opens a local selection. No provider credentials are requested.
+  const new({this.registration = false, super.key});
+
+  /// Carries the selected registration role through the picker.
+  final bool registration;
+
+  void _open(BuildContext context) {
+    final role = AccountFlow.registrationRole(context) ?? AccountRole.buyer;
+    Navigator.pushNamed<void>(
+      context,
+      AppRoutes.chooseAccount,
+      arguments: registration ? role : null,
+    ).ignore();
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -37,11 +47,7 @@ class SocialSignIn extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(13)),
                   ),
                 ),
-                onPressed: () => DemoNotice.show(
-                  context,
-                  'Login $provider belum terhubung. Tidak ada akun yang '
-                  'digunakan.',
-                ),
+                onPressed: () => _open(context),
                 child: Semantics(
                   label:
                       (context.i18n ??

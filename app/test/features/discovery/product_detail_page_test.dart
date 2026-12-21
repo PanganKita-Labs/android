@@ -6,6 +6,7 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/shopping/cart/cart_page.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_addon.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
@@ -17,6 +18,32 @@ void main() {
 
   _registerProductNavigationTest();
   _registerProductCartTest();
+  testWidgets('product quantity respects units already in the cart', (
+    tester,
+  ) async {
+    final cart = DemoCart();
+    addTearDown(cart.dispose);
+    const food = DemoFood.garlicBread;
+    expect(cart.add(food, quantity: 3, addons: {DemoAddon.cheese}), isTrue);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: PanganKitaTheme.light,
+        home: ProductDetailPage(food: food, cart: cart),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final plus = find.widgetWithIcon(IconButton, Icons.add);
+    expect(tester.widget<IconButton>(plus).onPressed, isNull);
+    cart.setQuantity(cart.lines.single.id, 2);
+    await tester.pumpAndSettle();
+    expect(tester.widget<IconButton>(plus).onPressed, isNotNull);
+    await tester.ensureVisible(plus);
+    await tester.pumpAndSettle();
+    await tester.tap(plus);
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+    expect(tester.widget<IconButton>(plus).onPressed, isNull);
+  });
   _registerProductResponsiveTests();
 }
 
@@ -43,23 +70,37 @@ void _registerProductNavigationTest() {
   });
 }
 
+// Exercise the per-line cap independently of the four-unit catalog fixture.
+class _WellStockedSession extends DemoSession {
+  @override
+  int available(DemoFood food) =>
+      food == DemoFood.garlicBread ? 12 : super.available(food);
+}
+
 void _registerProductCartTest() {
   testWidgets('favorite, add-ons and quantity carry into the local cart', (
     tester,
   ) async {
-    final cart = DemoCart();
+    final session = _WellStockedSession();
+    addTearDown(session.dispose);
+    final cart = DemoCart(session: session);
     addTearDown(cart.dispose);
     await tester.pumpWidget(
       MaterialApp(
         theme: PanganKitaTheme.light,
-        home: ProductDetailPage(food: DemoFood.examples.first, cart: cart),
+        home: ProductDetailPage(food: DemoFood.garlicBread, cart: cart),
         routes: {AppRoutes.cart: (context) => CartPage(cart: cart)},
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Favoritkan sementara'));
+    expect(
+      tester.getTopLeft(find.text('Detail produk')).dx -
+          tester.getTopRight(find.byType(BackButton)).dx,
+      12,
+    );
+    await tester.tap(find.byTooltip('Favoritkan'));
     await tester.pump();
-    expect(find.byTooltip('Hapus favorit sementara'), findsOneWidget);
+    expect(find.byTooltip('Hapus favorit'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Keju ekstra'), 100);
     await tester.ensureVisible(find.text('Keju ekstra'));
     await tester.pumpAndSettle();
@@ -74,11 +115,11 @@ void _registerProductCartTest() {
       isTrue,
     );
     await tester.scrollUntilVisible(
-      find.text(DemoFood.examples.first.price),
+      find.text(DemoFood.garlicBread.price),
       -100,
     );
     await tester.pumpAndSettle();
-    expect(find.text(DemoFood.examples.first.price), findsOneWidget);
+    expect(find.text(DemoFood.garlicBread.price), findsOneWidget);
     expect(find.text('Rp42.000'), findsOneWidget);
     await _verifyQuantityBounds(tester);
     expect(find.text('Rp378.000'), findsOneWidget);
@@ -87,6 +128,7 @@ void _registerProductCartTest() {
     await tester.pump();
     await tester.pumpAndSettle();
     expect(find.byType(CartPage), findsOneWidget);
+    expect(cart.lines.single.food, DemoFood.garlicBread);
     expect(cart.lines.single.quantity, 9);
     expect(cart.lines.single.addons, [DemoAddon.cheese]);
     expect(cart.subtotal, 378000);
@@ -125,7 +167,7 @@ void _registerProductResponsiveTests() {
         expect(find.text('1/1'), findsNothing);
         expect(find.text('Tambah ke keranjang').hitTestable(), findsOneWidget);
         expect(
-          tester.getTopLeft(find.text('Jumlah')).dy,
+          tester.getTopLeft(find.text('Jumlah paket')).dy,
           lessThan(tester.getTopLeft(find.text('Tambahan opsional')).dy),
         );
       });
@@ -144,10 +186,10 @@ Future<void> _verifyQuantityBounds(WidgetTester tester) async {
         .onPressed,
     isNull,
   );
-  await tester.ensureVisible(find.byTooltip('Tambah jumlah contoh'));
+  await tester.ensureVisible(find.byTooltip('Tambah jumlah'));
   await tester.pumpAndSettle();
   for (var index = 0; index < 9; index++) {
-    await tester.tap(find.byTooltip('Tambah jumlah contoh'));
+    await tester.tap(find.byTooltip('Tambah jumlah'));
     await tester.pump();
   }
   expect(find.text('10'), findsOneWidget);
@@ -157,7 +199,7 @@ Future<void> _verifyQuantityBounds(WidgetTester tester) async {
         .onPressed,
     isNull,
   );
-  await tester.tap(find.byTooltip('Kurangi jumlah contoh'));
+  await tester.tap(find.byTooltip('Kurangi jumlah'));
   await tester.pump();
   expect(find.text('9'), findsOneWidget);
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 
 const Color _ink = PanganKitaColors.inkCool;
@@ -14,9 +14,11 @@ const _chipGap = 7.0;
 const _statDividerHeight = 32.0;
 const _statIconSize = 14.0;
 
-const _storeIds = ['buns', 'soto', 'roti', 'chicken'];
+// Mock units sold per store, keyed by the representative store route ID.
+const _unitsSold = {'buns': 186, 'soto': 245, 'roti': 92, 'chicken': 153};
+const _bestSellers = 'Toko Terlaris';
 
-/// Searchable visual preview of the supplied nearby-stores design.
+/// Store cards with a route-specific initial sort.
 class NearbyStoresPage extends StatefulWidget {
   /// Creates the page without live merchant or location data.
   const new({super.key});
@@ -25,22 +27,32 @@ class NearbyStoresPage extends StatefulWidget {
   State<NearbyStoresPage> createState() => _NearbyStoresPageState();
 }
 
-/// Owns the local store query for the nearby-stores example.
-///
-/// Searches fixture merchant names and categories case-insensitively.
-/// The list is not discovered through device location or a merchant service.
 class _NearbyStoresPageState extends State<NearbyStoresPage> {
-  String _query = '';
+  String? _selection;
+
+  bool get _fromBanner =>
+      ModalRoute.settingsOf(context)?.arguments == NearbyOrigin.bestSellers;
+
+  String get _filter => _selection ?? (_fromBanner ? _bestSellers : 'Terdekat');
+
+  int _compare(DemoFood a, DemoFood b) => switch (_filter) {
+    _bestSellers => _unitsSold[b.id]!.compareTo(_unitsSold[a.id]!),
+    'Diskon Terbesar' => b.savingPercent.compareTo(a.savingPercent),
+    'Rating' => b.rating.compareTo(a.rating),
+    _ => a.metres.compareTo(b.metres),
+  };
 
   @override
   Widget build(BuildContext context) {
-    final stores = DemoFood.examples.where(
-      (food) =>
-          _storeIds.contains(food.id) &&
-          '${food.merchant} ${food.category}'.toLowerCase().contains(
-            _query.trim().toLowerCase(),
-          ),
-    );
+    final stores =
+        DemoFood.examples
+            .where(
+              (food) =>
+                  _unitsSold.containsKey(food.id) &&
+                  (_filter != 'Buka Sekarang' || food.openNow),
+            )
+            .toList()
+          ..sort(_compare);
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -49,16 +61,15 @@ class _NearbyStoresPageState extends State<NearbyStoresPage> {
           children: [
             const _StoresHeader(),
             const SizedBox(height: 20),
-            _StoresSearch(onChanged: (value) => setState(() => _query = value)),
-            const SizedBox(height: 14),
-            const _StoresFilters(),
+            _StoresFilters(
+              fromBanner: _fromBanner,
+              selected: _filter,
+              onChanged: (value) => setState(() => _selection = value),
+            ),
             const SizedBox(height: 22),
             const _StoresSectionHeader(),
             const SizedBox(height: 6),
-            const I18nText(
-              'Contoh tampilan · belum memakai lokasi atau data toko nyata.',
-              style: TextStyle(color: Colors.black54),
-            ),
+            I18nText('${stores.length} toko'),
             const SizedBox(height: 14),
             for (final food in stores) ...[
               _StoreCard(food: food),
@@ -67,9 +78,7 @@ class _NearbyStoresPageState extends State<NearbyStoresPage> {
             if (stores.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 36),
-                child: Center(
-                  child: I18nText('Tidak ada toko contoh yang cocok.'),
-                ),
+                child: Center(child: I18nText('Tidak ada toko yang cocok.')),
               ),
           ],
         ),
@@ -104,7 +113,9 @@ class _StoresHeader extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineSmall
                   ?.copyWith(color: _ink),
             ),
-            const I18nText('Mandala by Pass, Medan · contoh lokasi'),
+            Text(
+              DemoSession.maybeOf(context)?.area ?? 'Mandala by Pass, Medan',
+            ),
           ],
         ),
       ),
@@ -112,33 +123,16 @@ class _StoresHeader extends StatelessWidget {
   );
 }
 
-/// Collects a store query for in-memory fixture matching.
-class _StoresSearch extends StatelessWidget {
-  const new({required this.onChanged});
-
-  final ValueChanged<String> onChanged;
-
-  @override
-  Widget build(BuildContext context) => TextField(
-    onChanged: onChanged,
-    decoration: InputDecoration(
-      hintText: translateDisplayText(
-        context,
-        'Cari nama toko atau kategori...',
-      ),
-      prefixIcon: const Icon(Icons.search),
-      suffixIcon: IconButton(
-        tooltip: translateDisplayText(context, 'Filter toko belum tersedia'),
-        onPressed: () => DemoNotice.unavailable(context),
-        icon: const Icon(Icons.tune),
-      ),
-    ),
-  );
-}
-
-/// Displays local store-category filter controls.
+/// Offers sales ranking only when browsing from the home banner.
 class _StoresFilters extends StatelessWidget {
-  const new();
+  const new({
+    required this.fromBanner,
+    required this.selected,
+    required this.onChanged,
+  });
+  final bool fromBanner;
+  final String selected;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
@@ -146,6 +140,7 @@ class _StoresFilters extends StatelessWidget {
     child: Row(
       children: [
         for (final label in [
+          if (fromBanner) _bestSellers,
           'Terdekat',
           'Buka Sekarang',
           'Diskon Terbesar',
@@ -153,16 +148,16 @@ class _StoresFilters extends StatelessWidget {
         ]) ...[
           ChoiceChip(
             label: I18nText(label),
-            selected: label == 'Terdekat',
+            selected: label == selected,
             showCheckmark: false,
             selectedColor: PanganKitaColors.brandPrimaryStrong,
             backgroundColor: Colors.white,
             labelStyle: TextStyle(
               fontFamily: PanganKitaTheme.bodyFontFamily,
-              color: label == 'Terdekat' ? Colors.white : _ink,
+              color: label == selected ? Colors.white : _ink,
             ),
             side: BorderSide.none,
-            onSelected: (_) => DemoNotice.unavailable(context),
+            onSelected: (_) => onChanged(label),
           ),
           const SizedBox(width: _chipGap),
         ],
@@ -195,7 +190,6 @@ class _StoresSectionHeader extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(color: _ink),
             ),
-            const I18nText('4 toko contoh untuk pratinjau'),
           ],
         ),
       ),
@@ -276,7 +270,7 @@ class _StoreBanner extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
             child: I18nText(
-              '${food.saving} · contoh',
+              food.id == 'buns' ? DemoFood.garlicBread.saving : food.saving,
               style: const TextStyle(color: Colors.white),
             ),
           ),
@@ -347,19 +341,19 @@ class _StoreStats extends StatelessWidget {
           Expanded(
             child: _StoreStat(
               value: food.rating.split(' ').first,
-              label: '$reviewCount ulasan contoh',
+              label: '$reviewCount ulasan',
               isRating: true,
             ),
           ),
           const SizedBox(height: _statDividerHeight, child: VerticalDivider()),
-          const Expanded(
-            child: _StoreStat(value: '—', label: 'jarak belum ada'),
+          Expanded(
+            child: _StoreStat(value: '${food.metres} m', label: 'Jarak'),
           ),
           const SizedBox(height: _statDividerHeight, child: VerticalDivider()),
           Expanded(
             child: _StoreStat(
               value: food.id == 'buns' ? '2' : '1',
-              label: 'produk contoh',
+              label: 'produk',
             ),
           ),
         ],

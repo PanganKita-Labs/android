@@ -12,18 +12,18 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
 
-const _entry = 'Laporkan masalah (contoh)';
+const _entry = 'Laporkan masalah';
 const _check = 'Periksa isian';
-const _addAttachment = 'Tambah foto contoh';
-const _sendOption = 'Simulasi pengiriman laporan';
-const _photoOption = 'Simulasi unggah foto gagal';
-const _send = 'Simulasikan pengiriman';
-const _sending = 'Simulasi mengirim…';
-const _failed = 'Laporan belum terkirim · simulasi';
-const _photoFailed = 'Foto gagal diunggah · simulasi';
-const _noPhoto = 'Simulasikan kirim tanpa foto';
+const _addAttachment = 'Tambah foto';
+const _sendOption = 'Pengiriman tertunda';
+const _photoOption = 'Lampiran bermasalah';
+const _send = 'Kirim laporan';
+const _sending = 'Mengirim…';
+const _failed = 'Laporan belum terkirim';
+const _photoFailed = 'Foto gagal diunggah';
+const _noPhoto = 'Kirim tanpa foto';
 const _exampleInput = 'Kemasan contoh terlihat kurang rapat.';
-const _checked = 'Isian contoh sudah lengkap. Tidak ada laporan yang dikirim.';
+const _checked = 'Isian sudah lengkap.';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -43,9 +43,9 @@ void main() {
       ModalRoute.of(tester.element(form))?.settings.name,
       AppRoutes.orderReportPreview,
     );
-    expect(find.text('1 × ${DemoFood.examples.first.title}'), findsOneWidget);
+    expect(find.text('2 × ${DemoFood.examples.first.title}'), findsOneWidget);
     expect(find.text(DemoFood.examples.first.merchant), findsOneWidget);
-    expect(find.text('DEMO-BUNS · Pemeriksaan lokal'), findsOneWidget);
+    expect(find.text('MWR-028 · Mawar Bakery & Cake'), findsOneWidget);
     expect(find.textContaining('#PK-'), findsNothing);
     final input = find.byType(TextFormField);
     await _show(tester, input);
@@ -59,7 +59,7 @@ void main() {
     await _tap(tester, find.text(_entry));
     expect(find.text('Kemasan contoh perlu diperiksa.'), findsNothing);
     expect(find.text(_addAttachment), findsOneWidget);
-    expect(find.byTooltip('Hapus foto contoh'), findsNothing);
+    expect(find.byTooltip('Hapus foto'), findsNothing);
   });
 
   testWidgets('missing and short answers never complete the preview', (
@@ -94,13 +94,11 @@ void main() {
     final semantics = tester.ensureSemantics();
     try {
       await _pumpForm(tester);
-      final preview = _attachmentContent(
-        find.bySemanticsLabel('Ilustrasi contoh'),
-      );
+      final preview = _attachmentContent(find.bySemanticsLabel('Foto kemasan'));
       final add = _attachmentContent(
         find.widgetWithText(OutlinedButton, _addAttachment),
       );
-      final remove = _attachmentContent(find.byTooltip('Hapus foto contoh'));
+      final remove = _attachmentContent(find.byTooltip('Hapus foto'));
 
       expect(preview, findsNothing);
       expect(_attachmentContent(find.byType(Image)), findsNothing);
@@ -131,7 +129,7 @@ void main() {
     final add = find.widgetWithText(OutlinedButton, _addAttachment);
     await _tap(tester, add);
     await _show(tester, add);
-    final remove = find.byTooltip('Hapus foto contoh');
+    final remove = find.byTooltip('Hapus foto');
     expect(
       tester.getTopLeft(add).dy,
       greaterThanOrEqualTo(tester.getBottomLeft(remove).dy),
@@ -154,7 +152,7 @@ void main() {
     nav.pushNamed<void>(AppRoutes.orderReportPreview, arguments: food).ignore();
     await tester.pumpAndSettle();
 
-    expect(find.text('DEMO-SOTO · Pemeriksaan lokal'), findsOneWidget);
+    expect(find.text('SK-027 · Soto Kesawan'), findsOneWidget);
     expect(find.text('1 × ${food.title}'), findsOneWidget);
     expect(find.text(food.merchant), findsOneWidget);
     expect(
@@ -185,10 +183,7 @@ void main() {
           .position
           .jumpTo(0);
       await tester.pumpAndSettle();
-      final draft = find.widgetWithText(
-        OutlinedButton,
-        'Simpan draf di sesi ini',
-      );
+      final draft = find.widgetWithText(OutlinedButton, 'Simpan draf');
       expect(draft.hitTestable(), findsOneWidget);
       expect(tester.getBottomLeft(draft).dy, lessThanOrEqualTo(824));
       expect(find.text(_exampleInput), findsOneWidget);
@@ -228,7 +223,7 @@ void main() {
     nav.pushNamed<void>(AppRoutes.orderReportPreview, arguments: 103).ignore();
     await tester.pumpAndSettle();
     expect(find.byType(OrderReportPreviewPage), findsNothing);
-    expect(find.text('Contoh pesanan tidak tersedia.'), findsOneWidget);
+    expect(find.text('Pesanan tidak ditemukan.'), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
@@ -277,7 +272,7 @@ void main() {
       await _startSimulation(tester, _send);
 
       final progress = find.widgetWithText(FilledButton, _sending);
-      expect(find.text('1 lampiran contoh'), findsOneWidget);
+      expect(find.text('1 lampiran'), findsOneWidget);
       expect(tester.widget<FilledButton>(progress).onPressed, isNull);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.text(_exampleInput), findsOneWidget);
@@ -285,17 +280,17 @@ void main() {
       await _completeAttempt(tester);
 
       expect(find.text(_failed), findsOneWidget);
-      expect(find.text('DEMO-BUNS · Pemeriksaan lokal'), findsOneWidget);
+      expect(find.text('MWR-028 · Mawar Bakery & Cake'), findsOneWidget);
       expect(find.text(_exampleInput), findsOneWidget);
       expect(
-        _attachmentContent(find.bySemanticsLabel('Ilustrasi contoh')),
+        _attachmentContent(find.bySemanticsLabel('Foto kemasan')),
         findsOneWidget,
       );
-      await _startSimulation(tester, 'Simulasikan kirim ulang');
-      await _completeAttempt(tester);
-
-      expect(find.text(_failed), findsOneWidget);
-      await _tap(tester, find.text('Simpan draf di sesi ini'));
+      final retry = find.widgetWithText(FilledButton, 'Kirim ulang');
+      await _show(tester, retry);
+      expect(retry.hitTestable(), findsOneWidget);
+      expect(tester.widget<FilledButton>(retry).onPressed, isNotNull);
+      await _tap(tester, find.text('Simpan draf'));
       expect(find.text(_failed), findsNothing);
       expect(find.text(_exampleInput), findsOneWidget);
       expect(
@@ -333,15 +328,10 @@ void main() {
       await _tap(tester, find.text('Coba lagi'));
       expect(find.text(_photoFailed), findsNothing);
       expect(
-        _attachmentContent(find.bySemanticsLabel('Ilustrasi contoh')),
+        _attachmentContent(find.bySemanticsLabel('Foto kemasan')),
         findsOneWidget,
       );
-      expect(
-        find.text(
-          'Ilustrasi siap dalam simulasi. Tidak ada foto yang diunggah.',
-        ),
-        findsOneWidget,
-      );
+      expect(find.text('Foto siap dilampirkan.'), findsOneWidget);
 
       await _selectDemo(tester, _photoOption);
       await _tap(tester, find.widgetWithText(OutlinedButton, 'Hapus'));
@@ -356,7 +346,7 @@ void main() {
       await _startSimulation(tester, _noPhoto);
       expect(find.text(_addAttachment), findsOneWidget);
       expect(
-        _attachmentContent(find.bySemanticsLabel('Ilustrasi contoh')),
+        _attachmentContent(find.bySemanticsLabel('Foto kemasan')),
         findsNothing,
       );
       await _completeAttempt(tester);
@@ -388,10 +378,7 @@ void main() {
       expect(progress.value, isNotNull);
       expect(tester.takeException(), isNull);
       await _completeAttempt(tester);
-      final button = find.widgetWithText(
-        FilledButton,
-        'Simulasikan kirim ulang',
-      );
+      final button = find.widgetWithText(FilledButton, 'Kirim ulang');
       await _show(tester, button);
       expect(button.hitTestable(), findsOneWidget);
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
@@ -402,17 +389,17 @@ void main() {
   for (final (locale, menu, photoAction, status, noPhoto) in [
     (
       const Locale('en'),
-      'Report simulation options',
-      'Simulate a photo upload failure',
-      'Photo upload failed · simulation',
-      'Simulate sending without a photo',
+      'Report options',
+      'Attachment issue',
+      'Photo upload failed',
+      'Send without photo',
     ),
     (
       const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
-      '报告模拟选项',
-      '模拟照片上传失败',
-      '照片上传失败 · 模拟',
-      '模拟不附照片发送',
+      '反馈选项',
+      '附件问题',
+      '照片上传失败',
+      '不附照片发送',
     ),
   ]) {
     testWidgets('photo simulation is localized in $locale', (tester) async {
@@ -495,7 +482,7 @@ Future<void> _show(WidgetTester tester, Finder target) async {
 Future<void> _selectDemo(
   WidgetTester tester,
   String choice, {
-  String menu = 'Opsi simulasi laporan',
+  String menu = 'Opsi laporan',
 }) async {
   await _tap(tester, find.byTooltip(menu));
   await _tap(

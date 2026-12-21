@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/merchant_surplus_icon.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
@@ -13,6 +14,7 @@ import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -30,16 +32,20 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+        home: SurplusPage(
+          session: MerchantPreviewSession(),
+          offerDraft: draft,
+          copyDraft: copyDraft,
+        ),
       ),
     );
 
     expect(find.text('Croissant isi krim'), findsOneWidget);
-    expect(find.text('Pratinjau toko · data dan stok contoh'), findsOneWidget);
+    expect(find.text('Pratinjau toko · data dan stok contoh'), findsNothing);
 
-    await tester.tap(find.text('Draf (1)'));
+    await tester.tap(find.text('Draf'));
     await tester.pumpAndSettle();
-    expect(find.text('1 draf contoh · belum dapat diedit'), findsOneWidget);
+    expect(find.text('Belum ada draf tersimpan.'), findsOneWidget);
     expect(find.text('Croissant isi krim'), findsNothing);
 
     await tester.tap(find.text('Ditutup'));
@@ -49,23 +55,20 @@ void main() {
     expect(find.text('Rp15.000'), findsNothing);
   });
 
-  testWidgets('Home opens the separate merchant preview', (tester) async {
+  testWidgets('merchant tools are separate from buyer home', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: const HomePage(),
         routes: {
-          AppRoutes.merchantSurplusPreview: (context) =>
-              SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+          AppRoutes.merchantSurplusPreview: (context) => SurplusPage(
+            session: MerchantPreviewSession(),
+            offerDraft: draft,
+            copyDraft: copyDraft,
+          ),
         },
       ),
     );
-    await tester.scrollUntilVisible(
-      find.text('Lihat pratinjau untuk toko'),
-      500,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Lihat pratinjau untuk toko'));
-    await tester.pumpAndSettle();
+    await openMerchantDashboard(tester);
     expect(find.text('Kelola surplus'), findsOneWidget);
   });
 
@@ -84,7 +87,11 @@ void main() {
               locale: language,
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
-              home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+              home: SurplusPage(
+                session: MerchantPreviewSession(),
+                offerDraft: draft,
+                copyDraft: copyDraft,
+              ),
             ),
           ),
         );
@@ -99,17 +106,14 @@ void main() {
         expect(find.text('Active (2)'), findsOneWidget);
         expect(find.text('3 available · 4 reserved'), findsOneWidget);
         expect(find.text('Aktif (2)'), findsNothing);
-        final drafts = find.text('Drafts (1)');
+        final drafts = find.text('Drafts');
         await tester.ensureVisible(drafts);
         await tester.tap(drafts);
         await tester.pumpAndSettle();
-        expect(
-          find.text('1 sample draft · editing unavailable'),
-          findsOneWidget,
-        );
+        expect(find.text('No saved drafts yet.'), findsOneWidget);
         expect(
           tester
-              .getSemantics(find.bySemanticsLabel('Drafts (1)'))
+              .getSemantics(find.bySemanticsLabel('Drafts'))
               .getSemanticsData()
               .flagsCollection
               .isSelected,
@@ -145,7 +149,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: PanganKitaTheme.light,
-        home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+        home: SurplusPage(
+          session: MerchantPreviewSession(),
+          offerDraft: draft,
+          copyDraft: copyDraft,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -159,7 +167,7 @@ void main() {
       tester.getTopLeft(original).dx,
       greaterThan(tester.getTopRight(price).dx),
     );
-    expect(find.text('8 paket tersedia hingga 20.00 WIB'), findsOneWidget);
+    expect(find.text('8 paket tersedia'), findsOneWidget);
     expect(find.text('Kelola'), findsNWidgets(2));
     expect(find.byType(MerchantSurplusIcon), findsWidgets);
     expect(
@@ -182,7 +190,11 @@ void main() {
         MaterialApp(
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
-            child: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+            child: SurplusPage(
+              session: MerchantPreviewSession(),
+              offerDraft: draft,
+              copyDraft: copyDraft,
+            ),
           ),
         ),
       );

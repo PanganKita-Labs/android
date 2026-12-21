@@ -3,8 +3,9 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const _markerPositions = [
   Alignment(.2, .18),
@@ -23,6 +24,7 @@ const _parkTop = .38;
 const _parkWidth = .24;
 const _parkHeight = .27;
 const _mapInset = 14.0;
+const _mapActionGap = 6.0;
 const _mapBottomInset = 12.0;
 const _mapLabelInset = 12.0;
 const _pinSelectedSize = 62.0;
@@ -40,7 +42,6 @@ const _parcelWidth = 13.0;
 const _parcelHeight = 18.0;
 const _crossRoadWidth = 12.0;
 const _roadBorderWidth = 6.0;
-const _listButtonWidth = 145.0;
 const _sheetHandleWidth = 34.0;
 const _sheetHandleHeight = 4.0;
 
@@ -63,25 +64,61 @@ class NearbyMapPage extends StatefulWidget {
 class _NearbyMapPageState extends State<NearbyMapPage> {
   static const _tabMinHeight = 748.0;
   static const _mapMinHeight = 320.0;
+  static const _listActionSpace = 70.0;
+  static const _navigation = AppBottomNavigation(
+    selectedIndex: AppBottomNavigation.mapIndex,
+  );
   int _selected = 0;
+  String? _filter;
+  final List<DemoFood> _stores = DemoFood.examples
+      .take(_markerPositions.length)
+      .toList();
+  bool _initialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    final id = ModalRoute.settingsOf(context)?.arguments;
+    final index = _stores.indexWhere((food) => food.id == id);
+    if (index >= 0) _selected = index;
+  }
+
+  bool _visible(DemoFood food) => switch (_filter) {
+    'Buka sekarang' => food.openNow,
+    'Diskon' => food.flash,
+    _ => true,
+  };
+
+  void _toggle(String value) => setState(() {
+    _filter = value == _filter ? null : value;
+    if (!_visible(_stores[_selected])) _selected = _stores.indexWhere(_visible);
+  });
+
+  void _nearest() => setState(() {
+    _filter = null;
+    final closest = _stores.reduce((a, b) => a.metres < b.metres ? a : b);
+    _selected = _stores.indexOf(closest);
+  });
 
   @override
   Widget build(BuildContext context) {
-    final stores = DemoFood.examples.take(_markerPositions.length).toList();
+    const header = _MapHeader();
     final map = _MerchantMap(
-      stores: stores,
+      stores: _stores,
+      visible: _visible,
+      filter: _filter,
+      onFilter: _toggle,
+      onNearest: _nearest,
       selected: _selected,
       onSelected: (index) => setState(() => _selected = index),
     );
-    final sheet = _MapStoreSheet(food: stores[_selected]);
+    final sheet = _MapStoreSheet(food: _stores[_selected]);
     final tab = _isMapTab(context);
     return Scaffold(
       backgroundColor: PanganKitaColors.surfaceWarm,
-      bottomNavigationBar: tab
-          ? const AppBottomNavigation(
-              selectedIndex: AppBottomNavigation.mapIndex,
-            )
-          : null,
+      bottomNavigationBar: tab ? _navigation : null,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, bounds) {
@@ -91,15 +128,18 @@ class _NearbyMapPageState extends State<NearbyMapPage> {
               return ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  const _MapHeader(),
-                  SizedBox(height: scale.scale(_mapMinHeight), child: map),
+                  header,
+                  SizedBox(
+                    height: scale.scale(_mapMinHeight) + _listActionSpace,
+                    child: map,
+                  ),
                   sheet,
                 ],
               );
             }
             return Column(
               children: [
-                const _MapHeader(),
+                header,
                 Expanded(child: map),
                 sheet,
               ],
@@ -132,7 +172,7 @@ class _MapLocationHeadline extends StatelessWidget {
           ),
           Expanded(
             child: I18nText(
-              'Mandala by Pass, Medan',
+              DemoSession.maybeOf(context)?.area ?? 'Mandala by Pass, Medan',
               maxLines: _isMapTab(context) ? null : 1,
               overflow: _isMapTab(context)
                   ? TextOverflow.clip
@@ -146,31 +186,10 @@ class _MapLocationHeadline extends StatelessWidget {
   );
 }
 
-/// Shows the disabled device-location affordance.
-///
-/// Activating it displays an unavailable-feature notice; no GPS is requested.
-class _MapDeviceLocationButton extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Positioned(
-    right: _mapInset,
-    bottom: _mapBottomInset,
-    child: IconButton.filledTonal(
-      tooltip: translateDisplayText(context, 'Lokasi perangkat belum tersedia'),
-      style: IconButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: PanganKitaColors.brandPrimaryStrong,
-      ),
-      onPressed: () => DemoNotice.unavailable(context),
-      icon: const Icon(Icons.my_location),
-    ),
-  );
-}
-
-/// Displays the selected store panel's handle and list action.
-class _MapStoreSheetHeader extends StatelessWidget {
-  const new();
+/// Opens the nearby list or selects the closest store without reading GPS.
+class _MapActions extends StatelessWidget {
+  const new(this.onNearest);
+  final VoidCallback onNearest;
 
   void _showStores(BuildContext context) {
     if (_isMapTab(context)) {
@@ -185,32 +204,51 @@ class _MapStoreSheetHeader extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Center(
-        child: Container(
-          width: _sheetHandleWidth,
-          height: _sheetHandleHeight,
-          decoration: const BoxDecoration(
-            color: PanganKitaColors.borderNeutral,
-            borderRadius: BorderRadius.all(Radius.circular(4)),
+  Widget build(BuildContext context) => Positioned(
+    right: _mapInset,
+    bottom: _mapBottomInset,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: _mapActionGap,
+      children: [
+        TextButton.icon(
+          style: TextButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: PanganKitaColors.brandPrimaryStrong,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
           ),
+          onPressed: () => _showStores(context),
+          icon: const Icon(Icons.list, size: 18),
+          label: const I18nText('Lihat daftar'),
         ),
-      ),
-      const SizedBox(height: 10),
-      Align(
-        alignment: Alignment.centerRight,
-        child: SizedBox(
-          width: MediaQuery.textScalerOf(context).scale(_listButtonWidth),
-          child: OutlinedButton.icon(
-            onPressed: () => _showStores(context),
-            icon: const Icon(Icons.list, size: 18),
-            label: const I18nText('Lihat daftar'),
+        IconButton.filledTonal(
+          tooltip: translateDisplayText(context, 'Terdekat'),
+          style: IconButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: PanganKitaColors.brandPrimaryStrong,
           ),
+          onPressed: onNearest,
+          icon: const Icon(Icons.my_location),
         ),
+      ],
+    ),
+  );
+}
+
+/// Displays the handle above the selected store.
+class _MapStoreSheetHeader extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Container(
+      width: _sheetHandleWidth,
+      height: _sheetHandleHeight,
+      decoration: const BoxDecoration(
+        color: PanganKitaColors.borderNeutral,
+        borderRadius: BorderRadius.all(Radius.circular(4)),
       ),
-    ],
+    ),
   );
 }
 
@@ -245,9 +283,7 @@ class _MapStoreRating extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       const Icon(Icons.star, size: 17, color: PanganKitaColors.brandAccent),
-      Expanded(
-        child: I18nText('${food.rating.split(' ').first} · contoh rating'),
-      ),
+      Expanded(child: I18nText(food.rating.split(' ').first)),
     ],
   );
 }
@@ -269,15 +305,6 @@ class _MapHeader extends StatelessWidget {
           ),
         const SizedBox(width: 8),
         const Expanded(child: _MapLocationHeadline()),
-        IconButton.filledTonal(
-          tooltip: translateDisplayText(context, 'Filter peta belum tersedia'),
-          style: IconButton.styleFrom(
-            backgroundColor: Colors.white,
-            foregroundColor: PanganKitaColors.brandPrimaryStrong,
-          ),
-          onPressed: () => DemoNotice.unavailable(context),
-          icon: const Icon(Icons.tune),
-        ),
       ],
     ),
   );
@@ -287,11 +314,19 @@ class _MapHeader extends StatelessWidget {
 class _MerchantMap extends StatelessWidget {
   const new({
     required this.stores,
+    required this.visible,
+    required this.filter,
+    required this.onFilter,
+    required this.onNearest,
     required this.selected,
     required this.onSelected,
   });
 
   final List<DemoFood> stores;
+  final bool Function(DemoFood) visible;
+  final String? filter;
+  final ValueChanged<String> onFilter;
+  final VoidCallback onNearest;
   final int selected;
   final ValueChanged<int> onSelected;
 
@@ -310,37 +345,28 @@ class _MerchantMap extends StatelessWidget {
         ),
         const Positioned(
           right: PanganKitaSpacing.lg,
-          bottom: 107,
+          bottom: 123,
           child: _RoadLabel('Mandala\nby Pass'),
         ),
       ],
       for (var index = 0; index < stores.length; index++)
-        Align(
-          alignment: _markerPositions[index],
-          child: _MerchantPin(
-            food: stores[index],
-            selected: selected == index,
-            onTap: () => onSelected(index),
-          ),
-        ),
-      const _MapFilterChips(),
-      const _MapDeviceLocationButton(),
-      Positioned(
-        left: _mapLabelInset,
-        right: _mapInset + kMinInteractiveDimension + PanganKitaSpacing.sm,
-        bottom: _mapBottomInset,
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.white),
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: I18nText(
-                'Peta ilustrasi • posisi toko contoh',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+        if (visible(stores[index]))
+          Align(
+            alignment: _markerPositions[index],
+            child: _MerchantPin(
+              food: stores[index],
+              selected: selected == index,
+              onTap: () => onSelected(index),
             ),
           ),
+      _MapFilterChips(filter, onFilter),
+      _MapActions(onNearest),
+      const Positioned(
+        left: _mapLabelInset,
+        bottom: _mapBottomInset,
+        child: ColoredBox(
+          color: Colors.white,
+          child: Padding(padding: EdgeInsets.all(4), child: I18nText('Medan')),
         ),
       ),
     ],
@@ -349,7 +375,9 @@ class _MerchantMap extends StatelessWidget {
 
 /// Displays local category choices for the illustrative map.
 class _MapFilterChips extends StatelessWidget {
-  const new();
+  const new(this.filter, this.onFilter);
+  final String? filter;
+  final ValueChanged<String> onFilter;
 
   @override
   Widget build(BuildContext context) => Positioned(
@@ -361,33 +389,21 @@ class _MapFilterChips extends StatelessWidget {
       child: Row(
         children: [
           for (final label in ['Buka sekarang', 'Diskon']) ...[
-            Material(
-              color: Colors.white,
-              shape: const StadiumBorder(
-                side: BorderSide(color: PanganKitaColors.borderNeutral),
-              ),
-              child: InkWell(
-                borderRadius: const BorderRadius.all(Radius.circular(24)),
-                onTap: () => DemoNotice.unavailable(context),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        label == 'Diskon'
-                            ? Icons.local_offer_outlined
-                            : Icons.schedule,
-                        color: _mapInk,
-                        size: _chipIconSize,
-                      ),
-                      const SizedBox(width: 8),
-                      I18nText(label),
-                    ],
-                  ),
-                ),
+            FilterChip(
+              shape: const StadiumBorder(),
+              showCheckmark: false,
+              selectedColor: PanganKitaColors.savingsSurface,
+              backgroundColor: Colors.white,
+              side: filter == label
+                  ? const BorderSide(color: PanganKitaColors.brandPrimary)
+                  : BorderSide.none,
+              selected: filter == label,
+              onSelected: (_) => onFilter(label),
+              label: I18nText(label),
+              avatar: Icon(
+                label == 'Diskon' ? Icons.local_offer_outlined : Icons.schedule,
+                size: _chipIconSize,
+                color: PanganKitaColors.brandPrimaryStrong,
               ),
             ),
             const SizedBox(width: 8),
@@ -515,40 +531,37 @@ class _MapStoreSheet extends StatelessWidget {
     ),
     child: SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const _MapStoreSheetHeader(),
-          if (_isMapTab(context)) const SizedBox(height: PanganKitaSpacing.sm),
-          _MapStoreSummary(food: food),
-          const SizedBox(height: 14),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.pushNamed(
-              context,
-              AppRoutes.directions(food.id),
-            ).ignore(),
-            icon: const Icon(Icons.directions_outlined),
-            label: const I18nText('Petunjuk Arah'),
-          ),
-          const SizedBox(height: 8),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: PanganKitaColors.brandPrimaryStrong,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(52),
+      child: PairedActions(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const _MapStoreSheetHeader(),
+            const SizedBox(height: 10),
+            _MapStoreSummary(food: food),
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.directions(food.id),
+              ).ignore(),
+              icon: const Icon(Icons.directions_outlined),
+              label: const I18nText('Petunjuk Arah'),
             ),
-            onPressed: () =>
-                Navigator.pushNamed(context, AppRoutes.store(food.id)).ignore(),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.chevron_right),
-                SizedBox(width: 8),
-                I18nText('Lihat Toko'),
-              ],
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: PanganKitaColors.brandPrimaryStrong,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.store(food.id),
+              ).ignore(),
+              icon: const Icon(Icons.chevron_right),
+              label: const I18nText('Lihat Toko', textAlign: TextAlign.center),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );
@@ -580,16 +593,16 @@ class _MapStoreSummary extends StatelessWidget {
             const SizedBox(height: 5),
             _MapStoreRating(food: food),
             const SizedBox(height: 5),
-            const Row(
+            Row(
               children: [
-                Icon(Icons.location_on_outlined, size: 17),
-                SizedBox(width: 3),
-                Expanded(child: I18nText('Jarak belum tersedia')),
+                const Icon(Icons.location_on_outlined, size: 17),
+                const SizedBox(width: 3),
+                Expanded(child: Text('${food.metres} m')),
               ],
             ),
             const SizedBox(height: 5),
             I18nText(
-              food.id == 'buns' ? '2 produk contoh' : '1 produk contoh',
+              food.id == 'buns' ? '2 produk' : '1 produk',
               style: const TextStyle(
                 color: PanganKitaColors.brandPrimaryStrong,
               ),

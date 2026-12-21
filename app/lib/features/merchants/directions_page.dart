@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/paired_actions.dart';
+
+const _motorcycleSpeed = 200;
+const _carSpeed = 150;
+const _walkingSpeed = 75;
 
 const Color _green = PanganKitaColors.brandPrimaryStrong;
 const List<({IconData icon, String label})> _modes = [
@@ -71,7 +75,7 @@ class _DirectionsPageState extends State<DirectionsPage> {
               selected: _mode,
               onSelected: (index) => setState(() => _mode = index),
             ),
-            const Expanded(child: _RouteMap()),
+            Expanded(child: _RouteMap(widget.food.metres)),
             _DirectionsSheet(food: widget.food, mode: _modes[_mode].label),
           ],
         ),
@@ -168,7 +172,7 @@ class _Destination extends StatelessWidget {
               children: [
                 Icon(Icons.my_location, color: _green),
                 SizedBox(width: 12),
-                Expanded(child: I18nText('Lokasi saya (contoh)')),
+                Expanded(child: I18nText('Lokasi saya')),
               ],
             ),
             const Divider(),
@@ -194,7 +198,8 @@ class _Destination extends StatelessWidget {
 
 /// Displays a schematic route instead of a live navigation map.
 class _RouteMap extends StatelessWidget {
-  const new();
+  const new(this.metres);
+  final int metres;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -216,7 +221,7 @@ class _RouteMap extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: I18nText(
-                'Rute ilustrasi',
+                '$metres m',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -277,6 +282,12 @@ class _DirectionsSheet extends StatelessWidget {
 
   final DemoFood food;
   final String mode;
+  // Illustrative metres per minute on the neighborhood map.
+  int get _speed => switch (mode) {
+    'Motor' => _motorcycleSpeed,
+    'Mobil' => _carSpeed,
+    _ => _walkingSpeed,
+  };
 
   @override
   Widget build(BuildContext context) => Container(
@@ -289,28 +300,40 @@ class _DirectionsSheet extends StatelessWidget {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     child: SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _DestinationSummary(food: food),
-          const SizedBox(height: 10),
-          I18nText('$mode • jarak dan waktu belum tersedia'),
-          const SizedBox(height: 8),
-          I18nText('Batas pickup contoh: ${food.pickupTime}'),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () => DemoNotice.unavailable(context),
-            icon: const Icon(Icons.open_in_new),
-            label: const I18nText('Buka di Aplikasi Peta'),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () =>
-                Navigator.pushNamed(context, AppRoutes.store(food.id)).ignore(),
-            icon: const Icon(Icons.storefront_outlined),
-            label: const I18nText('Lihat Toko'),
-          ),
-        ],
+      child: PairedActions(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _DestinationSummary(food: food),
+            const SizedBox(height: 10),
+            Text(
+              '${translateDisplayText(context, mode)} • ${food.metres} m • '
+              '${(food.metres / _speed).ceil()} '
+              '${translateDisplayText(context, 'menit')}',
+            ),
+            const SizedBox(height: 8),
+            I18nText('Batas pickup: ${food.pickupTime}'),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.nearbyMap,
+                arguments: food.id,
+              ).ignore(),
+              icon: const Icon(Icons.open_in_new),
+              label: const I18nText('Buka di Aplikasi Peta'),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.store(food.id),
+              ).ignore(),
+              icon: const Icon(Icons.storefront_outlined),
+              label: const I18nText('Lihat Toko'),
+            ),
+          ],
+        ),
       ),
     ),
   );

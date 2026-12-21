@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/reference_icon.dart';
 
@@ -149,7 +150,7 @@ class _MerchantLine extends StatelessWidget {
             ),
           ),
           Semantics(
-            label: 'Badge contoh; merchant belum diverifikasi',
+            label: 'Toko',
             child: const Icon(
               Icons.check_circle,
               size: 9,
@@ -297,10 +298,10 @@ class _FoodFooter extends StatelessWidget {
           ],
         ),
         style: const TextStyle(fontSize: 9.5, height: 1.3, color: Colors.grey),
-        semanticsLabel: 'Pickup contoh ${food.pickupTime}, ${food.distance}',
+        semanticsLabel: 'Pickup ${food.pickupTime}, ${food.distance}',
       ),
       I18nText(
-        food.stock,
+        DemoSession.maybeOf(context)?.stockLabel(food) ?? food.stock,
         style: const TextStyle(
           fontSize: 9.5,
           height: 1.3,

@@ -11,14 +11,14 @@ import 'package:pangankita/shared/preview_thumbnail.dart';
 import '../../helpers/font_test_utils.dart';
 import '../../helpers/surplus_test_utils.dart' as surplus;
 
-const _menu = 'Opsi pratinjau toko';
-const _entry = 'Simulasi surplus kosong';
+const _menu = 'Opsi toko';
+const _entry = 'Surplus kosong';
 const _title = 'Belum ada penawaran aktif';
 const _add = 'Tambah makanan';
-const _resume = 'Lanjutkan draf tersimpan (1 draf)';
+const _resume = 'Lanjutkan draf (1)';
 const _save = 'Simpan draf';
 const _sample = 'Croissant isi krim';
-const _noDraft = 'Belum ada draf tersimpan di sesi pratinjau ini.';
+const _noDraft = 'Belum ada draf tersimpan.';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,10 +32,20 @@ void main() {
     expect(find.text(_sample), findsOneWidget);
     expect(find.text(_title), findsNothing);
 
+    tester.widget<SurplusPage>(find.byType(SurplusPage)).offerDraft.value =
+        null;
     await _openEmpty(tester);
     expect(find.text(_title), findsOneWidget);
     expect(find.text(_sample), findsNothing);
     expect(find.byKey(const ValueKey('empty-offer-tray')), findsOneWidget);
+    final active = find
+        .ancestor(of: find.text('Aktif'), matching: find.byType(DecoratedBox))
+        .first;
+    final style =
+        tester.widget<DecoratedBox>(active).decoration as BoxDecoration;
+    expect(style.color, isNotNull);
+    expect((style.border! as Border).bottom.width, 3);
+    expect(find.byType(Divider), findsNothing);
     expect(find.byType(Image), findsNothing);
     final page = find.byType(SurplusPage);
     expect(
@@ -64,7 +74,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(SurplusPage), findsNothing);
-    expect(find.text('Lihat pratinjau untuk toko'), findsOneWidget);
+    expect(find.text('Lihat pratinjau untuk toko'), findsNothing);
   });
 
   testWidgets('blank Editor cancels safely and replaces only on Save', (
@@ -75,10 +85,7 @@ void main() {
     await surplus.tap(tester, find.text(_add));
     await _setName(tester, 'Draf simulasi tersimpan');
     await surplus.tap(tester, find.text(_save));
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     await _editorBack(tester);
     await _openEmpty(tester);
     final saved = find.widgetWithText(OutlinedButton, _resume);
@@ -95,7 +102,7 @@ void main() {
     _expectBlankEditor(tester);
     final labels = lookupAppLocalizations(const Locale('id'));
     expect(find.text(labels.merchantEmptyEditorFresh), findsOneWidget);
-    expect(find.textContaining('Draf tersimpan untuk sesi ini'), findsNothing);
+    expect(find.textContaining('Draf tersimpan'), findsNothing);
     await _setName(tester, 'Isian baru tanpa simpan');
     await _editorBack(tester);
 
@@ -114,10 +121,7 @@ void main() {
     _expectBlankEditor(tester);
     await _setName(tester, 'Draf baru disimpan dengan sengaja');
     await surplus.tap(tester, find.text(_save));
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     expect(find.text(labels.merchantEmptyEditorFresh), findsNothing);
     await _setName(tester, 'Perubahan belum disimpan');
     expect(find.text(labels.merchantEmptyEditorFresh), findsNothing);
@@ -172,7 +176,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.textContaining('Draf tersimpan untuk sesi ini'), findsNothing);
+    expect(find.textContaining('Draf tersimpan'), findsNothing);
     expect(foreign.value, isNull);
   });
 

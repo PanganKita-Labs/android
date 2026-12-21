@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_mode_header.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_progress.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_data.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'merchant_offer_final_review.dart';
@@ -227,8 +228,7 @@ int _discount(MerchantOfferReviewData offer) =>
     offer.originalPrice;
 
 class _PriceSummary extends StatelessWidget {
-  const new({required this.offer, this.showSavings = true});
-  final bool showSavings;
+  const new({required this.offer});
 
   final MerchantOfferReviewData offer;
 
@@ -264,7 +264,7 @@ class _PriceSummary extends StatelessWidget {
             decoration: TextDecoration.lineThrough,
           ),
         ),
-        if (showSavings && savings > 0) _ReviewSavingsBadge(savings: savings),
+        if (savings > 0) _ReviewSavingsBadge(savings: savings),
       ],
     );
   }
@@ -504,25 +504,27 @@ class _ReviewActions extends StatelessWidget {
       horizontal: _gutter,
       vertical: _compact,
     ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FilledButton(
-          onPressed: null,
-          child: Text(
-            context.reviewStrings.merchantReviewPublish,
-            textAlign: TextAlign.center,
+    child: PairedActions(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton(
+            onPressed: null,
+            child: Text(
+              context.reviewStrings.merchantReviewPublish,
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(
-            context.reviewStrings.merchantReviewBack,
-            textAlign: TextAlign.center,
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(
+              context.reviewStrings.merchantReviewBack,
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }

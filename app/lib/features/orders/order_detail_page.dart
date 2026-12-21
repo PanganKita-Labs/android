@@ -3,10 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/features/orders/order_help_sheet.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _ink = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
@@ -15,17 +19,37 @@ const _merchantRadius = 24.0;
 const _productSize = 76.0;
 const _productRadius = 10.0;
 const _noticeRadius = 16.0;
+const _pickupIconSize = 20.0;
 
-/// Read-only detail for one local order example, not a real reservation.
+/// Tracks a local purchase through preparation, cancellation and handoff.
 class OrderDetailPage extends StatelessWidget {
-  /// Displays a read-only order preview for the fixture [food].
+  /// Shows order details for [food].
   ///
-  /// No order is created, paid for, reserved, or confirmed; help is local.
-  const new({required this.food, super.key});
+  /// Cancellation is available only while the order is being prepared.
+  const new({required this.food, this.order, super.key});
 
   /// Food shown by the order preview card that opened this page.
   final DemoFood food;
 
+  /// Selected receipt, retained when two orders contain the same product.
+  final MockOrder? order;
+  @override
+  Widget build(BuildContext context) {
+    final receipt = currentOrder(context, food, order);
+    if (receipt == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: I18nText('Tidak ada pesanan yang cocok.')),
+      );
+    }
+    return _OrderDetail(order: receipt);
+  }
+}
+
+class _OrderDetail extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: PanganKitaColors.surfaceWarm,
@@ -35,7 +59,8 @@ class OrderDetailPage extends StatelessWidget {
       actions: [
         IconButton(
           tooltip: translateDisplayText(context, 'Buka Bantuan Pesanan'),
-          onPressed: () => OrderHelpSheet.show(context, food: food),
+          onPressed: () =>
+              OrderHelpSheet.show(context, food: food, order: order),
           icon: const Icon(Icons.help_outline),
         ),
       ],
@@ -45,34 +70,111 @@ class OrderDetailPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
-          const _StatusNotice(),
+          _StatusNotice(order: order),
           const SizedBox(height: 16),
-          const _ProgressPreview(),
+          if (order.status != OrderStage.canceled) const _ProgressPreview(),
           const SizedBox(height: 16),
-          const _PickupCodeCard(),
+          if (order.status == OrderStage.ready)
+            _PickupCodeCard(code: order.displayCode),
           const SizedBox(height: 12),
-          _OrderFoodCard(food: food),
+          _OrderFoodCard(order: order),
           const SizedBox(height: 12),
-          _PickupInfoCard(food: food),
+          _PickupInfoCard(order: order),
           const SizedBox(height: 12),
-          _PaymentInfoCard(food: food),
+          _PaymentInfoCard(order: order),
+          if (order.note.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _DetailCard(
+              child: _InfoRow(label: 'Catatan untuk toko', value: order.note),
+            ),
+          ],
           const SizedBox(height: 20),
-          OutlinedButton.icon(
-            onPressed: () => OrderHelpSheet.show(context, food: food),
-            icon: const Icon(Icons.support_agent_outlined),
-            label: const I18nText('Bantuan Pesanan'),
-          ),
-          const SizedBox(height: PanganKitaSpacing.sm),
-          _OrderReportLink(food: food),
+          _OrderActions(order: order),
         ],
       ),
     ),
   );
 }
 
-/// Shows an unavailable pickup-code example, not a valid code.
+class _OrderActions extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      OutlinedButton.icon(
+        onPressed: () =>
+            OrderHelpSheet.show(context, food: order.food, order: order),
+        icon: const Icon(Icons.support_agent_outlined),
+        label: const I18nText('Bantuan Pesanan'),
+      ),
+      const SizedBox(height: PanganKitaSpacing.sm),
+      _OrderReportLink(order: order),
+      if (order.status == OrderStage.preparing)
+        TextButton(
+          onPressed: () => _cancel(context),
+          child: const I18nText('Batalkan pesanan'),
+        ),
+    ],
+  );
+
+  Future<void> _cancel(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const I18nText('Batalkan pesanan?', textAlign: TextAlign.center),
+        content: PairedActions(
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: PanganKitaSpacing.sm,
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const I18nText(
+                      'Kembali',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const I18nText(
+                      'Batalkan',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      if (DemoSession.read(context)?.cancel(order.id) != true) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(
+              content: I18nText(
+                'Periksa status pesanan atau hubungi toko melalui chat.',
+              ),
+            ),
+          );
+      }
+    }
+  }
+}
+
+/// Only ready orders expose a redeemable pickup code.
 class _PickupCodeCard extends StatelessWidget {
-  const new();
+  const new({required this.code});
+  final String code;
 
   @override
   Widget build(BuildContext context) => _DetailCard(
@@ -84,12 +186,18 @@ class _PickupCodeCard extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         I18nText(
-          'Belum tersedia',
+          code,
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(color: _ink),
         ),
         const SizedBox(height: 6),
-        const I18nText('Belum ada pesanan atau kode yang dibuat.'),
+        const I18nText('Tunjukkan kode ini di kasir.'),
+        const SizedBox(height: PanganKitaSpacing.sm),
+        const I18nText(
+          'Pesanan selesai setelah toko memeriksa kode '
+          'dan menyerahkan pesanan.',
+          style: TextStyle(color: _green),
+        ),
       ],
     ),
   );
@@ -127,10 +235,9 @@ class _OrderMerchantLine extends StatelessWidget {
 
 /// Displays fixture product details for the order preview.
 class _OrderFoodCard extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
   Widget build(BuildContext context) => _DetailCard(
     child: Column(
@@ -138,34 +245,37 @@ class _OrderFoodCard extends StatelessWidget {
       children: [
         _OrderMerchantLine(food: food),
         const Divider(height: 24),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(_productRadius),
+        for (final line in order.lines)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(_productRadius),
+                ),
+                child: SizedBox.square(
+                  dimension: _productSize,
+                  child: Image.asset(line.food.image, fit: BoxFit.cover),
+                ),
               ),
-              child: SizedBox.square(
-                dimension: _productSize,
-                child: Image.asset(food.image, fit: BoxFit.cover),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    I18nText(
+                      line.food.title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    I18nText(
+                      '${line.quantity} × ${formatRupiah(line.unitPrice)}',
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  I18nText(
-                    food.title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  I18nText('1 × ${food.price}'),
-                ],
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
       ],
     ),
   );
@@ -173,10 +283,9 @@ class _OrderFoodCard extends StatelessWidget {
 
 /// Shows illustrative pickup instructions and status.
 class _PickupInfoCard extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
   Widget build(BuildContext context) => _DetailCard(
     child: Column(
@@ -187,22 +296,58 @@ class _PickupInfoCard extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 12),
-        _InfoRow(label: 'Lokasi toko', value: food.pickupAddress),
+        _PickupLine(
+          icon: Icons.location_on_outlined,
+          label: 'Lokasi toko',
+          value: food.pickupAddress,
+        ),
         const SizedBox(height: 8),
-        _InfoRow(label: 'Batas pickup contoh', value: food.pickupTime),
+        _PickupLine(
+          icon: Icons.access_time,
+          label: 'Batas pickup',
+          value: food.pickupTime,
+        ),
         const SizedBox(height: 8),
-        const _InfoRow(label: 'Waktu pengambilan', value: 'Belum tersedia'),
+        _PickupLine(
+          icon: Icons.shopping_bag_outlined,
+          label: 'Waktu pengambilan',
+          value: order.pickup.isEmpty ? food.pickupTime : order.pickup,
+        ),
       ],
     ),
   );
 }
 
+class _PickupLine extends StatelessWidget {
+  const new({required this.icon, required this.label, required this.value});
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: PanganKitaSpacing.sm,
+    children: [
+      Icon(icon, color: _green, size: _pickupIconSize),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            I18nText(label, style: Theme.of(context).textTheme.bodySmall),
+            I18nText(value, style: Theme.of(context).textTheme.titleSmall),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
 /// Shows a sample payment summary without transaction verification.
 class _PaymentInfoCard extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.order});
+  final MockOrder order;
   @override
   Widget build(BuildContext context) => _DetailCard(
     child: Column(
@@ -213,16 +358,18 @@ class _PaymentInfoCard extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 12),
-        _InfoRow(
-          label: 'Subtotal contoh',
-          value: formatRupiah(food.priceRupiah),
-        ),
+        _InfoRow(label: 'Subtotal', value: formatRupiah(order.total)),
         const SizedBox(height: 8),
-        const _InfoRow(label: 'Metode pembayaran', value: 'Belum tersedia'),
+        _InfoRow(
+          label: 'Metode pembayaran',
+          value: order.id == 'HF-025'
+              ? 'Belum ada pembayaran'
+              : order.paymentMethod,
+        ),
         const Divider(height: 24),
         _InfoRow(
-          label: 'Total contoh',
-          value: formatRupiah(food.priceRupiah),
+          label: 'Total',
+          value: formatRupiah(order.total),
           emphasized: true,
         ),
       ],
@@ -232,8 +379,9 @@ class _PaymentInfoCard extends StatelessWidget {
 
 /// Explains the current example order status and limitations.
 class _StatusNotice extends StatelessWidget {
-  const new();
-
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
@@ -256,10 +404,18 @@ class _StatusNotice extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 I18nText(
-                  'Contoh detail pesanan',
+                  '${order.id} · '
+                  '${order.stageLabel(context)}',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const I18nText('Status pesanan belum tersedia.'),
+                I18nText(switch (order.status) {
+                  OrderStage.preparing => 'Toko sedang menyiapkan pesananmu.',
+                  OrderStage.ready =>
+                    '${translateDisplayText(context, 'Ambil sebelum')} '
+                        '${food.pickupTime} WIB.',
+                  OrderStage.collected => 'Pesanan sudah diambil!',
+                  OrderStage.canceled => 'Alasan pembatalan: Jadwal berubah',
+                }),
               ],
             ),
           ),
@@ -293,7 +449,7 @@ class _ProgressPreview extends StatelessWidget {
           children: [
             for (final (index, label) in [
               'Dibayar',
-              'Disiapkan',
+              context.i18n?.merchantOrdersPreparingTab ?? 'Disiapkan',
               'Siap diambil',
             ].indexed)
               Expanded(
@@ -373,22 +529,22 @@ class _InfoRow extends StatelessWidget {
 }
 
 class _OrderReportLink extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.order});
+  final MockOrder order;
   @override
   Widget build(BuildContext context) {
-    final labels = context.i18n ?? lookupAppLocalizations(const Locale('id'));
-
+    final filed =
+        DemoSession.maybeOf(context)?.reports.containsKey(order.id) ?? false;
     return OutlinedButton.icon(
       onPressed: () => Navigator.pushNamed<void>(
         context,
-        AppRoutes.orderReportPreview,
-        arguments: food,
+        filed
+            ? AppRoutes.orderReportStatusPreview
+            : AppRoutes.orderReportPreview,
+        arguments: order,
       ).ignore(),
       icon: const Icon(Icons.flag_outlined),
-      label: Text(labels.orderReportLink),
+      label: I18nText(filed ? 'Lihat status laporan' : 'Laporkan masalah'),
     );
   }
 }

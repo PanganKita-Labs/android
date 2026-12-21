@@ -203,10 +203,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiNoFoodsMatchYourSearch => 'No foods match your search.';
 
   @override
-  String get uiWantToBrowseByStore => 'Want to browse by store?';
+  String get uiWantToBrowseByStore => 'Best-selling stores';
 
   @override
-  String get uiExploreNearbyMerchants => 'Explore nearby merchants';
+  String get uiExploreNearbyMerchants => 'Discover local customer favorites.';
 
   @override
   String get uiChooseLocation => 'Choose Location';
@@ -447,7 +447,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiHowCanWeHelp => 'How can we help?';
 
   @override
-  String get uiContactCustomerSupport => 'Contact Customer Support';
+  String get uiContactCustomerSupport => 'Contact support';
 
   @override
   String get uiOrderIDUnavailable => 'Order ID unavailable';
@@ -1135,7 +1135,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String uiRemoveValueFromDemoFavorites(String arg0) {
-    return 'Remove $arg0 from demo favorites';
+    return 'Remove $arg0 from favorites';
   }
 
   @override
@@ -1496,11 +1496,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiPackOf52 => '(Pack of 5)';
 
   @override
-  String get introTitle => 'Save more\nwith surplus\nfood';
+  String get introTitle => 'Save more with\nsurplus food';
 
   @override
   String get introBody =>
-      'Choose unsold food from nearby shops. Collect your order at the time shown.';
+      'Find food at nearby stores.\nPick it up at the scheduled time.';
 
   @override
   String get authWelcome => 'Welcome back';
@@ -1539,7 +1539,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'At least 8 characters, including letters and numbers.';
 
   @override
-  String get authFinish => 'Finish demo';
+  String get authFinish => 'Save password';
 
   @override
   String get authForgot => 'Forgot password?';
@@ -1548,7 +1548,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSocial => 'Or continue with';
 
   @override
-  String get authEmailHint => 'name@example.com';
+  String get authEmailHint => 'name@email.com';
 
   @override
   String get settingsDevice => 'Account and device';
@@ -1557,11 +1557,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRecovery => 'Reset password';
 
   @override
-  String get settingsExamples => 'Sample notifications';
+  String get settingsExamples => 'Notifications';
 
   @override
-  String get settingsReset =>
-      'These preferences reset when you reopen this page.';
+  String get settingsReset => 'Choose the notifications you want to receive.';
 
   @override
   String get termsDemo =>
@@ -1738,16 +1737,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiTryAnotherSearchTerm => 'Try another search term.';
 
   @override
-  String get merchantLoadingEntry => 'Simulate loading offers';
+  String get merchantLoadingEntry => 'Reload';
 
   @override
-  String get merchantOfflineEntry => 'Simulate offline mode';
+  String get merchantOfflineEntry => 'Disconnected';
 
   @override
   String get merchantOfflineStatus => 'Offline';
 
   @override
-  String get merchantOfflineUpdated => 'Sample data from 18:20 WIB';
+  String get merchantOfflineUpdated => 'Updated at 18:20 WIB';
 
   @override
   String merchantOfflineStock(int count) {
@@ -1770,7 +1769,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantOfflineDraftHint =>
-      'Drafts stay in this session and will not be uploaded.';
+      'Save a draft and continue once reconnected.';
 
   @override
   String get merchantOfflineDraft => 'Create offline draft';
@@ -1845,11 +1844,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantSurplusClosedTab => 'Closed';
 
   @override
-  String get merchantSurplusDraftEmpty =>
-      '1 sample draft · editing unavailable';
+  String get merchantSurplusDraftEmpty => 'No saved drafts yet.';
 
   @override
-  String get merchantSurplusClosedEmpty => 'No closed offers in this preview';
+  String get merchantSurplusClosedEmpty => 'No closed offers yet';
 
   @override
   String get merchantSurplusUnavailableNav =>
@@ -1898,20 +1896,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String merchantOrdersTabCount(String label, int count) {
-    return '$label, $count sample orders';
+    return '$label, $count orders';
   }
 
   @override
-  String get merchantOrdersReadyEmpty =>
-      'No orders are ready for pickup in this preview.';
+  String get merchantOrdersReadyEmpty => 'No orders are ready for pickup yet.';
 
   @override
-  String get merchantOrdersCompletedEmpty =>
-      'No completed orders in this preview.';
+  String get merchantOrdersCompletedEmpty => 'No completed orders yet.';
 
   @override
   String merchantOrdersQueueAlert(int count) {
-    return '$count orders to prepare · example';
+    return '$count orders to prepare';
   }
 
   @override
@@ -1932,7 +1928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String merchantOrdersBuyer(String reference, String buyer) {
-    return '$reference · Sample buyer $buyer';
+    return '$reference • $buyer';
   }
 
   @override
@@ -1942,11 +1938,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String merchantOrdersPayment(String amount) {
-    return '$amount · Pay at store (example)';
+    return '$amount · Pay at store';
   }
 
   @override
-  String get merchantOrdersColdNote => 'Example note: hand over chilled';
+  String get merchantOrdersColdNote => 'Note: keep chilled for handoff';
 
   @override
   String get merchantOfferTitle => 'Add food';
@@ -1964,8 +1960,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOfferChangePhoto => 'Change photo';
 
   @override
-  String get merchantOfferPhotoHelp =>
-      'Select a sample photo for this preview.';
+  String get merchantOfferPhotoHelp => 'Food photo';
 
   @override
   String get merchantOfferCroissant => 'Cream-filled croissant';
@@ -2006,7 +2001,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOfferPackages => 'Available packs';
 
   @override
-  String get merchantOfferPackagesHelp => 'Unreserved packs only (example).';
+  String get merchantOfferPackagesHelp => 'Count only unreserved packages.';
 
   @override
   String get merchantOfferAddPack => 'Add one pack';
@@ -2029,7 +2024,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String merchantOfferSaved(String time) {
-    return 'Draft saved for this session · $time';
+    return 'Draft saved · $time';
   }
 
   @override
@@ -2040,8 +2035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOfferNext => 'Continue to timing & storage';
 
   @override
-  String get merchantOfferNextUnavailable =>
-      'Timing and storage are not available yet. No offer was published.';
+  String get merchantOfferNextUnavailable => 'Reopen the draft from Surplus.';
 
   @override
   String get merchantOfferRequired => 'Required.';
@@ -2391,7 +2385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderReportDemoRetrySend => 'Simulate sending again';
 
   @override
-  String get orderReportDemoKeepDraft => 'Keep draft in this session';
+  String get orderReportDemoKeepDraft => 'Save draft';
 
   @override
   String get orderReportDemoDraftKept =>
@@ -2544,24 +2538,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantTimingPreparedTime => 'Preparation time';
 
   @override
-  String get merchantTimingLimit => 'Store use-by limit (example)';
+  String get merchantTimingLimit => 'Store\'s consumption deadline';
 
   @override
-  String get merchantTimingLimitDate => 'Example limit date';
+  String get merchantTimingLimitDate => 'Deadline date';
 
   @override
-  String get merchantTimingLimitTime => 'Example limit time';
+  String get merchantTimingLimitTime => 'Deadline time';
 
   @override
   String get merchantTimingCondition =>
-      'The example limit refers to the selected storage condition.';
+      'Deadline is based on the stated storage conditions.';
 
   @override
-  String get merchantTimingPickup => 'Example pickup window · WIB';
+  String get merchantTimingPickup => 'Same-day pickup · WIB';
 
   @override
-  String get merchantTimingSameDay =>
-      'Example pickup is on the preparation date.';
+  String get merchantTimingSameDay => 'Pickup on the preparation date.';
 
   @override
   String get merchantTimingPickupStart => 'Start';
@@ -2573,16 +2566,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantTimingStorage => 'Storage since preparation';
 
   @override
-  String get merchantTimingStorageSelect => 'Choose an example condition';
+  String get merchantTimingStorageSelect => 'Select a condition';
 
   @override
-  String get merchantTimingChilled => 'Chilled (example)';
+  String get merchantTimingChilled => 'Chilled';
 
   @override
-  String get merchantTimingFrozen => 'Frozen (example)';
+  String get merchantTimingFrozen => 'Frozen';
 
   @override
-  String get merchantTimingRoom => 'Room temperature (example)';
+  String get merchantTimingRoom => 'Room temperature';
 
   @override
   String get merchantTimingUnknown => 'Not known yet';
@@ -2596,37 +2589,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantTimingCustomerNote =>
-      'Example notes for customers (optional)';
+      'Enter pickup instructions (optional)';
 
   @override
-  String get merchantTimingSaved =>
-      'Offer details and timing saved for this preview session.';
+  String get merchantTimingSaved => 'Details and times saved.';
 
   @override
   String get merchantTimingNext => 'Continue to ingredients & allergens';
 
   @override
-  String get merchantTimingNextUnavailable =>
-      'Ingredients and allergens are not available yet. The offer was not published.';
+  String get merchantTimingNextUnavailable => 'Reopen the draft from Surplus.';
 
   @override
   String get merchantTimingIncomplete =>
-      'Complete the example dates, times, and storage choice.';
+      'Complete the date, time and storage fields.';
 
   @override
   String get merchantTimingLimitError =>
-      'The example limit must be after preparation.';
+      'The deadline must be after preparation.';
 
   @override
   String get merchantTimingPickupError => 'Pickup must end after it starts.';
 
   @override
   String get merchantTimingBoundsError =>
-      'Example pickup cannot start before preparation and must end before the store’s example limit.';
+      'Pickup must start at or after preparation and end before the store deadline.';
 
   @override
   String get merchantTimingEndAfterLimit =>
-      'Pickup must end before the store’s example limit.';
+      'Pickup must end before the store deadline.';
 
   @override
   String merchantTimingUseSuggestedEnd(String time) {
@@ -2644,33 +2635,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantTimingExampleConsume => 'Consume promptly';
 
   @override
-  String get merchantFailureMenu => 'Merchant preview options';
+  String get merchantFailureMenu => 'Store options';
 
   @override
-  String get merchantFailureEntry => 'Simulate loading failure';
+  String get merchantFailureEntry => 'Loading error';
 
   @override
-  String get merchantFailureBack => 'Back to sample offers';
+  String get merchantFailureBack => 'Back to list';
 
   @override
   String get merchantFailureTitle => 'Couldn’t load offers';
 
   @override
   String get merchantFailureDescription =>
-      'This is a simulated loading failure. Retry returns to the sample list without contacting a server.';
+      'Check your connection and try again.';
 
   @override
   String get merchantFailureRetry => 'Retry';
 
   @override
-  String get merchantFailureOpenDraft => 'Open saved drafts';
+  String get merchantFailureOpenDraft => 'Open draft';
 
   @override
-  String get merchantFailureNoDraft =>
-      'No drafts are saved in this preview session.';
+  String get merchantFailureNoDraft => 'No saved drafts.';
 
   @override
-  String get merchantFailureSupport => 'Contact us (demo)';
+  String get merchantFailureSupport => 'Contact us';
 
   @override
   String get merchantFailureNoSupport =>
@@ -2686,54 +2676,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantFailureTabClosed => 'Closed';
 
   @override
-  String get merchantFailureRetrying =>
-      'Retrying the sample list. No server is contacted.';
+  String get merchantFailureRetrying => 'Retrying…';
 
   @override
-  String get merchantFailureSavedDraft => 'Open saved draft (1)';
+  String get merchantFailureSavedDraft => 'Open draft (1)';
 
   @override
-  String get merchantEmptyMenu => 'Merchant preview options';
+  String get merchantEmptyMenu => 'Store options';
 
   @override
-  String get merchantEmptyEntry => 'Simulate empty surplus';
+  String get merchantEmptyEntry => 'Empty surplus';
 
   @override
-  String get merchantEmptyBack => 'Back to sample offers';
+  String get merchantEmptyBack => 'Back to list';
 
   @override
   String get merchantEmptyTitle => 'No active offers';
 
   @override
-  String get merchantEmptyNotice =>
-      'An empty Active tab example. The regular offer list is unchanged.';
+  String get merchantEmptyNotice => 'Add food to get started.';
 
   @override
-  String get merchantEmptyChecklist =>
-      'Three things to prepare for the example';
+  String get merchantEmptyChecklist => 'Prepare 3 things';
 
   @override
-  String get merchantEmptyPhoto => 'Sample photo and description';
+  String get merchantEmptyPhoto => 'Photo and description';
 
   @override
   String get merchantEmptyTiming => 'Pickup time and consumption limit';
 
   @override
-  String get merchantEmptyPriceQuantity => 'Sample surplus price and quantity';
+  String get merchantEmptyPriceQuantity => 'Surplus price and quantity';
 
   @override
   String get merchantEmptyAdd => 'Add food';
 
   @override
-  String get merchantEmptyResume => 'Resume saved draft (1 draft)';
+  String get merchantEmptyResume => 'Resume draft (1)';
 
   @override
-  String get merchantEmptyNoDraft =>
-      'No drafts are saved in this preview session.';
+  String get merchantEmptyNoDraft => 'No saved drafts yet.';
 
   @override
   String get merchantEmptyReplacementNote =>
-      'Saving a new draft replaces the sample draft in this session.';
+      'Saving a new draft replaces the previous draft.';
 
   @override
   String get merchantEmptyTabActive => 'Active';
@@ -2752,8 +2738,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'New draft. Saving replaces your previous session draft.';
 
   @override
-  String get merchantEmptyEditorMissingArtwork =>
-      'No sample illustration selected';
+  String get merchantEmptyEditorMissingArtwork => 'Choose a food photo';
 
   @override
   String get merchantCopyTitle => 'Copied Draft';
@@ -2763,10 +2748,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantCopyNotice =>
-      'Merchant preview. This is a sample copy, not real stock or an actual offer.';
+      'The name and prices cannot be changed here.';
 
   @override
-  String get merchantCopyBanner => 'Copied to the sample draft';
+  String get merchantCopyBanner => 'Copied to draft';
 
   @override
   String get merchantCopyClosedSample => 'Pickup window ended';
@@ -2781,10 +2766,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopySampleName => 'Cream-filled croissant';
 
   @override
-  String get merchantCopyNormalPrice => 'Sample regular price';
+  String get merchantCopyNormalPrice => 'Regular price';
 
   @override
-  String get merchantCopyDiscountPrice => 'Sample surplus price';
+  String get merchantCopyDiscountPrice => 'Surplus price';
 
   @override
   String get merchantCopyDiscount => '50% off';
@@ -2793,16 +2778,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopyBatch => 'Complete the new batch details';
 
   @override
-  String get merchantCopyQuantity => 'Sample pack quantity';
+  String get merchantCopyQuantity => 'New package count';
 
   @override
   String get merchantCopyPrepared => 'Prepared / cooked on';
 
   @override
-  String get merchantCopyLimit => 'Store\'s consumption limit (sample)';
+  String get merchantCopyLimit => 'Store\'s consumption deadline';
 
   @override
-  String get merchantCopyPickup => 'Sample pickup window · WIB';
+  String get merchantCopyPickup => 'Pickup schedule · WIB';
 
   @override
   String get merchantCopyPreparedDate => 'Preparation date';
@@ -2811,10 +2796,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopyPreparedTime => 'Preparation time';
 
   @override
-  String get merchantCopyLimitDate => 'Sample limit date';
+  String get merchantCopyLimitDate => 'Deadline date';
 
   @override
-  String get merchantCopyLimitTime => 'Sample limit time';
+  String get merchantCopyLimitTime => 'Deadline time';
 
   @override
   String get merchantCopyPickupStart => 'Pickup start time';
@@ -2835,38 +2820,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantCopyChooseTime => 'Choose time';
 
   @override
-  String get merchantCopyFresh =>
-      'Only the sample name and prices are copied. Pickup is on the preparation date.';
+  String get merchantCopyFresh => 'Pickup is on the preparation date.';
 
   @override
-  String get merchantCopySave => 'Save Draft First';
+  String get merchantCopySave => 'Save draft';
 
   @override
-  String get merchantCopySaved =>
-      'Sample draft saved for this preview session.';
+  String get merchantCopySaved => 'Copied draft saved.';
 
   @override
   String get merchantCopyIncomplete =>
-      'Enter a positive pack quantity and the sample batch dates and times.';
+      'Enter a positive package count and batch dates and times.';
 
   @override
   String get merchantCopyLimitOrder =>
-      'The sample limit must be after preparation.';
+      'The deadline must be after preparation.';
 
   @override
-  String get merchantCopyPickupOrder =>
-      'The sample pickup end must be after its start.';
+  String get merchantCopyPickupOrder => 'The end must be after the start.';
 
   @override
   String get merchantCopyPickupBounds =>
-      'Pickup must start at or after preparation and end before the sample limit.';
+      'Pickup must begin at or after preparation and end before the consumption deadline.';
 
   @override
   String get merchantCopyUnavailable =>
       'No offer was published. This button is for preview only.';
 
   @override
-  String get merchantCopyCheck => 'Check sample draft';
+  String get merchantCopyCheck => 'Check draft';
 
   @override
   String get uiMerchantVerificationAction => 'Check code';
@@ -3058,10 +3040,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerManage => 'Manage';
 
   @override
-  String get sellerReceived => 'Received (example)';
+  String get sellerReceived => 'Received';
 
   @override
-  String get sellerStepThree => 'Step 3 of 4 · Sample draft';
+  String get sellerStepThree => 'Step 3 of 4';
 
   @override
   String get sellerExpand => 'Show details';
@@ -3085,8 +3067,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerMainHint => 'Enter main ingredients';
 
   @override
-  String get sellerReviewed =>
-      'The store reviewed these entries in this example.';
+  String get sellerReviewed => 'Information reviewed by the store.';
 
   @override
   String get sellerDate => 'Date';
@@ -3138,7 +3119,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantOrdersViewCompleted => 'View completed orders';
 
   @override
-  String get pickupSimulateDenied => 'Simulate denied permission';
+  String get pickupSimulateDenied => 'Camera help';
 
   @override
   String get pickupPermissionTitle => 'Camera access denied';
@@ -3151,18 +3132,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickupPermissionSettings => 'Open settings';
 
   @override
-  String get pickupPermissionDemoTitle => 'Camera settings preview';
+  String get pickupPermissionDemoTitle => 'Camera access';
 
   @override
   String get pickupPermissionDemoBody =>
-      'This demo does not open your device settings or request camera access. Enter a sample code to continue.';
+      'Use a pickup code to continue without the camera.';
 
   @override
   String get pickupPermissionOrCode => 'Or enter a code';
 
   @override
-  String get pickupPermissionHint =>
-      'You can still enter a sample code without the camera.';
+  String get pickupPermissionHint => 'You can use a code without a camera.';
 
   @override
   String get uiMerchantVerificationManualFallback =>
@@ -3176,7 +3156,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiMerchantVerificationUnpaidStatus => 'Not paid (sample)';
 
   @override
-  String get merchantDemoCashier => 'Recorded by the sample cashier';
+  String get merchantDemoCashier => 'Recorded by cashier';
 
   @override
   String get merchantReviewTitle => 'Review offer';
@@ -3218,21 +3198,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantReviewAllergens => 'Ingredients & allergens';
 
   @override
-  String get merchantReviewMissing => 'Unavailable';
+  String get merchantReviewMissing => 'Not entered';
 
   @override
   String get merchantReviewPreviewNote =>
-      'Preview only. Edit the draft in the editor. Publishing is unavailable.';
+      'Edit your draft in the editor before publishing.';
 
   @override
   String get merchantReviewBack => 'Back to draft';
 
   @override
-  String get merchantReviewUnavailable =>
-      'Open this preview from the offer editor.';
+  String get merchantReviewUnavailable => 'Open from the offer editor.';
 
   @override
-  String get merchantReviewOpen => 'Review sample draft';
+  String get merchantReviewOpen => 'Review draft';
 
   @override
   String get closedSold => 'Sold out';
@@ -3257,46 +3236,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get closedEnd => 'Ended at 20:00 WIB · 3 packs unsold';
 
   @override
-  String get closedLimit =>
-      'Sample consumption deadline from the store · 21:00 WIB';
+  String get closedLimit => 'Store consumption deadline · 21:00 WIB';
 
   @override
   String get closedTip =>
       'The end of the pickup window closes the offer. Check the food’s condition again before making a new offer.';
 
   @override
-  String get publishedEntry => 'Preview a published offer';
+  String get publishedEntry => 'View offer';
 
   @override
   String get publishedTitle => 'Offer published';
 
   @override
-  String get publishedNote => 'Simulation only · hidden from buyers';
+  String get publishedNote => 'This offer appears on the buyer home page.';
 
   @override
-  String get publishedReset => 'Reset preview';
+  String get publishedReset => 'Reset stock';
 
   @override
   String get publishedStock => 'Adjust remaining stock';
 
   @override
-  String get publishedLess => 'Decrease sample stock';
+  String get publishedLess => 'Decrease stock';
 
   @override
-  String get publishedMore => 'Increase sample stock';
+  String get publishedMore => 'Increase stock';
 
   @override
-  String get publishedShare => 'Share with customers';
+  String get publishedShare => 'Share';
 
   @override
-  String get publishedShareNote => 'Message preview · nothing was sent';
+  String get publishedShareNote => 'Share with customers';
 
   @override
   String get publishedBuyer => 'Preview buyer view';
 
   @override
   String publishedAvailable(int count) {
-    return 'Available packs in preview · $count';
+    return '$count packages available';
   }
 
   @override
@@ -3316,19 +3294,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantManageDemo => 'Store simulation · sample data and stock';
 
   @override
-  String get merchantManageActive => 'Active (sample)';
+  String get merchantManageActive => 'Active';
 
   @override
-  String get merchantManagePaused => 'Paused (sample)';
+  String get merchantManagePaused => 'Paused';
 
   @override
-  String get merchantManageActiveTitle => 'Sample offer active';
+  String get merchantManageActiveTitle => 'Active offer';
 
   @override
-  String get merchantManagePausedTitle => 'Sample offer paused';
+  String get merchantManagePausedTitle => 'Offer paused';
 
   @override
-  String get merchantManageActiveDescription => 'Visible only in this preview.';
+  String get merchantManageActiveDescription =>
+      'This offer appears on the buyer home page.';
 
   @override
   String get merchantManagePausedDescription => 'New orders are paused.';
@@ -3347,30 +3326,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sample counts · stock cannot be changed here';
 
   @override
-  String get merchantManageDetails => 'Sample offer details';
+  String get merchantManageDetails => 'Offer details';
 
   @override
-  String get merchantManagePickup => 'Sample pickup window · 18:00–20:00 WIB';
+  String get merchantManagePickup => 'Pickup 18:00–20:00 WIB';
 
   @override
-  String get merchantManageConsume =>
-      'No consumption deadline is set in this simulation.';
+  String get merchantManageConsume => 'Store deadline · 14 Dec · 21:00 WIB';
 
   @override
-  String get merchantManageStorage => 'Storage unavailable.';
+  String get merchantManageStorage => 'Chilled (0–4°C)';
 
   @override
-  String get merchantManagePause => 'Pause sample offer';
+  String get merchantManagePause => 'Pause offer';
 
   @override
-  String get merchantManageResume => 'Resume sample offer';
+  String get merchantManageResume => 'Resume offer';
 
   @override
-  String get merchantManagePauseQuestion => 'Pause the sample offer?';
+  String get merchantManagePauseQuestion => 'Pause offer?';
 
   @override
   String get merchantManagePauseExplanation =>
-      'This preview pauses only the sample offer. No real orders or stock change.';
+      'New orders will be blocked until this offer resumes.';
 
   @override
   String get merchantManageCancel => 'Cancel (keep active)';
@@ -3379,15 +3357,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantManageBack => 'Back to surplus';
 
   @override
-  String get merchantManageUnavailable => 'Offer example unavailable.';
+  String get merchantManageUnavailable => 'Offer not found.';
 
   @override
   String merchantManagePauseOrders(int count) {
-    return '$count packages reserved. Existing sample orders remain unchanged.';
+    return '$count packages are reserved. Existing orders remain valid.';
   }
 
   @override
-  String get merchantManagePauseSchedule => 'Pickup still ends at 20:00 WIB.';
+  String merchantManagePauseSchedule(String deadline) {
+    return 'Pickup still ends at $deadline WIB.';
+  }
 
   @override
   String get merchantManageCollected => 'Collected';
@@ -3403,7 +3383,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sample orders are not linked to this offer.';
 
   @override
-  String get merchantManageHandling => 'Handling instructions unavailable.';
+  String get merchantManageHandling => 'Carry in an insulated bag.';
 
   @override
   String merchantManageOrders(int count) {
@@ -3430,24 +3410,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantSetupStoreName => 'Roti Sore Bakery';
 
   @override
-  String get merchantSetupRegion => 'Medan, North Sumatra · example';
+  String get merchantSetupRegion => 'Medan, North Sumatra';
 
   @override
   String merchantSetupProgress(int completed) {
-    return '$completed of 3 steps complete';
+    return '$completed of 3 sections complete';
   }
 
   @override
   String get merchantSetupProfile => 'Shop profile';
 
   @override
-  String get merchantSetupProfileHelp => 'Name and contact are examples only';
+  String get merchantSetupProfileHelp => 'Store name and contact';
 
   @override
   String get merchantSetupPickupLocation => 'Pickup location';
 
   @override
-  String get merchantSetupPickupLocationHelp => 'Medan · sample location';
+  String get merchantSetupPickupLocationHelp => 'Medan, North Sumatra';
 
   @override
   String get merchantSetupHours => 'Pickup hours';
@@ -3459,7 +3439,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantSetupEnd => 'End';
 
   @override
-  String get merchantSetupZone => 'Sample time zone: WIB (UTC+7).';
+  String get merchantSetupZone => 'Store time zone · WIB (UTC+7)';
 
   @override
   String get merchantSetupDirections => 'Instructions for customers';
@@ -3477,7 +3457,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'End time must be after start time on the same day.';
 
   @override
-  String get merchantSetupSaved => 'Setup saved for this preview session.';
+  String get merchantSetupSaved => 'Store setup saved.';
 
   @override
   String get merchantSetupSaveContinue => 'Save and continue';
@@ -3486,8 +3466,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantSetupLater => 'Continue later';
 
   @override
-  String get merchantSetupSaveUnavailable =>
-      'Open this setup from the store preview to save an example.';
+  String get merchantSetupSaveUnavailable => 'Open setup from the store page.';
 
   @override
   String get merchantSetupEditHelp =>
@@ -3500,7 +3479,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantResultsStore => 'Toko Roti Sore in Medan';
 
   @override
-  String get merchantResultsStoreButton => 'Sample store';
+  String get merchantResultsStoreButton => 'Store';
 
   @override
   String get merchantResultsStoreUnavailable =>
@@ -3519,7 +3498,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantResultsCustom => 'Custom';
 
   @override
-  String get merchantResultsPeriodExample => 'Sample period · choose range';
+  String get merchantResultsPeriodExample => 'Select date range';
 
   @override
   String get merchantResultsRevenue => 'Total revenue';
@@ -3555,34 +3534,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Simulation data. These are not real store results.';
 
   @override
-  String get merchantResultsWeekAchievements => 'Example results this period';
+  String get merchantResultsWeekAchievements => 'Period results';
 
   @override
   String get merchantResultsWeekPicked => 'surplus packages picked up';
 
   @override
   String merchantResultsWeekOffered(String collected, String offered) {
-    return '$collected of $offered example packages offered';
+    return '$collected of $offered packages picked up';
   }
 
   @override
   String merchantResultsWeekNotPicked(String count) {
-    return '$count example packages not marked picked up';
+    return '$count packages not picked up';
   }
 
   @override
   String get merchantResultsWeekReviewOffers => 'Review offers';
 
   @override
-  String get merchantResultsWeekDaily => 'Example pickups by day';
+  String get merchantResultsWeekDaily => 'Packages picked up per day';
 
   @override
   String merchantResultsWeekDayValue(String day, String count) {
-    return '$day: $count example pickups';
+    return '$day: $count pickups';
   }
 
   @override
-  String get merchantResultsWeekValue => 'Example pickup value';
+  String get merchantResultsWeekValue => 'Pickup value';
 
   @override
   String get merchantResultsWeekRate => 'Pickup rate';
@@ -3616,20 +3595,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantIngredientsMain => 'Main ingredients';
 
   @override
-  String get merchantIngredientsMainHint => 'Enter sample main ingredients';
+  String get merchantIngredientsMainHint => 'Enter the main ingredients';
 
   @override
   String get merchantIngredientsSpecial => 'Special ingredients & handling';
 
   @override
-  String get merchantIngredientsSpecialHint => 'Sample notes (optional)';
+  String get merchantIngredientsSpecialHint => 'Note (optional)';
 
   @override
   String get merchantIngredientsAllergens => 'Contains allergens';
 
   @override
   String get merchantIngredientsAllergenHint =>
-      'Select all allergens in this example (required).';
+      'Select all allergens (required).';
 
   @override
   String get merchantIngredientsWheat => 'Wheat';
@@ -3650,19 +3629,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantIngredientsSeafood => 'Seafood';
 
   @override
-  String get merchantIngredientsNone => 'List none in the example';
+  String get merchantIngredientsNone => 'No allergens listed';
 
   @override
   String get merchantIngredientsCross => 'Cross-contact';
 
   @override
-  String get merchantIngredientsCrossSelect => 'Example status';
+  String get merchantIngredientsCrossSelect => 'Select status';
 
   @override
   String get merchantIngredientsCrossUnknown => 'Unknown';
 
   @override
-  String get merchantIngredientsCrossPossible => 'Possible (example)';
+  String get merchantIngredientsCrossPossible => 'Possible';
 
   @override
   String get merchantIngredientsAllergenCaution =>
@@ -3670,26 +3649,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get merchantIngredientsConfirmed =>
-      'I have reviewed these sample entries.';
+      'I have reviewed this information.';
 
   @override
   String get merchantIngredientsNext => 'Review offer';
 
   @override
-  String get merchantIngredientsSaved =>
-      'Ingredient draft saved for this preview session.';
+  String get merchantIngredientsSaved => 'Ingredient draft saved.';
 
   @override
-  String get merchantIngredientsRequired =>
-      'Enter the sample main ingredients first.';
+  String get merchantIngredientsRequired => 'Enter the main ingredients first.';
 
   @override
   String get merchantIngredientsAllergenRequired =>
-      'Select sample allergens or explicitly choose to list none.';
+      'Select allergens or indicate that none are listed.';
 
   @override
   String get merchantIngredientsReviewRequired =>
-      'Confirm that you have reviewed the sample entries.';
+      'Confirm you have reviewed this information.';
 
   @override
   String get merchantIngredientsNextUnavailable =>
@@ -3706,11 +3683,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantUsedTitle => 'Code already used';
 
   @override
-  String get merchantUsedBody =>
-      'Nadia collected this sample order at 18:42 WIB.';
+  String get merchantUsedBody => 'This order was already collected.';
 
   @override
-  String get merchantUsedStatus => 'Collected · 18:42 WIB';
+  String get merchantUsedStatus => 'Collected';
 
   @override
   String get merchantUsedClear => 'Clear';
@@ -3725,7 +3701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantModeLabel => 'Store mode';
 
   @override
-  String get merchantFinalStep => 'Step 4 of 4 · Review offer';
+  String get merchantFinalStep => 'Step 4 of 4 · Check again';
 
   @override
   String get merchantFinalPreview => 'Customer card preview';
@@ -3737,7 +3713,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get merchantFinalTiming => 'Pickup & storage';
 
   @override
-  String get merchantFinalSave => 'Save draft';
+  String get merchantFinalSave => 'Back to draft';
 
   @override
   String get merchantFinalPublish => 'Publish offer';
@@ -3775,5 +3751,984 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String merchantFinalRemaining(int count) {
     return '$count left';
+  }
+
+  @override
+  String get uiWhoAreYouSigningInAs => 'Who are you signing in as?';
+
+  @override
+  String get uiWhichAccountWouldYouLike => 'Which account would you like?';
+
+  @override
+  String get uiChooseHowYouWantToUseTheApp =>
+      'Choose how you want to use the app.';
+
+  @override
+  String get uiChooseTheTypeOfAccountToCreate =>
+      'Choose the type of account to create.';
+
+  @override
+  String get uiRememberMyChoiceOnThisDevice =>
+      'Remember my choice on this device';
+
+  @override
+  String get uiBuyer => 'Buyer';
+
+  @override
+  String get uiStorePartner => 'Store partner';
+
+  @override
+  String get uiFindAndOrderFood => 'Find and order food.';
+
+  @override
+  String get uiManageStockAndOrders => 'Manage stock and orders.';
+
+  @override
+  String get uiSwitchRolesFromYourProfile => 'Switch roles from your profile.';
+
+  @override
+  String get uiChooseARoleThenEnterYourDetails =>
+      'Choose a role, then enter your details.';
+
+  @override
+  String get uiSwitchRoles => 'Switch roles';
+
+  @override
+  String get uiChooseAnAccount => 'Choose an account';
+
+  @override
+  String get uiChooseAnAccountToContinue => 'Choose an account to continue.';
+
+  @override
+  String get uiBackToSignInOptions => 'Back to sign-in options';
+
+  @override
+  String get uiStoreName => 'Store name';
+
+  @override
+  String get uiIncorrectCodeTryAgain => 'Incorrect code. Try again.';
+
+  @override
+  String get uiVerificationCode5102 => 'Verification code: 5102';
+
+  @override
+  String get uiEmailAlreadyInUse => 'Email already in use.';
+
+  @override
+  String get uiNoFavoriteStores => 'No favorite stores.';
+
+  @override
+  String get uiNoFavoriteFoods => 'No favorite foods.';
+
+  @override
+  String get uiFavoriteStore => 'Favorite store';
+
+  @override
+  String get uiThankYouForSavingFoodWithRaihanBakeryCake =>
+      'Thank you for saving food with Raihan Bakery & Cake.';
+
+  @override
+  String get uiPrivacy => 'Privacy';
+
+  @override
+  String get uiDataInTheApp => 'Data in the app';
+
+  @override
+  String get uiHowYourDataIsUsed => 'How your data is used';
+
+  @override
+  String get uiAccountInformation => 'Account information';
+
+  @override
+  String get uiManageYourNamePhotoAndPhoneNumberInEdit =>
+      'Manage your name, photo and phone number in Edit profile.';
+
+  @override
+  String get uiOnThisDevice => 'On this device';
+
+  @override
+  String get uiThisDeviceCanRememberYourLanguageAndRole =>
+      'This device can remember your language and role.';
+
+  @override
+  String get uiAccountSecurity => 'Account security';
+
+  @override
+  String get uiKeepYourPasswordAndVerificationCodesPrivate =>
+      'Keep your password and verification codes private.';
+
+  @override
+  String get uiTermsOfUse => 'Terms of use';
+
+  @override
+  String get uiAboutTheService => 'About the service';
+
+  @override
+  String get uiSummaryForUsers => 'Summary for users';
+
+  @override
+  String get uiChooseBuyerOrStorePartnerToSuitYourNeeds =>
+      'Choose Buyer or Store partner to suit your needs.';
+
+  @override
+  String get uiOrdersAndPayments => 'Orders and payments';
+
+  @override
+  String get uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline =>
+      'Check the quantity, total, payment method and pickup deadline before ordering.';
+
+  @override
+  String get uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe =>
+      'Check the ingredients, allergens and storage instructions from the store before ordering.';
+
+  @override
+  String get uiNoNotificationsYet => 'No notifications yet.';
+
+  @override
+  String get uiOrderBeingPrepared => 'Order being prepared';
+
+  @override
+  String get uiStoreContact => 'Store contact';
+
+  @override
+  String get uiNoOrdersToPrepare => 'No orders to prepare.';
+
+  @override
+  String get uiOrderChat => 'Order chat';
+
+  @override
+  String get uiEnterThe6DigitPickupCode => 'Enter the 6-digit pickup code.';
+
+  @override
+  String get uiPickupCodeNotFound => 'Pickup code not found.';
+
+  @override
+  String get uiThisOrderIsStillBeingPrepared =>
+      'This order is still being prepared.';
+
+  @override
+  String get uiVerifyPickup => 'Verify pickup';
+
+  @override
+  String get uiVerifyBeforeHandingOverFood => 'Verify before handing over food';
+
+  @override
+  String get uiScanCode => 'Scan code';
+
+  @override
+  String get uiOrEnterTheBuyerSCode => 'or enter the buyer\'s code';
+
+  @override
+  String get uiNoCodeReadyToScan => 'No code ready to scan';
+
+  @override
+  String get uiEnterTheBuyerSCodeManually =>
+      'Enter the buyer\'s code manually.';
+
+  @override
+  String get uiCheckAllSixDigits => 'Check all six digits.';
+
+  @override
+  String get uiCodeMatchedOrder => 'Code matched · Order';
+
+  @override
+  String get uiReadyForPickup => 'Ready for pickup';
+
+  @override
+  String get uiQrisPayment => 'QRIS payment';
+
+  @override
+  String get uiUnpaid => 'Unpaid';
+
+  @override
+  String get uiTheFoodAndQuantityMatch => 'The food and quantity match.';
+
+  @override
+  String get uiPaymentReceived => 'Payment received.';
+
+  @override
+  String get uiConfirmHandoff => 'Confirm handoff';
+
+  @override
+  String get uiPickupSuccessful => 'Pickup successful';
+
+  @override
+  String get uiReceivedBy => 'received by';
+
+  @override
+  String get uiConfirmationTime => 'Confirmation time';
+
+  @override
+  String get uiOrderCompleteThePickupCodeHasBeenUsed =>
+      'Order complete. The pickup code has been used.';
+
+  @override
+  String get uiThisCodeCannotBeReused => 'This code cannot be reused.';
+
+  @override
+  String get uiCheckTheStatusBeforeTryingAgain =>
+      'Check the status before trying again.';
+
+  @override
+  String get uiAwaitingStatusCheck => 'Awaiting status check';
+
+  @override
+  String get uiDraftDetailsAreComplete => 'Draft details are complete.';
+
+  @override
+  String get uiThePricesStockAndFoodInformationAreCorrect =>
+      'The prices, stock and food information are correct.';
+
+  @override
+  String get uiCompleteCustomerInstructionsAndCrossContactInformation =>
+      'Complete customer instructions and cross-contact information.';
+
+  @override
+  String get uiPleaseCheckTheOfferDetailsAgain =>
+      'Please check the offer details again.';
+
+  @override
+  String get uiPleasePackSeparately => 'Please pack separately.';
+
+  @override
+  String get uiMakeSureYouCanArriveOnTime =>
+      'Make sure you can arrive on time.';
+
+  @override
+  String get uiPickupTermsLabel => 'Pickup terms';
+
+  @override
+  String get uiArriveBeforeThePickupDeadlineAndShowTheCashier =>
+      'Arrive before the pickup deadline and show the cashier your code.';
+
+  @override
+  String get uiIAgreeToThePickupTerms => 'I agree to the pickup terms';
+
+  @override
+  String get uiPaymentUnsuccessful => 'Payment unsuccessful';
+
+  @override
+  String get uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry =>
+      'Payment has not been processed or confirmed. Please try again.';
+
+  @override
+  String get uiChooseAPaymentMethodForThisOrder =>
+      'Choose a payment method for this order.';
+
+  @override
+  String get uiUseQris => 'Use QRIS';
+
+  @override
+  String get uiQrPayment => 'QR payment';
+
+  @override
+  String get uiCheckingPayment => 'Checking payment';
+
+  @override
+  String get uiOrderDetailsComplete => 'Order details complete';
+
+  @override
+  String get uiCheckingPaymentStatus => 'Checking payment status';
+
+  @override
+  String get uiAwaitingStoreConfirmation => 'Awaiting store confirmation';
+
+  @override
+  String get uiPaymentReceipt => 'Payment receipt';
+
+  @override
+  String get uiPaymentSuccessful => 'Payment successful';
+
+  @override
+  String get uiTheStoreIsPreparingYourOrder =>
+      'The store is preparing your order.';
+
+  @override
+  String get uiShowTheCashierYourPickupCode =>
+      'Show the cashier your pickup code.';
+
+  @override
+  String get uiViewOrder => 'View order';
+
+  @override
+  String get uiTime => 'Time';
+
+  @override
+  String get uiPricePerPack => 'Price per pack';
+
+  @override
+  String get uiNoMatchingOrders => 'No matching orders.';
+
+  @override
+  String get uiActiveOrders => 'Active orders';
+
+  @override
+  String get uiSearchByProductOrStore => 'Search by product or store';
+
+  @override
+  String get uiCancelOrder => 'Cancel order';
+
+  @override
+  String get uiCancelThisOrder => 'Cancel this order?';
+
+  @override
+  String get uiShowThisCodeToTheCashier => 'Show this code to the cashier.';
+
+  @override
+  String get uiPickupDeadline => 'Pickup deadline';
+
+  @override
+  String get uiPickupTimeLabel => 'Pickup time';
+
+  @override
+  String get uiSubtotal => 'Order subtotal';
+
+  @override
+  String get uiPickUpBefore => 'Pick up before';
+
+  @override
+  String get uiReasonForCancellationChangeOfPlans =>
+      'Reason for cancellation: Change of plans';
+
+  @override
+  String get uiPaid => 'Paid';
+
+  @override
+  String get uiViewReportStatus => 'View report status';
+
+  @override
+  String get uiShowCode => 'Show code';
+
+  @override
+  String get uiAtTheCounterBefore => 'at the counter before';
+
+  @override
+  String get uiCheckYourOrderStatusOrMessageTheStore =>
+      'Check your order status or message the store.';
+
+  @override
+  String get uiCheckThePickupAddressAndContactTheStore =>
+      'Check the pickup address and contact the store.';
+
+  @override
+  String get uiReportTheIssueAndIncludeYourOrderDetails =>
+      'Report the issue and include your order details.';
+
+  @override
+  String get uiCheckYourTransactionHistoryBeforeTryingAgain =>
+      'Check your transaction history before trying again.';
+
+  @override
+  String get ui26October2026 => '26 October 2026';
+
+  @override
+  String get ui14December2026 => '14 December 2026';
+
+  @override
+  String get ui14Dec20261915Wib => '14 Dec 2026 · 19:15 WIB';
+
+  @override
+  String get uiCollectedAt1948Wib => 'Collected at 19:48 WIB';
+
+  @override
+  String get uiReviewed => 'Reviewed';
+
+  @override
+  String get uiThanksForSavingFood => 'Thanks for saving food.';
+
+  @override
+  String get uiUsed => 'Used';
+
+  @override
+  String get uiReviewSubmitted => 'Review submitted';
+
+  @override
+  String get uiRemovePhoto => 'Remove photo';
+
+  @override
+  String get uiPhotoReadyToAttach => 'Photo ready to attach.';
+
+  @override
+  String get uiAllFieldsAreComplete => 'All fields are complete.';
+
+  @override
+  String get uiPhotoOptional => 'Photo · Optional';
+
+  @override
+  String get uiIReceivedOnlyOneOfTheTwoPacks =>
+      'I received only one of the two packs.';
+
+  @override
+  String get uiNoReportForThisOrder => 'No report for this order.';
+
+  @override
+  String get uiConfirmReceipt => 'Confirm receipt';
+
+  @override
+  String get uiHasTheStoreResolvedYourIssue =>
+      'Has the store resolved your issue?';
+
+  @override
+  String get uiConfirm => 'Confirm';
+
+  @override
+  String get uiAttachment => 'Attachment';
+
+  @override
+  String get uiReply => 'Reply';
+
+  @override
+  String get uiCancel => 'Cancel';
+
+  @override
+  String get uiSend => 'Send';
+
+  @override
+  String get uiReportOptions => 'Report options';
+
+  @override
+  String get uiRequest => 'Request';
+
+  @override
+  String get ui1Attachment => '1 attachment';
+
+  @override
+  String get uiPhotoUploadFailed => 'Photo upload failed';
+
+  @override
+  String get uiYouCanContinueWithoutAPhoto =>
+      'You can continue without a photo.';
+
+  @override
+  String get uiReplacementReceived => 'Replacement received';
+
+  @override
+  String get uiCustomerConfirmation => 'Customer confirmation';
+
+  @override
+  String get uiReturnedDirectlyByTheStore => 'Returned directly by the store';
+
+  @override
+  String get uiUpToOnePhoto => 'Up to one photo.';
+
+  @override
+  String get uiPackagePhoto => 'Package photo';
+
+  @override
+  String get uiNoPhotoReplyWithTheNumberOfPacksReceived =>
+      'No photo? Reply with the number of packs received.';
+
+  @override
+  String get uiTheStoreRequestedAPhotoOfTheLabelOr =>
+      'The store requested a photo of the label or packaging.';
+
+  @override
+  String get uiResendLabel => 'Resend';
+
+  @override
+  String get uiSendWithoutPhoto => 'Send without photo';
+
+  @override
+  String get uiSubmitReport => 'Submit report';
+
+  @override
+  String get uiPleaseWait => 'Please wait.';
+
+  @override
+  String get uiCheckYourDetailsAndTryAgain =>
+      'Check your details and try again.';
+
+  @override
+  String get uiCheckTheDetailsOfYourReport =>
+      'Check the details of your report.';
+
+  @override
+  String get uiSending => 'Sending…';
+
+  @override
+  String get uiReportNotSent => 'Report not sent';
+
+  @override
+  String get uiPendingSubmission => 'Pending submission';
+
+  @override
+  String get uiAttachmentIssue => 'Attachment issue';
+
+  @override
+  String get uiDetailsAreBeingCheckedWithTheStore =>
+      'Details are being checked with the store.';
+
+  @override
+  String get uiAwaitingTheStoreSDecision => 'Awaiting the store’s decision.';
+
+  @override
+  String get uiPacks => 'packs';
+
+  @override
+  String get uiOutOf => 'out of';
+
+  @override
+  String get uiStars => 'stars';
+
+  @override
+  String get ui14Dec1955Wib => '14 Dec · 19:55 WIB';
+
+  @override
+  String get ui14Dec1957Wib => '14 Dec · 19:57 WIB';
+
+  @override
+  String get ui14Dec2005Wib => '14 Dec · 20:05 WIB';
+
+  @override
+  String get ui14Dec2018Wib => '14 Dec · 20:18 WIB';
+
+  @override
+  String get ui14Dec2020Wib => '14 Dec · 20:20 WIB';
+
+  @override
+  String get uiAllergens => 'Allergens';
+
+  @override
+  String get uiPickUp => 'Pick up';
+
+  @override
+  String get uiPickUpToday => 'Pick up today';
+
+  @override
+  String get uiPickUpBy => 'Pick up by';
+
+  @override
+  String get uiAreaNotFound => 'Area not found.';
+
+  @override
+  String get uiResetFiltersLabel => 'Reset filters';
+
+  @override
+  String get uiShareInChat => 'Share in chat';
+
+  @override
+  String get uiShareProduct => 'Share product';
+
+  @override
+  String get uiIngredientsAllergensStorage =>
+      'Ingredients, allergens & storage';
+
+  @override
+  String get uiOpenProfile => 'Open profile';
+
+  @override
+  String get uiOpenNowLabel => 'Open now';
+
+  @override
+  String get uiFindAnArea => 'Find an area';
+
+  @override
+  String get uiOrderNote => 'Order note';
+
+  @override
+  String get uiStoreChatNotFound => 'Store chat not found.';
+
+  @override
+  String get uiTryADifferentFoodKeyword => 'Try a different food keyword.';
+
+  @override
+  String get uiCustomerSupport => 'Customer support';
+
+  @override
+  String get uiProductDetails => 'Product details';
+
+  @override
+  String get uiDrafts => 'Drafts';
+
+  @override
+  String get uiChooseEmoji => 'Choose emoji';
+
+  @override
+  String get uiMatchingResults => 'Matching results';
+
+  @override
+  String get uiInformationFromTheStore => 'Information from the store';
+
+  @override
+  String get uiMaximumDistance => 'Maximum distance';
+
+  @override
+  String get uiIfRefrigeratedAsDirectedByTheStore =>
+      'If refrigerated as directed by the store.';
+
+  @override
+  String get uiNumberOfPacks => 'Number of packs';
+
+  @override
+  String get uiReconnectToPublishTheOffer => 'Reconnect to publish the offer.';
+
+  @override
+  String get uiSendMessage => 'Send message';
+
+  @override
+  String get uiDecreaseQuantity => 'Decrease quantity';
+
+  @override
+  String get uiAttachOrder => 'Attach order';
+
+  @override
+  String get uiAttachProduct => 'Attach product';
+
+  @override
+  String get uiViewOrderCode => 'View order code →';
+
+  @override
+  String get uiMyLocationLabel => 'My location';
+
+  @override
+  String get uiMin => 'min';
+
+  @override
+  String get uiNameEmailCom => 'name@email.com';
+
+  @override
+  String get uiConnected => 'Connected';
+
+  @override
+  String get uiOfferOptions => 'Offer options';
+
+  @override
+  String get uiPopularSearches => 'Popular searches';
+
+  @override
+  String get uiPickupNotFound => 'Pickup not found.';
+
+  @override
+  String get uiRefund => 'Refund';
+
+  @override
+  String get uiFoodReplacement => 'Food replacement';
+
+  @override
+  String get uiMyOrders => 'My orders';
+
+  @override
+  String get uiOrderNotFound => 'Order not found.';
+
+  @override
+  String get uiActiveProducts => 'active products';
+
+  @override
+  String get uiQrisPaymentLabel => 'QRIS payment';
+
+  @override
+  String get uiGarlicButterAndCheeseToast => 'Garlic butter and cheese toast';
+
+  @override
+  String get uiGreatBreadAndQuickPickup => 'Great bread and quick pickup.';
+
+  @override
+  String get uiSoldOut => 'Sold out';
+
+  @override
+  String get uiIncreaseQuantity => 'Increase quantity';
+
+  @override
+  String get uiAddProductToCart => 'Add product to cart';
+
+  @override
+  String get uiAskTheStore => 'Ask the store';
+
+  @override
+  String get uiAskTheShop => 'Ask the shop';
+
+  @override
+  String get uiNoMatchingConversations => 'No matching conversations.';
+
+  @override
+  String get uiNoMatchingStores => 'No matching stores.';
+
+  @override
+  String get uiTotalAmount => 'Total amount';
+
+  @override
+  String get uiShowYourOrderCodeAtTheCounter =>
+      'Show your order code at the counter.';
+
+  @override
+  String get uiReviewNotFound => 'Review not found.';
+
+  @override
+  String get uiSortByLabel => 'Sort by';
+
+  @override
+  String get uiVincent5Stars => 'Vincent · 5 stars';
+
+  @override
+  String uiResultsForArg0(String arg0) {
+    return 'Results for “$arg0”';
+  }
+
+  @override
+  String uiShowArg0Offers(String arg0) {
+    return 'Show $arg0 offers';
+  }
+
+  @override
+  String uiArg0Offers(String arg0) {
+    return '$arg0 offers';
+  }
+
+  @override
+  String uiArg0PacksLeft(String arg0) {
+    return '$arg0 packs left';
+  }
+
+  @override
+  String uiArg0Stores(String arg0) {
+    return '$arg0 stores';
+  }
+
+  @override
+  String uiPickUpArg0(String arg0) {
+    return 'Pick up $arg0';
+  }
+
+  @override
+  String uiArg0Reviews(String arg0) {
+    return '$arg0 reviews';
+  }
+
+  @override
+  String uiArg0PacksArg1(String arg0, String arg1) {
+    return '$arg0 packs · $arg1';
+  }
+
+  @override
+  String get uiNearby => 'Nearby';
+
+  @override
+  String get uiAddToFavorites => 'Add to favorites';
+
+  @override
+  String get uiRemoveFromFavorites => 'Remove from favorites';
+
+  @override
+  String get uiOpen => 'Open';
+
+  @override
+  String get uiCopyFailedTryAgain => 'Copy failed. Try again.';
+
+  @override
+  String get uiProductInformationCopied => 'Product information copied.';
+
+  @override
+  String get uiStoreNameCopied => 'Store name copied.';
+
+  @override
+  String get uiProductAddedToCart => 'Product added to cart.';
+
+  @override
+  String get uiCartQuantityLimitReached => 'Cart quantity limit reached.';
+
+  @override
+  String get uiQuantityExceedsAvailableStock =>
+      'Quantity exceeds available stock.';
+
+  @override
+  String get uiHiYourOrderIsReady => 'Hi! Your order is ready.';
+
+  @override
+  String get uiIVeArrived => 'I\'ve arrived.';
+
+  @override
+  String get uiPleaseShowYourOrderCodeAtTheCounter =>
+      'Please show your order code at the counter.';
+
+  @override
+  String get uiHiAnyQuestionsAboutThisProduct =>
+      'Hi! Any questions about this product?';
+
+  @override
+  String get uiThankYouWeLlCheckOnThat => 'Thank you. We’ll check on that.';
+
+  @override
+  String get uiIsThisCroissantPreparedInAnAreaThatAlso =>
+      'Is this croissant prepared in an area that also handles nuts?';
+
+  @override
+  String get uiIsThisProductPreparedInAnAreaThatAlso =>
+      'Is this product prepared in an area that also handles nuts?';
+
+  @override
+  String get uiCrossContactIsPossible => 'Cross-contact is possible.';
+
+  @override
+  String get uiWheatMilkEggs => 'Wheat, milk, eggs';
+
+  @override
+  String get uiInASealedPackage => 'In a sealed package';
+
+  @override
+  String get uiFollowTheInstructionsOnTheStoreSPackaging =>
+      'Follow the instructions on the store’s packaging.';
+
+  @override
+  String get uiHiHowCanWeHelpWithYourOrder =>
+      'Hi! How can we help with your order?';
+
+  @override
+  String get uiIMAtTheStoreButTheOrderIsn =>
+      'I’m at the store, but the order isn’t ready.';
+
+  @override
+  String uiPickupLocationArg0(String arg0) {
+    return 'Pickup location: $arg0';
+  }
+
+  @override
+  String uiPickUpByArg0(String arg0) {
+    return 'Pick up by $arg0';
+  }
+
+  @override
+  String get uiProducts => 'products';
+
+  @override
+  String get ui2Products => '2 products';
+
+  @override
+  String get ui1Product => '1 product';
+
+  @override
+  String get uiPickUp19302030 => 'Pick up 19:30–20:30';
+
+  @override
+  String get uiLimitOf10PerSelectionChangeTheQuantityIn =>
+      'Limit of 10 per selection. Change the quantity in your cart.';
+
+  @override
+  String get uiChicken => 'Chicken';
+
+  @override
+  String get uiBread => 'Bread';
+
+  @override
+  String get uiSotoSoup => 'Soto soup';
+
+  @override
+  String merchantOfferSavingsAmount(String amount) {
+    return 'Save $amount per pack';
+  }
+
+  @override
+  String get uiMawarCoconutBunsPackOf5 => 'Mawar Coconut Buns (Pack of 5)';
+
+  @override
+  String get ui1PackMissing => '1 pack missing';
+
+  @override
+  String get uiWheatMilk => 'Wheat, milk';
+
+  @override
+  String get uiWheatEgg => 'Wheat, egg';
+
+  @override
+  String get uiSoy => 'Soy';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarYeastCream =>
+      'Wheat flour, milk, eggs, butter, sugar, yeast, cream.';
+
+  @override
+  String get uiWheatFlourMilkEggsButterSugarChocolate =>
+      'Wheat flour, milk, eggs, butter, sugar, chocolate.';
+
+  @override
+  String get uiWheatFlourCoconutMilkEggsSugar =>
+      'Wheat flour, coconut, milk, eggs, sugar.';
+
+  @override
+  String get uiWheatFlourGarlicCheeseButter =>
+      'Wheat flour, garlic, cheese, butter.';
+
+  @override
+  String get uiWheatFlourEggsChickenFlossMilk =>
+      'Wheat flour, eggs, chicken floss, milk.';
+
+  @override
+  String get uiRiceOffalSotoBrothSoySauce =>
+      'Rice, offal, soto broth, soy sauce.';
+
+  @override
+  String get uiChickenWheatFlourEggs => 'Chicken, wheat flour, eggs.';
+
+  @override
+  String get uiRiceChickenBeefCoconutMilkSoySauce =>
+      'Rice, chicken, beef, coconut milk, soy sauce.';
+
+  @override
+  String get uiUseACoolerBagAndRefrigeratePromptly =>
+      'Use a cooler bag and refrigerate promptly.';
+
+  @override
+  String get uiKeepTheCreamFillingChilled => 'Keep the cream filling chilled.';
+
+  @override
+  String get uiChilled04C => 'Chilled (0–4°C)';
+
+  @override
+  String get uiChocolateBread => 'Chocolate bread';
+
+  @override
+  String ui14DecArg0Wib(String arg0) {
+    return '14 Dec · $arg0 WIB';
+  }
+
+  @override
+  String get buyerOrderLabel => 'Order';
+
+  @override
+  String get merchantSetupFill => 'Fill in';
+
+  @override
+  String get merchantSetupLocationPrompt => 'Choose a pickup location';
+
+  @override
+  String get merchantSetupProfilePrompt =>
+      'Enter store name and contact details';
+
+  @override
+  String get uiBankTransfer => 'Bank transfer';
+
+  @override
+  String get uiSelectThisPayment => 'Use this method';
+
+  @override
+  String get uiConfirmCancel => 'Cancel order';
+
+  @override
+  String get uiNoActiveOrders => 'No active orders yet';
+
+  @override
+  String get uiActiveOrdersHint => 'Orders in progress will appear here.';
+
+  @override
+  String get uiNoCompletedOrders => 'No completed orders yet.';
+
+  @override
+  String get uiNoChats => 'No conversations yet';
+
+  @override
+  String get uiChatsHint => 'Open a product and select Ask the store.';
+
+  @override
+  String get uiReadAllChats => 'You’re all caught up.';
+
+  @override
+  String get uiFindFood => 'Find food';
+
+  @override
+  String get uiHandoffHint =>
+      'Your order is complete once the store checks your code and hands it over.';
+
+  @override
+  String uiDistanceUpTo(String arg0) {
+    return 'Distance ≤ $arg0';
   }
 }

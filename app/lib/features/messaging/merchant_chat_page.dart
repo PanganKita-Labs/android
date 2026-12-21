@@ -1,254 +1,336 @@
 import 'package:flutter/material.dart';
+import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/discovery/offer_price.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
-const _photoSize = 48.0;
-const _merchantRadius = 18.0;
-const _bubbleWidthFraction = .82;
+const _thumbnailSize = 58.0;
+const _draftLines = 3;
+const _bubbleWidth = .72;
 
-/// A local conversation example without message delivery or persistence.
+/// Store thread with a product question or a purchased order as context.
 class MerchantChatPage extends StatefulWidget {
-  /// Displays a local conversation preview for [food].
-  ///
-  /// [previewMessage] is nullable; without it, an empty-chat placeholder
-  /// appears. User drafts remain in widget-local memory and are not sent.
+  /// A supplied message pre-fills an editable draft and is never auto-sent.
   const new({required this.food, this.previewMessage, super.key});
 
-  /// Example listing used only for the merchant and product context.
+  /// Selected product.
   final DemoFood food;
 
-  /// Illustrative snippet shown in the chat list, if opened from that list.
+  /// Initial draft from share or food information.
   final String? previewMessage;
-
   @override
   State<MerchantChatPage> createState() => _MerchantChatPageState();
 }
 
-/// Owns the message draft and session-only preview conversation.
-///
-/// Submitting a draft adds local UI text; no network message is sent.
 class _MerchantChatPageState extends State<MerchantChatPage> {
-  final _controller = TextEditingController();
-  final _localMessages = <String>[];
+  final _draft = TextEditingController();
+  final _scroll = ScrollController();
+  final _local = <ChatEntry>[];
+  String get _merchant => widget.food.merchant;
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  /// Adds the trimmed draft to the local message list.
-  ///
-  /// Empty or whitespace-only text is ignored without a state update.
-  /// Other drafts are appended and the composer is cleared, without delivery.
-  void _addLocalMessage() {
-    final message = _controller.text.trim();
-    if (message.isEmpty) return;
-    setState(() {
-      _localMessages.add(message);
-      _controller.clear();
+  void initState() {
+    super.initState();
+    _draft.text = widget.previewMessage ?? '';
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) DemoSession.read(context)?.openThread(widget.food);
     });
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: PanganKitaColors.surfaceWarm,
-    appBar: _MerchantHeader(food: widget.food),
-    body: SafeArea(
-      top: false,
-      child: Column(
-        children: [
-          const _PreviewNotice(),
-          _ProductContext(food: widget.food),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                if (widget.previewMessage case final message?)
-                  _MessageBubble(message: message, local: false)
-                else
-                  const Center(
-                    child: I18nText('Belum ada contoh pesan untuk toko ini.'),
-                  ),
-                for (final message in _localMessages) ...[
-                  const SizedBox(height: 12),
-                  _MessageBubble(message: message, local: true),
-                ],
-              ],
-            ),
-          ),
-          _Composer(controller: _controller, onSend: _addLocalMessage),
-        ],
+  void dispose() {
+    _scroll.dispose();
+    _draft.dispose();
+    super.dispose();
+  }
+
+  void _send() {
+    final text = _draft.text.trim();
+    if (text.isEmpty) return;
+    final session = DemoSession.read(context);
+    final entries = <ChatEntry>[
+      (message: text, incoming: false, time: '19.45'),
+      (
+        message: 'Terima kasih, Kak. Kami akan memeriksanya.',
+        incoming: true,
+        time: '19.46',
       ),
-    ),
-  );
-}
+    ];
+    if (session == null) {
+      setState(() => _local.addAll(entries));
+    } else {
+      session.send(entries, food: widget.food);
+    }
+    _draft.clear();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients) {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      }
+    });
+  }
 
-/// Shows the fixture merchant identity and navigation controls.
-class _MerchantHeader extends StatelessWidget implements PreferredSizeWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) => AppBar(
-    leading: const BackButton(),
-    titleSpacing: 0,
-    title: Row(
-      children: [
-        CircleAvatar(
-          radius: _merchantRadius,
-          backgroundImage: AssetImage(food.image),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: I18nText(
-            food.merchant,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleMedium,
+  Future<void> _attach() async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: ListTile(
+          leading: Image.asset(widget.food.image, width: 48),
+          title: I18nText(widget.food.title),
+          subtitle: Text(widget.food.price),
+          onTap: () => Navigator.pop(
+            context,
+            '${widget.food.title} · ${widget.food.price}',
           ),
         ),
-      ],
-    ),
-  );
-}
-
-/// Explains that the displayed chat is a local demonstration.
-class _PreviewNotice extends StatelessWidget {
-  const new();
+      ),
+    );
+    if (mounted && selected != null) _draft.text = selected;
+  }
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
-    child: I18nText(
-      'Percakapan contoh. Pesan tidak dikirim atau disimpan.',
-      textAlign: TextAlign.center,
-      style: TextStyle(color: Colors.black54),
-    ),
-  );
-}
-
-/// Displays the selected food fixture above the conversation.
-class _ProductContext extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    color: Colors.white,
-    child: Padding(
-      padding: const EdgeInsets.all(10),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(8)),
-            child: SizedBox.square(
-              dimension: _photoSize,
-              child: Image.asset(food.image, fit: BoxFit.cover),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const I18nText('Produk contoh'),
-                I18nText(
-                  food.title,
-                  style: Theme.of(context).textTheme.titleSmall,
+  Widget build(BuildContext context) {
+    final owner = DemoSession.maybeOf(context);
+    final order = widget.previewMessage == null
+        ? owner?.orderFor(widget.food)
+        : null;
+    final entries = owner?.messages(widget.food.store) ?? _local;
+    final asking = widget.previewMessage != null;
+    return Scaffold(
+      appBar: AppBar(
+        title: asking ? const I18nText('Tanya toko') : Text(_merchant),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
+              if (asking) _StoreTitle(food: widget.food),
+              _ContextCard(food: widget.food, order: order),
+            ],
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.all(12),
+                clipBehavior: Clip.antiAlias,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFEDECE4),
+                  borderRadius: BorderRadius.all(Radius.circular(18)),
                 ),
-              ],
+                child: CustomPaint(
+                  painter: const _ChatPaper(),
+                  child: ListView(
+                    controller: _scroll,
+                    padding: const EdgeInsets.all(12),
+                    children: [
+                      _Opening(order: order, asking: asking),
+                      for (final entry in entries) _Bubble(entry),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
+            _Composer(
+              draft: _draft,
+              send: _send,
+              attach: () => _attach().ignore(),
+            ),
+          ],
+        ),
       ),
-    ),
+    );
+  }
+}
+
+class _ContextCard extends StatelessWidget {
+  const new({required this.food, required this.order});
+  final DemoFood food;
+  final MockOrder? order;
+  @override
+  Widget build(BuildContext context) {
+    final purchase = order;
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      child: ListTile(
+        onTap: () => Navigator.pushNamed<void>(
+          context,
+          AppRoutes.product(food.id),
+        ).ignore(),
+        leading: ClipRRect(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          child: SizedBox.square(
+            dimension: _thumbnailSize,
+            child: Image.asset(food.image, fit: BoxFit.cover),
+          ),
+        ),
+        title: I18nText(
+          food.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        subtitle: purchase == null
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${food.merchant} · Medan'),
+                  OfferPrice(food: food, showSavings: true),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${purchase.id} · ${food.merchant}'),
+                  I18nText(
+                    '${purchase.quantity} paket · '
+                    '${formatRupiah(purchase.total)}',
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _Opening extends StatelessWidget {
+  const new({required this.order, required this.asking});
+  final MockOrder? order;
+  final bool asking;
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      const Center(child: I18nText('Hari ini')),
+      if (!asking && order?.status == OrderStage.ready) ...[
+        const _Bubble((
+          message: 'Halo, Kak! Pesananmu sudah siap.',
+          time: '19.42',
+          incoming: true,
+        )),
+        const _Bubble((
+          message: 'Saya sudah tiba.',
+          time: '19.44',
+          incoming: false,
+        )),
+        _Bubble(const (
+          message: 'Tunjukkan kode pesanan ke kasir, ya.',
+          time: '19.44',
+          incoming: true,
+        ), order: order),
+      ] else if (order?.status == OrderStage.preparing)
+        const _Bubble((
+          message: 'Baik, kak. Pesanan sedang kami siapkan.',
+          time: '10.42',
+          incoming: true,
+        ))
+      else
+        const _Bubble((
+          message: 'Halo! Ada yang ingin ditanyakan tentang produk ini?',
+          time: '17.20',
+          incoming: true,
+        )),
+    ],
   );
 }
 
-/// Renders one local example message and its alignment.
-class _MessageBubble extends StatelessWidget {
-  const new({required this.message, required this.local});
-
-  final String message;
-  final bool local;
-
+class _Bubble extends StatelessWidget {
+  const new(this.entry, {this.order});
+  final ChatEntry entry;
+  final MockOrder? order;
   @override
   Widget build(BuildContext context) => Align(
-    alignment: local ? Alignment.centerRight : Alignment.centerLeft,
-    child: ConstrainedBox(
+    alignment: entry.incoming ? Alignment.centerLeft : Alignment.centerRight,
+    child: Container(
+      margin: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.all(12),
       constraints: BoxConstraints(
-        maxWidth: MediaQuery.sizeOf(context).width * _bubbleWidthFraction,
+        maxWidth: MediaQuery.sizeOf(context).width * _bubbleWidth,
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: local ? const Color(0xFFE0F1E7) : Colors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              I18nText(message),
-              const SizedBox(height: 6),
-              I18nText(
-                local ? 'Pesan lokal, tidak terkirim' : 'Pesan contoh toko',
-                style: Theme.of(context).textTheme.bodySmall,
+      decoration: BoxDecoration(
+        color: entry.incoming ? Colors.white : PanganKitaColors.savingsSurface,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (entry.incoming) I18nText(entry.message) else Text(entry.message),
+          if (order != null)
+            TextButton(
+              onPressed: () => Navigator.pushNamed<void>(
+                context,
+                AppRoutes.orderDetail,
+                arguments: order,
               ),
-            ],
-          ),
-        ),
+              child: const I18nText('Lihat kode pesanan →'),
+            ),
+          Text(entry.time, style: Theme.of(context).textTheme.bodySmall),
+        ],
       ),
     ),
   );
 }
 
-/// Collects a draft message and invokes the local submit callback.
-class _Composer extends StatelessWidget {
-  const new({required this.controller, required this.onSend});
-
-  final TextEditingController controller;
-  final VoidCallback onSend;
+class _ChatPaper extends CustomPainter {
+  const new();
+  @override
+  void paint(Canvas canvas, Size size) {
+    const spacing = 15.0;
+    final paint = Paint()..color = const Color(0x1A586F61);
+    for (var y = spacing; y < size.height; y += spacing) {
+      for (var x = spacing; x < size.width; x += spacing) {
+        canvas.drawCircle(Offset(x, y), 1, paint);
+      }
+    }
+  }
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: Colors.white,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              controller: controller,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => onSend(),
-              decoration: InputDecoration(
-                hintText: translateDisplayText(
-                  context,
-                  'Tulis pesan contoh...',
-                ),
-                border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(24)),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          IconButton.filled(
-            tooltip: translateDisplayText(context, 'Tambahkan pesan contoh'),
-            onPressed: onSend,
-            icon: const Icon(Icons.send),
-          ),
-        ],
+  bool shouldRepaint(_ChatPaper oldDelegate) => false;
+}
+
+class _Composer extends StatelessWidget {
+  const new({required this.draft, required this.send, required this.attach});
+  final TextEditingController draft;
+  final VoidCallback send;
+  final VoidCallback attach;
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      IconButton(
+        tooltip: translateDisplayText(context, 'Lampirkan produk'),
+        onPressed: attach,
+        icon: const Icon(Icons.add),
       ),
-    ),
+      Expanded(
+        child: TextField(
+          controller: draft,
+          minLines: 1,
+          maxLines: _draftLines,
+          onSubmitted: (_) => send(),
+          textInputAction: TextInputAction.send,
+          decoration: InputDecoration(
+            hintText: translateDisplayText(context, 'Tulis pesan...'),
+            border: InputBorder.none,
+          ),
+        ),
+      ),
+      IconButton(
+        tooltip: translateDisplayText(context, 'Kirim pesan'),
+        onPressed: send,
+        icon: const Icon(
+          Icons.send_outlined,
+          color: PanganKitaColors.brandPrimary,
+        ),
+      ),
+    ],
+  );
+}
+
+class _StoreTitle extends StatelessWidget {
+  const new({required this.food});
+  final DemoFood food;
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: CircleAvatar(backgroundImage: AssetImage(food.image)),
+    title: Text(food.merchant),
+    subtitle: Text(food.pickupAddress),
   );
 }

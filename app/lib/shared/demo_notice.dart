@@ -12,8 +12,4 @@ abstract final class DemoNotice {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: I18nText(message)));
   }
-
-  /// Explains an unavailable integration.
-  static void unavailable(BuildContext context) =>
-      show(context, 'Fitur ini belum tersedia dalam demo offline.');
 }

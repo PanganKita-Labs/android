@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
 
 const List<({String name, String subtitle})> _sampleAreas = [
   (name: 'Mandala by Pass, Medan', subtitle: 'Medan, Sumatera Utara'),
   (name: 'Medan Tembung', subtitle: 'Medan, Sumatera Utara'),
   (name: 'Medan Kota', subtitle: 'Medan, Sumatera Utara'),
 ];
-const _noticeRadius = 15.0;
+
 const _mapRadius = 16.0;
 const _mapAspectRatio = 1.55;
 const _parkRight = .75;
@@ -92,7 +91,9 @@ class _LocationSelectionPageState extends State<LocationSelectionPage> {
               ),
             ),
             _AreaConfirmation(
-              onPressed: () => Navigator.pop(context, _selected),
+              onPressed: () {
+                Navigator.pop(context, _selected);
+              },
             ),
           ],
         ),
@@ -126,6 +127,10 @@ class _LocationSelectionList extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
     children: [
       _LocationListIntro(
+        onCurrent: () {
+          onQueryCleared();
+          onSelected(_sampleAreas.first.name);
+        },
         controller: controller,
         query: query,
         onQueryChanged: onQueryChanged,
@@ -136,7 +141,7 @@ class _LocationSelectionList extends StatelessWidget {
       if (query.isEmpty || matches.any((area) => area.name == selected))
         _AreaTile(
           name: selected,
-          subtitle: 'Medan, Sumatera Utara · contoh',
+          subtitle: 'Medan, Sumatera Utara',
           selected: true,
           onTap: null,
         ),
@@ -145,18 +150,17 @@ class _LocationSelectionList extends StatelessWidget {
       if (matches.isEmpty)
         const Padding(
           padding: EdgeInsets.all(16),
-          child: I18nText('Area contoh tidak ditemukan.'),
+          child: I18nText('Area tidak ditemukan.'),
         )
       else
         for (final area in matches.where((area) => area.name != selected))
           _AreaTile(
             name: area.name,
-            subtitle: '${area.subtitle} · contoh',
+            subtitle: area.subtitle,
             selected: selected == area.name,
             onTap: () => onSelected(area.name),
           ),
       const SizedBox(height: 12),
-      const _AreaExampleDisclaimer(),
     ],
   );
 }
@@ -180,11 +184,13 @@ class _LocationSectionHeading extends StatelessWidget {
 /// Introduces the local area selection list and its limitations.
 class _LocationListIntro extends StatelessWidget {
   const new({
+    required this.onCurrent,
     required this.controller,
     required this.query,
     required this.onQueryChanged,
     required this.onQueryCleared,
   });
+  final VoidCallback onCurrent;
 
   final TextEditingController controller;
   final String query;
@@ -204,7 +210,7 @@ class _LocationListIntro extends StatelessWidget {
         onClear: onQueryCleared,
       ),
       const SizedBox(height: 16),
-      const _CurrentLocationPreview(),
+      if (query.isEmpty) _CurrentLocationPreview(onCurrent),
       const SizedBox(height: 14),
       const _IllustrativeMap(),
     ],
@@ -251,7 +257,7 @@ class _AreaSearchField extends StatelessWidget {
     controller: controller,
     onChanged: onChanged,
     decoration: InputDecoration(
-      hintText: translateDisplayText(context, 'Cari area contoh'),
+      hintText: translateDisplayText(context, 'Cari area'),
       prefixIcon: const Icon(Icons.search),
       suffixIcon: query.isEmpty
           ? null
@@ -264,9 +270,10 @@ class _AreaSearchField extends StatelessWidget {
   );
 }
 
-/// Shows a nonfunctional device-location preview and explanation.
+/// Selects the simulated device location without requesting GPS.
 class _CurrentLocationPreview extends StatelessWidget {
-  const new();
+  const new(this.onCurrent);
+  final VoidCallback onCurrent;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -281,40 +288,14 @@ class _CurrentLocationPreview extends StatelessWidget {
         ),
       ),
       title: const I18nText('Gunakan lokasi saat ini'),
-      subtitle: const I18nText('Akses lokasi belum tersedia'),
+      subtitle: Text(_sampleAreas.first.name),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => DemoNotice.unavailable(context),
+      onTap: onCurrent,
     ),
   );
 }
 
 /// Explains that the listed areas are illustrative.
-class _AreaExampleDisclaimer extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.urgencySurface,
-      borderRadius: BorderRadius.all(Radius.circular(_noticeRadius)),
-    ),
-    child: const Row(
-      children: [
-        Icon(Icons.info_outline, color: PanganKitaColors.brandAccent),
-        SizedBox(width: 12),
-        Expanded(
-          child: I18nText(
-            'Area ini hanya contoh tampilan; belum menentukan '
-            'hasil berdasarkan jarak.',
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Confirms the selected example area through its callback.
 class _AreaConfirmation extends StatelessWidget {
   const new({required this.onPressed});
 
@@ -442,10 +423,7 @@ class _MapPreviewCaption extends StatelessWidget {
       padding: EdgeInsets.all(5),
       child: SizedBox(
         width: 155,
-        child: I18nText(
-          'Peta ilustrasi - bukan lokasi langsung',
-          textAlign: TextAlign.right,
-        ),
+        child: I18nText('Medan', textAlign: TextAlign.right),
       ),
     ),
   );

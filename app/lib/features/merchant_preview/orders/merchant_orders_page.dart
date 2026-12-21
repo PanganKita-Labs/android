@@ -3,16 +3,18 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_catalog.dart';
 import 'package:pangankita/features/merchant_preview/orders/merchant_order_example.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 part 'merchant_pickup_queue_empty.dart';
 
 const _completedTab = 2;
-const _completedCount = 0;
 const _ink = Color(0xFF142638);
 const _muted = Color(0xFF5B6573);
 const _green = Color(0xFF0D5D38);
@@ -28,76 +30,129 @@ const _tabBorderHeight = 3.0;
 AppLocalizations _labels(BuildContext context) =>
     context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
-/// Displays illustrative merchant orders without changing order state.
+/// Shows the merchant queue and advances local orders to pickup.
 class MerchantOrdersPage extends StatefulWidget {
   /// Creates a local merchant order queue preview.
-  const new({super.key});
+  const new({required this.session, super.key});
+
+  /// Store state shared across role switches.
+  final MerchantPreviewSession session;
 
   @override
   State<MerchantOrdersPage> createState() => _MerchantOrdersPageState();
 }
 
 class _MerchantOrdersPageState extends State<MerchantOrdersPage> {
-  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
-    context,
-  );
+  MerchantPreviewSession get _session => widget.session;
 
   int _tab = 0;
+  DemoSession? _local;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-        children: [
-          const _OrdersHeader(),
-          const SizedBox(height: PanganKitaSpacing.md),
-          I18nText(
-            'Senin, 14 Desember 2026',
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: PanganKitaSpacing.sm),
-          _OrderTabs(
-            selected: _tab,
-            onSelected: (value) => setState(() => _tab = value),
-          ),
-          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-          const SizedBox(height: PanganKitaSpacing.sm),
-          if (_tab == 0)
-            const _PreparingOrders()
-          else if (_tab == 1)
-            _MerchantPickupQueueEmpty(
-              onCompleted: () => setState(() => _tab = _completedTab),
-              onOffers: () => Navigator.pushReplacementNamed<void, void>(
-                context,
-                AppRoutes.merchantSurplusPreview,
-                arguments: _session,
-              ).ignore(),
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 56),
-              child: Center(
-                child: Text(
-                  _labels(context).merchantOrdersCompletedEmpty,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: _muted),
-                ),
-              ),
+  void dispose() {
+    _local?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final store = DemoSession.maybeOf(context) ?? (_local ??= DemoSession());
+    return store.wrap(Builder(builder: _orders));
+  }
+
+  Widget _orders(BuildContext context) {
+    final filter = ModalRoute.settingsOf(context)?.arguments;
+    final orders = DemoSession.of(context).merchantOrders
+        .where(
+          (order) =>
+              filter is! String ||
+              order.lines.any((line) => line.food.id == filter),
+        )
+        .toList();
+    final stage = OrderStage.values[_tab];
+    final queue = merchantQueue(orders, stage);
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          children: [
+            _OrdersHeader(scan: _tab == 0),
+            const SizedBox(height: PanganKitaSpacing.md),
+            I18nText(
+              'Senin, 14 Desember 2026',
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: _ink, fontWeight: FontWeight.w700),
             ),
-        ],
+            const SizedBox(height: PanganKitaSpacing.sm),
+            _OrderTabs(
+              orders: orders,
+              selected: _tab,
+              onSelected: (value) => setState(() => _tab = value),
+            ),
+            const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+            const SizedBox(height: PanganKitaSpacing.sm),
+            _OrderContent(
+              queue: queue,
+              stage: stage,
+              session: _session,
+              onCompleted: () => setState(() => _tab = _completedTab),
+            ),
+          ],
+        ),
       ),
-    ),
-    bottomNavigationBar: MerchantBottomNavigation(
-      session: _session,
-      selectedIndex: 1,
-    ),
-  );
+      bottomNavigationBar: MerchantBottomNavigation(
+        session: _session,
+        selectedIndex: 1,
+      ),
+    );
+  }
+}
+
+class _OrderContent extends StatelessWidget {
+  const new({
+    required this.queue,
+    required this.stage,
+    required this.session,
+    required this.onCompleted,
+  });
+  final List<MockOrder> queue;
+  final OrderStage stage;
+  final MerchantPreviewSession session;
+  final VoidCallback onCompleted;
+  @override
+  Widget build(BuildContext context) {
+    if (queue.isNotEmpty) return _Queue(queue);
+    if (stage == OrderStage.ready) {
+      return _MerchantPickupQueueEmpty(
+        onCompleted: onCompleted,
+        onOffers: () => Navigator.pushReplacementNamed<void, void>(
+          context,
+          AppRoutes.merchantSurplusPreview,
+          arguments: session,
+        ).ignore(),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 56),
+      child: Center(
+        child: Text(
+          stage == OrderStage.preparing
+              ? translateDisplayText(
+                  context,
+                  'Tidak ada pesanan yang perlu disiapkan.',
+                )
+              : _labels(context).merchantOrdersCompletedEmpty,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: _muted),
+        ),
+      ),
+    );
+  }
 }
 
 class _OrdersHeader extends StatelessWidget {
-  const new();
+  const new({required this.scan});
+  final bool scan;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -127,28 +182,31 @@ class _OrdersHeader extends StatelessWidget {
                 context,
                 AppRoutes.merchantPickupVerificationPreview,
               ).ignore(),
-              icon: const Icon(Icons.pin_outlined),
-              label: const I18nText('Cek kode', textAlign: TextAlign.center),
+              icon: Icon(scan ? Icons.qr_code_scanner : Icons.pin_outlined),
+              label: I18nText(
+                scan ? 'Scan QR' : 'Cek kode',
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ],
       ),
       const SizedBox(height: 3),
-      const I18nText(
-        'Toko Roti Sore · Medan',
-        style: TextStyle(color: _muted, fontSize: 15),
-      ),
-      const SizedBox(height: 2),
-      const I18nText(
-        'Pratinjau toko · semua pesanan adalah contoh',
-        style: TextStyle(color: _muted, fontSize: 12),
+      Text(
+        merchantSubtitle(context),
+        style: const TextStyle(color: _muted, fontSize: 15),
       ),
     ],
   );
 }
 
 class _OrderTabs extends StatelessWidget {
-  const new({required this.selected, required this.onSelected});
+  const new({
+    required this.orders,
+    required this.selected,
+    required this.onSelected,
+  });
+  final List<MockOrder> orders;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -159,10 +217,16 @@ class _OrderTabs extends StatelessWidget {
     final tabs = [
       (
         label: labels.merchantOrdersPreparingTab,
-        count: MerchantOrderExample.values.length,
+        count: merchantQueue(orders, OrderStage.preparing).length,
       ),
-      (label: labels.merchantOrdersReadyTab, count: 0),
-      (label: labels.merchantOrdersCompletedTab, count: _completedCount),
+      (
+        label: labels.merchantOrdersReadyTab,
+        count: merchantQueue(orders, OrderStage.ready).length,
+      ),
+      (
+        label: labels.merchantOrdersCompletedTab,
+        count: merchantQueue(orders, OrderStage.collected).length,
+      ),
     ];
     final buttons = [
       for (final (index, tab) in tabs.indexed)
@@ -228,15 +292,16 @@ class _OrderTabButton extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(color: selected ? _green : _muted),
                 ),
-                Badge(
-                  backgroundColor: selected
-                      ? PanganKitaColors.positiveSurface
-                      : PanganKitaColors.surfaceContainerLow,
-                  textColor: selected ? _green : _ink,
-                  label: Text(
-                    MaterialLocalizations.of(context).formatDecimal(count),
+                if (count > 0)
+                  Badge(
+                    backgroundColor: selected
+                        ? PanganKitaColors.positiveSurface
+                        : PanganKitaColors.surfaceContainerLow,
+                    textColor: selected ? _green : _ink,
+                    label: Text(
+                      MaterialLocalizations.of(context).formatDecimal(count),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -246,8 +311,9 @@ class _OrderTabButton extends StatelessWidget {
   );
 }
 
-class _PreparingOrders extends StatelessWidget {
-  const new();
+class _Queue extends StatelessWidget {
+  const new(this.queue);
+  final List<MockOrder> queue;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -255,14 +321,10 @@ class _PreparingOrders extends StatelessWidget {
     spacing: PanganKitaSpacing.sm,
     children: [
       const _SortLabel(),
-      for (final (index, example) in MerchantOrderExample.values.indexed) ...[
+      for (final example in queue) ...[
         const SizedBox(height: PanganKitaSpacing.xs),
         _DeadlineLabel(example: example),
-        _OrderCard(
-          key: ValueKey(example.reference),
-          example: example,
-          highlighted: index == 0,
-        ),
+        _OrderCard(key: ValueKey(example.id), example: example),
       ],
     ],
   );
@@ -297,7 +359,7 @@ class _SortLabel extends StatelessWidget {
 class _DeadlineLabel extends StatelessWidget {
   const new({required this.example});
 
-  final MerchantOrderExample example;
+  final MockOrder example;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -320,10 +382,9 @@ class _DeadlineLabel extends StatelessWidget {
 }
 
 class _OrderCard extends StatelessWidget {
-  const new({required this.example, required this.highlighted, super.key});
+  const new({required this.example, super.key});
 
-  final MerchantOrderExample example;
-  final bool highlighted;
+  final MockOrder example;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -338,9 +399,19 @@ class _OrderCard extends StatelessWidget {
       children: [
         _OrderCardHeader(example: example),
         const SizedBox(height: PanganKitaSpacing.sm),
-        if (highlighted)
+        if (example.status == OrderStage.ready)
+          FilledButton.icon(
+            onPressed: () => Navigator.pushNamed<void>(
+              context,
+              AppRoutes.merchantPickupVerificationPreview,
+              arguments: example.id,
+            ).ignore(),
+            icon: const Icon(Icons.pin_outlined),
+            label: const I18nText('Cek kode'),
+          )
+        else if (example.status == OrderStage.preparing)
           FilledButton(
-            onPressed: () => _showUnavailable(context),
+            onPressed: () => DemoSession.read(context)?.ready(example.id),
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(kMinInteractiveDimension),
               padding: const EdgeInsets.symmetric(
@@ -353,44 +424,30 @@ class _OrderCard extends StatelessWidget {
               'Tandai siap diambil',
               textAlign: TextAlign.center,
             ),
-          )
-        else
-          OutlinedButton(
-            onPressed: () => _showUnavailable(context),
-            child: const I18nText(
-              'Tandai siap diambil',
-              textAlign: TextAlign.center,
-            ),
           ),
       ],
     ),
-  );
-
-  void _showUnavailable(BuildContext context) => DemoNotice.show(
-    context,
-    'Status pesanan tidak dapat diubah dalam pratinjau offline.',
   );
 }
 
 class _OrderCardHeader extends StatelessWidget {
   const new({required this.example});
 
-  final MerchantOrderExample example;
+  final MockOrder example;
 
   @override
   Widget build(BuildContext context) {
     final photo = PreviewThumbnail(
-      example == MerchantOrderExample.croissant
-          ? PreviewPhoto.croissant
-          : PreviewPhoto.chocolate,
+      merchantPhoto(example.food),
       size: _imageSize,
     );
     final chat = IconButton(
-      tooltip: translateDisplayText(context, 'Chat pesanan contoh'),
-      onPressed: () => DemoNotice.show(
+      tooltip: translateDisplayText(context, 'Chat pesanan'),
+      onPressed: () => Navigator.pushNamed<void>(
         context,
-        'Chat pesanan toko belum tersedia dalam pratinjau ini.',
-      ),
+        AppRoutes.merchantChat,
+        arguments: (food: example.food, message: null),
+      ).ignore(),
       icon: const Icon(Icons.chat_bubble_outline, size: 20, color: _ink),
     );
     final summary = _OrderSummary(example: example);
@@ -422,44 +479,50 @@ class _OrderCardHeader extends StatelessWidget {
 class _OrderSummary extends StatelessWidget {
   const new({required this.example});
 
-  final MerchantOrderExample example;
+  final MockOrder example;
 
   @override
   Widget build(BuildContext context) {
     final copy = _labels(context);
-    final isCroissant = example == MerchantOrderExample.croissant;
-    final product = isCroissant
-        ? copy.merchantOrdersCroissant
-        : copy.merchantOrdersChocolateBread;
+    final amount = formatRupiah(example.total);
+    final payment = switch (example.paymentMethod) {
+      'QRIS' => '$amount · QRIS',
+      'Bayar di toko' => copy.merchantOrdersPayment(amount),
+      final method => '$amount · ${translateDisplayText(context, method)}',
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: PanganKitaSpacing.xs,
       children: [
         Text(
-          copy.merchantOrdersBuyer(example.reference, example.buyer),
+          copy.merchantOrdersBuyer(example.id, example.buyer),
           style: const TextStyle(color: _muted, fontSize: 12),
         ),
-        Text(
-          copy.merchantOrdersProduct(example.quantity, product),
-          style: const TextStyle(
-            fontFamily: PanganKitaTheme.emphasisFontFamily,
-            color: _ink,
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
+        for (final line in example.lines)
+          Text(
+            copy.merchantOrdersProduct(line.quantity, line.food.title),
+            style: const TextStyle(
+              fontFamily: PanganKitaTheme.emphasisFontFamily,
+              color: _ink,
+              fontWeight: FontWeight.w700,
+              fontSize: 15,
+            ),
           ),
-        ),
-        Text(
-          copy.merchantOrdersPayment(formatRupiah(example.totalRupiah)),
-          style: const TextStyle(color: _muted, fontSize: 12),
-        ),
-        if (isCroissant) const _ExampleHandlingNote(),
+        Text(payment, style: const TextStyle(color: _muted, fontSize: 12)),
+        if (example.note.isNotEmpty)
+          _OrderNote(
+            example.id == 'TRS-1042'
+                ? copy.merchantOrdersColdNote
+                : example.note,
+          ),
       ],
     );
   }
 }
 
-class _ExampleHandlingNote extends StatelessWidget {
-  const new();
+class _OrderNote extends StatelessWidget {
+  const new(this.note);
+  final String note;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -476,7 +539,7 @@ class _ExampleHandlingNote extends StatelessWidget {
         const SizedBox(width: PanganKitaSpacing.xs),
         Flexible(
           child: Text(
-            _labels(context).merchantOrdersColdNote,
+            note,
             style: const TextStyle(
               color: Color(0xFF185877),
               fontSize: 12,

@@ -3,7 +3,6 @@ part of 'merchant_pickup_verification_page.dart';
 const _usedCardRadius = BorderRadius.all(
   Radius.circular(PanganKitaRadii.control),
 );
-const _clearButtonHeight = 36.0;
 const _warningStroke = Color(0xFFF2B9B9);
 const _warningInk = Color(0xFF8E2429);
 const _neutralStroke = BorderSide(color: PanganKitaColors.borderNeutral);
@@ -37,13 +36,6 @@ class _MerchantPickupUsed extends StatelessWidget {
       ),
       const SizedBox(height: _pageGutter),
       _UsedWarning(onDetails: onDetails),
-      const SizedBox(height: _itemSpacing),
-      I18nText(
-        _demoNotice,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodySmall
-            ?.copyWith(color: PanganKitaColors.textSecondaryCool),
-      ),
     ],
   );
 }
@@ -113,28 +105,29 @@ class _UsedCodeActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = context.pickupStrings;
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: _itemSpacing,
-      children: [
-        OutlinedButton(
-          onPressed: onChangeCode,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: PanganKitaColors.textSecondaryCool,
-            shape: const StadiumBorder(),
-            minimumSize: const Size(0, _clearButtonHeight),
-            side: const BorderSide(color: PanganKitaColors.textSecondaryCool),
-            tapTargetSize: MaterialTapTargetSize.padded,
+    return PairedActions(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: _itemSpacing,
+        children: [
+          OutlinedButton(
+            onPressed: onChangeCode,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: PanganKitaColors.textSecondaryCool,
+              shape: const StadiumBorder(),
+              side: const BorderSide(color: PanganKitaColors.textSecondaryCool),
+              tapTargetSize: MaterialTapTargetSize.padded,
+            ),
+            child: Text(copy.merchantUsedClear),
           ),
-          child: Text(copy.merchantUsedClear),
-        ),
-        TextButton.icon(
-          onPressed: onScan,
-          icon: const Icon(Icons.qr_code_scanner),
-          label: Text(copy.merchantUsedScan),
-        ),
-      ],
+          TextButton.icon(
+            onPressed: onScan,
+            icon: const Icon(Icons.qr_code_scanner),
+            label: Text(copy.merchantUsedScan),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -209,21 +202,13 @@ class _UsedOrderTile extends StatelessWidget {
             child: Row(
               spacing: _matchedGap,
               children: [
-                const ExcludeSemantics(
-                  child: PreviewThumbnail(
-                    PreviewPhoto.croissant,
-                    size: _imageSize,
-                  ),
-                ),
+                const _ReceiptImage(),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: PanganKitaSpacing.xs,
                     children: [
-                      Text(
-                        copy.uiMerchantVerificationItem,
-                        style: text.titleSmall,
-                      ),
+                      Text(context.itemSummary, style: text.titleSmall),
                       Text(copy.merchantUsedStatus, style: text.bodySmall),
                     ],
                   ),

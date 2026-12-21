@@ -6,6 +6,7 @@ import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
 import 'package:pangankita/features/discovery/search_page.dart';
+import 'package:pangankita/features/discovery/share_product_page.dart';
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft_page.dart';
@@ -29,10 +30,12 @@ import 'package:pangankita/features/messaging/chat_page.dart';
 import 'package:pangankita/features/messaging/merchant_chat_page.dart';
 import 'package:pangankita/features/messaging/support_page.dart';
 import 'package:pangankita/features/notifications/notifications_page.dart';
+import 'package:pangankita/features/onboarding/account_picker_page.dart';
 import 'package:pangankita/features/onboarding/auth_page.dart';
 import 'package:pangankita/features/onboarding/otp_page.dart';
 import 'package:pangankita/features/onboarding/password_success_page.dart';
 import 'package:pangankita/features/onboarding/recovery_page.dart';
+import 'package:pangankita/features/onboarding/role_page.dart';
 import 'package:pangankita/features/onboarding/splash_page.dart';
 import 'package:pangankita/features/onboarding/welcome_page.dart';
 import 'package:pangankita/features/orders/history/pickup_page.dart';
@@ -54,18 +57,27 @@ import 'package:pangankita/features/shopping/payment/payment_failed_page.dart';
 import 'package:pangankita/features/shopping/payment/payment_status_page.dart';
 import 'package:pangankita/features/shopping/payment/payment_success_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Root widget for routes, localization, and local demonstration state.
 ///
 /// The cart, selected area, and merchant draft are kept only for this
 /// widget's lifetime.
-/// UI language selection is the only device preference saved here.
+/// Only language, optional role and notification choices persist.
 class PanganKitaApp extends StatefulWidget {
   /// Creates the local prototype without server authentication or payments.
   /// [initialLocale] is the starting language, not a forced override.
-  const new({this.initialLocale = const Locale('id'), super.key});
+  const new({
+    this.initialLocale = const Locale('id'),
+    this.preferences,
+    super.key,
+  });
+
+  /// Storage for non-sensitive preferences only, supplied by the host.
+  final SharedPreferencesAsync? preferences;
 
   /// Initial locale, defaulting to Indonesian.
   ///
@@ -85,20 +97,30 @@ class PanganKitaApp extends StatefulWidget {
 class _PanganKitaAppState extends State<PanganKitaApp> {
   /// Shared by product, cart, checkout, and payment preview routes.
   /// Disposed with the root application widget.
-  final _cart = DemoCart();
+  final _carts = <String, DemoCart>{};
+  DemoCart get _cart => _carts.putIfAbsent(
+    _session.account.identity,
+    () => DemoCart(session: _session),
+  );
 
-  /// Example location shared across screens, without device GPS access.
-  /// This value is not persisted across application restarts.
-  final _selectedArea = ValueNotifier<String>('Mandala by Pass, Medan');
-  final _merchantOfferDraft = ValueNotifier<MerchantOfferDraft?>(null);
-  final _merchantCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
-  final _breadCopyDraft = ValueNotifier<MerchantOfferCopyDraft?>(null);
+  final _session = DemoSession();
+  final _merchants = <String, MerchantPreviewSession>{};
+  MerchantPreviewSession get _merchantSession => _merchants.putIfAbsent(
+    _session.account.identity,
+    MerchantPreviewSession.new,
+  );
+
+  final _drafts = <String, _StoreDrafts>{};
+  _StoreDrafts get _currentDrafts =>
+      _drafts.putIfAbsent(_session.account.identity, _StoreDrafts.new);
+
   Locale _locale = const Locale('id');
 
   @override
   void initState() {
     super.initState();
     _locale = widget.initialLocale;
+    _session.account.preferences = widget.preferences;
   }
 
   /// Applies [locale] immediately, then attempts device persistence.
@@ -119,12 +141,50 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
 
   @override
   void dispose() {
-    _cart.dispose();
-    _selectedArea.dispose();
-    _merchantOfferDraft.dispose();
-    _merchantCopyDraft.dispose();
-    _breadCopyDraft.dispose();
+    for (final cart in _carts.values) {
+      cart.dispose();
+    }
+    _session.dispose();
+    for (final owner in _merchants.values) {
+      owner.dispose();
+    }
+    for (final drafts in _drafts.values) {
+      drafts.dispose();
+    }
     super.dispose();
+  }
+
+  Widget _copyDraftRoute(BuildContext context) {
+    final owner = ModalRoute.of(context)?.settings.arguments;
+    if (owner case (owner: final source, example: MerchantCopyExample.bread)
+        when identical(source, _currentDrafts.copy)) {
+      return MerchantOfferCopyDraftPage(
+        session: _currentDrafts.bread,
+        example: MerchantCopyExample.bread,
+      );
+    }
+    return MerchantOfferCopyDraftPage(
+      session: identical(owner, _currentDrafts.copy)
+          ? _currentDrafts.copy
+          : null,
+    );
+  }
+
+  Widget _reviewOrder(BuildContext context) {
+    final order = _order(context);
+    if (order != null && order.status == OrderStage.collected) {
+      return ReviewPage(
+        food: order.food,
+        quantity: order.quantity,
+        order: order,
+      );
+    }
+    final example = ModalRoute.of(context)?.settings.arguments;
+    return example is ({DemoFood food, int quantity})
+        ? ReviewPage(food: example.food, quantity: example.quantity)
+        : const Scaffold(
+            body: Center(child: I18nText('Ulasan tidak ditemukan.')),
+          );
   }
 
   /// Registers welcome, authentication, and recovery preview routes.
@@ -132,7 +192,10 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.splash: (context) => const SplashPage(),
     AppRoutes.welcome: (context) => const WelcomePage(),
     AppRoutes.login: (context) => const AuthPage.login(),
-    AppRoutes.register: (context) => const AuthPage.register(),
+    AppRoutes.chooseRole: (context) => const RolePage(),
+    AppRoutes.chooseAccount: (context) => const AccountPickerPage(),
+    AppRoutes.register: (context) => const RolePage(registration: true),
+    AppRoutes.registerDetails: (context) => const AuthPage.register(),
     AppRoutes.verify: (context) => const OtpPage(),
     AppRoutes.recover: (context) => const RecoveryPage(),
     AppRoutes.recoverOtp: (context) => const OtpPage(recovery: true),
@@ -142,16 +205,13 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
 
   /// Builds profile, search, and settings routes using app-owned state.
   Map<String, WidgetBuilder> get _accountRoutes => {
-    AppRoutes.home: (context) => ValueListenableBuilder<String>(
-      valueListenable: _selectedArea,
-      builder: (context, area, child) => HomePage(
-        initialLocation: area,
-        onLocationChanged: (selected) => _selectedArea.value = selected,
-      ),
+    AppRoutes.home: (context) => HomePage(
+      initialLocation: DemoSession.of(context).area,
+      onLocationChanged: _session.setArea,
     ),
     AppRoutes.profile: (context) => ProfilePage(
-      readLocation: () => _selectedArea.value,
-      onLocationChanged: (area) => _selectedArea.value = area,
+      readLocation: () => _session.area,
+      onLocationChanged: _session.setArea,
     ),
     AppRoutes.editProfile: (context) => const EditProfilePage(),
     AppRoutes.settings: (context) =>
@@ -163,7 +223,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.location: (context) => LocationSelectionPage(
       initialArea:
           ModalRoute.of(context)?.settings.arguments as String? ??
-          _selectedArea.value,
+          _session.area,
     ),
     AppRoutes.search: (context) => SearchPage(
       initialQuery: ModalRoute.of(context)?.settings.arguments as String? ?? '',
@@ -175,24 +235,11 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.nearbyStores: (context) => const NearbyStoresPage(),
     AppRoutes.nearbyMap: (context) => const NearbyMapPage(),
     AppRoutes.merchantSurplusPreview: (context) => SurplusPage(
-      offerDraft: _merchantOfferDraft,
-      copyDraft: _merchantCopyDraft,
+      session: _merchantSession,
+      offerDraft: _currentDrafts.offer,
+      copyDraft: _currentDrafts.copy,
     ),
-    AppRoutes.merchantOfferCopyDraftPreview: (context) {
-      final owner = ModalRoute.of(context)?.settings.arguments;
-      if (owner case (owner: final source, example: MerchantCopyExample.bread)
-          when identical(source, _merchantCopyDraft)) {
-        return MerchantOfferCopyDraftPage(
-          session: _breadCopyDraft,
-          example: MerchantCopyExample.bread,
-        );
-      }
-      return MerchantOfferCopyDraftPage(
-        session: identical(owner, _merchantCopyDraft)
-            ? _merchantCopyDraft
-            : null,
-      );
-    },
+    AppRoutes.merchantOfferCopyDraftPreview: _copyDraftRoute,
     AppRoutes.merchantPickupVerificationPreview: (context) =>
         const MerchantPickupVerificationPage(),
     AppRoutes.merchantOfferManagementPreview: (context) {
@@ -206,11 +253,17 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.merchantStoreSetupPreview: (context) {
       final session = ModalRoute.settingsOf(context)?.arguments;
       return MerchantStoreSetupPage(
-        session: session is MerchantPreviewSession ? session : null,
+        session: switch (session) {
+          null => _merchantSession,
+          final MerchantPreviewSession owner => owner,
+          _ => null,
+        },
       );
     },
-    AppRoutes.merchantResultsPreview: (context) => const MerchantResultsPage(),
-    AppRoutes.merchantOrdersPreview: (context) => const MerchantOrdersPage(),
+    AppRoutes.merchantResultsPreview: (context) =>
+        MerchantResultsPage(session: _merchantSession),
+    AppRoutes.merchantOrdersPreview: (context) =>
+        MerchantOrdersPage(session: _merchantSession),
     ..._merchantEditorRoutes,
   };
 
@@ -219,15 +272,17 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.merchantOfferEditorPreview: (context) {
       final entry = ModalRoute.of(context)?.settings.arguments;
       if (entry is MerchantOfferEditorEntry &&
-          identical(entry.owner, _merchantOfferDraft)) {
+          _merchantSession.owns(entry.owner, _currentDrafts.offer)) {
         return MerchantOfferEditorPage(
-          draft: _merchantOfferDraft,
+          draft: entry.owner,
           startFresh: entry.startFresh,
         );
       }
       return MerchantOfferEditorPage(
-        draft: identical(entry, _merchantOfferDraft)
-            ? _merchantOfferDraft
+        draft:
+            entry is ValueNotifier<MerchantOfferDraft?> &&
+                _merchantSession.owns(entry, _currentDrafts.offer)
+            ? entry
             : null,
       );
     },
@@ -236,7 +291,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
       return MerchantOfferTimingPage(
         entry:
             entry is MerchantOfferTimingEntry &&
-                identical(entry.owner, _merchantOfferDraft)
+                _merchantSession.owns(entry.owner, _currentDrafts.offer)
             ? entry
             : null,
       );
@@ -255,16 +310,25 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
   Widget _ingredientsRoute(BuildContext context) {
     final entry = ModalRoute.of(context)?.settings.arguments;
     return MerchantOfferIngredientsPage(
+      session: _merchantSession,
       entry:
           entry is MerchantOfferIngredientsEntry &&
-              identical(entry.owner, _merchantOfferDraft) &&
+              _merchantSession.owns(entry.owner, _currentDrafts.offer) &&
               entry.timing.issue == null
           ? entry
           : null,
     );
   }
 
-  /// Resolves example order routes from their supplied arguments.
+  MockOrder? _order(BuildContext context) {
+    final args = ModalRoute.settingsOf(context)?.arguments;
+    if (args is! MockOrder) return null;
+    return _session.buyerOrders
+        .where((order) => order.id == args.id)
+        .firstOrNull;
+  }
+
+  /// Resolves order routes from their supplied arguments.
   ///
   /// The detail route accepts a [DemoFood] argument. Other argument types
   /// display an unavailable-example message rather than an order detail.
@@ -274,21 +338,23 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
       return OrdersPage(initialTab: tab is OrdersTab ? tab.index : 0);
     },
     AppRoutes.orderReportStatusPreview: (context) =>
-        const OrderReportStatusPage(),
+        OrderReportStatusPage(order: _order(context)),
     AppRoutes.orderDetail: (context) {
-      final food = ModalRoute.of(context)?.settings.arguments;
+      final order = _order(context);
+      final food = order?.food ?? ModalRoute.of(context)?.settings.arguments;
       return food is DemoFood
-          ? OrderDetailPage(food: food)
+          ? OrderDetailPage(food: food, order: order)
           : const Scaffold(
-              body: Center(child: I18nText('Contoh pesanan tidak tersedia.')),
+              body: Center(child: I18nText('Pesanan tidak ditemukan.')),
             );
     },
     AppRoutes.orderReportPreview: (context) {
-      final food = ModalRoute.of(context)?.settings.arguments;
+      final order = _order(context);
+      final food = order?.food ?? ModalRoute.of(context)?.settings.arguments;
       return food is DemoFood
-          ? OrderReportPreviewPage(food: food)
+          ? OrderReportPreviewPage(food: food, order: order)
           : const Scaffold(
-              body: Center(child: I18nText('Contoh pesanan tidak tersedia.')),
+              body: Center(child: I18nText('Pesanan tidak ditemukan.')),
             );
     },
   };
@@ -304,7 +370,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
               previewMessage: example.message,
             )
           : const Scaffold(
-              body: Center(child: I18nText('Contoh chat toko tidak tersedia.')),
+              body: Center(child: I18nText('Chat toko tidak ditemukan.')),
             );
     },
     AppRoutes.notifications: (context) => const NotificationsPage(),
@@ -316,48 +382,51 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     AppRoutes.checkout: (context) => CheckoutPage(cart: _cart),
     AppRoutes.paymentStatus: (context) => PaymentStatusPage(cart: _cart),
     AppRoutes.paymentSuccessPreview: (context) =>
-        PaymentSuccessPage(cart: _cart),
+        PaymentSuccessPage(cart: _cart, order: _order(context)),
     AppRoutes.paymentFailedPreview: (context) => PaymentFailedPage(cart: _cart),
   };
 
   /// Builds pickup and review previews from validated fixture arguments.
   Map<String, WidgetBuilder> get _followupRoutes => {
     AppRoutes.pickup: (context) {
+      final order = _order(context);
+      if (order != null && order.status == OrderStage.collected) {
+        return PickupPage(
+          food: order.food,
+          quantity: order.quantity,
+          order: order,
+        );
+      }
       final example = ModalRoute.of(context)?.settings.arguments;
       return example is ({DemoFood food, int quantity})
           ? PickupPage(food: example.food, quantity: example.quantity)
           : const Scaffold(
-              body: Center(
-                child: I18nText('Contoh pengambilan tidak tersedia.'),
-              ),
+              body: Center(child: I18nText('Pengambilan tidak ditemukan.')),
             );
     },
-    AppRoutes.review: (context) {
-      final example = ModalRoute.of(context)?.settings.arguments;
-      return example is ({DemoFood food, int quantity})
-          ? ReviewPage(food: example.food, quantity: example.quantity)
-          : const Scaffold(
-              body: Center(child: I18nText('Contoh ulasan tidak tersedia.')),
-            );
-    },
+    AppRoutes.review: _reviewOrder,
   };
 
-  /// Registers product, directions, and merchant paths for known fixture IDs.
-  Map<String, WidgetBuilder> get _dynamicRoutes => {
-    for (final food in DemoFood.examples)
-      AppRoutes.product(food.id): (context) =>
-          ProductDetailPage(food: food, cart: _cart),
-    AppRoutes.product(DemoFood.garlicBread.id): (context) =>
-        ProductDetailPage(food: DemoFood.garlicBread, cart: _cart),
-    for (final food in [...DemoFood.examples, DemoFood.garlicBread])
-      AppRoutes.foodInformation(food.id): (context) =>
-          FoodInformationPage(food: food),
-    for (final food in DemoFood.examples)
-      AppRoutes.directions(food.id): (context) => DirectionsPage(food: food),
-    for (final food in DemoFood.examples)
-      AppRoutes.store(food.id): (context) =>
-          StoreDetailPage(food: food, cart: _cart),
+  Map<String, WidgetBuilder> _foodRoutes(DemoFood food) => {
+    AppRoutes.product(food.id): (context) =>
+        ProductDetailPage(food: food, cart: _cart),
+    AppRoutes.share(food.id): (context) => ShareProductPage(food: food),
+    AppRoutes.foodInformation(food.id): (context) =>
+        FoodInformationPage(food: food),
+    AppRoutes.directions(food.id): (context) => DirectionsPage(food: food),
+    AppRoutes.store(food.id): (context) =>
+        StoreDetailPage(food: food, cart: _cart),
   };
+
+  Route<void>? _listingRoute(RouteSettings settings) {
+    for (final item in _session.published) {
+      final builder = _foodRoutes(item.food)[settings.name];
+      if (builder != null) {
+        return MaterialPageRoute<void>(settings: settings, builder: builder);
+      }
+    }
+    return null;
+  }
 
   /// Combines all local route groups into the app's named-route map.
   Map<String, WidgetBuilder> get _routes => {
@@ -368,18 +437,33 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
     ..._messagesRoutes,
     ..._shoppingRoutes,
     ..._followupRoutes,
-    ..._dynamicRoutes,
+    for (final food in [...DemoFood.examples, DemoFood.garlicBread])
+      ..._foodRoutes(food),
   };
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'PanganKita',
-    locale: _locale,
-    supportedLocales: AppLocalizations.supportedLocales,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    debugShowCheckedModeBanner: false,
-    initialRoute: AppRoutes.splash,
-    theme: PanganKitaTheme.light,
-    routes: _routes,
+  Widget build(BuildContext context) => _session.wrap(
+    MaterialApp(
+      onGenerateRoute: _listingRoute,
+      title: 'PanganKita',
+      locale: _locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      debugShowCheckedModeBanner: false,
+      initialRoute: AppRoutes.splash,
+      theme: PanganKitaTheme.light,
+      routes: _routes,
+    ),
   );
+}
+
+class _StoreDrafts {
+  final offer = ValueNotifier<MerchantOfferDraft?>(null);
+  final copy = ValueNotifier<MerchantOfferCopyDraft?>(null);
+  final bread = ValueNotifier<MerchantOfferCopyDraft?>(null);
+  void dispose() {
+    offer.dispose();
+    copy.dispose();
+    bread.dispose();
+  }
 }

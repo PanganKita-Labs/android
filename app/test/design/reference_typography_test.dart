@@ -67,7 +67,7 @@ void main() {
       for (final label in [
         'Selamat Pagi, Vincent',
         'Mawar Coconut Buns',
-        'Pesan sekarang',
+        'Pesan Sekarang!',
         'Kategori',
         'Flash Sale',
         'Dekat dari Lokasimu',
@@ -91,7 +91,7 @@ void main() {
         'Mawar Bakery & Cake',
         '4.8 (106+ ratings)',
         'Rp65.000',
-        'Sisa 2 kotak',
+        'Sisa 5 paket',
         'Diurutkan dari jarak pickup terdekat',
       ]) {
         expect(

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_form_values.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_progress.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 
 const Color _green = PanganKitaColors.brandPrimary;
@@ -15,12 +17,12 @@ const double _space = PanganKitaSpacing.md;
 const _sectionGap = 4.0;
 const double _smallGap = PanganKitaSpacing.sm;
 const double _tinyGap = PanganKitaSpacing.xs;
-const _footerGap = 6.0;
+const double _footerGap = PanganKitaSpacing.xs;
 const _samplePackages = 3;
 const _minimumPackages = 1;
 const _invalidFieldAlignment = .25;
 const _largeTextScale = 1.25;
-const _photoWidth = 84.0;
+const _photoWidth = 72.0;
 const _controlSize = 48.0;
 const _quantityWidth = 88.0;
 const _inlinePricesWidth = 340.0;
@@ -28,7 +30,7 @@ const _percentScale = 100;
 const _radius = BorderRadius.all(Radius.circular(PanganKitaRadii.control));
 const _fieldOutline = Color(0xFF82888B);
 const _editorInput = InputDecoration(
-  contentPadding: EdgeInsets.symmetric(horizontal: _space, vertical: 10),
+  contentPadding: EdgeInsets.symmetric(horizontal: _space, vertical: 8),
   enabledBorder: OutlineInputBorder(
     borderRadius: _radius,
     borderSide: BorderSide(color: _fieldOutline),
@@ -310,10 +312,8 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
         _RequiredOfferInput(
           label: strings.merchantOfferContents,
           controller: _contents,
-          helper: strings.merchantOfferContentsHint,
+          action: TextInputAction.done,
         ),
-        if (widget.draft != null)
-          _ReviewDraftButton(onPressed: () => _review().ignore()),
       ],
     );
     final body = SafeArea(
@@ -328,6 +328,7 @@ class _MerchantOfferEditorPageState extends State<MerchantOfferEditorPage> {
       body: body,
       footer: _EditorFooter(
         onNext: () => _continue().ignore(),
+        onReview: () => _review().ignore(),
         savedAt: _savedAt,
         canSave: widget.draft != null,
       ),
@@ -357,7 +358,7 @@ class _ReviewDraftButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
+  Widget build(BuildContext context) => TextButton(
     onPressed: onPressed,
     child: Text(
       context.editorStrings.merchantReviewOpen,
@@ -398,21 +399,23 @@ class _EditorForm extends StatelessWidget {
 }
 
 class _RequiredOfferInput extends StatelessWidget {
-  const new({required this.label, required this.controller, this.helper});
+  const new({
+    required this.label,
+    required this.controller,
+    this.action = TextInputAction.next,
+  });
 
   final String label;
   final TextEditingController controller;
-  final String? helper;
+  final TextInputAction action;
 
   @override
   Widget build(BuildContext context) => _LabeledField(
     label: label,
     child: TextFormField(
       controller: controller,
-      decoration: _editorInput.copyWith(helperText: helper, helperMaxLines: 2),
-      textInputAction: helper == null
-          ? TextInputAction.next
-          : TextInputAction.done,
+      decoration: _editorInput,
+      textInputAction: action,
       validator: (value) => value == null || value.trim().isEmpty
           ? context.editorStrings.merchantOfferRequired
           : null,
@@ -429,7 +432,7 @@ class _EditorHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.editorStrings;
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8, top: 4),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -445,13 +448,11 @@ class _EditorHeader extends StatelessWidget {
                     child: Text(
                       strings.merchantOfferTitle,
                       style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(
-                            color: PanganKitaColors.brandPrimaryStrong,
-                          ),
+                          ?.copyWith(color: _ink),
                     ),
                   ),
                   Text(
-                    strings.merchantOfferMerchant,
+                    merchantSubtitle(context),
                     style: const TextStyle(color: _muted),
                   ),
                 ],
@@ -485,11 +486,6 @@ class _EditorProgress extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          strings.merchantOfferPreview,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: _muted),
-        ),
-        const SizedBox(height: 4),
         Text(
           strings.merchantOfferStep,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(color: _ink),
@@ -531,20 +527,18 @@ class _EditorPhoto extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              OutlinedButton.icon(
+              Text(
+                strings.merchantOfferPhotoHelp,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              TextButton.icon(
                 onPressed: onChange,
-                style: OutlinedButton.styleFrom(
+                style: TextButton.styleFrom(
                   minimumSize: const Size(0, _controlSize),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: EdgeInsets.zero,
                 ),
                 icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(strings.merchantOfferChangePhoto),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                strings.merchantOfferPhotoHelp,
-                style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(color: _muted),
               ),
             ],
           ),
@@ -647,13 +641,15 @@ class _EditorPrices extends StatelessWidget {
   final TextEditingController original;
   final TextEditingController surplus;
   final FormFieldValidator<String> validateSurplus;
-  static const _currencyStyle = TextStyle(color: _green);
 
-  int? get _savings {
+  ({int percent, int amount})? get _savings {
     final full = positiveOfferPrice(original.text);
     final reduced = positiveOfferPrice(surplus.text);
     if (full == null || reduced == null || reduced >= full) return null;
-    return (full - reduced) * _percentScale ~/ full;
+    return (
+      percent: (full - reduced) * _percentScale ~/ full,
+      amount: full - reduced,
+    );
   }
 
   @override
@@ -679,7 +675,9 @@ class _EditorPrices extends StatelessWidget {
         style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
-        decoration: priceDecoration.copyWith(prefixStyle: _currencyStyle),
+        decoration: priceDecoration.copyWith(
+          prefixStyle: const TextStyle(color: _green),
+        ),
         validator: validateSurplus,
       ),
     );
@@ -691,17 +689,8 @@ class _EditorPrices extends StatelessWidget {
         spacing: _tinyGap,
         children: [
           ?fields,
-          if (_savings case final percent? when percent > 0)
-            Chip(
-              visualDensity: VisualDensity.compact,
-              backgroundColor: PanganKitaColors.savingsSurface,
-              side: BorderSide.none,
-              avatar: const Icon(Icons.sell_outlined, color: _green),
-              label: Text(
-                strings.merchantOfferSavings(percent),
-                style: _currencyStyle,
-              ),
-            ),
+          if (_savings case (:final percent, :final amount) when percent > 0)
+            _EditorSavings(percent: percent, amount: amount),
         ],
       ),
     );
@@ -842,11 +831,13 @@ class _LabeledField extends StatelessWidget {
 class _EditorFooter extends StatelessWidget {
   const new({
     required this.onNext,
+    required this.onReview,
     required this.savedAt,
     required this.canSave,
   });
 
   final VoidCallback onNext;
+  final VoidCallback onReview;
   final DateTime? savedAt;
   final bool canSave;
 
@@ -865,19 +856,15 @@ class _EditorFooter extends StatelessWidget {
         spacing: _footerGap,
         children: [
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
-          if (saved == null)
-            Text(
-              canSave
-                  ? strings.merchantOfferLocalOnly
-                  : strings.merchantOfferSaveUnavailable,
-              style: const TextStyle(color: _muted),
-              textAlign: TextAlign.center,
-            )
-          else
+          if (saved == null && !canSave)
+            Text(strings.merchantOfferSaveUnavailable)
+          else if (saved != null)
             _SavedNotice(saved),
+          if (canSave) _ReviewDraftButton(onPressed: onReview),
           FilledButton(
             style: FilledButton.styleFrom(
               textStyle: Theme.of(context).textTheme.titleMedium,
+              shape: const StadiumBorder(),
             ),
             onPressed: onNext,
             child: Text(strings.merchantOfferNext, textAlign: TextAlign.center),
@@ -911,4 +898,36 @@ class _SavedNotice extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _EditorSavings extends StatelessWidget {
+  const new({required this.percent, required this.amount});
+  final int percent;
+  final int amount;
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.editorStrings;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: _tinyGap,
+      children: [
+        Chip(
+          visualDensity: VisualDensity.compact,
+          backgroundColor: PanganKitaColors.savingsSurface,
+          side: BorderSide.none,
+          avatar: const Icon(Icons.sell_outlined, color: _green),
+          label: Text(
+            strings.merchantOfferSavings(percent),
+            style: const TextStyle(color: _green),
+          ),
+        ),
+        Text(
+          strings.merchantOfferSavingsAmount(formatRupiah(amount)),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: _muted),
+        ),
+      ],
+    );
+  }
 }

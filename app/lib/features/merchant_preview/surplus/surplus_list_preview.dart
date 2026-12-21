@@ -52,7 +52,10 @@ class _SurplusListPreviewState extends State<_SurplusListPreview> {
       final content = ListView(
         padding: const EdgeInsets.all(PanganKitaSpacing.md),
         children: [
-          Text(copy.uiDemoStoreMedan, style: const TextStyle(color: _muted)),
+          Text(
+            merchantSubtitle(context),
+            style: const TextStyle(color: _muted),
+          ),
           const SizedBox(height: PanganKitaSpacing.md),
           if (widget.offline)
             _OfflineBanner(onRetry: _timer == null ? _retry : null)
@@ -66,7 +69,6 @@ class _SurplusListPreviewState extends State<_SurplusListPreview> {
             onResume: draft == null ? null : widget.onResume,
             onClosed: () => widget.onTab(_SurplusPageState._closedTab),
           ),
-          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           const SizedBox(height: PanganKitaSpacing.md),
           if (widget.offline)
             _SurplusOfflinePreview(onAdd: widget.onAdd, hasDraft: draft != null)

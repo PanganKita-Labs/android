@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 
 const _successTopFraction = .19;
 
@@ -11,6 +12,15 @@ const _successTopFraction = .19;
 class PasswordSuccessPage extends StatelessWidget {
   /// Creates the confirmation screen.
   const new({super.key});
+
+  void _signOut(BuildContext context) {
+    DemoSession.read(context)?.account.signOut();
+    Navigator.pushNamedAndRemoveUntil<void>(
+      context,
+      AppRoutes.login,
+      (_) => false,
+    ).ignore();
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -42,18 +52,8 @@ class PasswordSuccessPage extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           FilledButton(
-            onPressed: () => Navigator.pushNamedAndRemoveUntil(
-              context,
-              AppRoutes.login,
-              (route) => false,
-            ),
+            onPressed: () => _signOut(context),
             child: const I18nText('Kembali ke Login'),
-          ),
-          const SizedBox(height: 16),
-          const I18nText(
-            'Simulasi lokal. Tidak ada password atau akun yang disimpan.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.blueGrey),
           ),
         ],
       ),

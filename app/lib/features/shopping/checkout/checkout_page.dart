@@ -5,14 +5,15 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/shopping/checkout/checkout_order_details.dart';
 import 'package:pangankita/features/shopping/demo_cart.dart';
+import 'package:pangankita/features/shopping/payment/payment_method_mark.dart';
 import 'package:pangankita/features/shopping/payment/payment_method_sheet.dart';
 import 'package:pangankita/i18n/i18n.dart';
-import 'package:pangankita/shared/demo_notice.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
 
-const _qrisLogoWidth = 48.0;
-const _qrisLogoHeight = 24.0;
 const _checkoutNoticeTitleSize = 15.0;
+const _buyerRadius = 24.0;
 const _checkoutPersonTitleSize = 16.0;
 const _personVerticalPadding = 14.0;
 const _checkoutGap = 12.0;
@@ -50,7 +51,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.cart,
+    listenable: widget.cart.changes,
     builder: (context, child) => Scaffold(
       appBar: AppBar(
         leading: const BackButton(),
@@ -58,7 +59,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       ),
       body: SafeArea(
         top: false,
-        child: widget.cart.lines.isEmpty
+        child: widget.cart.selectedLines.isEmpty
             ? const _CheckoutEmpty()
             : ListView(
                 padding: const EdgeInsets.all(_checkoutGap),
@@ -66,7 +67,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   const _PickupNotice(),
                   const SizedBox(height: _checkoutGap),
                   for (final merchant
-                      in widget.cart.lines
+                      in widget.cart.selectedLines
                           .map((line) => line.food.merchant)
                           .toSet()) ...[
                     _CheckoutMerchant(cart: widget.cart, merchant: merchant),
@@ -76,25 +77,22 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   const SizedBox(height: _checkoutGap),
                   CheckoutOrderDetails(cart: widget.cart),
                   const SizedBox(height: _checkoutGap),
-                  const _PaymentMethod(),
+                  _PaymentMethod(cart: widget.cart),
                   const SizedBox(height: _checkoutGap),
                   _PaymentSummary(cart: widget.cart),
                   _PickupAgreement(
                     value: _understood,
                     onChanged: _setUnderstood,
                   ),
-                  const I18nText(
-                    'Demo offline. Toko, jadwal, profil, harga, dan QRIS '
-                    'hanya contoh. Tidak ada pembayaran atau pesanan dibuat.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 11, color: Colors.black54),
-                  ),
                 ],
               ),
       ),
-      bottomNavigationBar: widget.cart.lines.isEmpty
+      bottomNavigationBar: widget.cart.selectedLines.isEmpty
           ? null
-          : _CheckoutFooter(cart: widget.cart, enabled: _understood),
+          : _CheckoutFooter(
+              cart: widget.cart,
+              enabled: _understood && widget.cart.selectedInStock,
+            ),
     ),
   );
 }
@@ -131,7 +129,7 @@ class _PickupNotice extends StatelessWidget {
         spacing: _checkoutGap,
         children: [
           const CircleAvatar(
-            radius: 24,
+            radius: _buyerRadius,
             backgroundColor: Color(0xFFD6F1DF),
             child: Icon(
               Icons.shopping_bag_outlined,
@@ -178,7 +176,7 @@ class _CheckoutMerchantName extends StatelessWidget {
         ),
       ),
       Semantics(
-        label: 'Badge contoh; merchant belum diverifikasi',
+        excludeSemantics: true,
         child: const Icon(
           Icons.check_circle,
           size: 14,
@@ -228,7 +226,7 @@ class _CheckoutTotalLabel extends StatelessWidget {
     children: [
       const I18nText('Total pembayaran', style: TextStyle(fontSize: 12)),
       I18nText(
-        formatRupiah(cart.subtotal),
+        formatRupiah(cart.selectedTotal),
         style: Theme.of(context).textTheme.titleLarge,
       ),
     ],
@@ -242,7 +240,9 @@ class _CheckoutMerchant extends StatelessWidget {
   final String merchant;
   @override
   Widget build(BuildContext context) {
-    final lines = cart.lines.where((line) => line.food.merchant == merchant);
+    final lines = cart.selectedLines.where(
+      (line) => line.food.merchant == merchant,
+    );
     final pickupTimes = lines
         .map((line) => line.food.pickupTime)
         .toSet()
@@ -303,9 +303,18 @@ class _MerchantLocation extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        onPressed: () => DemoNotice.show(
-          context,
-          'Lokasi ini contoh tampilan. Peta dan lokasi nyata belum tersedia.',
+        onPressed: () => showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const I18nText('Detail lokasi'),
+            content: I18nText(address),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const I18nText('Tutup'),
+              ),
+            ],
+          ),
         ),
         iconAlignment: IconAlignment.end,
         icon: const Icon(Icons.chevron_right, size: 18),
@@ -323,12 +332,15 @@ class _PickupPerson extends StatelessWidget {
     margin: EdgeInsets.zero,
     child: ListTile(
       minVerticalPadding: _personVerticalPadding,
-      leading: const CircleAvatar(
-        radius: 24,
-        backgroundImage: AssetImage('assets/prototype/avatar.webp'),
+      leading: CircleAvatar(
+        radius: _buyerRadius,
+        backgroundImage: AssetImage(
+          DemoSession.maybeOf(context)?.account.avatar ??
+              'assets/prototype/avatar.webp',
+        ),
       ),
       title: I18nText(
-        'Vincent',
+        DemoSession.maybeOf(context)?.account.name ?? 'Vincent',
         style: Theme.of(context).textTheme.titleSmall
             ?.copyWith(fontSize: _checkoutPersonTitleSize),
       ),
@@ -337,17 +349,15 @@ class _PickupPerson extends StatelessWidget {
         style: TextStyle(fontSize: 13),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => DemoNotice.show(
-        context,
-        'Profil pengambil belum terhubung ke akun. Nama ini hanya contoh.',
-      ),
+      onTap: () => Navigator.pushNamed<void>(context, AppRoutes.editProfile),
     ),
   );
 }
 
 /// Presents an illustrative payment choice without charging a card.
 class _PaymentMethod extends StatelessWidget {
-  const new();
+  const new({required this.cart});
+  final DemoCart cart;
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
@@ -364,22 +374,22 @@ class _PaymentMethod extends StatelessWidget {
           Row(
             spacing: _checkoutGap,
             children: [
-              Image.asset(
-                'assets/prototype/qris-logo-black.png',
-                width: _qrisLogoWidth,
-                height: _qrisLogoHeight,
-                fit: BoxFit.contain,
-                semanticLabel: translateDisplayText(
-                  context,
-                  'Logo QRIS, metode pembayaran contoh',
+              Expanded(
+                child: Wrap(
+                  spacing: _checkoutGap,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    PaymentMethodMark(cart.paymentMethod),
+                    if (cart.paymentMethod == MockPaymentMethod.qris)
+                      const I18nText('QRIS'),
+                  ],
                 ),
               ),
-              const Expanded(child: I18nText('QRIS')),
               TextButton.icon(
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 iconAlignment: IconAlignment.end,
                 icon: const Icon(Icons.chevron_right, size: 20),
-                onPressed: () => showPaymentMethodSheet(context),
+                onPressed: () => showPaymentMethodSheet(context, cart),
                 label: const I18nText('Ubah'),
               ),
             ],
@@ -408,14 +418,14 @@ class _PaymentSummary extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           _PaymentRow(
-            label: 'Subtotal (${cart.itemCount} item)',
-            amount: formatRupiah(cart.subtotal),
+            label: 'Subtotal (${cart.selectedCount} item)',
+            amount: formatRupiah(cart.selectedTotal),
           ),
           const _PaymentRow(label: 'Biaya layanan', amount: 'Rp0'),
           const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           _PaymentRow(
             label: 'Total pembayaran',
-            amount: formatRupiah(cart.subtotal),
+            amount: formatRupiah(cart.selectedTotal),
             emphasized: true,
           ),
         ],
@@ -469,12 +479,10 @@ class _PickupAgreement extends StatelessWidget {
       showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const I18nText('Ketentuan pengambilan (demo)'),
+          title: const I18nText('Ketentuan pengambilan'),
           content: const I18nText(
-            'Halaman ini hanya simulasi. Toko, lokasi, dan jadwal '
-            'adalah contoh. Tidak ada pembayaran, pesanan, '
-            'atau reservasi dibuat. '
-            'Ketentuan layanan sebenarnya belum tersedia.',
+            'Datang ke toko sebelum batas pengambilan dan '
+            'tunjukkan kode pengambilan di kasir.',
           ),
           actions: [
             TextButton(
@@ -495,7 +503,7 @@ class _PickupAgreement extends StatelessWidget {
         onChanged: onChanged,
         semanticLabel: translateDisplayText(
           context,
-          'Saya setuju dengan ketentuan pengambilan demo',
+          'Saya setuju dengan ketentuan pengambilan',
         ),
         activeColor: PanganKitaColors.brandPrimaryStrong,
         shape: const RoundedRectangleBorder(

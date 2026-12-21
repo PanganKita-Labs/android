@@ -54,7 +54,7 @@ void main() {
     );
     expect(find.text('Medan Tembung'), findsOneWidget);
     expect(find.text('Medan Kota'), findsNothing);
-    expect(find.textContaining('bukan lokasi langsung'), findsOneWidget);
+    expect(find.text('Medan'), findsOneWidget);
   });
 
   testWidgets('clearing the area query restores example choices', (
@@ -81,7 +81,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Medan Kota'), findsOneWidget);
-    expect(find.text('Area contoh tidak ditemukan.'), findsNothing);
+    expect(find.text('Area tidak ditemukan.'), findsNothing);
   });
 
   testWidgets('selected area survives selector reopening and tab changes', (
@@ -139,7 +139,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Mandala by Pass, Medan'), findsOneWidget);
-    expect(find.text('Area contoh tidak ditemukan.'), findsNothing);
+    expect(find.text('Area tidak ditemukan.'), findsNothing);
     await tester.scrollUntilVisible(
       find.byType(TextField),
       -180,
@@ -148,11 +148,11 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Tidak Ada Area');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Area contoh tidak ditemukan.'),
+      find.text('Area tidak ditemukan.'),
       180,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Area contoh tidak ditemukan.'), findsOneWidget);
+    expect(find.text('Area tidak ditemukan.'), findsOneWidget);
     expect(find.text('Mandala by Pass, Medan'), findsNothing);
   });
 

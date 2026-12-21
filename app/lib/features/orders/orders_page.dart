@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/features/orders/history/canceled_orders_section.dart';
 import 'package:pangankita/features/orders/history/completed_orders_section.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
+import 'package:pangankita/shared/models/mock_order.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _ink = PanganKitaColors.inkCool;
 const Color _orange = PanganKitaColors.referenceOrange;
@@ -17,10 +20,6 @@ const _merchantRadius = 18.0;
 const _photoSize = 72.0;
 const _photoRadius = 10.0;
 const _codeRadius = 12.0;
-final List<DemoFood> _sampleFoods = [
-  DemoFood.examples.first,
-  DemoFood.examples[1],
-];
 
 /// Orders tab based on the supplied active-orders design, using demo examples.
 class OrdersPage extends StatefulWidget {
@@ -42,53 +41,88 @@ class OrdersPage extends StatefulWidget {
 
 /// Owns the selected orders tab and optional local search query.
 ///
-/// All displayed orders are static fixtures, not persisted reservations.
+/// New orders and merchant handoffs update the active list in this session.
 class _OrdersPageState extends State<OrdersPage> {
   late int _selectedTab = widget.initialTab;
   bool _searching = false;
   String _query = '';
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 23, vertical: 24),
-        children: [
-          _OrdersTitle(
-            onSearch: () => setState(() {
-              _searching = !_searching;
-              if (!_searching) _query = '';
-            }),
-          ),
-          const I18nText('Makanan favoritmu, siap dinikmati.'),
-          if (_searching) ...[
-            const SizedBox(height: 12),
-            _OrderSearchField(
-              onChanged: (value) => setState(() => _query = value.trim()),
+  Widget build(BuildContext context) {
+    final active = ordersMatching(context, _query, OrderStage.ready);
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 23, vertical: 24),
+          children: [
+            _OrdersTitle(
+              onSearch: () => setState(() {
+                _searching = !_searching;
+                if (!_searching) _query = '';
+              }),
             ),
+            const I18nText('Makanan favoritmu, siap dinikmati.'),
+            if (_searching) ...[
+              const SizedBox(height: 12),
+              _OrderSearchField(
+                onChanged: (value) => setState(() => _query = value.trim()),
+              ),
+            ],
+            const SizedBox(height: 18),
+            _OrderTabs(
+              selected: _selectedTab,
+              onSelected: (index) => setState(() => _selectedTab = index),
+            ),
+            const SizedBox(height: 22),
+            if (_selectedTab == 0) ...[
+              if (active.isNotEmpty) const _ActiveOrdersIntro(),
+              for (final order in active) ...[
+                _OrderCard(order: order),
+                const SizedBox(height: 16),
+              ],
+              if (active.isEmpty)
+                if (_query.trim().isNotEmpty)
+                  const I18nText('Tidak ada pesanan yang cocok.')
+                else
+                  const _NoActiveOrders(),
+            ] else if (_selectedTab == 1)
+              CompletedOrdersSection(query: _query)
+            else
+              CanceledOrdersSection(query: _query),
           ],
-          const SizedBox(height: 18),
-          _OrderTabs(
-            selected: _selectedTab,
-            onSelected: (index) => setState(() => _selectedTab = index),
-          ),
-          const SizedBox(height: 22),
-          if (_selectedTab == 0) ...[
-            const _ActiveOrdersIntro(),
-            for (final food in _sampleFoods.where(
-              (food) => food.matches(_query, 'Semua'),
-            )) ...[_OrderExampleCard(food: food), const SizedBox(height: 16)],
-            if (!_sampleFoods.any((food) => food.matches(_query, 'Semua')))
-              const I18nText('Tidak ada pesanan contoh yang cocok.'),
-          ] else if (_selectedTab == 1)
-            CompletedOrdersSection(query: _query)
-          else
-            CanceledOrdersSection(query: _query),
-        ],
+        ),
       ),
-    ),
-    bottomNavigationBar: const AppBottomNavigation(selectedIndex: 1),
+      bottomNavigationBar: const AppBottomNavigation(selectedIndex: 1),
+    );
+  }
+}
+
+class _NoActiveOrders extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: PanganKitaSpacing.sm,
+    children: [
+      const CircleAvatar(
+        radius: 30,
+        backgroundColor: PanganKitaColors.savingsSurface,
+        child: Icon(
+          Icons.shopping_bag_outlined,
+          color: PanganKitaColors.brandPrimary,
+        ),
+      ),
+      I18nText(
+        'Belum ada pesanan aktif',
+        style: Theme.of(context).textTheme.titleMedium,
+        textAlign: TextAlign.center,
+      ),
+      const I18nText(
+        'Pesanan yang sedang diproses akan muncul di sini.',
+        textAlign: TextAlign.center,
+      ),
+    ],
   );
 }
 
@@ -131,13 +165,8 @@ class _ActiveOrdersIntro extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       I18nText(
-        'Contoh pesanan aktif',
+        'Pesanan aktif',
         style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _ink),
-      ),
-      const SizedBox(height: 6),
-      const I18nText(
-        'Contoh tampilan · belum ada pesanan nyata.',
-        style: TextStyle(color: Colors.black54),
       ),
       const SizedBox(height: 16),
     ],
@@ -146,9 +175,9 @@ class _ActiveOrdersIntro extends StatelessWidget {
 
 /// Displays fixture merchant identity and preview marking.
 class _OrderMerchantRow extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -172,30 +201,31 @@ class _OrderMerchantRow extends StatelessWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
-      const _ExampleBadge(),
+      _StatusBadge(label: order.stageLabel(context)),
     ],
   );
 }
 
-/// Shows the unavailable example pickup-code placeholder.
+/// Displays a ready order’s single-use code.
 class _OrderPickupCode extends StatelessWidget {
-  const new();
+  const new({required this.code});
+  final String code;
 
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
       color: PanganKitaColors.positiveSurfaceMuted,
       borderRadius: BorderRadius.all(Radius.circular(_codeRadius)),
     ),
     child: Padding(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          I18nText('Kode pengambilan'),
+          const I18nText('Kode pengambilan'),
           I18nText(
-            'Belum tersedia',
-            style: TextStyle(
+            code,
+            style: const TextStyle(
               fontFamily: PanganKitaTheme.emphasisFontFamily,
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -217,10 +247,7 @@ class _OrderSearchField extends StatelessWidget {
   Widget build(BuildContext context) => TextField(
     autofocus: true,
     decoration: InputDecoration(
-      hintText: translateDisplayText(
-        context,
-        'Cari nama produk atau toko contoh',
-      ),
+      hintText: translateDisplayText(context, 'Cari nama produk atau toko'),
       prefixIcon: const Padding(
         padding: EdgeInsets.all(14),
         child: Image(
@@ -266,11 +293,10 @@ class _OrderTabs extends StatelessWidget {
 }
 
 /// Displays one active-order example with navigation controls.
-class _OrderExampleCard extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+class _OrderCard extends StatelessWidget {
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
@@ -280,30 +306,34 @@ class _OrderExampleCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: _cardGap,
         children: [
-          _OrderMerchantRow(food: food),
-          _OrderItemSummary(food: food),
+          _OrderMerchantRow(order: order),
+          for (final line in order.lines) _OrderItemSummary(line: line),
           const Divider(height: 1),
           Row(
             children: [
               const Icon(Icons.schedule_outlined, color: _orange, size: 18),
               const SizedBox(width: 6),
               Expanded(
-                child: I18nText('Waktu pickup contoh: ${food.pickupTime}'),
+                child: Text(
+                  '${translateDisplayText(context, 'Waktu pickup')}: '
+                  '${food.pickupTime}',
+                ),
               ),
             ],
           ),
-          const _OrderPickupCode(),
+          if (order.status == OrderStage.ready)
+            _OrderPickupCode(code: order.displayCode),
           Row(
             children: [
-              const Expanded(child: I18nText('Total pembayaran contoh')),
+              const Expanded(child: I18nText('Total pembayaran')),
               I18nText(
-                formatRupiah(food.priceRupiah),
+                formatRupiah(order.total),
                 style: Theme.of(context).textTheme.titleMedium
                     ?.copyWith(color: PanganKitaColors.brandPrimary),
               ),
             ],
           ),
-          _OrderCardActions(food: food),
+          _OrderCardActions(order: order),
         ],
       ),
     ),
@@ -312,10 +342,9 @@ class _OrderExampleCard extends StatelessWidget {
 
 /// Shows fixture item, quantity, and subtotal information.
 class _OrderItemSummary extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.line});
+  final MockLine line;
+  DemoFood get food => line.food;
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,7 +362,7 @@ class _OrderItemSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             I18nText(food.title, style: Theme.of(context).textTheme.titleSmall),
-            I18nText('1 × ${food.price}'),
+            I18nText('${line.quantity} × ${formatRupiah(line.unitPrice)}'),
           ],
         ),
       ),
@@ -343,57 +372,61 @@ class _OrderItemSummary extends StatelessWidget {
 
 /// Provides navigation actions for one example order.
 class _OrderCardActions extends StatelessWidget {
-  const new({required this.food});
-
-  final DemoFood food;
-
+  const new({required this.order});
+  final MockOrder order;
+  DemoFood get food => order.food;
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: OutlinedButton(
-          onPressed: () => Navigator.pushNamed<void>(
-            context,
-            AppRoutes.merchantChat,
-            arguments: (food: food, message: null),
+  Widget build(BuildContext context) => PairedActions(
+    child: IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () => Navigator.pushNamed<void>(
+                context,
+                AppRoutes.merchantChat,
+                arguments: (food: food, message: null),
+              ),
+              child: const I18nText('Chat Toko'),
+            ),
           ),
-          child: const I18nText('Chat Toko'),
-        ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: FilledButton(
-          onPressed: () => Navigator.pushNamed(
-            context,
-            AppRoutes.orderDetail,
-            arguments: food,
-          ).ignore(),
-          child: const I18nText(
-            'Detail Pesanan',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, height: 1.15),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.orderDetail,
+                arguments: order,
+              ).ignore(),
+              child: const I18nText(
+                'Detail Pesanan',
+                textAlign: TextAlign.center,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
-    ],
+    ),
   );
 }
 
-/// Marks an illustrative order or merchant as demo content.
-class _ExampleBadge extends StatelessWidget {
-  const new();
+/// Labels the current preparation or pickup state.
+class _StatusBadge extends StatelessWidget {
+  const new({required this.label});
+  final String label;
 
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
       color: PanganKitaColors.positiveSurfaceMuted,
       borderRadius: BorderRadius.all(Radius.circular(20)),
     ),
     child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: I18nText(
-        'Contoh',
-        style: TextStyle(color: PanganKitaColors.brandPrimary),
+        label,
+        style: const TextStyle(color: PanganKitaColors.brandPrimary),
       ),
     ),
   );

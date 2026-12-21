@@ -3,9 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_copy_draft.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
+import 'package:pangankita/features/messaging/support_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 Future<void> openMerchantFromHome(WidgetTester tester) async {
@@ -17,7 +19,7 @@ Future<void> openMerchantFromHome(WidgetTester tester) async {
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await tap(tester, find.text('Lihat pratinjau untuk toko'));
+  await openMerchantDashboard(tester);
 }
 
 void setViewport(WidgetTester tester, double width) {
@@ -47,7 +49,12 @@ Future<void> pump(
             .copyWith(textScaler: TextScaler.linear(scale)),
         child: child ?? const SizedBox.shrink(),
       ),
-      home: SurplusPage(offerDraft: draft, copyDraft: copyDraft),
+      routes: {AppRoutes.support: (_) => const SupportPage()},
+      home: SurplusPage(
+        session: MerchantPreviewSession(),
+        offerDraft: draft,
+        copyDraft: copyDraft,
+      ),
     ),
   );
 }
@@ -68,4 +75,15 @@ Future<void> reveal(WidgetTester tester, Finder target) async {
   }
   await tester.ensureVisible(target);
   await tester.pumpAndSettle();
+}
+
+/// Enters the merchant route explicitly after the buyer shortcut was removed.
+Future<void> openMerchantDashboard(WidgetTester tester) async {
+  expect(find.text('Lihat pratinjau untuk toko'), findsNothing);
+  tester
+      .state<NavigatorState>(find.byType(Navigator))
+      .pushNamed<void>(AppRoutes.merchantSurplusPreview)
+      .ignore();
+  await tester.pumpAndSettle();
+  expect(find.byType(SurplusPage), findsOneWidget);
 }

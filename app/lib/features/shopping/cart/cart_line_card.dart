@@ -22,6 +22,11 @@ class CartLineCard extends StatelessWidget {
   /// when rebuilding. Directly constructed lines may hold mutable add-ons.
   final DemoCartLine line;
 
+  static const _stockWarning = I18nText(
+    'Jumlah melebihi stok yang tersedia.',
+    style: TextStyle(color: PanganKitaColors.danger),
+  );
+
   /// Local cart state owner.
   final DemoCart cart;
 
@@ -32,17 +37,7 @@ class CartLineCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: _lineGap,
       children: [
-        ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-          child: SizedBox.square(
-            dimension: _cartPhotoSize,
-            child: Image.asset(
-              line.food.image,
-              fit: BoxFit.cover,
-              semanticLabel: line.food.title,
-            ),
-          ),
-        ),
+        _OrderPhoto(line: line),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +57,17 @@ class CartLineCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium
                     ?.copyWith(color: PanganKitaColors.brandPrimary),
               ),
+              if (line.food.savedRupiah > 0)
+                Text(
+                  formatRupiah(line.unitPrice + line.food.savedRupiah),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Colors.black54,
+                    decoration: TextDecoration.lineThrough,
+                  ),
+                ),
               _CartQuantityControls(line: line, cart: cart),
+              if (cart.remaining(line.food) < 0) _stockWarning,
             ],
           ),
         ),
@@ -106,7 +111,9 @@ class _CartQuantityControls extends StatelessWidget {
       IconButton.filledTonal(
         style: _cartQuantityStyle,
         tooltip: translateDisplayText(context, 'Tambah ${line.food.title}'),
-        onPressed: line.quantity < DemoCart.quantityLimit
+        onPressed:
+            line.quantity < DemoCart.quantityLimit &&
+                cart.remaining(line.food) > 0
             ? () => cart.setQuantity(line.id, line.quantity + 1)
             : null,
         icon: const Icon(Icons.add),
@@ -120,3 +127,55 @@ final ButtonStyle _cartQuantityStyle = IconButton.styleFrom(
   foregroundColor: PanganKitaColors.textPrimary,
   disabledForegroundColor: Colors.grey,
 );
+
+class _OrderPhoto extends StatelessWidget {
+  const new({required this.line});
+  final DemoCartLine line;
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: const BorderRadius.all(Radius.circular(12)),
+    child: SizedBox.square(
+      dimension: _cartPhotoSize,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            line.food.image,
+            fit: BoxFit.cover,
+            semanticLabel: line.food.title,
+          ),
+          if (line.food.savedRupiah > 0)
+            Padding(
+              padding: const EdgeInsets.all(PanganKitaSpacing.xs),
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      color: Color(0xffbf5100),
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 3,
+                        horizontal: 5,
+                      ),
+                      child: I18nText(
+                        line.food.saving,
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}

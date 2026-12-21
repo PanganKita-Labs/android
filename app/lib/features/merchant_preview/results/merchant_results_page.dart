@@ -8,6 +8,7 @@ import 'package:pangankita/features/merchant_preview/merchant_bottom_navigation.
 import 'package:pangankita/features/merchant_preview/merchant_preview_session.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
+import 'package:pangankita/shared/paired_actions.dart';
 
 part 'merchant_results_week.dart';
 
@@ -28,17 +29,18 @@ AppLocalizations _strings(BuildContext context) =>
 /// Shows empty and synthetic weekly merchant results, never measured outcomes.
 class MerchantResultsPage extends StatefulWidget {
   /// Creates the local merchant results preview.
-  const new({super.key});
+  const new({required this.session, super.key});
+
+  /// Store state shared across role switches.
+  final MerchantPreviewSession session;
 
   @override
   State<MerchantResultsPage> createState() => _MerchantResultsPageState();
 }
 
 class _MerchantResultsPageState extends State<MerchantResultsPage> {
-  int _period = 0;
-  late final MerchantPreviewSession _session = MerchantPreviewSession.fromRoute(
-    context,
-  );
+  int _period = _weekPeriod;
+  MerchantPreviewSession get _session => widget.session;
   DateTimeRange? _range;
   Future<void> _select(int index) async {
     if (index != _customPeriod) {
@@ -129,7 +131,7 @@ class _MerchantResultsPageState extends State<MerchantResultsPage> {
             ),
             const SizedBox(height: 8),
             if (showingWeek)
-              const _MerchantResultsWeek()
+              _MerchantResultsWeek(_session)
             else ...[
               const _ResultsMetrics(),
               const SizedBox(height: 12),
@@ -192,7 +194,7 @@ class _ResultsHeader extends StatelessWidget {
                 ),
               ),
               Text(
-                strings.merchantResultsStore,
+                merchantSubtitle(context),
                 style: const TextStyle(color: _muted, fontSize: 15),
               ),
             ],
@@ -257,76 +259,52 @@ class _EmptyResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = _strings(context);
-    return Column(
-      children: [
-        const _ResultsIllustration(),
-        const SizedBox(height: 8),
-        Text(
-          strings.merchantResultsEmptyTitle,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: _ink,
-            fontFamily: PanganKitaTheme.emphasisFontFamily,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          strings.merchantResultsEmptyDescription,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: _muted, fontSize: 15),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton(
-            onPressed: () => Navigator.pushReplacementNamed(
-              context,
-              AppRoutes.merchantOrdersPreview,
-              arguments: session,
+    return PairedActions(
+      child: Column(
+        children: [
+          const _ResultsIllustration(),
+          const SizedBox(height: 8),
+          Text(
+            strings.merchantResultsEmptyTitle,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: _ink,
+              fontFamily: PanganKitaTheme.emphasisFontFamily,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
             ),
-            child: Text(strings.merchantResultsViewOrders),
           ),
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton(
-            onPressed: onChoosePeriod,
-            child: Text(strings.merchantResultsChangePeriod),
+          const SizedBox(height: 12),
+          Text(
+            strings.merchantResultsEmptyDescription,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: _muted, fontSize: 15),
           ),
-        ),
-        const SizedBox(height: 8),
-        const _ResultsNotice(),
-      ],
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: () => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.merchantOrdersPreview,
+                arguments: session,
+              ),
+              child: Text(strings.merchantResultsViewOrders),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: onChoosePeriod,
+              child: Text(strings.merchantResultsChangePeriod),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
     );
   }
-}
-
-class _ResultsNotice extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(12),
-    decoration: const BoxDecoration(
-      color: Color(0xFFE8F4ED),
-      borderRadius: _cardRadius,
-    ),
-    child: Row(
-      children: [
-        const Icon(Icons.info_outline, color: _green),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            _strings(context).merchantResultsDemoNotice,
-            style: const TextStyle(color: _green),
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 class _PeriodTabs extends StatelessWidget {

@@ -10,12 +10,13 @@ import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timin
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 
 import '../../helpers/font_test_utils.dart';
+import '../../helpers/surplus_test_utils.dart' show openMerchantDashboard;
 
 const _editor = 'Tambah makanan';
 const _timing = 'Lanjut ke waktu & penyimpanan';
 const _ingredients = 'Lanjut ke bahan & alergen';
 const _save = 'Simpan draf';
-const _confirmed = 'Saya sudah memeriksa isian contoh ini.';
+const _confirmed = 'Saya sudah memeriksa informasi ini.';
 const _sample = MerchantOfferIngredientsDraft(
   ingredients: 'Tepung terigu, susu',
   allergens: {MerchantOfferAllergen.wheat, MerchantOfferAllergen.milk},
@@ -49,14 +50,14 @@ void main() {
     final owner = await _openDraft(tester);
     final prior = owner.value;
     final review = find.byType(MerchantOfferReviewPage);
-    await _tap(tester, 'Tinjau draf contoh');
+    await _tap(tester, 'Tinjau draf');
     expect(
       tester.widget<MerchantOfferReviewPage>(review).offer?.ingredients,
       same(_sample),
     );
     await _tap(tester, 'Kembali ke draf');
     await _edit(tester, find.byType(TextFormField).last, 'Roti dan kacang');
-    await _tap(tester, 'Tinjau draf contoh');
+    await _tap(tester, 'Tinjau draf');
     expect(tester.widget<MerchantOfferReviewPage>(review).offer, isNotNull);
     expect(
       tester.widget<MerchantOfferReviewPage>(review).offer?.ingredients,
@@ -176,7 +177,7 @@ Future<ValueNotifier<MerchantOfferDraft?>> _openDraft(
       .pushNamed<void>(AppRoutes.home)
       .ignore();
   await tester.pumpAndSettle();
-  await _tap(tester, 'Lihat pratinjau untuk toko');
+  await openMerchantDashboard(tester);
   final owner = tester.widget<SurplusPage>(find.byType(SurplusPage)).offerDraft
     ..value = _draft();
   await tester.pumpAndSettle();

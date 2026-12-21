@@ -21,7 +21,10 @@ class _ReportNeedsInformation extends StatelessWidget {
         const _ExamplePhotoRequest(),
         const SizedBox(height: _space),
         Text(
-          strings.reportStatusReplyHint,
+          translateDisplayText(
+            context,
+            'Tidak punya foto? Balas dengan jumlah paket yang diterima.',
+          ),
           style: const TextStyle(color: _muted),
         ),
         const SizedBox(height: _gutter),
@@ -73,7 +76,10 @@ class _ExamplePhotoRequest extends StatelessWidget {
                         ?.copyWith(color: attention),
                   ),
                   Text(
-                    strings.reportStatusPhotoRequest,
+                    translateDisplayText(
+                      context,
+                      'Toko meminta foto label atau kemasan produk.',
+                    ),
                     style: const TextStyle(color: attention),
                   ),
                 ],
@@ -88,20 +94,18 @@ class _ExamplePhotoRequest extends StatelessWidget {
 
 class _ExamplePendingRequest extends StatelessWidget {
   const new();
-
   @override
   Widget build(BuildContext context) {
-    final strings = _reportStrings(context);
     return _ReportCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            strings.reportStatusSampleRequest,
+            translateDisplayText(context, 'Permintaan'),
             style: const TextStyle(color: _muted),
           ),
           I18nText(
-            'Pengembalian dana · Rp30.000',
+            _Case.of(context).request(context),
             style: Theme.of(context).textTheme.titleMedium
                 ?.copyWith(color: _ink),
           ),
@@ -119,26 +123,25 @@ class _ExtraInformationActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = _reportStrings(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FilledButton.icon(
-          icon: const Icon(Icons.add_photo_alternate_outlined),
-          onPressed: () => _showOfflineNotice(context),
-          label: const I18nText('Tambahkan informasi'),
-        ),
-        const SizedBox(height: _space),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.chat_bubble_outline),
-          onPressed: () => _showOfflineNotice(context),
-          label: Text(strings.reportStatusReplyWithoutPhoto),
-        ),
-      ],
+    return PairedActions(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton.icon(
+            icon: const Icon(Icons.add_photo_alternate_outlined),
+            onPressed: () => _Case.of(context).onReply(true),
+            label: const I18nText('Tambahkan informasi'),
+          ),
+          const SizedBox(height: _space),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.chat_bubble_outline),
+            onPressed: () => _Case.of(context).onReply(false),
+            label: Text(strings.reportStatusReplyWithoutPhoto),
+          ),
+        ],
+      ),
     );
   }
-
-  void _showOfflineNotice(BuildContext context) =>
-      DemoNotice.show(context, _cannotSendReportInformation);
 }
 
 class _OutcomeHeading extends StatelessWidget {

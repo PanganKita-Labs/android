@@ -4,17 +4,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/features/merchant_preview/offers/merchant_offer_editor_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
+import 'package:pangankita/features/messaging/support_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 import '../../helpers/font_test_utils.dart';
 import '../../helpers/surplus_test_utils.dart' as surplus;
 
-const _menu = 'Opsi pratinjau toko';
-const _entry = 'Simulasi gagal memuat';
+const _menu = 'Opsi toko';
+const _entry = 'Gagal memuat';
 const _title = 'Gagal memuat penawaran';
 const _retry = 'Coba lagi';
-const _draft = 'Buka draf tersimpan';
-const _support = 'Hubungi kami (demo)';
+const _draft = 'Buka draf';
+const _support = 'Hubungi kami';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,7 +37,10 @@ void main() {
     expect(find.byIcon(Icons.refresh_rounded), findsOneWidget);
     expect(find.text('Butuh bantuan?'), findsOneWidget);
     expect(find.byType(Image), findsNothing);
-    expect(find.textContaining('tanpa menghubungi server'), findsOneWidget);
+    expect(
+      find.textContaining('Periksa koneksi dan coba lagi.'),
+      findsOneWidget,
+    );
     final page = find.byType(SurplusPage);
     expect(
       ModalRoute.of(tester.element(page))?.settings.name,
@@ -49,7 +53,7 @@ void main() {
     await tester.pump();
     expect(find.text(_title), findsOneWidget);
     expect(tester.widget<FilledButton>(retry).onPressed, isNull);
-    expect(find.textContaining('Mencoba lagi daftar contoh.'), findsOneWidget);
+    expect(find.textContaining('Mencoba lagi…'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
     expect(find.text(_title), findsNothing);
@@ -62,7 +66,7 @@ void main() {
   });
 
   testWidgets(
-    'draft and support buttons never report fake data or leave Surplus',
+    'missing drafts give feedback and support opens the local help page',
     (tester) async {
       surplus.setViewport(tester, 390);
       await surplus.pump(tester);
@@ -71,19 +75,16 @@ void main() {
       expect(find.text('Draf (1)'), findsNothing);
       expect(find.textContaining('Tidak ada draf'), findsNothing);
       await surplus.tap(tester, find.widgetWithText(OutlinedButton, _draft));
-      final absent = find.text(
-        'Tidak ada draf yang tersimpan dalam sesi pratinjau ini.',
-      );
+      final absent = find.text('Tidak ada draf tersimpan.');
       await surplus.reveal(tester, absent);
       expect(absent, findsOneWidget);
 
       await surplus.tap(tester, find.widgetWithText(TextButton, _support));
-      final disconnected = find.text(
-        'Kontak bantuan toko tidak tersambung dalam simulasi ini.',
-      );
-      await surplus.reveal(tester, disconnected);
-      expect(disconnected, findsOneWidget);
+      expect(find.byType(SupportPage), findsOneWidget);
       expect(absent, findsNothing);
+      expect(find.byType(SurplusPage), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(find.byType(SurplusPage), findsOneWidget);
 
       await tester.drag(find.byType(Scrollable).first, const Offset(0, 490));
@@ -140,7 +141,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(SurplusPage), findsNothing);
-    expect(find.text('Lihat pratinjau untuk toko'), findsOneWidget);
+    expect(find.text('Lihat pratinjau untuk toko'), findsNothing);
   });
 
   testWidgets('back returns to closed but retry returns to active', (
@@ -175,17 +176,14 @@ void main() {
     await surplus.reveal(tester, name);
     await tester.enterText(name, 'Draf roti contoh yang disimpan');
     await surplus.tap(tester, find.text('Simpan draf'));
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     await surplus.tap(tester, find.byType(BackButton));
     await _openFailure(tester);
 
     expect(find.text('Draf (1)'), findsOneWidget);
     await surplus.tap(
       tester,
-      find.widgetWithText(OutlinedButton, 'Buka draf tersimpan (1)'),
+      find.widgetWithText(OutlinedButton, 'Buka draf (1)'),
     );
     final editor = find.byType(MerchantOfferEditorPage);
     expect(
@@ -196,10 +194,7 @@ void main() {
       tester.widget<TextFormField>(name).controller?.text,
       'Draf roti contoh yang disimpan',
     );
-    expect(
-      find.textContaining('Draf tersimpan untuk sesi ini'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Draf tersimpan'), findsOneWidget);
     await surplus.tap(tester, find.byType(BackButton));
     expect(find.text(_title), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -228,7 +223,7 @@ void main() {
       );
 
       await surplus.tap(tester, draft);
-      final feedback = find.textContaining('Tidak ada draf yang tersimpan');
+      final feedback = find.textContaining('Tidak ada draf tersimpan');
       await surplus.reveal(tester, feedback);
       expect(feedback.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);

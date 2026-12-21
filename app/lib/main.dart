@@ -15,10 +15,10 @@ Future<void> main() async {
   final _ = WidgetsFlutterBinding.ensureInitialized();
 
   var initialLocale = const Locale('id');
+  SharedPreferencesAsync? preferences;
   try {
-    final stored = await SharedPreferencesAsync().getString(
-      'pangankita.ui.locale',
-    );
+    preferences = SharedPreferencesAsync();
+    final stored = await preferences.getString('pangankita.ui.locale');
     initialLocale = switch (stored) {
       'en' => const Locale('en'),
       'zh_Hans' => const Locale.fromSubtags(
@@ -27,8 +27,8 @@ Future<void> main() async {
       ),
       _ => const Locale('id'),
     };
-  } on Exception catch (error) {
-    debugPrint('Unable to load language preference: $error');
+  } on Exception {
+    debugPrint('Unable to load language preference.');
   }
   LicenseRegistry.addLicense(() async* {
     final license = await rootBundle.loadString('assets/fonts/Geist-OFL.txt');
@@ -38,5 +38,5 @@ Future<void> main() async {
     );
     yield LicenseEntryWithLineBreaks(['Satoshi'], satoshiLicense);
   });
-  runApp(PanganKitaApp(initialLocale: initialLocale));
+  runApp(PanganKitaApp(initialLocale: initialLocale, preferences: preferences));
 }

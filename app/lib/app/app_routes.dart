@@ -12,7 +12,19 @@ abstract final class AppRoutes {
   /// Demo sign in.
   static const login = '/login';
 
-  /// Demo account form.
+  /// Choose which role to use for the current account.
+  static const chooseRole = '/choose-role';
+
+  /// Continue with a local provider identity.
+  static const chooseAccount = '/choose-account';
+
+  /// Registration form after choosing a role.
+  static const registerDetails = '/register/details';
+
+  /// Share a product in the local chat or copy its details.
+  static String share(String id) => '/products/$id/share';
+
+  /// Registration role selection.
   static const register = '/register';
 
   /// Demo registration verification.
@@ -191,4 +203,7 @@ enum NearbyOrigin {
 
   /// The list sits above the map tab and can return to its selection.
   mapTab,
+
+  /// The home banner opens the store list ranked by mock sales.
+  bestSellers,
 }

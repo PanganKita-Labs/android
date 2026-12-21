@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/reference_icon.dart';
+
+const _dotSize = 8.0;
+const _avatarSize = 22.0;
 
 /// Reference greeting and selected example area; no geolocation is collected.
 class HomeHeader extends StatelessWidget {
@@ -50,10 +54,12 @@ class HomeHeader extends StatelessWidget {
         ),
         onPressed: () =>
             Navigator.pushNamed<void>(context, AppRoutes.notifications),
-        icon: const Badge(
-          smallSize: 8,
-          backgroundColor: Color(0xFFAF0014),
-          child: ReferenceIcon('bell', size: 23),
+        icon: Badge(
+          isLabelVisible:
+              DemoSession.maybeOf(context)?.account.hasUnreadNotices ?? true,
+          smallSize: _dotSize,
+          backgroundColor: const Color(0xFFAF0014),
+          child: const ReferenceIcon('bell', size: 23),
         ),
       ),
     ],
@@ -69,10 +75,13 @@ class _HomeAvatarLink extends StatelessWidget {
     onTap: () => Navigator.pushNamed(context, AppRoutes.profile).ignore(),
     customBorder: const CircleBorder(),
     child: Tooltip(
-      message: translateDisplayText(context, 'Buka profil contoh'),
-      child: const CircleAvatar(
-        radius: 22,
-        backgroundImage: AssetImage('assets/prototype/avatar.webp'),
+      message: translateDisplayText(context, 'Buka profil'),
+      child: CircleAvatar(
+        radius: _avatarSize,
+        backgroundImage: AssetImage(
+          DemoSession.maybeOf(context)?.account.avatar ??
+              'assets/prototype/avatar.webp',
+        ),
       ),
     ),
   );
@@ -93,10 +102,10 @@ class _HomeLocationSummary extends StatelessWidget {
       Text.rich(
         TextSpan(
           text: translateDisplayText(context, 'Selamat Pagi, '),
-          children: const [
+          children: [
             TextSpan(
-              text: 'Vincent',
-              style: TextStyle(fontWeight: FontWeight.w700),
+              text: DemoSession.maybeOf(context)?.account.name ?? 'Vincent',
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ],
         ),
@@ -110,7 +119,7 @@ class _HomeLocationSummary extends StatelessWidget {
       ),
       const SizedBox(height: 1),
       Tooltip(
-        message: 'Pilih lokasi',
+        message: translateDisplayText(context, 'Pilih lokasi'),
         child: InkWell(
           onTap: onLocationTap,
           child: Padding(

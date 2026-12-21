@@ -1,5 +1,8 @@
 import 'package:pangankita/shared/format_rupiah.dart';
 
+/// Store key used by the local catalog, favorites and buyer conversations.
+extension type const StoreName(String value);
+
 /// Illustrative listing copied from the supplied local prototype.
 /// Prices, stock, ratings, and merchants are display examples, not live offers.
 class DemoFood {
@@ -23,7 +26,8 @@ class DemoFood {
     required this.stock,
     this.flash = false,
     this.searchTerms = '',
-    this.pickupAddress = 'Lokasi toko contoh',
+    this.pickupAddress = 'Medan',
+    this.imageAsset,
   }) : assert(
          originalRupiah > 0 &&
              originalRupiah >= priceRupiah &&
@@ -39,6 +43,9 @@ class DemoFood {
 
   /// Reference merchant name.
   final String merchant;
+
+  /// Shared across products offered by this store.
+  StoreName get store => StoreName(merchant);
 
   /// Illustrative pickup address; not a real location integration.
   final String pickupAddress;
@@ -79,6 +86,26 @@ class DemoFood {
   /// Reference distance or countdown, not a live timer.
   final String distance;
 
+  static const _mawarMetres = 250;
+  static const _raihanMetres = 800;
+  static const _kesawanMetres = 1200;
+  static const _hisanaMetres = 400;
+  static const _nearbyMetres = 100;
+  static const _bakeryMetres = 350;
+
+  /// Sample walking distance, independent of flash-sale countdown labels.
+  int get metres => switch (id) {
+    'buns' || 'garlic-bread' => _mawarMetres,
+    'roti' => _raihanMetres,
+    'soto' => _kesawanMetres,
+    'chicken' => _hisanaMetres,
+    'croissant' || 'chocolate' => _bakeryMetres,
+    _ => _nearbyMetres,
+  };
+
+  /// Store status in the sample neighborhood.
+  bool get openNow => id != 'roti';
+
   /// Illustrative stock label.
   final String stock;
 
@@ -88,13 +115,11 @@ class DemoFood {
   /// Additional local keywords for illustrative search.
   final String searchTerms;
 
-  /// Resolves the local prototype image path for [id].
-  ///
-  /// Every ID currently resolves to `assets/prototype/<id>.webp`, including
-  /// `garlic-bread`. This getter does not check whether that asset exists.
-  String get image => id == 'garlic-bread'
-      ? 'assets/prototype/garlic-bread.webp'
-      : 'assets/prototype/$id.webp';
+  /// Asset selected by a merchant instead of the default ID-based path.
+  final String? imageAsset;
+
+  /// Bundled photo, including for newly published products.
+  String get image => imageAsset ?? 'assets/prototype/$id.webp';
 
   /// Tests a local category filter and a case-insensitive text match.
   ///
@@ -117,12 +142,12 @@ class DemoFood {
     merchant: 'Mawar Bakery & Cake',
     pickupAddress: 'Mandala by Pass, Medan',
     title: 'Best Cheesy Garlic Bread',
-    rating: '4.8 (contoh)',
+    rating: '4.8 (106+ ratings)',
     priceRupiah: 32000,
     originalRupiah: 80000,
     pickupTime: '20.30',
-    distance: 'Belum tersedia',
-    stock: 'Stok contoh',
+    distance: '250 m',
+    stock: 'Sisa 4 paket',
   );
 
   /// Categories from the reference.
@@ -146,7 +171,7 @@ class DemoFood {
     originalRupiah: 65000,
     pickupTime: '20.30',
     distance: '30 menit lagi',
-    stock: 'Sisa 2 kotak',
+    stock: 'Sisa 5 paket',
     flash: true,
   );
 

@@ -3,7 +3,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-const _headingSize = 30.0;
+const _headingSize = 24.0;
 const _narrowWidth = 320.0;
 const _compactWidth = 360.0;
 const _narrowContentBudget = 420.0;

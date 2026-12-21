@@ -11,37 +11,64 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  testWidgets('Home merchant banner opens searchable store examples', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: PanganKitaTheme.light,
-        home: const HomePage(),
-        routes: {AppRoutes.nearbyStores: (context) => const NearbyStoresPage()},
-      ),
-    );
-    await tester.scrollUntilVisible(
-      find.text('Mau lihat berdasarkan toko?'),
-      160,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Mau lihat berdasarkan toko?'));
-    await tester.pumpAndSettle();
-    expect(find.text('Toko di Sekitarmu'), findsOneWidget);
-    expect(find.textContaining('belum memakai lokasi'), findsOneWidget);
-    expect(find.text('Mawar Bakery & Cake'), findsOneWidget);
-    expect(find.textContaining('ulasan contoh'), findsWidgets);
-    expect(find.text('jarak belum ada'), findsWidgets);
-    expect(find.text('produk contoh'), findsWidgets);
-    await tester.enterText(find.byType(TextField), 'Soto');
-    await tester.pumpAndSettle();
-    expect(find.text('Soto Kesawan'), findsOneWidget);
-    expect(find.text('Mawar Bakery & Cake'), findsNothing);
-    await tester.tap(find.byTooltip('Kembali'));
-    await tester.pumpAndSettle();
-    expect(find.text('Mau lihat berdasarkan toko?'), findsOneWidget);
-  });
+  testWidgets(
+    'Home merchant banner opens full store cards with filters and no search',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: PanganKitaTheme.light,
+          home: const HomePage(),
+          routes: {
+            AppRoutes.nearbyStores: (context) => const NearbyStoresPage(),
+          },
+        ),
+      );
+      await tester.scrollUntilVisible(
+        find.text('Toko Terlaris'),
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Temukan toko favorit banyak orang.'), findsOneWidget);
+      await tester.tap(find.text('Toko Terlaris'));
+      await tester.pumpAndSettle();
+      expect(find.text('Toko di Sekitarmu'), findsOneWidget);
+      expect(find.text('4 toko'), findsOneWidget);
+      final firstStore = find.byType(Card).first;
+      expect(
+        find.descendant(of: firstStore, matching: find.text('Soto Kesawan')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Terdekat'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: firstStore,
+          matching: find.text('Mawar Bakery & Cake'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Mawar Bakery & Cake'), findsOneWidget);
+      expect(find.textContaining('ulasan'), findsWidgets);
+      expect(find.text('Jarak'), findsWidgets);
+      expect(find.text('produk'), findsWidgets);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text('Hemat 60%'), findsOneWidget);
+      expect(find.text('250 m'), findsOneWidget);
+      await tester.tap(find.text('Toko Terlaris'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: firstStore, matching: find.text('Soto Kesawan')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Buka Sekarang'));
+      await tester.pumpAndSettle();
+      expect(find.text('3 toko'), findsOneWidget);
+      expect(find.text('Raihan Bakery & Cake'), findsNothing);
+      await tester.tap(find.byTooltip('Kembali'));
+      await tester.pumpAndSettle();
+      expect(find.text('Toko Terlaris'), findsOneWidget);
+    },
+  );
 
   for (final width in [320.0, 360.0, 390.0, 412.0]) {
     for (final scale in [1.0, 1.6]) {
@@ -63,11 +90,12 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        expect(find.text('Toko Terlaris'), findsNothing);
         final firstFilterY = tester.getTopLeft(find.text('Terdekat')).dy;
         expect(tester.getTopLeft(find.text('Rating')).dy, firstFilterY);
-        expect(find.textContaining('ulasan contoh'), findsWidgets);
-        expect(find.text('jarak belum ada'), findsWidgets);
-        expect(find.text('produk contoh'), findsWidgets);
+        expect(find.textContaining('ulasan'), findsWidgets);
+        expect(find.text('Jarak'), findsWidgets);
+        expect(find.text('produk'), findsWidgets);
         await tester.scrollUntilVisible(
           find.text('Hisana Fried Chicken'),
           120,

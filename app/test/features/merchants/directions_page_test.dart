@@ -28,10 +28,10 @@ void main() {
     await tester.tap(find.text('Petunjuk Arah'));
     await tester.pumpAndSettle();
     expect(find.byType(DirectionsPage), findsOneWidget);
-    expect(find.text('Rute ilustrasi'), findsOneWidget);
+    expect(find.text('250 m'), findsOneWidget);
     await tester.tap(find.text('Motor'));
     await tester.pumpAndSettle();
-    expect(find.text('Motor • jarak dan waktu belum tersedia'), findsOneWidget);
+    expect(find.text('Motor • 250 m • 2 menit'), findsOneWidget);
     await tester.tap(find.byTooltip('Kembali ke peta toko'));
     await tester.pumpAndSettle();
     expect(find.byType(NearbyMapPage), findsOneWidget);

@@ -103,7 +103,7 @@ class _ReportStepText extends StatelessWidget {
       Text(stage.detail(context), style: const TextStyle(color: _muted)),
       if (stage == _ReportStage.review) ...[
         const SizedBox(height: PanganKitaSpacing.xs),
-        const I18nText('Dalam contoh ini, rincian diperiksa bersama toko.'),
+        const I18nText('Rincian diperiksa bersama toko.'),
       ],
     ],
   );
@@ -133,15 +133,12 @@ enum _ReportStage {
   };
 
   String detail(BuildContext context) => switch (this) {
-    received => translateDisplayText(context, '14 Des · 19.32 WIB'),
-    review => translateDisplayText(context, '14 Des · 19.40 WIB'),
-    decision => translateDisplayText(
-      context,
-      'Belum ada keputusan dalam contoh ini.',
-    ),
-    exampleReceived => _reportStrings(context).reportStatusSampleReceivedAt,
-    exampleRequest => _reportStrings(context).reportStatusSampleRequestedAt,
-    exampleApproval => _reportStrings(context).reportStatusSampleApprovalAt,
-    exampleDone => _reportStrings(context).reportStatusSampleDoneAt,
+    received => translateDisplayText(context, '14 Des · 19.55 WIB'),
+    review => translateDisplayText(context, '14 Des · 19.57 WIB'),
+    decision => translateDisplayText(context, 'Menunggu keputusan toko.'),
+    exampleReceived => translateDisplayText(context, '14 Des · 19.55 WIB'),
+    exampleRequest => translateDisplayText(context, '14 Des · 20.05 WIB'),
+    exampleApproval => translateDisplayText(context, '14 Des · 20.18 WIB'),
+    exampleDone => translateDisplayText(context, '14 Des · 20.20 WIB'),
   };
 }

@@ -168,11 +168,11 @@
   "@uiNoFoodsMatchYourSearch": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiWantToBrowseByStore": "Mau lihat berdasarkan toko?",
+  "uiWantToBrowseByStore": "Toko Terlaris",
   "@uiWantToBrowseByStore": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiExploreNearbyMerchants": "Jelajahi semua merchant di dekatmu",
+  "uiExploreNearbyMerchants": "Temukan toko favorit banyak orang.",
   "@uiExploreNearbyMerchants": {
     "description": "Localizes a previously hard-coded UI message."
   },
@@ -457,7 +457,7 @@
   "@uiHowCanWeHelp": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiContactCustomerSupport": "Hubungi Customer Service",
+  "uiContactCustomerSupport": "Hubungi CS",
   "@uiContactCustomerSupport": {
     "description": "Localizes a previously hard-coded UI message."
   },
@@ -1286,7 +1286,7 @@
   "@uiNoSampleFavoriteFoods": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "uiRemoveValueFromDemoFavorites": "Hapus {arg0} dari favorit contoh",
+  "uiRemoveValueFromDemoFavorites": "Hapus {arg0} dari favorit",
   "@uiRemoveValueFromDemoFavorites": {
     "description": "Localizes a previously hard-coded UI message.",
     "placeholders": {
@@ -1793,8 +1793,8 @@
   "@uiPackOf52": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "introTitle": "Lebih Hemat\ndengan Makanan\nSurplus",
-  "introBody": "Pilih makanan yang belum terjual di toko sekitar. Ambil sendiri pesananmu sesuai jadwal yang tertera.",
+  "introTitle": "Lebih Hemat dengan\nMakanan Surplus",
+  "introBody": "Pilih makanan dari toko sekitar.\nAmbil sendiri sesuai jadwal.",
   "authWelcome": "Selamat datang kembali",
   "authCreate": "Buat akun baru",
   "authReset": "Buat kata sandi baru",
@@ -1806,14 +1806,14 @@
   "authConfirm": "Konfirmasi kata sandi",
   "authMismatch": "Konfirmasi kata sandi tidak cocok.",
   "authRule": "Minimal 8 karakter, termasuk huruf dan angka.",
-  "authFinish": "Selesaikan simulasi",
+  "authFinish": "Simpan kata sandi",
   "authForgot": "Lupa kata sandi?",
   "authSocial": "Atau lanjutkan dengan",
-  "authEmailHint": "nama@contoh.com",
+  "authEmailHint": "nama@email.com",
   "settingsDevice": "Akun dan perangkat",
   "settingsRecovery": "Pulihkan kata sandi",
-  "settingsExamples": "Notifikasi contoh",
-  "settingsReset": "Pilihan diatur ulang saat halaman ini dibuka kembali.",
+  "settingsExamples": "Notifikasi",
+  "settingsReset": "Pilih notifikasi yang ingin kamu terima.",
   "termsDemo": "Dokumen resmi belum tersedia. Halaman ini menjelaskan batasan demo.",
   "termsAccount": "Pendaftaran dan pemulihan kata sandi hanya simulasi. Tidak ada akun yang dibuat.",
   "termsFood": "Makanan, harga, stok, dan pesanan adalah contoh. Keranjang tidak membuat reservasi.",
@@ -2018,10 +2018,10 @@
   "@uiTryAnotherSearchTerm": {
     "description": "Localizes a previously hard-coded UI message."
   },
-  "merchantLoadingEntry": "Simulasi memuat penawaran",
-  "merchantOfflineEntry": "Simulasi offline",
+  "merchantLoadingEntry": "Muat ulang",
+  "merchantOfflineEntry": "Offline",
   "merchantOfflineStatus": "Sedang offline",
-  "merchantOfflineUpdated": "Data contoh pukul 18.20 WIB",
+  "merchantOfflineUpdated": "Data pukul 18.20 WIB",
   "merchantOfflineStock": "{count} tersedia · Data pukul 18.20 WIB",
   "@merchantOfflineStock": {
     "description": "Stock in a read-only example from the offline preview.",
@@ -2043,7 +2043,7 @@
     }
   },
   "merchantOfflineDraftTitle": "Buat draf saat offline",
-  "merchantOfflineDraftHint": "Draf hanya tersimpan selama sesi ini dan tidak akan diunggah.",
+  "merchantOfflineDraftHint": "Simpan draf dan lanjutkan saat terhubung kembali.",
   "merchantOfflineDraft": "Buat draf offline",
   "merchantOfflineRetry": "Mencoba lagi…",
   "uiMerchantPreviewLink": "Lihat pratinjau untuk toko",
@@ -2134,11 +2134,11 @@
   "@merchantSurplusClosedTab": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
-  "merchantSurplusDraftEmpty": "1 draf contoh · belum dapat diedit",
+  "merchantSurplusDraftEmpty": "Belum ada draf tersimpan.",
   "@merchantSurplusDraftEmpty": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
-  "merchantSurplusClosedEmpty": "Belum ada penawaran ditutup dalam contoh ini",
+  "merchantSurplusClosedEmpty": "Belum ada penawaran ditutup",
   "@merchantSurplusClosedEmpty": {
     "description": "Localized text for the merchant Surplus fixture, not live data."
   },
@@ -2208,7 +2208,7 @@
   "@merchantOrdersCompletedTab": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersTabCount": "{label}, {count} pesanan contoh",
+  "merchantOrdersTabCount": "{label}, {count} pesanan",
   "@merchantOrdersTabCount": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2222,15 +2222,15 @@
       }
     }
   },
-  "merchantOrdersReadyEmpty": "Belum ada pesanan siap diambil dalam contoh ini.",
+  "merchantOrdersReadyEmpty": "Belum ada pesanan siap diambil saat ini.",
   "@merchantOrdersReadyEmpty": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersCompletedEmpty": "Belum ada pesanan selesai dalam contoh ini.",
+  "merchantOrdersCompletedEmpty": "Belum ada pesanan selesai.",
   "@merchantOrdersCompletedEmpty": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersQueueAlert": "{count} pesanan perlu disiapkan · contoh",
+  "merchantOrdersQueueAlert": "{count} pesanan perlu disiapkan",
   "@merchantOrdersQueueAlert": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2268,7 +2268,7 @@
   "@merchantOrdersChocolateBread": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
-  "merchantOrdersBuyer": "{reference} · Pembeli contoh {buyer}",
+  "merchantOrdersBuyer": "{reference} · {buyer}",
   "@merchantOrdersBuyer": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2296,7 +2296,7 @@
       }
     }
   },
-  "merchantOrdersPayment": "{amount} · Bayar di toko (contoh)",
+  "merchantOrdersPayment": "{amount} · Bayar di toko",
   "@merchantOrdersPayment": {
     "description": "Text for the local merchant order queue, not real transactions.",
     "placeholders": {
@@ -2306,7 +2306,7 @@
       }
     }
   },
-  "merchantOrdersColdNote": "Contoh catatan: serahkan tetap dingin",
+  "merchantOrdersColdNote": "Catatan: serahkan tetap dingin",
   "@merchantOrdersColdNote": {
     "description": "Text for the local merchant order queue, not real transactions."
   },
@@ -2315,7 +2315,7 @@
   "merchantOfferMerchant": "Toko Roti Sore · Medan",
   "merchantOfferStep": "Langkah 1 dari 4 · Detail penawaran",
   "merchantOfferChangePhoto": "Ubah foto",
-  "merchantOfferPhotoHelp": "Pilih foto contoh untuk pratinjau ini.",
+  "merchantOfferPhotoHelp": "Foto makanan",
   "merchantOfferCroissant": "Croissant isi krim",
   "merchantOfferChocolateBread": "Roti isi cokelat",
   "merchantOfferSampleContents": "1 croissant",
@@ -2328,17 +2328,17 @@
   "merchantOfferSurplusPrice": "Harga surplus",
   "merchantOfferSavings": "Hemat {percent}%",
   "merchantOfferPackages": "Paket yang tersedia",
-  "merchantOfferPackagesHelp": "Hanya jumlah yang belum dipesan (contoh).",
+  "merchantOfferPackagesHelp": "Hitung hanya paket yang belum dipesan.",
   "merchantOfferAddPack": "Tambah satu paket",
   "merchantOfferRemovePack": "Kurangi satu paket",
   "merchantOfferContents": "Isi per paket",
   "merchantOfferContentsHint": "Misal: 1 croissant, 2 roti, dll.",
   "merchantOfferSaveDraft": "Simpan draf",
   "merchantOfferSaveUnavailable": "Draf tidak bisa disimpan dari halaman ini.",
-  "merchantOfferSaved": "Draf tersimpan untuk sesi ini · {time}",
+  "merchantOfferSaved": "Draf tersimpan · {time}",
   "merchantOfferLocalOnly": "Draf hanya berlaku dalam sesi pratinjau.",
   "merchantOfferNext": "Lanjut ke waktu & penyimpanan",
-  "merchantOfferNextUnavailable": "Waktu dan penyimpanan belum tersedia. Penawaran tidak diterbitkan.",
+  "merchantOfferNextUnavailable": "Buka kembali draf dari Surplus.",
   "merchantOfferRequired": "Wajib diisi.",
   "merchantOfferPriceError": "Masukkan harga rupiah bulat di atas nol.",
   "merchantOfferDiscountError": "Harga surplus harus di bawah harga awal.",
@@ -2673,7 +2673,7 @@
   "orderReportDemoFailureRetains": "Isian masih ada selama halaman ini terbuka.",
   "orderReportDemoRetryHint": "Coba ulang simulasi tanpa mengirim data.",
   "orderReportDemoRetrySend": "Simulasikan kirim ulang",
-  "orderReportDemoKeepDraft": "Simpan draf di sesi ini",
+  "orderReportDemoKeepDraft": "Simpan draf",
   "orderReportDemoDraftKept": "Isian tetap di formulir ini sampai halaman ditutup.",
   "orderReportDemoPhotoFailed": "Foto gagal diunggah · simulasi",
   "orderReportDemoRetryPhoto": "Coba lagi",
@@ -2739,27 +2739,27 @@
   "@merchantTimingPreparedTime": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimit": "Batas konsumsi dari toko (contoh)",
+  "merchantTimingLimit": "Batas konsumsi dari toko",
   "@merchantTimingLimit": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitDate": "Tanggal batas contoh",
+  "merchantTimingLimitDate": "Tanggal batas",
   "@merchantTimingLimitDate": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitTime": "Jam batas contoh",
+  "merchantTimingLimitTime": "Jam batas",
   "@merchantTimingLimitTime": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingCondition": "Batas contoh mengikuti kondisi penyimpanan yang diisi.",
+  "merchantTimingCondition": "Batas mengikuti kondisi penyimpanan yang diisi.",
   "@merchantTimingCondition": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingPickup": "Jadwal pengambilan contoh · WIB",
+  "merchantTimingPickup": "Pengambilan pada hari yang sama · WIB",
   "@merchantTimingPickup": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSameDay": "Pengambilan contoh pada tanggal dibuat.",
+  "merchantTimingSameDay": "Pengambilan pada tanggal dibuat.",
   "@merchantTimingSameDay": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2775,19 +2775,19 @@
   "@merchantTimingStorage": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingStorageSelect": "Pilih kondisi contoh",
+  "merchantTimingStorageSelect": "Pilih kondisi",
   "@merchantTimingStorageSelect": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingChilled": "Dingin (contoh)",
+  "merchantTimingChilled": "Dingin",
   "@merchantTimingChilled": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingFrozen": "Beku (contoh)",
+  "merchantTimingFrozen": "Beku",
   "@merchantTimingFrozen": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingRoom": "Suhu ruang (contoh)",
+  "merchantTimingRoom": "Suhu ruang",
   "@merchantTimingRoom": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2803,11 +2803,11 @@
   "@merchantTimingAfterPickup": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingCustomerNote": "Catatan contoh untuk pelanggan (opsional)",
+  "merchantTimingCustomerNote": "Tulis petunjuk pengambilan (opsional)",
   "@merchantTimingCustomerNote": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingSaved": "Detail dan waktu draf tersimpan untuk sesi pratinjau ini.",
+  "merchantTimingSaved": "Detail dan waktu draf tersimpan.",
   "@merchantTimingSaved": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2815,15 +2815,15 @@
   "@merchantTimingNext": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingNextUnavailable": "Bahan & alergen belum tersedia. Penawaran tidak diterbitkan.",
+  "merchantTimingNextUnavailable": "Buka kembali draf dari Surplus.",
   "@merchantTimingNextUnavailable": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingIncomplete": "Lengkapi tanggal, waktu, dan pilihan penyimpanan contoh.",
+  "merchantTimingIncomplete": "Lengkapi tanggal, waktu, dan pilihan penyimpanan.",
   "@merchantTimingIncomplete": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingLimitError": "Batas contoh harus setelah waktu dibuat.",
+  "merchantTimingLimitError": "Batas konsumsi harus setelah waktu dibuat.",
   "@merchantTimingLimitError": {
     "description": "Merchant time and storage demo form text."
   },
@@ -2831,11 +2831,11 @@
   "@merchantTimingPickupError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingBoundsError": "Pengambilan contoh tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas contoh dari toko.",
+  "merchantTimingBoundsError": "Pengambilan tidak boleh dimulai sebelum dibuat dan harus selesai sebelum batas dari toko.",
   "@merchantTimingBoundsError": {
     "description": "Merchant time and storage demo form text."
   },
-  "merchantTimingEndAfterLimit": "Pengambilan harus selesai sebelum batas contoh dari toko.",
+  "merchantTimingEndAfterLimit": "Pengambilan harus selesai sebelum batas dari toko.",
   "merchantTimingUseSuggestedEnd": "Gunakan {time} WIB (saran)",
   "@merchantTimingEndAfterLimit": {
     "description": "Inline error when pickup end exceeds the seller-entered example limit."
@@ -2852,15 +2852,15 @@
   "merchantTimingExampleInstructions": "Contoh teks petunjuk, bukan panduan keamanan pangan",
   "merchantTimingExampleRefrigerate": "Segera simpan di kulkas",
   "merchantTimingExampleConsume": "Konsumsi segera",
-  "merchantFailureMenu": "Opsi pratinjau toko",
+  "merchantFailureMenu": "Opsi toko",
   "@merchantFailureMenu": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureEntry": "Simulasi gagal memuat",
+  "merchantFailureEntry": "Gagal memuat",
   "@merchantFailureEntry": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureBack": "Kembali ke daftar contoh",
+  "merchantFailureBack": "Kembali ke daftar",
   "@merchantFailureBack": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -2868,7 +2868,7 @@
   "@merchantFailureTitle": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureDescription": "Ini simulasi gagal memuat. Coba lagi untuk kembali ke daftar contoh tanpa menghubungi server.",
+  "merchantFailureDescription": "Periksa koneksi dan coba lagi.",
   "@merchantFailureDescription": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -2876,15 +2876,15 @@
   "@merchantFailureRetry": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureOpenDraft": "Buka draf tersimpan",
+  "merchantFailureOpenDraft": "Buka draf",
   "@merchantFailureOpenDraft": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureNoDraft": "Tidak ada draf yang tersimpan dalam sesi pratinjau ini.",
+  "merchantFailureNoDraft": "Tidak ada draf tersimpan.",
   "@merchantFailureNoDraft": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureSupport": "Hubungi kami (demo)",
+  "merchantFailureSupport": "Hubungi kami",
   "@merchantFailureSupport": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
@@ -2904,17 +2904,17 @@
   "@merchantFailureTabClosed": {
     "description": "Text for the explicitly simulated Surplus loading failure."
   },
-  "merchantFailureRetrying": "Mencoba lagi daftar contoh. Tidak menghubungi server.",
-  "merchantFailureSavedDraft": "Buka draf tersimpan (1)",
-  "merchantEmptyMenu": "Opsi pratinjau toko",
+  "merchantFailureRetrying": "Mencoba lagi…",
+  "merchantFailureSavedDraft": "Buka draf (1)",
+  "merchantEmptyMenu": "Opsi toko",
   "@merchantEmptyMenu": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyEntry": "Simulasi surplus kosong",
+  "merchantEmptyEntry": "Surplus kosong",
   "@merchantEmptyEntry": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyBack": "Kembali ke daftar contoh",
+  "merchantEmptyBack": "Kembali ke daftar",
   "@merchantEmptyBack": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -2922,15 +2922,15 @@
   "@merchantEmptyTitle": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyNotice": "Contoh tab Aktif kosong. Daftar penawaran biasa tidak diubah.",
+  "merchantEmptyNotice": "Tambahkan makanan untuk memulai.",
   "@merchantEmptyNotice": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyChecklist": "Siapkan 3 hal untuk contoh",
+  "merchantEmptyChecklist": "Siapkan 3 hal",
   "@merchantEmptyChecklist": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyPhoto": "Foto dan deskripsi contoh",
+  "merchantEmptyPhoto": "Foto dan deskripsi",
   "@merchantEmptyPhoto": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -2938,7 +2938,7 @@
   "@merchantEmptyTiming": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyPriceQuantity": "Harga surplus dan jumlah contoh",
+  "merchantEmptyPriceQuantity": "Harga surplus dan jumlah",
   "@merchantEmptyPriceQuantity": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -2946,15 +2946,15 @@
   "@merchantEmptyAdd": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyResume": "Lanjutkan draf tersimpan (1 draf)",
+  "merchantEmptyResume": "Lanjutkan draf (1)",
   "@merchantEmptyResume": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyNoDraft": "Belum ada draf tersimpan di sesi pratinjau ini.",
+  "merchantEmptyNoDraft": "Belum ada draf tersimpan.",
   "@merchantEmptyNoDraft": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
-  "merchantEmptyReplacementNote": "Menyimpan draf baru akan menggantikan draf contoh sesi ini.",
+  "merchantEmptyReplacementNote": "Menyimpan draf baru akan menggantikan draf sebelumnya.",
   "@merchantEmptyReplacementNote": {
     "description": "Merchant preview copy for the intentional empty Active state."
   },
@@ -2972,7 +2972,7 @@
   },
   "merchantEmptyTabSaved": "Draf (1)",
   "merchantEmptyEditorFresh": "Draf baru. Simpan draf untuk mengganti draf sesi sebelumnya.",
-  "merchantEmptyEditorMissingArtwork": "Belum memilih ilustrasi contoh",
+  "merchantEmptyEditorMissingArtwork": "Belum memilih foto makanan",
   "merchantCopyTitle": "Draf Salinan",
   "@merchantCopyTitle": {
     "description": "Merchant copied draft preview form text."
@@ -2981,11 +2981,11 @@
   "@merchantCopyUnpublished": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyNotice": "Pratinjau toko. Ini salinan contoh, bukan stok atau penawaran nyata.",
+  "merchantCopyNotice": "Nama dan harga tidak bisa diubah di sini.",
   "@merchantCopyNotice": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyBanner": "Berhasil disalin ke draf contoh",
+  "merchantCopyBanner": "Berhasil disalin ke draf",
   "@merchantCopyBanner": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3005,11 +3005,11 @@
   "@merchantCopySampleName": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyNormalPrice": "Harga normal contoh",
+  "merchantCopyNormalPrice": "Harga normal",
   "@merchantCopyNormalPrice": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyDiscountPrice": "Harga surplus contoh",
+  "merchantCopyDiscountPrice": "Harga surplus",
   "@merchantCopyDiscountPrice": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3021,7 +3021,7 @@
   "@merchantCopyBatch": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyQuantity": "Jumlah paket contoh",
+  "merchantCopyQuantity": "Jumlah paket baru",
   "@merchantCopyQuantity": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3029,11 +3029,11 @@
   "@merchantCopyPrepared": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimit": "Batas konsumsi dari toko (contoh)",
+  "merchantCopyLimit": "Batas konsumsi dari toko",
   "@merchantCopyLimit": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickup": "Jadwal pengambilan contoh · WIB",
+  "merchantCopyPickup": "Jadwal pengambilan · WIB",
   "@merchantCopyPickup": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3045,11 +3045,11 @@
   "@merchantCopyPreparedTime": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitDate": "Tanggal batas contoh",
+  "merchantCopyLimitDate": "Tanggal batas",
   "@merchantCopyLimitDate": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitTime": "Jam batas contoh",
+  "merchantCopyLimitTime": "Jam batas",
   "@merchantCopyLimitTime": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3077,31 +3077,31 @@
   "@merchantCopyChooseTime": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyFresh": "Hanya nama dan harga contoh yang disalin. Pengambilan mengikuti tanggal dibuat.",
+  "merchantCopyFresh": "Pengambilan mengikuti tanggal dibuat.",
   "@merchantCopyFresh": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopySave": "Simpan Draf Terlebih Dahulu",
+  "merchantCopySave": "Simpan draf",
   "@merchantCopySave": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopySaved": "Draf contoh tersimpan untuk sesi pratinjau ini.",
+  "merchantCopySaved": "Draf salinan tersimpan.",
   "@merchantCopySaved": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyIncomplete": "Isi jumlah paket positif serta tanggal dan jam batch contoh.",
+  "merchantCopyIncomplete": "Isi jumlah paket positif serta tanggal dan jam batch.",
   "@merchantCopyIncomplete": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyLimitOrder": "Batas contoh harus setelah waktu dibuat.",
+  "merchantCopyLimitOrder": "Batas konsumsi harus setelah waktu dibuat.",
   "@merchantCopyLimitOrder": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickupOrder": "Jam selesai contoh harus setelah jam mulai.",
+  "merchantCopyPickupOrder": "Jam selesai harus setelah jam mulai.",
   "@merchantCopyPickupOrder": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyPickupBounds": "Pengambilan dimulai saat atau setelah waktu dibuat dan harus selesai sebelum batas contoh.",
+  "merchantCopyPickupBounds": "Pengambilan dimulai saat atau setelah waktu dibuat dan harus selesai sebelum batas konsumsi.",
   "@merchantCopyPickupBounds": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3109,7 +3109,7 @@
   "@merchantCopyUnavailable": {
     "description": "Merchant copied draft preview form text."
   },
-  "merchantCopyCheck": "Periksa draf contoh",
+  "merchantCopyCheck": "Periksa draf",
   "@merchantCopyCheck": {
     "description": "Merchant copied draft preview form text."
   },
@@ -3334,8 +3334,8 @@
     }
   },
   "sellerManage": "Kelola",
-  "sellerReceived": "Diterima (contoh)",
-  "sellerStepThree": "Langkah 3 dari 4 · Draf contoh",
+  "sellerReceived": "Diterima",
+  "sellerStepThree": "Langkah 3 dari 4",
   "sellerExpand": "Lihat detail",
   "sellerCollapse": "Ringkas",
   "sellerBuyerPreview": "Pratinjau pembeli",
@@ -3343,7 +3343,7 @@
   "sellerHandling": "Penanganan khusus",
   "sellerOptional": "Opsional",
   "sellerMainHint": "Tulis bahan utama",
-  "sellerReviewed": "Isian sudah diperiksa oleh toko dalam contoh ini.",
+  "sellerReviewed": "Informasi sudah diperiksa oleh toko.",
   "sellerDate": "Tanggal",
   "sellerHour": "Jam",
   "sellerMade": "Dibuat atau dimasak",
@@ -3374,7 +3374,7 @@
   "@merchantOrdersViewCompleted": {
     "description": "Sample pickup queue with no real order data."
   },
-  "pickupSimulateDenied": "Simulasikan izin ditolak",
+  "pickupSimulateDenied": "Bantuan kamera",
   "@pickupSimulateDenied": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3390,11 +3390,11 @@
   "@pickupPermissionSettings": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionDemoTitle": "Simulasi pengaturan kamera",
+  "pickupPermissionDemoTitle": "Akses kamera",
   "@pickupPermissionDemoTitle": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionDemoBody": "Demo ini tidak membuka pengaturan perangkat atau meminta izin kamera. Masukkan kode contoh untuk melanjutkan.",
+  "pickupPermissionDemoBody": "Gunakan kode pengambilan untuk melanjutkan tanpa kamera.",
   "@pickupPermissionDemoBody": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3402,7 +3402,7 @@
   "@pickupPermissionOrCode": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
-  "pickupPermissionHint": "Kode contoh bisa digunakan tanpa kamera.",
+  "pickupPermissionHint": "Kode bisa digunakan tanpa kamera.",
   "@pickupPermissionHint": {
     "description": "Local merchant pickup preview. No device settings or camera access."
   },
@@ -3418,7 +3418,7 @@
   "@uiMerchantVerificationUnpaidStatus": {
     "description": "Offline merchant pickup verification sample label."
   },
-  "merchantDemoCashier": "Dicatat oleh kasir contoh",
+  "merchantDemoCashier": "Dicatat oleh kasir",
   "merchantReviewTitle": "Tinjau Penawaran",
   "merchantReviewSubtitle": "Periksa kembali detail draf penawaran.",
   "merchantReviewDraft": "Draf · Belum terlihat oleh pembeli",
@@ -3436,11 +3436,11 @@
   "merchantReviewConsumeBy": "Batas konsumsi dari toko",
   "merchantReviewStorage": "Penyimpanan",
   "merchantReviewAllergens": "Bahan & alergen",
-  "merchantReviewMissing": "Belum tersedia",
-  "merchantReviewPreviewNote": "Hanya pratinjau. Ubah draf di editor. Penerbitan belum tersedia.",
+  "merchantReviewMissing": "Belum diisi",
+  "merchantReviewPreviewNote": "Ubah draf di editor sebelum menerbitkan penawaran.",
   "merchantReviewBack": "Kembali ke draf",
-  "merchantReviewUnavailable": "Buka pratinjau ini dari Editor Penawaran.",
-  "merchantReviewOpen": "Tinjau draf contoh",
+  "merchantReviewUnavailable": "Buka dari editor penawaran.",
+  "merchantReviewOpen": "Tinjau draf",
   "closedSold": "Stok habis",
   "closedZero": "0 tersisa",
   "closedQueue": "{count} pesanan toko sedang disiapkan",
@@ -3463,19 +3463,19 @@
   },
   "closedRepeatBread": "Tawarkan roti lagi",
   "closedEnd": "Berakhir pukul 20.00 WIB · 3 paket tidak terjual",
-  "closedLimit": "Batas konsumsi dari toko (contoh) · 21.00 WIB",
+  "closedLimit": "Batas konsumsi dari toko · 21.00 WIB",
   "closedTip": "Berakhirnya jadwal hanya menutup penawaran. Periksa kembali kondisi makanan sebelum menawarkannya lagi.",
-  "publishedEntry": "Simulasi penawaran terbit",
+  "publishedEntry": "Lihat penawaran",
   "publishedTitle": "Penawaran diterbitkan",
-  "publishedNote": "Simulasi saja · tidak terlihat oleh pembeli",
-  "publishedReset": "Atur ulang simulasi",
+  "publishedNote": "Penawaran tampil di beranda pembeli.",
+  "publishedReset": "Atur ulang stok",
   "publishedStock": "Atur sisa stok",
-  "publishedLess": "Kurangi stok contoh",
-  "publishedMore": "Tambah stok contoh",
-  "publishedShare": "Bagikan ke pelanggan",
-  "publishedShareNote": "Pratinjau pesan · tidak ada yang dikirim",
+  "publishedLess": "Kurangi stok",
+  "publishedMore": "Tambah stok",
+  "publishedShare": "Bagikan",
+  "publishedShareNote": "Bagikan ke pelanggan",
   "publishedBuyer": "Lihat tampilan pembeli",
-  "publishedAvailable": "{count} paket tersedia dalam simulasi",
+  "publishedAvailable": "{count} paket tersedia",
   "@publishedAvailable": {
     "description": "Illustrative merchant preview count.",
     "placeholders": {
@@ -3489,28 +3489,28 @@
   "merchantManageTitle": "Kelola penawaran",
   "merchantManageMerchant": "Toko Roti Sore · Medan",
   "merchantManageDemo": "Simulasi toko · data dan stok contoh",
-  "merchantManageActive": "Aktif (contoh)",
-  "merchantManagePaused": "Dijeda (contoh)",
-  "merchantManageActiveTitle": "Penawaran contoh aktif",
-  "merchantManagePausedTitle": "Penawaran contoh dijeda",
-  "merchantManageActiveDescription": "Penawaran hanya terlihat di pratinjau.",
+  "merchantManageActive": "Aktif",
+  "merchantManagePaused": "Dijeda",
+  "merchantManageActiveTitle": "Penawaran aktif",
+  "merchantManagePausedTitle": "Penawaran dijeda",
+  "merchantManageActiveDescription": "Penawaran tampil di beranda pembeli.",
   "merchantManagePausedDescription": "Pesanan baru dihentikan sementara.",
   "merchantManageDismiss": "Tutup pemberitahuan",
   "merchantManageAvailable": "Tersedia",
   "merchantManageReserved": "Dipesan",
   "merchantManageSampleStats": "Jumlah contoh · stok tidak dapat diubah di sini",
-  "merchantManageDetails": "Rincian penawaran contoh",
-  "merchantManagePickup": "Jadwal pengambilan contoh · 18.00–20.00 WIB",
-  "merchantManageConsume": "Batas konsumsi tidak ditetapkan dalam simulasi.",
-  "merchantManageStorage": "Penyimpanan belum tersedia.",
-  "merchantManagePause": "Jeda penawaran contoh",
-  "merchantManageResume": "Aktifkan kembali contoh",
-  "merchantManagePauseQuestion": "Jeda penawaran contoh?",
-  "merchantManagePauseExplanation": "Pratinjau ini hanya menjeda penawaran contoh. Tidak ada pesanan atau stok nyata yang berubah.",
+  "merchantManageDetails": "Rincian penawaran",
+  "merchantManagePickup": "Pengambilan 18.00–20.00 WIB",
+  "merchantManageConsume": "Batas konsumsi dari toko · 14 Des · 21.00 WIB",
+  "merchantManageStorage": "Didinginkan (0–4°C)",
+  "merchantManagePause": "Jeda penawaran",
+  "merchantManageResume": "Aktifkan kembali",
+  "merchantManagePauseQuestion": "Jeda penawaran?",
+  "merchantManagePauseExplanation": "Penawaran tidak dapat dipesan sampai diaktifkan kembali.",
   "merchantManageCancel": "Batal (tetap aktif)",
   "merchantManageBack": "Kembali ke surplus",
-  "merchantManageUnavailable": "Contoh penawaran tidak tersedia.",
-  "merchantManagePauseOrders": "{count} paket sudah dipesan. Pesanan contoh sebelumnya tetap berlaku.",
+  "merchantManageUnavailable": "Penawaran tidak ditemukan.",
+  "merchantManagePauseOrders": "{count} paket sudah dipesan. Pesanan sebelumnya tetap berlaku.",
   "@merchantManagePauseOrders": {
     "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
     "placeholders": {
@@ -3519,15 +3519,20 @@
       }
     }
   },
-  "merchantManagePauseSchedule": "Pengambilan tetap berakhir pukul 20.00 WIB.",
+  "merchantManagePauseSchedule": "Pengambilan tetap berakhir pukul {deadline} WIB.",
   "@merchantManagePauseSchedule": {
-    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview."
+    "description": "What stays unchanged when pausing an illustrative offer on the merchant preview.",
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
   },
   "merchantManageCollected": "Diambil",
   "merchantManageEdit": "Ubah penawaran",
   "merchantManageEditHint": "Penawaran contoh ini tidak dapat diubah.",
   "merchantManageOrdersHint": "Pesanan contoh belum terhubung ke penawaran ini.",
-  "merchantManageHandling": "Petunjuk penanganan belum tersedia.",
+  "merchantManageHandling": "Bawa dengan tas berpendingin.",
   "merchantManageOrders": "Lihat daftar pesanan ({count})",
   "@merchantManageOrders": {
     "placeholders": {
@@ -3542,8 +3547,8 @@
   "merchantSetupSave": "Simpan",
   "merchantSetupIntro": "Pratinjau persiapan toko. Tidak ada perubahan pada akun toko.",
   "merchantSetupStoreName": "Toko Roti Sore",
-  "merchantSetupRegion": "Medan, Sumatera Utara · contoh",
-  "merchantSetupProgress": "Langkah {completed} dari 3 selesai",
+  "merchantSetupRegion": "Medan, Sumatera Utara",
+  "merchantSetupProgress": "{completed} dari 3 bagian selesai",
   "@merchantSetupProgress": {
     "placeholders": {
       "completed": {
@@ -3552,21 +3557,21 @@
     }
   },
   "merchantSetupProfile": "Profil toko",
-  "merchantSetupProfileHelp": "Nama dan kontak hanya contoh",
+  "merchantSetupProfileHelp": "Nama dan kontak toko",
   "merchantSetupPickupLocation": "Lokasi pengambilan",
-  "merchantSetupPickupLocationHelp": "Medan · lokasi contoh",
+  "merchantSetupPickupLocationHelp": "Medan, Sumatera Utara",
   "merchantSetupHours": "Jam pengambilan",
   "merchantSetupStart": "Mulai",
   "merchantSetupEnd": "Selesai",
-  "merchantSetupZone": "Zona waktu contoh: WIB (UTC+7).",
+  "merchantSetupZone": "Zona waktu toko · WIB (UTC+7)",
   "merchantSetupDirections": "Petunjuk untuk pelanggan",
   "merchantSetupExampleDirections": "Ambil di kasir. Sebutkan kode pesanan.",
   "merchantSetupLocalOnly": "Jam ini hanya disimpan selama pratinjau toko terbuka.",
   "merchantSetupRangeError": "Jam selesai harus setelah jam mulai pada hari yang sama.",
-  "merchantSetupSaved": "Persiapan disimpan untuk sesi pratinjau ini.",
+  "merchantSetupSaved": "Persiapan toko tersimpan.",
   "merchantSetupSaveContinue": "Simpan dan lanjutkan",
   "merchantSetupLater": "Lanjut nanti",
-  "merchantSetupSaveUnavailable": "Buka persiapan dari pratinjau toko untuk menyimpan contoh.",
+  "merchantSetupSaveUnavailable": "Buka persiapan dari halaman toko.",
   "@merchantSetupSaveUnavailable": {
     "description": "Message when the local store setup is opened without its session draft."
   },
@@ -3579,7 +3584,7 @@
   "@merchantResultsStore": {
     "description": "Merchant results preview label."
   },
-  "merchantResultsStoreButton": "Toko contoh",
+  "merchantResultsStoreButton": "Toko",
   "@merchantResultsStoreButton": {
     "description": "Merchant results preview label."
   },
@@ -3603,7 +3608,7 @@
   "@merchantResultsCustom": {
     "description": "Merchant results preview label."
   },
-  "merchantResultsPeriodExample": "Periode contoh · pilih rentang",
+  "merchantResultsPeriodExample": "Pilih rentang",
   "@merchantResultsPeriodExample": {
     "description": "Merchant results preview label."
   },
@@ -3647,7 +3652,7 @@
   "@merchantResultsWeekDemo": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekAchievements": "Capaian periode contoh",
+  "merchantResultsWeekAchievements": "Capaian periode",
   "@merchantResultsWeekAchievements": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
@@ -3655,7 +3660,7 @@
   "@merchantResultsWeekPicked": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekOffered": "{collected} dari {offered} paket contoh ditawarkan",
+  "merchantResultsWeekOffered": "{collected} dari {offered} paket diambil",
   "@merchantResultsWeekOffered": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -3669,7 +3674,7 @@
       }
     }
   },
-  "merchantResultsWeekNotPicked": "{count} paket contoh belum tercatat diambil",
+  "merchantResultsWeekNotPicked": "{count} paket belum diambil",
   "@merchantResultsWeekNotPicked": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -3683,11 +3688,11 @@
   "@merchantResultsWeekReviewOffers": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekDaily": "Pengambilan per hari (contoh)",
+  "merchantResultsWeekDaily": "Paket diambil per hari",
   "@merchantResultsWeekDaily": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
-  "merchantResultsWeekDayValue": "{day}: {count} pengambilan contoh",
+  "merchantResultsWeekDayValue": "{day}: {count} pengambilan",
   "@merchantResultsWeekDayValue": {
     "description": "Merchant weekly result preview only, with synthetic data.",
     "placeholders": {
@@ -3701,7 +3706,7 @@
       }
     }
   },
-  "merchantResultsWeekValue": "Nilai pengambilan contoh",
+  "merchantResultsWeekValue": "Nilai pengambilan",
   "@merchantResultsWeekValue": {
     "description": "Merchant weekly result preview only, with synthetic data."
   },
@@ -3751,7 +3756,7 @@
   "@merchantIngredientsMain": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsMainHint": "Tulis bahan utama contoh",
+  "merchantIngredientsMainHint": "Tulis bahan utama",
   "@merchantIngredientsMainHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3759,7 +3764,7 @@
   "@merchantIngredientsSpecial": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsSpecialHint": "Catatan contoh (opsional)",
+  "merchantIngredientsSpecialHint": "Catatan (opsional)",
   "@merchantIngredientsSpecialHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3767,7 +3772,7 @@
   "@merchantIngredientsAllergens": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenHint": "Pilih semua alergen pada contoh ini (wajib).",
+  "merchantIngredientsAllergenHint": "Pilih semua alergen (wajib).",
   "@merchantIngredientsAllergenHint": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3795,7 +3800,7 @@
   "@merchantIngredientsSeafood": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsNone": "Tidak ada yang dicantumkan pada contoh",
+  "merchantIngredientsNone": "Tidak ada alergen yang dicantumkan",
   "@merchantIngredientsNone": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3803,7 +3808,7 @@
   "@merchantIngredientsCross": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsCrossSelect": "Status contoh",
+  "merchantIngredientsCrossSelect": "Pilih status",
   "@merchantIngredientsCrossSelect": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3811,7 +3816,7 @@
   "@merchantIngredientsCrossUnknown": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsCrossPossible": "Mungkin terjadi (contoh)",
+  "merchantIngredientsCrossPossible": "Mungkin terjadi",
   "@merchantIngredientsCrossPossible": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3819,7 +3824,7 @@
   "@merchantIngredientsAllergenCaution": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsConfirmed": "Saya sudah memeriksa isian contoh ini.",
+  "merchantIngredientsConfirmed": "Saya sudah memeriksa informasi ini.",
   "@merchantIngredientsConfirmed": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3827,19 +3832,19 @@
   "@merchantIngredientsNext": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsSaved": "Draf bahan tersimpan untuk sesi pratinjau ini.",
+  "merchantIngredientsSaved": "Draf bahan tersimpan.",
   "@merchantIngredientsSaved": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsRequired": "Isi bahan utama contoh terlebih dahulu.",
+  "merchantIngredientsRequired": "Isi bahan utama terlebih dahulu.",
   "@merchantIngredientsRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsAllergenRequired": "Pilih alergen contoh atau nyatakan tidak ada yang dicantumkan.",
+  "merchantIngredientsAllergenRequired": "Pilih alergen atau nyatakan tidak ada yang dicantumkan.",
   "@merchantIngredientsAllergenRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
-  "merchantIngredientsReviewRequired": "Centang bahwa kamu sudah memeriksa isian contoh.",
+  "merchantIngredientsReviewRequired": "Centang bahwa kamu sudah memeriksa informasi ini.",
   "@merchantIngredientsReviewRequired": {
     "description": "Merchant ingredients and allergens demo form text."
   },
@@ -3850,18 +3855,18 @@
   "merchantIngredientsClear": "Kosongkan pilihan",
   "merchantIngredientsCrossHint": "Potensi paparan alergen tanpa sengaja",
   "merchantUsedTitle": "Kode sudah digunakan",
-  "merchantUsedBody": "Pesanan contoh ini sudah diambil pukul 18.42 WIB oleh Nadia.",
-  "merchantUsedStatus": "Sudah diambil · 18.42 WIB",
+  "merchantUsedBody": "Pesanan ini sudah diambil.",
+  "merchantUsedStatus": "Sudah diambil",
   "merchantUsedClear": "Bersihkan",
   "merchantUsedScan": "Pindai QR",
   "merchantCheckTitle": "Cek Kode",
   "merchantModeLabel": "Mode Toko",
-  "merchantFinalStep": "Langkah 4 dari 4 · Tinjau Penawaran",
+  "merchantFinalStep": "Langkah 4 dari 4 · Periksa kembali",
   "merchantFinalPreview": "Pratinjau Kartu Pelanggan",
   "merchantFinalDetails": "Detail & Stok",
   "merchantFinalTiming": "Waktu Ambil & Penyimpanan",
-  "merchantFinalSave": "Simpan Draf",
-  "merchantFinalPublish": "Terbitkan Penawaran",
+  "merchantFinalSave": "Kembali ke draf",
+  "merchantFinalPublish": "Terbitkan penawaran",
   "merchantFinalUnavailable": "Pratinjau toko · Penerbitan belum tersedia.",
   "merchantFinalEdit": "Edit",
   "merchantFinalPickup": "Ambil sendiri",
@@ -3883,6 +3888,411 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "uiWhoAreYouSigningInAs": "Masuk sebagai siapa?",
+  "uiWhichAccountWouldYouLike": "Daftar sebagai siapa?",
+  "uiChooseHowYouWantToUseTheApp": "Pilih peran yang ingin kamu gunakan.",
+  "uiChooseTheTypeOfAccountToCreate": "Pilih jenis akun yang ingin kamu buat.",
+  "uiRememberMyChoiceOnThisDevice": "Ingat pilihan saya di perangkat ini",
+  "uiBuyer": "Pembeli",
+  "uiStorePartner": "Mitra Toko",
+  "uiFindAndOrderFood": "Cari dan pesan makanan.",
+  "uiManageStockAndOrders": "Kelola stok dan pesanan.",
+  "uiSwitchRolesFromYourProfile": "Kamu bisa berganti peran lewat Profil.",
+  "uiChooseARoleThenEnterYourDetails": "Isi detail akun setelah memilih peran.",
+  "uiSwitchRoles": "Ganti peran",
+  "uiChooseAnAccount": "Pilih akun",
+  "uiChooseAnAccountToContinue": "Pilih akun untuk melanjutkan.",
+  "uiBackToSignInOptions": "Kembali ke pilihan masuk",
+  "uiStoreName": "Nama toko",
+  "uiIncorrectCodeTryAgain": "Kode tidak cocok. Coba lagi.",
+  "uiVerificationCode5102": "Kode verifikasi: 5102",
+  "uiEmailAlreadyInUse": "Email sudah digunakan.",
+  "uiNoFavoriteStores": "Tidak ada toko favorit.",
+  "uiNoFavoriteFoods": "Tidak ada makanan favorit.",
+  "uiFavoriteStore": "Toko favorit",
+  "uiThankYouForSavingFoodWithRaihanBakeryCake": "Terima kasih sudah menyelamatkan makanan bersama Raihan Bakery & Cake.",
+  "uiPrivacy": "Privasi",
+  "uiDataInTheApp": "Data di aplikasi",
+  "uiHowYourDataIsUsed": "Ringkasan penggunaan data",
+  "uiAccountInformation": "Informasi akun",
+  "uiManageYourNamePhotoAndPhoneNumberInEdit": "Kelola nama, foto, dan nomor telepon melalui Edit Profil.",
+  "uiOnThisDevice": "Di perangkat",
+  "uiThisDeviceCanRememberYourLanguageAndRole": "Bahasa dan pilihan peran dapat diingat di perangkat ini.",
+  "uiAccountSecurity": "Keamanan akun",
+  "uiKeepYourPasswordAndVerificationCodesPrivate": "Jaga kerahasiaan kata sandi dan kode verifikasi akunmu.",
+  "uiTermsOfUse": "Ketentuan penggunaan",
+  "uiAboutTheService": "Tentang layanan",
+  "uiSummaryForUsers": "Ringkasan untuk pengguna",
+  "uiChooseBuyerOrStorePartnerToSuitYourNeeds": "Pilih Pembeli atau Mitra Toko sesuai kebutuhanmu.",
+  "uiOrdersAndPayments": "Pesanan dan pembayaran",
+  "uiCheckTheQuantityTotalPaymentMethodAndPickupDeadline": "Periksa jumlah, total, metode pembayaran, dan batas pengambilan sebelum memesan.",
+  "uiCheckTheIngredientsAllergensAndStorageInstructionsFromThe": "Periksa bahan, alergen, dan petunjuk penyimpanan dari toko sebelum memesan.",
+  "uiNoNotificationsYet": "Belum ada notifikasi.",
+  "uiOrderBeingPrepared": "Pesanan sedang disiapkan",
+  "uiStoreContact": "Kontak toko",
+  "uiNoOrdersToPrepare": "Tidak ada pesanan yang perlu disiapkan.",
+  "uiOrderChat": "Chat pesanan",
+  "uiEnterThe6DigitPickupCode": "Masukkan 6 digit kode pengambilan.",
+  "uiPickupCodeNotFound": "Kode pengambilan tidak ditemukan.",
+  "uiThisOrderIsStillBeingPrepared": "Pesanan masih disiapkan.",
+  "uiVerifyPickup": "Verifikasi pengambilan",
+  "uiVerifyBeforeHandingOverFood": "Verifikasi sebelum makanan diserahkan",
+  "uiScanCode": "Pindai kode",
+  "uiOrEnterTheBuyerSCode": "atau masukkan kode dari pembeli",
+  "uiNoCodeReadyToScan": "Tidak ada kode yang siap dipindai",
+  "uiEnterTheBuyerSCodeManually": "Masukkan kode pembeli secara manual.",
+  "uiCheckAllSixDigits": "Periksa kembali keenam digit kode.",
+  "uiCodeMatchedOrder": "Kode cocok · Pesanan",
+  "uiReadyForPickup": "Siap diambil",
+  "uiQrisPayment": "Pembayaran QRIS",
+  "uiUnpaid": "Belum dibayar",
+  "uiTheFoodAndQuantityMatch": "Jumlah dan makanan sudah sesuai.",
+  "uiPaymentReceived": "Pembayaran sudah diterima.",
+  "uiConfirmHandoff": "Konfirmasi penyerahan",
+  "uiPickupSuccessful": "Pengambilan berhasil",
+  "uiReceivedBy": "diterima",
+  "uiConfirmationTime": "Waktu konfirmasi",
+  "uiOrderCompleteThePickupCodeHasBeenUsed": "Pesanan selesai. Kode pengambilan sudah digunakan.",
+  "uiThisCodeCannotBeReused": "Kode ini tidak dapat digunakan kembali.",
+  "uiCheckTheStatusBeforeTryingAgain": "Periksa status sebelum mencoba lagi.",
+  "uiAwaitingStatusCheck": "Menunggu pemeriksaan status",
+  "uiDraftDetailsAreComplete": "Draf sudah lengkap.",
+  "uiThePricesStockAndFoodInformationAreCorrect": "Harga, stok dan informasi makanan sudah benar.",
+  "uiCompleteCustomerInstructionsAndCrossContactInformation": "Lengkapi petunjuk untuk pelanggan dan kontak silang.",
+  "uiPleaseCheckTheOfferDetailsAgain": "Periksa kembali detail penawaran.",
+  "uiPleasePackSeparately": "Pisahkan kemasannya, ya.",
+  "uiMakeSureYouCanArriveOnTime": "Pastikan kamu bisa datang sesuai jadwal.",
+  "uiPickupTermsLabel": "Ketentuan pengambilan",
+  "uiArriveBeforeThePickupDeadlineAndShowTheCashier": "Datang ke toko sebelum batas pengambilan dan tunjukkan kode pengambilan di kasir.",
+  "uiIAgreeToThePickupTerms": "Saya setuju dengan ketentuan pengambilan",
+  "uiPaymentUnsuccessful": "Pembayaran belum berhasil",
+  "uiPaymentHasNotBeenProcessedOrConfirmedPleaseTry": "Belum ada pembayaran yang diproses atau dikonfirmasi. Silakan coba lagi.",
+  "uiChooseAPaymentMethodForThisOrder": "Pilih metode untuk pesanan ini.",
+  "uiUseQris": "Gunakan QRIS",
+  "uiQrPayment": "Pembayaran QR",
+  "uiCheckingPayment": "Memeriksa pembayaran",
+  "uiOrderDetailsComplete": "Rincian pesanan lengkap",
+  "uiCheckingPaymentStatus": "Pembayaran sedang diperiksa",
+  "uiAwaitingStoreConfirmation": "Menunggu konfirmasi toko",
+  "uiPaymentReceipt": "Bukti pembayaran",
+  "uiPaymentSuccessful": "Pembayaran berhasil",
+  "uiTheStoreIsPreparingYourOrder": "Toko sedang menyiapkan pesananmu.",
+  "uiShowTheCashierYourPickupCode": "Tunjukkan kode pengambilan di kasir.",
+  "uiViewOrder": "Lihat pesanan",
+  "uiTime": "Waktu",
+  "uiPricePerPack": "Harga per paket",
+  "uiNoMatchingOrders": "Tidak ada pesanan yang cocok.",
+  "uiActiveOrders": "Pesanan aktif",
+  "uiSearchByProductOrStore": "Cari nama produk atau toko",
+  "uiCancelOrder": "Batalkan pesanan",
+  "uiCancelThisOrder": "Batalkan pesanan?",
+  "uiShowThisCodeToTheCashier": "Tunjukkan kode ini di kasir.",
+  "uiPickupDeadline": "Batas pickup",
+  "uiPickupTimeLabel": "Waktu pickup",
+  "uiSubtotal": "Subtotal",
+  "uiPickUpBefore": "Ambil sebelum",
+  "uiReasonForCancellationChangeOfPlans": "Alasan pembatalan: Jadwal berubah",
+  "uiPaid": "Dibayar",
+  "uiViewReportStatus": "Lihat status laporan",
+  "uiShowCode": "Tunjukkan kode",
+  "uiAtTheCounterBefore": "di kasir sebelum",
+  "uiCheckYourOrderStatusOrMessageTheStore": "Periksa status pesanan atau hubungi toko melalui chat.",
+  "uiCheckThePickupAddressAndContactTheStore": "Periksa alamat pengambilan lalu hubungi toko.",
+  "uiReportTheIssueAndIncludeYourOrderDetails": "Laporkan masalah dan sertakan rincian pesanan.",
+  "uiCheckYourTransactionHistoryBeforeTryingAgain": "Periksa riwayat transaksi sebelum mencoba lagi.",
+  "ui26October2026": "26 Oktober 2026",
+  "ui14December2026": "14 Desember 2026",
+  "ui14Dec20261915Wib": "14 Des 2026 · 19.15 WIB",
+  "uiCollectedAt1948Wib": "Waktu diambil: 19.48 WIB",
+  "uiReviewed": "Sudah diulas",
+  "uiThanksForSavingFood": "Terima kasih sudah menyelamatkan makanan.",
+  "uiUsed": "Terpakai",
+  "uiReviewSubmitted": "Ulasan terkirim",
+  "uiRemovePhoto": "Hapus foto",
+  "uiPhotoReadyToAttach": "Foto siap dilampirkan.",
+  "uiAllFieldsAreComplete": "Isian sudah lengkap.",
+  "uiPhotoOptional": "Foto · Opsional",
+  "uiIReceivedOnlyOneOfTheTwoPacks": "Saya hanya menerima satu dari dua paket.",
+  "uiNoReportForThisOrder": "Tidak ada laporan untuk pesanan ini.",
+  "uiConfirmReceipt": "Konfirmasi penerimaan",
+  "uiHasTheStoreResolvedYourIssue": "Sudah menerima penyelesaian dari toko?",
+  "uiConfirm": "Konfirmasi",
+  "uiAttachment": "Lampiran",
+  "uiReply": "Balasan",
+  "uiCancel": "Batal",
+  "uiSend": "Kirim",
+  "uiReportOptions": "Opsi laporan",
+  "uiRequest": "Permintaan",
+  "ui1Attachment": "1 lampiran",
+  "uiPhotoUploadFailed": "Foto gagal diunggah",
+  "uiYouCanContinueWithoutAPhoto": "Kamu dapat melanjutkan tanpa foto.",
+  "uiReplacementReceived": "Penggantian makanan diterima",
+  "uiCustomerConfirmation": "Konfirmasi pelanggan",
+  "uiReturnedDirectlyByTheStore": "Dikembalikan langsung oleh toko",
+  "uiUpToOnePhoto": "Maksimal satu foto.",
+  "uiPackagePhoto": "Foto kemasan",
+  "uiNoPhotoReplyWithTheNumberOfPacksReceived": "Tidak punya foto? Balas dengan jumlah paket yang diterima.",
+  "uiTheStoreRequestedAPhotoOfTheLabelOr": "Toko meminta foto label atau kemasan produk.",
+  "uiResendLabel": "Kirim ulang",
+  "uiSendWithoutPhoto": "Kirim tanpa foto",
+  "uiSubmitReport": "Kirim laporan",
+  "uiPleaseWait": "Tunggu sebentar.",
+  "uiCheckYourDetailsAndTryAgain": "Periksa isian lalu coba lagi.",
+  "uiCheckTheDetailsOfYourReport": "Periksa kembali rincian laporanmu.",
+  "uiSending": "Mengirim…",
+  "uiReportNotSent": "Laporan belum terkirim",
+  "uiPendingSubmission": "Pengiriman tertunda",
+  "uiAttachmentIssue": "Lampiran bermasalah",
+  "uiDetailsAreBeingCheckedWithTheStore": "Rincian diperiksa bersama toko.",
+  "uiAwaitingTheStoreSDecision": "Menunggu keputusan toko.",
+  "uiPacks": "paket",
+  "uiOutOf": "dari",
+  "uiStars": "bintang",
+  "ui14Dec1955Wib": "14 Des · 19.55 WIB",
+  "ui14Dec1957Wib": "14 Des · 19.57 WIB",
+  "ui14Dec2005Wib": "14 Des · 20.05 WIB",
+  "ui14Dec2018Wib": "14 Des · 20.18 WIB",
+  "ui14Dec2020Wib": "14 Des · 20.20 WIB",
+  "uiAllergens": "Alergen",
+  "uiPickUp": "Ambil",
+  "uiPickUpToday": "Ambil hari ini",
+  "uiPickUpBy": "Ambil hingga",
+  "uiAreaNotFound": "Area tidak ditemukan.",
+  "uiResetFiltersLabel": "Atur ulang",
+  "uiShareInChat": "Bagikan di chat",
+  "uiShareProduct": "Bagikan produk",
+  "uiIngredientsAllergensStorage": "Bahan, alergen & penyimpanan",
+  "uiOpenProfile": "Buka profil",
+  "uiOpenNowLabel": "Buka sekarang",
+  "uiFindAnArea": "Cari area",
+  "uiOrderNote": "Catatan pesanan",
+  "uiStoreChatNotFound": "Chat toko tidak ditemukan.",
+  "uiTryADifferentFoodKeyword": "Coba kata kunci lain dari makanan yang tersedia.",
+  "uiCustomerSupport": "Customer Service",
+  "uiProductDetails": "Detail produk",
+  "uiDrafts": "Draf",
+  "uiChooseEmoji": "Emoji",
+  "uiMatchingResults": "Hasil yang sesuai",
+  "uiInformationFromTheStore": "Informasi dari toko",
+  "uiMaximumDistance": "Jarak maksimal",
+  "uiIfRefrigeratedAsDirectedByTheStore": "Jika tetap didinginkan sesuai petunjuk toko.",
+  "uiNumberOfPacks": "Jumlah paket",
+  "uiReconnectToPublishTheOffer": "Kembali online untuk menerbitkan penawaran.",
+  "uiSendMessage": "Kirim pesan",
+  "uiDecreaseQuantity": "Kurangi jumlah",
+  "uiAttachOrder": "Lampirkan pesanan",
+  "uiAttachProduct": "Lampirkan produk",
+  "uiViewOrderCode": "Lihat kode pesanan →",
+  "uiMyLocationLabel": "Lokasi saya",
+  "uiMin": "menit",
+  "uiNameEmailCom": "nama@email.com",
+  "uiConnected": "Online",
+  "uiOfferOptions": "Opsi penawaran",
+  "uiPopularSearches": "Pencarian populer",
+  "uiPickupNotFound": "Pengambilan tidak ditemukan.",
+  "uiRefund": "Pengembalian dana",
+  "uiFoodReplacement": "Penggantian makanan",
+  "uiMyOrders": "Pesanan saya",
+  "uiOrderNotFound": "Pesanan tidak ditemukan.",
+  "uiActiveProducts": "produk aktif",
+  "uiQrisPaymentLabel": "QRIS",
+  "uiGarlicButterAndCheeseToast": "Roti panggang dengan garlic butter dan keju",
+  "uiGreatBreadAndQuickPickup": "Rotinya enak dan pengambilannya cepat.",
+  "uiSoldOut": "Stok habis",
+  "uiIncreaseQuantity": "Tambah jumlah",
+  "uiAddProductToCart": "Tambah produk ke keranjang",
+  "uiAskTheStore": "Tanya toko",
+  "uiAskTheShop": "Tanya Toko",
+  "uiNoMatchingConversations": "Tidak ada percakapan yang cocok.",
+  "uiNoMatchingStores": "Tidak ada toko yang cocok.",
+  "uiTotalAmount": "Total",
+  "uiShowYourOrderCodeAtTheCounter": "Tunjukkan kode pesanan di kasir.",
+  "uiReviewNotFound": "Ulasan tidak ditemukan.",
+  "uiSortByLabel": "Urutkan berdasarkan",
+  "uiVincent5Stars": "Vincent · 5 bintang",
+  "uiResultsForArg0": "Hasil untuk “{arg0}”",
+  "@uiResultsForArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiShowArg0Offers": "Tampilkan {arg0} penawaran",
+  "@uiShowArg0Offers": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Offers": "{arg0} penawaran",
+  "@uiArg0Offers": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0PacksLeft": "Sisa {arg0} paket",
+  "@uiArg0PacksLeft": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Stores": "{arg0} toko",
+  "@uiArg0Stores": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPickUpArg0": "Ambil {arg0}",
+  "@uiPickUpArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0Reviews": "{arg0} ulasan",
+  "@uiArg0Reviews": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiArg0PacksArg1": "{arg0} paket · {arg1}",
+  "@uiArg0PacksArg1": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "uiNearby": "Di dekatmu",
+  "uiAddToFavorites": "Favoritkan",
+  "uiRemoveFromFavorites": "Hapus favorit",
+  "uiOpen": "Buka",
+  "uiCopyFailedTryAgain": "Gagal menyalin. Coba lagi.",
+  "uiProductInformationCopied": "Informasi produk disalin.",
+  "uiStoreNameCopied": "Nama toko disalin.",
+  "uiProductAddedToCart": "Produk ditambahkan ke keranjang.",
+  "uiCartQuantityLimitReached": "Batas jumlah dalam keranjang sudah tercapai.",
+  "uiQuantityExceedsAvailableStock": "Jumlah melebihi stok yang tersedia.",
+  "uiHiYourOrderIsReady": "Halo, Kak! Pesananmu sudah siap.",
+  "uiIVeArrived": "Saya sudah tiba.",
+  "uiPleaseShowYourOrderCodeAtTheCounter": "Tunjukkan kode pesanan ke kasir, ya.",
+  "uiHiAnyQuestionsAboutThisProduct": "Halo! Ada yang ingin ditanyakan tentang produk ini?",
+  "uiThankYouWeLlCheckOnThat": "Terima kasih, Kak. Kami akan memeriksanya.",
+  "uiIsThisCroissantPreparedInAnAreaThatAlso": "Apakah croissant ini dibuat di area yang juga digunakan untuk mengolah kacang?",
+  "uiIsThisProductPreparedInAnAreaThatAlso": "Apakah produk ini dibuat di area yang juga digunakan untuk mengolah kacang?",
+  "uiCrossContactIsPossible": "Kontak silang mungkin terjadi.",
+  "uiWheatMilkEggs": "Gandum, susu, telur",
+  "uiInASealedPackage": "Dalam kemasan tertutup",
+  "uiFollowTheInstructionsOnTheStoreSPackaging": "Ikuti petunjuk pada kemasan toko.",
+  "uiHiHowCanWeHelpWithYourOrder": "Halo! Ada yang bisa kami bantu terkait pesananmu?",
+  "uiIMAtTheStoreButTheOrderIsn": "Saya sudah di toko, tetapi pesanan belum siap.",
+  "uiPickupLocationArg0": "Lokasi pickup: {arg0}",
+  "@uiPickupLocationArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPickUpByArg0": "Ambil hingga {arg0}",
+  "@uiPickUpByArg0": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uiProducts": "produk",
+  "ui2Products": "2 produk",
+  "ui1Product": "1 produk",
+  "uiPickUp19302030": "Ambil 19.30–20.30",
+  "uiLimitOf10PerSelectionChangeTheQuantityIn": "Batas 10 item per pilihan. Ubah jumlah di keranjang.",
+  "uiChicken": "Ayam",
+  "uiBread": "Roti",
+  "uiSotoSoup": "Soto",
+  "@merchantOfferSavingsAmount": {
+    "description": "Difference between the original and offer price per pack.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantOfferSavingsAmount": "Hemat {amount} per paket",
+  "uiMawarCoconutBunsPackOf5": "Mawar Coconut Buns (Isi 5 pcs)",
+  "ui1PackMissing": "1 paket kurang",
+  "uiWheatMilk": "Gandum, susu",
+  "uiWheatEgg": "Gandum, telur",
+  "uiSoy": "Kedelai",
+  "uiWheatFlourMilkEggsButterSugarYeastCream": "Tepung terigu, susu, telur, mentega, gula, ragi, krim susu.",
+  "uiWheatFlourMilkEggsButterSugarChocolate": "Tepung terigu, susu, telur, mentega, gula, cokelat.",
+  "uiWheatFlourCoconutMilkEggsSugar": "Tepung terigu, kelapa, susu, telur, gula.",
+  "uiWheatFlourGarlicCheeseButter": "Tepung terigu, bawang putih, keju, mentega.",
+  "uiWheatFlourEggsChickenFlossMilk": "Tepung terigu, telur, abon ayam, susu.",
+  "uiRiceOffalSotoBrothSoySauce": "Nasi, jeroan, kuah soto, kecap.",
+  "uiChickenWheatFlourEggs": "Ayam, tepung terigu, telur.",
+  "uiRiceChickenBeefCoconutMilkSoySauce": "Nasi, ayam, daging sapi, santan, kecap.",
+  "uiUseACoolerBagAndRefrigeratePromptly": "Bawa dengan tas berpendingin, segera simpan di kulkas.",
+  "uiKeepTheCreamFillingChilled": "Isian krim susu perlu tetap dingin.",
+  "uiChilled04C": "Didinginkan (0–4°C)",
+  "uiChocolateBread": "Roti isi cokelat",
+  "ui14DecArg0Wib": "14 Des · {arg0} WIB",
+  "@ui14DecArg0Wib": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerOrderLabel": "Pesanan",
+  "merchantSetupFill": "Isi",
+  "merchantSetupLocationPrompt": "Pilih lokasi pengambilan",
+  "merchantSetupProfilePrompt": "Isi nama dan kontak toko",
+  "uiBankTransfer": "Transfer bank",
+  "uiSelectThisPayment": "Gunakan metode ini",
+  "uiConfirmCancel": "Batalkan",
+  "uiNoActiveOrders": "Belum ada pesanan aktif",
+  "uiActiveOrdersHint": "Pesanan yang sedang diproses akan muncul di sini.",
+  "uiNoCompletedOrders": "Belum ada pesanan yang selesai.",
+  "uiNoChats": "Belum ada percakapan",
+  "uiChatsHint": "Buka produk lalu pilih Tanya Toko.",
+  "uiReadAllChats": "Semua pesan sudah dibaca.",
+  "uiFindFood": "Cari makanan",
+  "uiHandoffHint": "Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan.",
+  "uiDistanceUpTo": "Jarak ≤ {arg0}",
+  "@uiDistanceUpTo": {
+    "description": "Localized text with values supplied by the current screen.",
+    "placeholders": {
+      "arg0": {
+        "type": "String"
       }
     }
   }

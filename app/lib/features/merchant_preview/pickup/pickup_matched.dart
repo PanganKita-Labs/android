@@ -8,7 +8,7 @@ const _noticeBorderAlpha = .24;
 const _detailIconSize = 19.0;
 const _minimumTapTarget = 48.0;
 const _checkFontSize = 14.0;
-const _disclaimerFontSize = 12.0;
+
 const _heroIconSize = 78.0;
 const Color _bodyInk = PanganKitaColors.inkDeep;
 const Color _green = PanganKitaColors.brandPrimaryStrong;
@@ -33,9 +33,12 @@ class _PickupMatchedState extends State<_PickupMatched> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const _PickupNotice(
+      _PickupNotice(
         icon: Icons.check_circle_rounded,
-        child: I18nText('Kode cocok · Pesanan #DEMO-VER-1042'),
+        child: Text(
+          "${translateDisplayText(context, 'Kode cocok · Pesanan')} "
+          '${context.receipt.id}',
+        ),
       ),
       const SizedBox(height: _matchedGap),
       const _SampleOrderCard(view: _PickupView.matched),
@@ -45,21 +48,22 @@ class _PickupMatchedState extends State<_PickupMatched> {
         paid: _paymentReceived,
       ),
       const SizedBox(height: _matchedGap),
-      const _PickupNotice(
-        icon: Icons.ac_unit,
-        color: _coldInk,
-        background: _coldSurface,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            I18nText('Contoh penanganan dingin'),
-            I18nText(
-              'Ini contoh catatan toko, bukan panduan keamanan pangan.',
-              style: TextStyle(fontWeight: FontWeight.w400),
-            ),
-          ],
+      if (context.receipt.note.isNotEmpty)
+        _PickupNotice(
+          icon: Icons.ac_unit,
+          color: _coldInk,
+          background: _coldSurface,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const I18nText('Catatan pesanan'),
+              Text(
+                context.receipt.note,
+                style: const TextStyle(fontWeight: FontWeight.w400),
+              ),
+            ],
+          ),
         ),
-      ),
       const SizedBox(height: _itemSpacing),
       _PickupChecklist(
         food: _foodMatches,
@@ -83,29 +87,22 @@ class _MatchedFooter extends StatelessWidget {
   final VoidCallback onChangeCode;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Divider(color: PanganKitaColors.borderNeutral),
-      const I18nText(
-        'Simulasi saja. Tidak mengubah pesanan.',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: PanganKitaColors.textSecondaryCool,
-          fontSize: _disclaimerFontSize,
+  Widget build(BuildContext context) => PairedActions(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Divider(color: PanganKitaColors.borderNeutral),
+        FilledButton(
+          onPressed: onConfirm,
+          child: const I18nText('Konfirmasi penyerahan'),
         ),
-      ),
-      const SizedBox(height: _matchedGap),
-      FilledButton(
-        onPressed: onConfirm,
-        child: const I18nText('Simulasikan penyerahan'),
-      ),
-      const SizedBox(height: _itemSpacing),
-      OutlinedButton(
-        onPressed: onChangeCode,
-        child: const I18nText('Periksa kode lain'),
-      ),
-    ],
+        const SizedBox(height: _itemSpacing),
+        OutlinedButton(
+          onPressed: onChangeCode,
+          child: const I18nText('Periksa kode lain'),
+        ),
+      ],
+    ),
   );
 }
 
@@ -132,7 +129,7 @@ class _PickupChecklist extends StatelessWidget {
         visualDensity: VisualDensity.compact,
         value: food,
         title: const I18nText(
-          'Jumlah dan makanan contoh sudah sesuai.',
+          'Jumlah dan makanan sudah sesuai.',
           style: TextStyle(fontSize: _checkFontSize),
         ),
         onChanged: onFoodChanged,
@@ -144,7 +141,7 @@ class _PickupChecklist extends StatelessWidget {
         visualDensity: VisualDensity.compact,
         value: payment,
         title: const I18nText(
-          'Pembayaran contoh sudah diterima.',
+          'Pembayaran sudah diterima.',
           style: TextStyle(fontSize: _checkFontSize),
         ),
         onChanged: onPaymentChanged,
@@ -164,10 +161,10 @@ class _MatchedDetails extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _DetailLine(
+        _DetailLine(
           icon: Icons.pin_outlined,
           label: 'Kode verifikasi',
-          value: _shownMatchingCode,
+          value: context.shownCode,
         ),
         Align(
           alignment: Alignment.centerRight,
@@ -177,16 +174,16 @@ class _MatchedDetails extends StatelessWidget {
           ),
         ),
         const Divider(height: 16, color: Color(0xffd4dad6)),
-        const _DetailLine(
+        _DetailLine(
           icon: Icons.schedule,
           label: 'Jadwal ambil',
-          value: '18.00 – 19.00 WIB',
+          value: context.receipt.pickup,
         ),
         const Divider(height: 22, thickness: 1.35, color: Color(0xffb4bfb9)),
         _DetailLine(
           icon: Icons.payments_outlined,
-          label: 'Pembayaran di toko',
-          value: _previewPrice,
+          label: context.payment,
+          value: formatRupiah(context.receipt.total),
           paid: paid,
         ),
       ],
@@ -206,30 +203,28 @@ class _SampleOrderCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const ExcludeSemantics(
-            child: PreviewThumbnail(PreviewPhoto.croissant, size: _imageSize),
-          ),
+          const _ReceiptImage(),
           const SizedBox(width: _pageGutter),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                I18nText(
-                  'Nadia (contoh)',
+                Text(
+                  context.receipt.buyer,
                   style: type.titleLarge?.copyWith(color: _bodyInk),
                 ),
-                I18nText(
-                  '2 paket · Croissant isi krim',
+                Text(
+                  context.itemSummary,
                   style: type.titleSmall?.copyWith(color: _green),
                 ),
                 if (view == _PickupView.matched)
-                  const I18nText('Siap diambil (contoh)')
+                  const I18nText('Siap diambil')
                 else
-                  const Text(_fixtureNumber),
+                  Text(context.receipt.id),
                 if (view == _PickupView.uncertain)
-                  const Text(
-                    _previewPrice,
-                    style: TextStyle(
+                  Text(
+                    formatRupiah(context.receipt.total),
+                    style: const TextStyle(
                       color: _green,
                       fontWeight: FontWeight.w700,
                     ),
@@ -243,7 +238,25 @@ class _SampleOrderCard extends StatelessWidget {
   }
 }
 
-// This locally drawn icon avoids food photographs with unverified rights.
+class _ReceiptImage extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: const BorderRadius.all(
+      Radius.circular(PanganKitaRadii.control),
+    ),
+    child: SizedBox.square(
+      dimension: _imageSize,
+      child: Image.asset(
+        context.receipt.food.image,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+      ),
+    ),
+  );
+}
+
 class _PickupCard extends StatelessWidget {
   const new({required this.child});
 
@@ -361,7 +374,7 @@ class _DetailValue extends StatelessWidget {
           received
               ? (context.i18n ?? lookupAppLocalizations(const Locale('id')))
                     .sellerReceived
-              : 'Belum dibayar (contoh)',
+              : 'Belum dibayar',
           style: TextStyle(
             color: received ? _green : _bodyInk,
             fontSize: _paymentSize,

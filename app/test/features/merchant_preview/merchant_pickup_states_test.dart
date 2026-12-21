@@ -6,13 +6,19 @@ import 'package:pangankita/features/merchant_preview/merchant_preview_session.da
 import 'package:pangankita/features/merchant_preview/orders/merchant_orders_page.dart';
 import 'package:pangankita/features/merchant_preview/surplus/surplus_page.dart';
 import 'package:pangankita/i18n/i18n.dart';
+import 'package:pangankita/shared/demo_session.dart';
 
 void main() {
   testWidgets(
     'empty queue opens completed orders and keeps the merchant session',
     (tester) async {
-      final session = MerchantPreviewSession();
-      final copy = await _openQueue(tester, session);
+      final foreign = MerchantPreviewSession();
+      addTearDown(foreign.dispose);
+      final copy = await _openQueue(tester, foreign);
+      final session = tester
+          .widget<MerchantOrdersPage>(find.byType(MerchantOrdersPage))
+          .session;
+      expect(session, isNot(same(foreign)));
       expect(find.text(copy.merchantOrdersHandledTitle), findsOneWidget);
       expect(find.text(copy.merchantOrdersPickupTotal(0)), findsNothing);
       expect(find.text(copy.merchantOrdersReadyEmpty), findsOneWidget);
@@ -28,6 +34,10 @@ void main() {
       );
       expect(ModalRoute.settingsOf(surplus)?.arguments, same(session));
       expect(
+        tester.widget<SurplusPage>(find.byType(SurplusPage)).session,
+        same(session),
+      );
+      expect(
         find.byType(MerchantOrdersPage, skipOffstage: false),
         findsNothing,
       );
@@ -41,7 +51,10 @@ void main() {
       await _tap(tester, copy.uiMerchantVerificationAction);
       final field = find.byType(TextField);
       await tester.enterText(field, '42');
-      await _tap(tester, copy.uiMerchantVerificationQrPreview);
+      final store = DemoSession.of(tester.element(field));
+      expect(store.collect('482631'), isTrue);
+      expect(store.ready('TRS-1042'), isTrue);
+      await _tap(tester, copy.uiScanCode);
       expect(find.text(copy.pickupPermissionSettings), findsNothing);
       await _tap(tester, copy.pickupSimulateDenied);
       expect(find.text(copy.pickupPermissionTitle), findsOneWidget);
@@ -52,16 +65,17 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
       expect(tester.widget<TextField>(field).controller?.text, '42');
       await _tap(tester, copy.uiMerchantVerificationCheck);
-      expect(find.text(copy.uiMerchantVerificationLength), findsOneWidget);
+      expect(find.text(copy.uiEnterThe6DigitPickupCode), findsOneWidget);
       expect(find.text(copy.uiMerchantVerificationTitle), findsNothing);
-      await tester.enterText(field, '000000');
+      await tester.enterText(field, '481042');
       await tester.pumpAndSettle();
       await _tap(tester, copy.uiMerchantVerificationCheck);
       expect(find.text(copy.uiMerchantVerificationTitle), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text(copy.merchantOrdersHandledTitle), findsOneWidget);
-      await _tap(tester, copy.uiMerchantVerificationAction);
+      expect(find.textContaining('TRS-1042'), findsOneWidget);
+      await tester.tap(find.text(copy.uiMerchantVerificationAction).first);
+      await tester.pumpAndSettle();
       expect(find.text(copy.pickupPermissionTitle), findsNothing);
       expect(tester.widget<TextField>(field).controller?.text, isEmpty);
     },
@@ -91,7 +105,9 @@ void main() {
         await _tap(tester, copy.merchantOrdersViewCompleted);
         expect(find.text(copy.merchantOrdersCompletedEmpty), findsOneWidget);
         await _tap(tester, copy.uiMerchantVerificationAction);
-        await _tap(tester, copy.uiMerchantVerificationQrPreview);
+        final store = DemoSession.of(tester.element(find.byType(TextField)));
+        expect(store.collect('482631'), isTrue);
+        await _tap(tester, copy.uiScanCode);
         await _tap(tester, copy.pickupSimulateDenied);
         await _tap(tester, copy.pickupPermissionSettings);
         expect(find.text(copy.pickupPermissionDemoTitle), findsOneWidget);
