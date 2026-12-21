@@ -18,44 +18,43 @@ LOOKUP = "i18n_presentation_lookup.g.dart"
 ARGUMENT = re.compile(r"\{arg(\d+)\}")
 
 
-def group_keys(spec, group):
-    """Each group is an ordered, nonempty list of message keys."""
-    keys = spec[group]
-    if not isinstance(keys, list) or not keys:
-        raise ValueError(f"Expected a nonempty list for {group}")
-    return keys
+def require(condition, message):
+    """Reject invalid generation inputs even when Python runs with optimizations."""
+    if not condition:
+        raise ValueError(message)
 
 
 def selected_keys(spec):
     """Always emit exact matches before patterns regardless of JSON object order."""
-    if not isinstance(spec, dict) or set(spec) != {"literals", "patterns"}:
-        raise ValueError("Expected literals and patterns")
+    require(isinstance(spec, dict), "Expected a mapping specification")
+    require(set(spec) == {"literals", "patterns"}, "Expected literals and patterns")
     for group in ("literals", "patterns"):
-        for key in group_keys(spec, group):
+        keys = spec[group]
+        require(isinstance(keys, list), f"Expected a list for {group}")
+        require(keys, f"Expected a nonempty list for {group}")
+        for key in keys:
             yield group, key
 
 
 def display_value(catalog, key):
     """Require an existing Dart message identifier and Indonesian text."""
-    if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-zA-Z0-9_]*", key):
-        raise ValueError("Invalid message key")
+    require(isinstance(key, str), "Expected a message key")
+    require(re.fullmatch(r"[a-z][a-zA-Z0-9_]*", key), "Invalid message key")
     value = catalog.get(key)
-    if not isinstance(value, str) or not value:
-        raise ValueError(f"Missing Indonesian display for {key}")
+    require(isinstance(value, str), f"Missing Indonesian display for {key}")
+    require(value, f"Empty Indonesian display for {key}")
     return value
 
 
 def pattern_parts(key, value):
     """Split a pattern only at consecutive, unambiguous argN captures."""
     args = ARGUMENT.findall(value)
-    if not args or args != list(map(str, range(len(args)))):
-        raise ValueError(f"Expected consecutive placeholders for {key}")
+    require(args, f"Missing placeholders for {key}")
+    require(args == list(map(str, range(len(args)))), f"Wrong argument order for {key}")
     parts = ARGUMENT.split(value)[::2]
-    if not all(parts[1:-1]):
-        raise ValueError(f"Adjacent captures for {key}")
+    require(all(parts[1:-1]), f"Adjacent captures for {key}")
     # Any braces left after splitting indicate unsupported ICU syntax.
-    if re.search(r"[{}'\r\n]", "".join(parts)):
-        raise ValueError(f"Unsupported pattern for {key}")
+    require(not re.search(r"[{}'\r\n]", "".join(parts)), f"Unsupported pattern for {key}")
     return parts
 
 
@@ -63,8 +62,7 @@ def message_parts(group, key, value):
     """Literal entries must resolve to getters without arguments."""
     if group == "patterns":
         return pattern_parts(key, value)
-    if re.search(r"[{}]", value):
-        raise ValueError(f"Unexpected placeholder in literal {key}")
+    require(not re.search(r"[{}]", value), f"Unexpected placeholder in literal {key}")
     return [value]
 
 
@@ -73,10 +71,19 @@ def entries(spec, catalog):
     seen = set()
     for group, key in selected_keys(spec):
         value = display_value(catalog, key)
-        if value in seen:
-            raise ValueError(f"Duplicate Indonesian display for {key}")
+        require(value not in seen, f"Duplicate Indonesian display for {key}")
         seen.add(value)
         yield key, message_parts(group, key, value)
+
+
+def pattern_match(key, parts):
+    """Pass each nonempty capture to its corresponding getter argument."""
+    args = ", ".join(f"match.group({i}) ?? ''" for i in range(1, len(parts)))
+    return f"""final match{key} = _pattern{key}.firstMatch(value);
+if (match{key} != null) {{
+  final match = match{key};
+  return strings.{key}({args});
+}}"""
 
 
 def render(spec, catalog):
@@ -89,12 +96,7 @@ def render(spec, catalog):
             continue
         expression = "(.+?)".join(map(re.escape, parts))
         patterns.append(f"final _pattern{key} = RegExp(r'^{expression}$');")
-        args = ", ".join(f"match.group({i}) ?? ''" for i in range(1, len(parts)))
-        matches.append(f"""final match{key} = _pattern{key}.firstMatch(value);
-if (match{key} != null) {{
-  final match = match{key};
-  return strings.{key}({args});
-}}""")
+        matches.append(pattern_match(key, parts))
 
     return "\n".join([
         "// GENERATED CODE - DO NOT MODIFY BY HAND.",
@@ -123,6 +125,13 @@ if (match{key} != null) {{
     ])
 
 
+def run_tool(root, name, *args):
+    """Resolve Flutter and Dart on both Windows and Unix hosts."""
+    executable = shutil.which(name)
+    require(executable, f"Missing {name} on PATH")
+    subprocess.run([executable, *args], cwd=root, check=True)
+
+
 def generate(root):
     """Build from repository inputs alone, without reading existing outputs."""
     for name in ("pubspec.yaml", "pubspec.lock", "l10n.yaml"):
@@ -130,21 +139,19 @@ def generate(root):
     arb = Path("lib/i18n/arb")
     shutil.copytree(APP / arb, root / arb)
     source = render(load_json(APP / "tool/presentation.json"), load_json(root / arb / "app_id.arb"))
-    subprocess.run([shutil.which("flutter") or "flutter", "gen-l10n"], cwd=root, check=True)
-    if not (root / OUTPUT / "app_localizations.dart").is_file():
-        raise ValueError("Missing Flutter localization output")
+    run_tool(root, "flutter", "gen-l10n")
+    require((root / OUTPUT / "app_localizations.dart").is_file(), "Missing Flutter output")
     lookup = root / OUTPUT / LOOKUP
     lookup.write_bytes(source.encode("utf-8"))
-    subprocess.run([shutil.which("dart") or "dart", "format", str(OUTPUT / LOOKUP)],
-                   cwd=root, check=True)
+    run_tool(root, "dart", "format", str(OUTPUT / LOOKUP))
 
 
 def compare(fresh, existing, write):
     """Return paths with missing or stale bytes. Only write on explicit request."""
     stale = []
-    if not any(fresh.glob("*.dart")):
-        raise ValueError("Empty localization output")
-    for file in sorted(fresh.glob("*.dart")):
+    files = sorted(fresh.glob("*.dart"))
+    require(files, "Empty localization output")
+    for file in files:
         data = file.read_bytes()
         print(hashlib.sha256(data).hexdigest(), file.name)
         dest = existing / file.name

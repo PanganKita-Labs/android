@@ -3,14 +3,20 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from generate_i18n import compare, render
+from generate_i18n import compare, render, run_tool
 
 
 class PresentationTest(unittest.TestCase):
     def setUp(self):
         self.spec = {"literals": ["fixed"], "patterns": ["specific", "generic"]}
         self.catalog = {"fixed": "X", "specific": "A {arg0} / {arg1}", "generic": "A {arg0}"}
+
+    def test_missing_tool_reports_prerequisite(self):
+        with patch("generate_i18n.shutil.which", return_value=None):
+            with self.assertRaisesRegex(ValueError, "Missing flutter on PATH"):
+                run_tool(Path.cwd(), "flutter", "gen-l10n")
 
     def test_order_and_escaping(self):
         self.catalog["fixed"] = 'Price "$5"'
