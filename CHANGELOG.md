@@ -4,11 +4,28 @@ Noteworthy changes to PanganKita Android are recorded here. Entries follow
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions;
 versions use [Semantic Versioning](https://semver.org/).
 
-**Release status:** The first Android beta is being prepared. No release
-is published merely because this file or a release-notes draft exists.
-Maintainers update this history when a version is actually released.
-
 ## [Unreleased]
+
+### [0.1.1-beta.1](docs/releases/0.1.1-beta.1.md) · Android build 3
+
+#### Added
+
+- Seller previews for store setup, results, creating and copying offers,
+  ingredient and allergen entry, final review and pickup verification.
+- Empty, offline, loading and retry states for surplus listings.
+
+#### Changed
+
+- Moved the nearby map to the bottom navigation and notifications to the
+  Home bell. Connected promotions to pickup details and clarified checkout,
+  account forms and settings.
+- Unified offer scheduling checks and tightened draft handoffs between screens.
+- Compressed native libraries in the universal APK, switched two images to
+  lossless WebP, excluded superseded artwork and reduced offer editor rebuilds.
+- Made localization generation reproducible and verified test identities
+  across six Flutter shards.
+
+## [0.1.0-beta.1](https://github.com/PanganKita-Labs/android/releases/tag/v0.1.0-beta.1) · 2026-11-11
 
 ### Added
 
@@ -24,7 +41,4 @@ Maintainers update this history when a version is actually released.
 - The app remains a local, fixture-backed educational and research prototype.
   It does not support live authentication, merchant listings, inventory
   reservations, payments or pickup confirmations.
-- Publication is blocked until application identity, signing, legal rights,
-  asset permissions and real-device checks are complete.
-- See the [release checklist](docs/RELEASING.md) and
-  [proposed beta tester notes](docs/releases/0.1.0-beta.1.md).
+- See the [tester notes](docs/releases/0.1.0-beta.1.md).
