@@ -1,7 +1,7 @@
-import 'package:pangankita/features/merchant_preview/merchant_offer_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
 const _rupiahDigits = 12;

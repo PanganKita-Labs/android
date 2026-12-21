@@ -308,6 +308,16 @@ A file does not move to `shared/` because it might be reused later.
 
 Move it when reuse is real or immediately required.
 
+### Merchant preview workflows
+
+The session, navigation, header and shared icons stay at `features/merchant_preview/`.
+Start at `surplus/surplus_page.dart` for listing states. `offers/` owns authoring,
+copying, managing and reviewing offers, including the schedule checks in
+`merchant_offer_timing_draft.dart`. `orders/` owns the sample queue and its empty
+state. `pickup/` owns code verification and its outcomes. `store_setup/` pairs
+the store form with its draft. `results/` owns the Hasil tab and weekly example.
+Keep each Dart library and its private parts together.
+
 ## Barrel files
 
 PanganKita allows controlled barrels.

@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_editor_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_review_page.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_editor_page.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_page.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
 

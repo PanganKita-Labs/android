@@ -1,5 +1,5 @@
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 
 /// Current offer details and any matching, unverified preview inputs.
 typedef MerchantOfferReviewData = ({

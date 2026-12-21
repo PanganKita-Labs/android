@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' show TimeOfDay;
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 
 /// A new example batch. Nothing here is copied from prior stock or timing.
 class MerchantOfferCopyDraft {

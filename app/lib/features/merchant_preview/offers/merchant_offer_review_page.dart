@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/merchant_preview/merchant_mode_header.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_ingredients_draft.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_progress.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_review_data.dart';
-import 'package:pangankita/features/merchant_preview/merchant_offer_timing_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_ingredients_draft.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_progress.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_review_data.dart';
+import 'package:pangankita/features/merchant_preview/offers/merchant_offer_timing_draft.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/preview_thumbnail.dart';
