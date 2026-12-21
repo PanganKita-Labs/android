@@ -33,6 +33,34 @@ void main() {
       MerchantOfferTimingIssue.incomplete,
     );
     expect(_example().issue, isNull);
+    const two = TimeOfDay(hour: 14, minute: 0);
+    const three = TimeOfDay(hour: 15, minute: 0);
+    final day = DateTime(2026, 12, 14);
+    final missingStorage = MerchantOfferTimingDraft(
+      preparedDay: day,
+      preparedTime: two,
+      limitDay: day,
+      limitTime: two,
+      pickupStart: three,
+      pickupEnd: two,
+    );
+    expect(missingStorage.issue, MerchantOfferTimingIssue.incomplete);
+    expect(
+      _example(limit: two, start: three, end: two).issue,
+      MerchantOfferTimingIssue.limitOrder,
+    );
+    expect(
+      _example(limit: three, start: three, end: three).issue,
+      MerchantOfferTimingIssue.pickupOrder,
+    );
+    expect(
+      _example(
+        limitDay: DateTime(2026, 12, 15),
+        limit: const TimeOfDay(hour: 0, minute: 0),
+        start: two,
+      ).issue,
+      isNull,
+    );
     expect(
       _example(limit: const TimeOfDay(hour: 12, minute: 0)).issue,
       MerchantOfferTimingIssue.limitOrder,
