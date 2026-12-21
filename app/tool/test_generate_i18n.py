@@ -30,8 +30,15 @@ class PresentationTest(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 render({**self.spec, "literals": ["fixed", key]}, self.catalog)
 
+    def test_reject_placeholder_in_literal(self):
+        with self.assertRaises(ValueError):
+            render(self.spec, {**self.catalog, "fixed": "X {arg0}"})
+
     def test_invalid_or_ambiguous_pattern(self):
-        for message in ("A {arg0}", "{arg1} / {arg0}", "{arg0}{arg1}", "{name}", "plain", "A '{arg0}'"):
+        for message in (
+            "A {arg0}", "{arg1} / {arg0}", "{arg0}{arg1}", "{name}",
+            "plain", "A '{arg0}'", "{arg0} + {other}",
+        ):
             with self.subTest(message=message), self.assertRaises(ValueError):
                 render(self.spec, {**self.catalog, "specific": message})
 

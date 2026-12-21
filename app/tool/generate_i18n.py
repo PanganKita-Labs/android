@@ -18,15 +18,20 @@ LOOKUP = "i18n_presentation_lookup.g.dart"
 ARGUMENT = re.compile(r"\{arg(\d+)\}")
 
 
+def group_keys(spec, group):
+    """Each group is an ordered, nonempty list of message keys."""
+    keys = spec[group]
+    if not isinstance(keys, list) or not keys:
+        raise ValueError(f"Expected a nonempty list for {group}")
+    return keys
+
+
 def selected_keys(spec):
-    """Read the two ordered groups without inferring membership from the catalog."""
+    """Always emit exact matches before patterns regardless of JSON object order."""
     if not isinstance(spec, dict) or set(spec) != {"literals", "patterns"}:
         raise ValueError("Expected literals and patterns")
     for group in ("literals", "patterns"):
-        keys = spec[group]
-        if not isinstance(keys, list) or not keys:
-            raise ValueError(f"Expected a nonempty list for {group}")
-        for key in keys:
+        for key in group_keys(spec, group):
             yield group, key
 
 
@@ -40,21 +45,27 @@ def display_value(catalog, key):
     return value
 
 
-def pattern_parts(key, value, group):
-    """Validate the adapter's limited placeholder syntax and capture order."""
+def pattern_parts(key, value):
+    """Split a pattern only at consecutive, unambiguous argN captures."""
     args = ARGUMENT.findall(value)
+    if not args or args != list(map(str, range(len(args)))):
+        raise ValueError(f"Expected consecutive placeholders for {key}")
     parts = ARGUMENT.split(value)[::2]
-    if any("{" in part or "}" in part for part in parts):
-        raise ValueError(f"Unsupported placeholder for {key}")
-    if bool(args) != (group == "patterns"):
-        raise ValueError(f"Wrong section for {key}")
-    if args != list(map(str, range(len(args)))):
-        raise ValueError(f"Wrong argument order for {key}")
     if not all(parts[1:-1]):
         raise ValueError(f"Adjacent captures for {key}")
-    if args and any(c in value for c in "'\r\n"):
+    # Any braces left after splitting indicate unsupported ICU syntax.
+    if re.search(r"[{}'\r\n]", "".join(parts)):
         raise ValueError(f"Unsupported pattern for {key}")
     return parts
+
+
+def message_parts(group, key, value):
+    """Literal entries must resolve to getters without arguments."""
+    if group == "patterns":
+        return pattern_parts(key, value)
+    if re.search(r"[{}]", value):
+        raise ValueError(f"Unexpected placeholder in literal {key}")
+    return [value]
 
 
 def entries(spec, catalog):
@@ -65,7 +76,7 @@ def entries(spec, catalog):
         if value in seen:
             raise ValueError(f"Duplicate Indonesian display for {key}")
         seen.add(value)
-        yield key, pattern_parts(key, value, group)
+        yield key, message_parts(group, key, value)
 
 
 def render(spec, catalog):
