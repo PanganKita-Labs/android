@@ -170,32 +170,30 @@ class _MerchantOfferTimingPageState extends State<MerchantOfferTimingPage> {
     _openIngredients(entry, current).ignore();
   }
 
+  Future<Object?> _pushIngredients(MerchantOfferIngredientsEntry entry) =>
+      Navigator.pushNamed<Object?>(
+        context,
+        AppRoutes.merchantOfferIngredientsPreview,
+        arguments: entry,
+      );
+
   Future<void> _openIngredients(
     MerchantOfferTimingEntry entry,
     MerchantOfferTimingDraft current,
   ) async {
     final previous = entry.owner.value;
-    final args = (
+    final edit = await _pushIngredients((
       owner: entry.owner,
       details: entry.details,
       timing: current,
       resume: _pending,
       startFresh: _startingFresh,
-    );
-    final edit = await Navigator.pushNamed<Object?>(
-      context,
-      AppRoutes.merchantOfferIngredientsPreview,
-      arguments: args,
-    );
+    ));
     if (!mounted) return;
     final saved = !identical(entry.owner.value, previous);
-    if (edit
-        is ({
-          MerchantReviewAction action,
-          MerchantOfferIngredientsDraft answers,
-        })) {
+    if (edit is MerchantOfferEdit) {
       if (edit.action == MerchantReviewAction.details) {
-        Navigator.pop(context, (
+        Navigator.pop<MerchantOfferRevision>(context, (
           details: entry.details,
           timing: current,
           ingredients: edit.answers,

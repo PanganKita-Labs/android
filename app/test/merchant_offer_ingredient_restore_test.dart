@@ -30,6 +30,12 @@ void main() {
   test('ingredient declarations belong to the food description', () {
     final saved = _draft();
     expect(matchingIngredients(null, saved.details), isNull);
+    expect(matchingIngredients(saved, _details(packages: 4)), same(_sample));
+    expect(
+      matchingIngredients(saved, _details(price: '10.000')),
+      same(_sample),
+    );
+    expect(matchingIngredients(saved, _details(contents: 'Satu roti')), isNull);
     expect(matchingIngredients(saved, _details(category: 1)), isNull);
     expect(
       matchingIngredients(saved, _details(name: ' Roti susu ', packages: 3)),
@@ -125,13 +131,15 @@ MerchantOfferDetails _details({
   String name = 'Roti susu',
   int category = 0,
   int packages = 2,
+  String price = '15.000',
+  String contents = 'Dua roti susu',
 }) => (
   name: name,
   category: category,
   originalPrice: '30.000',
-  surplusPrice: '15.000',
+  surplusPrice: price,
   packages: packages,
-  contents: 'Dua roti susu',
+  contents: contents,
   alternatePhoto: false,
 );
 

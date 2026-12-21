@@ -47,7 +47,7 @@
       "reason": "Merchant display name; do not translate proper names"
     },
     {
-      "path": "features/orders/canceled_orders_section.dart",
+      "path": "features/orders/history/canceled_orders_section.dart",
       "kind": "localized display",
       "value": "26 Oktober 2026 · contoh",
       "reason": "KNOWN TRANSLATION DEBT: demo date string requires locale-aware formatting"
@@ -65,19 +65,19 @@
       "reason": "Demonstration location name; not translated"
     },
     {
-      "path": "features/shopping/checkout_page.dart",
+      "path": "features/shopping/checkout/checkout_page.dart",
       "kind": "localized display",
       "value": "Vincent",
       "reason": "Demo buyer name; do not translate proper names"
     },
     {
-      "path": "features/shopping/checkout_page.dart",
+      "path": "features/shopping/checkout/checkout_page.dart",
       "kind": "localized display",
       "value": "QRIS",
       "reason": "Payment-method acronym; preserve regulated display name"
     },
     {
-      "path": "features/shopping/payment_method_sheet.dart",
+      "path": "features/shopping/payment/payment_method_sheet.dart",
       "kind": "localized display",
       "value": "QRIS",
       "reason": "Payment-method acronym; preserve regulated display name"
