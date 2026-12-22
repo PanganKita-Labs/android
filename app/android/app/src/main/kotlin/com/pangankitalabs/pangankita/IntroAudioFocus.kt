@@ -26,7 +26,8 @@ internal class IntroAudioFocus(private val context: Context, private val onLoss:
 
     fun acquire(): Boolean {
         val audio = context.getSystemService(AudioManager::class.java) ?: return false
-        if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return false
+        // A silent ringer can coexist with audible media.
+        if (audio.isStreamMute(AudioManager.STREAM_MUSIC)) return false
         if (hasMusicPlayer(audio)) return false
         val listener = FocusListener()
         abandonFocus = requestFocus(audio, listener) ?: return false

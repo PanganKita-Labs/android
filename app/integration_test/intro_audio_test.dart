@@ -2,8 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-// Run on a dedicated Android device with normal ringer mode and no music.
-// The launch smoke test also runs on muted devices, where silence is expected.
+// Use a dedicated Android emulator with no other music playing. Reproduce
+// silent-ringer launches with media enabled before running the default suite:
+//   adb shell cmd audio set-volume 3 8
+//   adb shell cmd audio set-ringer-mode SILENT
+// For muted media, set stream 3 to 0 and pass --dart-define=MEDIA_MUTED=true.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('com.pangankitalabs.pangankita/intro');
@@ -11,6 +14,18 @@ void main() {
 
   Future<bool?> play() => channel.invokeMethod<bool>('play').timeout(deadline);
   Future<void> stop() => channel.invokeMethod<void>('stop').timeout(deadline);
+
+  if (const bool.fromEnvironment('MEDIA_MUTED')) {
+    testWidgets('muted media declines playback and allows cleanup', (
+      tester,
+    ) async {
+      addTearDown(stop);
+      expect(await play(), isFalse);
+      await stop();
+      expect(await play(), isFalse);
+    });
+    return;
+  }
 
   testWidgets('launch audio starts once and rejects overlapping playback', (
     tester,
