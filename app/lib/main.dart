@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
+import 'package:pangankita/features/onboarding/intro_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Restores the UI locale, registers font licenses, and starts the demo.
@@ -12,7 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// English and Simplified Chinese (`zh_Hans`) are restored when recognized.
 /// Cart contents and the selected example area are not restored.
 Future<void> main() async {
-  final _ = WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
+  _preloadIntroLogo(binding);
 
   var initialLocale = const Locale('id');
   SharedPreferencesAsync? preferences;
@@ -39,4 +41,15 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(['Satoshi'], satoshiLicense);
   });
   runApp(PanganKitaApp(initialLocale: initialLocale, preferences: preferences));
+}
+
+// Decode alongside preference I/O. The splash reuses the cached image when
+// the display size is known and otherwise loads it on the first layout.
+void _preloadIntroLogo(WidgetsBinding binding) {
+  final display = binding.platformDispatcher;
+  if (display.accessibilityFeatures.disableAnimations) return;
+
+  final size = display.implicitView?.physicalSize ?? Size.zero;
+  if (size.isEmpty) return;
+  final _ = IntroLogo.artworkFor(size).resolve(ImageConfiguration.empty);
 }
