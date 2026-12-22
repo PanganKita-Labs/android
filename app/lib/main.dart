@@ -14,15 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Cart contents and the selected example area are not restored.
 Future<void> main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
-  // Start the single logo decode alongside preference I/O. The splash reuses
-  // this cache entry, and startup never waits for the artwork.
-  final display = binding.platformDispatcher;
-  final size = display.implicitView?.physicalSize;
-  if (size != null &&
-      !size.isEmpty &&
-      !display.accessibilityFeatures.disableAnimations) {
-    final _ = IntroLogo.artworkFor(size).resolve(ImageConfiguration.empty);
-  }
+  _preloadIntroLogo(binding);
 
   var initialLocale = const Locale('id');
   SharedPreferencesAsync? preferences;
@@ -49,4 +41,15 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(['Satoshi'], satoshiLicense);
   });
   runApp(PanganKitaApp(initialLocale: initialLocale, preferences: preferences));
+}
+
+// Decode alongside preference I/O. The splash reuses the cached image when
+// the display size is known and otherwise loads it on the first layout.
+void _preloadIntroLogo(WidgetsBinding binding) {
+  final display = binding.platformDispatcher;
+  if (display.accessibilityFeatures.disableAnimations) return;
+
+  final size = display.implicitView?.physicalSize ?? Size.zero;
+  if (size.isEmpty) return;
+  final _ = IntroLogo.artworkFor(size).resolve(ImageConfiguration.empty);
 }
