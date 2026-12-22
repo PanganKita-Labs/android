@@ -21,6 +21,17 @@ void main() {
   });
 
   testWidgets(
+    'stop cancels a pending start without affecting its replacement',
+    (tester) async {
+      addTearDown(stop);
+      final first = play();
+      await stop();
+      expect(await first, isFalse);
+      expect(await play(), isTrue);
+    },
+  );
+
+  testWidgets(
     'releasing the preloaded player does not silence the next start',
     (tester) async {
       addTearDown(stop);

@@ -2,6 +2,8 @@ package com.pangankitalabs.pangankita
 
 import android.content.Context
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -14,6 +16,8 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
     private var pending: MethodChannel.Result? = null
     private var resumed = false
     private val focus = IntroAudioFocus(context, ::release)
+    private val main = Handler(Looper.getMainLooper())
+    private val checkPlayback = Runnable { confirmPlayback() }
 
     fun resume() {
         resumed = true
@@ -74,16 +78,33 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
     private fun startIfReady() {
         // Playback, preparation and resume can arrive in any order. Flutter
         // cancels the pending request with stop if its startup deadline expires.
-        if (!resumed) return
+        if (!resumed || focus.held) return
         if (!prepared || pending == null) return
         val source = player ?: return
         try {
             if (!focus.acquire()) return release()
             source.start()
-            completeRequest(started = true)
+            main.postDelayed(checkPlayback, 20L)
         } catch (_: RuntimeException) {
             release()
             Log.w("PanganKita", "Intro audio could not start")
+        }
+    }
+
+    // start() may return while Android is still opening the audio output.
+    // Keep Flutter's existing startup deadline, and start the animation only
+    // once the playback clock advances or the silent fallback takes over.
+    private fun confirmPlayback() {
+        val source = player ?: return
+        try {
+            if (source.currentPosition > 0) {
+                completeRequest(started = true)
+            } else {
+                main.postDelayed(checkPlayback, 20L)
+            }
+        } catch (_: IllegalStateException) {
+            release()
+            Log.w("PanganKita", "Intro audio position unavailable")
         }
     }
 
@@ -94,6 +115,7 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
     }
 
     fun release() {
+        main.removeCallbacks(checkPlayback)
         val source = player
         player = null
         prepared = false
