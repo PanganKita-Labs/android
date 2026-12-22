@@ -14,37 +14,40 @@ internal class IntroAudioFocus(private val context: Context, private val onLoss:
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
 
-    private var owner: AudioManager.OnAudioFocusChangeListener? = null
+    private var owner: FocusListener? = null
     private var abandonFocus: (() -> Unit)? = null
     val held: Boolean get() = owner != null
+
+    private inner class FocusListener : AudioManager.OnAudioFocusChangeListener {
+        override fun onAudioFocusChange(change: Int) {
+            if (this === owner && change < 0) onLoss()
+        }
+    }
 
     fun acquire(): Boolean {
         val audio = context.getSystemService(AudioManager::class.java) ?: return false
         if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return false
         if (hasMusicPlayer(audio)) return false
-        val listener = object : AudioManager.OnAudioFocusChangeListener {
-            override fun onAudioFocusChange(change: Int) {
-                if (this === owner && change < 0) onLoss()
-            }
-        }
-        val gain = AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val request = AudioFocusRequest.Builder(gain)
-                .setAudioAttributes(attributes)
-                .setOnAudioFocusChangeListener(listener)
-                .build()
-            if (audio.requestAudioFocus(request) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-                return false
-            }
-            abandonFocus = { audio.abandonAudioFocusRequest(request) }
-        } else {
-            // API 24–25 only support the stream-based focus API.
-            val result = audio.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, gain)
-            if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
-            abandonFocus = { audio.abandonAudioFocus(listener) }
-        }
+        val listener = FocusListener()
+        abandonFocus = requestFocus(audio, listener) ?: return false
         owner = listener
         return true
+    }
+
+    // Return the matching cleanup action only when Android grants this request.
+    private fun requestFocus(audio: AudioManager, listener: FocusListener): (() -> Unit)? {
+        val gain = AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            val result = audio.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, gain)
+            if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return null
+            return { audio.abandonAudioFocus(listener) }
+        }
+        val request = AudioFocusRequest.Builder(gain)
+            .setAudioAttributes(attributes)
+            .setOnAudioFocusChangeListener(listener)
+            .build()
+        if (audio.requestAudioFocus(request) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return null
+        return { audio.abandonAudioFocusRequest(request) }
     }
 
     fun abandon() {
