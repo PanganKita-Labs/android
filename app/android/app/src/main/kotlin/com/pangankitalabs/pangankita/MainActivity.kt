@@ -20,12 +20,11 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        intro.resumed = true
+        intro.resume()
     }
 
     override fun onPause() {
-        intro.resumed = false
-        intro.release()
+        intro.pause()
         super.onPause()
     }
 

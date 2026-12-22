@@ -1,8 +1,6 @@
 package com.pangankitalabs.pangankita
 
 import android.content.Context
-import android.media.AudioAttributes
-import android.media.AudioManager
 import android.media.MediaPlayer
 import android.util.Log
 import io.flutter.plugin.common.MethodCall
@@ -14,19 +12,25 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
     private var player: MediaPlayer? = null
     private var prepared = false
     private var pending: MethodChannel.Result? = null
-    var resumed = false
+    private var resumed = false
+    private val focus = IntroAudioFocus(context, ::release)
+
+    fun resume() {
+        resumed = true
+        startIfReady()
+    }
+
+    fun pause() {
+        resumed = false
+        release()
+    }
 
     fun prepare() {
         if (player != null) return
         try {
             val source = MediaPlayer()
             player = source
-            source.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build(),
-            )
+            source.setAudioAttributes(focus.attributes)
             context.resources.openRawResourceFd(R.raw.intro).use { file ->
                 source.setDataSource(file.fileDescriptor, file.startOffset, file.length)
             }
@@ -53,8 +57,10 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "play" -> {
-                if (player == null || pending != null) return result.success(null)
+                if (pending != null || focus.held) return result.success(false)
                 pending = result
+                // A pause during Flutter startup can release the preloaded player.
+                if (player == null) prepare()
                 startIfReady()
             }
             "stop" -> {
@@ -65,28 +71,26 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
         }
     }
 
-    private fun canPlay(): Boolean {
-        val audio = context.getSystemService(AudioManager::class.java) ?: return false
-        return resumed && audio.ringerMode == AudioManager.RINGER_MODE_NORMAL && !audio.isMusicActive
-    }
-
     private fun startIfReady() {
-        val source = player ?: return
+        // Playback, preparation and resume can arrive in any order. Flutter
+        // cancels the pending request with stop if its startup deadline expires.
+        if (!resumed) return
         if (!prepared || pending == null) return
+        val source = player ?: return
         try {
-            if (!canPlay()) return release()
+            if (!focus.acquire()) return release()
             source.start()
-            completeRequest()
+            completeRequest(started = true)
         } catch (_: RuntimeException) {
             release()
             Log.w("PanganKita", "Intro audio could not start")
         }
     }
 
-    private fun completeRequest() {
+    private fun completeRequest(started: Boolean) {
         val request = pending
         pending = null
-        request?.success(null)
+        request?.success(started)
     }
 
     fun release() {
@@ -94,6 +98,7 @@ internal class IntroAudio(private val context: Context) : MethodChannel.MethodCa
         player = null
         prepared = false
         source?.release()
-        completeRequest()
+        focus.abandon()
+        completeRequest(started = false)
     }
 }
