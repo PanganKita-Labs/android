@@ -66,7 +66,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// The cart, selected area, and merchant draft are kept only for this
 /// widget's lifetime.
-/// Only language, optional role and notification choices persist.
+/// Device preferences also remember completion of the first launch intro.
 class PanganKitaApp extends StatefulWidget {
   /// Creates the local prototype without server authentication or payments.
   /// [initialLocale] is the starting language, not a forced override.
@@ -189,7 +189,7 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
 
   /// Registers welcome, authentication, and recovery preview routes.
   Map<String, WidgetBuilder> get _introRoutes => {
-    AppRoutes.splash: (context) => const SplashPage(),
+    AppRoutes.splash: (context) => SplashPage(preferences: widget.preferences),
     AppRoutes.welcome: (context) => const WelcomePage(),
     AppRoutes.login: (context) => const AuthPage.login(),
     AppRoutes.chooseRole: (context) => const RolePage(),

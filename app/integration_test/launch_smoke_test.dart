@@ -13,9 +13,14 @@ void main() {
     await tester.pumpWidget(const PanganKitaApp());
     expect(find.byType(SplashPage), findsOneWidget);
 
-    // The real splash uses a 1700 ms timer and a short fade transition.
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
+    // Audio preparation can span idle frames before the first animation tick.
+    await tester.pump(const Duration(seconds: 3));
+    // Allow the full intro and route fade to run on the device clock.
+    await tester.pumpAndSettle(
+      const Duration(milliseconds: 100),
+      EnginePhase.sendSemanticsUpdate,
+      const Duration(seconds: 15),
+    );
 
     expect(find.byType(WelcomePage), findsOneWidget);
     expect(find.text('Daftar'), findsOneWidget);

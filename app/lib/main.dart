@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
+import 'package:pangankita/features/onboarding/intro_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Restores the UI locale, registers font licenses, and starts the demo.
@@ -12,7 +13,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// English and Simplified Chinese (`zh_Hans`) are restored when recognized.
 /// Cart contents and the selected example area are not restored.
 Future<void> main() async {
-  final _ = WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
+  // Start the single logo decode alongside preference I/O. The splash reuses
+  // this cache entry, and startup never waits for the artwork.
+  final display = binding.platformDispatcher;
+  final size = display.implicitView?.physicalSize;
+  if (size != null &&
+      !size.isEmpty &&
+      !display.accessibilityFeatures.disableAnimations) {
+    final _ = IntroLogo.artworkFor(size).resolve(ImageConfiguration.empty);
+  }
 
   var initialLocale = const Locale('id');
   SharedPreferencesAsync? preferences;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_app.dart';
@@ -62,6 +63,10 @@ void main() {
   testWidgets('opening logo stays visible then fades to Daftar', (
     tester,
   ) async {
+    const channel = MethodChannel('com.pangankitalabs.pangankita/intro');
+    final messenger = tester.binding.defaultBinaryMessenger
+      ..setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
     addTearDown(tester.view.resetPhysicalSize);
@@ -69,9 +74,12 @@ void main() {
     await tester.pumpWidget(const PanganKitaApp());
     expect(find.byType(SplashPage), findsOneWidget);
     expect(find.bySemanticsLabel('Logo PanganKita'), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 1600));
+    // Start the ticker after the audio channel acknowledges playback.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 5824));
     expect(find.byType(WelcomePage), findsNothing);
-    await tester.pump(const Duration(milliseconds: 100));
+    // Advance just past the animation's final tick, then start the route fade.
+    await tester.pump(const Duration(milliseconds: 101));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 175));
     final fade = tester.widget<FadeTransition>(

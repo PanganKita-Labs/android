@@ -12,6 +12,23 @@
     "reviews require a collected purchase by the current buyer",
     "unsupported methods leave the order and inventory unchanged"
   ],
+  "test/app/splash_page_test.dart": [
+    "a platform playback error cannot block the welcome route",
+    "a tap stops audio immediately and skips the rest of the intro",
+    "an unresponsive player is stopped before silent fallback",
+    "disposal while playing releases audio and cancels navigation",
+    "disposing during preparation cancels the audio deadline",
+    "failed storage cannot block the first run or enable skipping",
+    "intro advances between source frames and finishes only once",
+    "intro covers peak zoom at width 320",
+    "intro covers peak zoom at width 360",
+    "intro covers peak zoom at width 390",
+    "intro covers peak zoom at width 412",
+    "leaving the app stops the intro and resume never replays it",
+    "reduced motion opens Welcome without starting audio",
+    "slow audio starts in sync without losing the first frames",
+    "the dish appears before the emblem and the wordmark"
+  ],
   "test/app/widget_test.dart": [
     "login validates input and opens the local feed",
     "opening logo stays visible then fades to Daftar",
