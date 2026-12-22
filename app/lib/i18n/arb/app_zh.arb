@@ -4287,6 +4287,10 @@
   "uiReadAllChats": "所有消息均已读。",
   "uiFindFood": "查找餐品",
   "uiHandoffHint": "店铺核对取餐码并交付餐品后，订单即完成。",
+  "welcomeHeadline": "更省钱地享用\n余量美食",
+  "welcomeDescription": "挑选附近店铺的美食。\n按约定时间自行取餐。",
+  "welcomeRegisterNow": "立即注册",
+  "welcomeExploreStores": "跳过并浏览店铺",
   "uiDistanceUpTo": "距离 ≤ {arg0}",
   "@uiDistanceUpTo": {
     "description": "Localized text with values supplied by the current screen.",

@@ -8646,6 +8646,30 @@ abstract class AppLocalizations {
   /// **'Your order is complete once the store checks your code and hands it over.'**
   String get uiHandoffHint;
 
+  /// No description provided for @welcomeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Save More with\nSurplus Food'**
+  String get welcomeHeadline;
+
+  /// No description provided for @welcomeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose good food from nearby stores.\nPick it up at the scheduled time.'**
+  String get welcomeDescription;
+
+  /// No description provided for @welcomeRegisterNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Now'**
+  String get welcomeRegisterNow;
+
+  /// No description provided for @welcomeExploreStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to explore stores'**
+  String get welcomeExploreStores;
+
   /// Localized text with values supplied by the current screen.
   ///
   /// In en, this message translates to:

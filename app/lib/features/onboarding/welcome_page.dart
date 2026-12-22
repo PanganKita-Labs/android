@@ -3,17 +3,37 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 
-const _headingSize = 24.0;
-const _narrowWidth = 320.0;
-const _compactWidth = 360.0;
-const _narrowContentBudget = 420.0;
-const _compactContentBudget = 370.0;
-const _regularContentBudget = 360.0;
-const _minimumArtworkHeight = 80.0;
-const _maximumArtworkHeight = 400.0;
+const _ink = Color(0xFF102B1D);
+const _muted = Color(0xFF526057);
+typedef _WelcomeLayout = ({
+  double contentBudget,
+  double top,
+  double artworkGap,
+  double copyGap,
+  double actionsGap,
+  double bottom,
+});
 
-AppLocalizations _labels(BuildContext context) =>
-    context.i18n ?? lookupAppLocalizations(const Locale('id'));
+const _WelcomeLayout _compactLayout = (
+  contentBudget: 490.0,
+  top: 8.0,
+  artworkGap: 8.0,
+  copyGap: 12.0,
+  actionsGap: 12.0,
+  bottom: 8.0,
+);
+const _WelcomeLayout _regularLayout = (
+  contentBudget: 440.0,
+  top: 24.0,
+  artworkGap: 16.0,
+  copyGap: 30.0,
+  actionsGap: 32.0,
+  bottom: 20.0,
+);
+const _activeDotWidth = 26.0;
+const _activeDotHeight = 8.0;
+const _primaryButtonHeight = 56.0;
+const _chevronStrokeWidth = 2.5;
 
 /// Illustrated introduction with reachable actions on shorter phones.
 class WelcomePage extends StatelessWidget {
@@ -25,35 +45,35 @@ class WelcomePage extends StatelessWidget {
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // Reserve room for the heading, copy, actions, and bottom padding.
-          // Large text or genuinely constrained windows can still scroll.
-          final contentBudget = switch (constraints.maxWidth) {
-            <= _narrowWidth => _narrowContentBudget,
-            <= _compactWidth => _compactContentBudget,
-            _ => _regularContentBudget,
-          };
-          final textScale =
-              MediaQuery.textScalerOf(context).scale(_headingSize) /
-              _headingSize;
+          final layout = constraints.maxHeight < 660
+              ? _compactLayout
+              : _regularLayout;
+          final textScale = MediaQuery.textScalerOf(context).scale(30) / 30;
           final artworkHeight =
-              (constraints.maxHeight - contentBudget * textScale).clamp(
-                _minimumArtworkHeight,
-                _maximumArtworkHeight,
+              (constraints.maxHeight - layout.contentBudget * textScale).clamp(
+                90.0,
+                constraints.maxWidth * 1.05,
               );
           return ListView(
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             children: [
+              SizedBox(height: layout.top),
               SizedBox(
-                width: double.infinity,
                 height: artworkHeight,
                 child: Image.asset(
-                  'assets/prototype/welcome.webp',
-                  excludeFromSemantics: true,
+                  'assets/prototype/welcome-food.png',
+                  width: double.infinity,
                   fit: BoxFit.contain,
+                  excludeFromSemantics: true,
                 ),
               ),
+              SizedBox(height: layout.artworkGap),
               const _WelcomeCopy(),
+              SizedBox(height: layout.copyGap),
+              const _PageIndicator(),
+              SizedBox(height: layout.actionsGap),
               const _WelcomeActions(),
+              SizedBox(height: layout.bottom),
             ],
           );
         },
@@ -62,60 +82,69 @@ class WelcomePage extends StatelessWidget {
   );
 }
 
-/// Displays introduction text alongside the static welcome illustration.
 class _WelcomeCopy extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: 29, top: 20, right: 29),
-    child: Column(
+  Widget build(BuildContext context) => Column(
+    children: [
+      Text(
+        context.i18n?.welcomeHeadline ?? 'Lebih Hemat dengan\nMakanan Surplus',
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: _ink,
+          fontFamily: PanganKitaTheme.emphasisFontFamily,
+          fontSize: 30,
+          height: 1.2,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -.6,
+        ),
+      ),
+      const SizedBox(height: 14),
+      Text(
+        context.i18n?.welcomeDescription ??
+            'Pilih makanan layak dari toko terdekat.\n'
+                'Ambil sendiri sesuai jadwal yang ditentukan.',
+        textAlign: TextAlign.center,
+        style: const TextStyle(color: _muted, fontSize: 16, height: 1.4),
+      ),
+    ],
+  );
+}
+
+class _PageIndicator extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          _labels(context).introTitle,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontFamily: PanganKitaTheme.emphasisFontFamily,
-            fontSize: _headingSize,
-            height: 1.25,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -.65,
+        Container(
+          width: _activeDotWidth,
+          height: _activeDotHeight,
+          decoration: const BoxDecoration(
+            color: PanganKitaColors.brandPrimary,
+            borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
         ),
-        const SizedBox(height: 12),
-        Text(
-          _labels(context).introBody,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 15.5, height: 1.2),
-        ),
+        for (var index = 0; index < 2; index++) ...[
+          const SizedBox(width: 8),
+          const CircleAvatar(radius: 4, backgroundColor: Color(0xFFD6D6D2)),
+        ],
       ],
     ),
   );
 }
 
-/// Opens local registration and login demonstration routes.
 class _WelcomeActions extends StatelessWidget {
   const new();
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Padding(
-        padding: const EdgeInsets.only(left: 29, top: 24, right: 29),
-        child: SizedBox(
-          width: double.infinity,
-          child: FilledButton(
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.register),
-            child: const I18nText(
-              'Daftar',
-              style: TextStyle(
-                fontFamily: PanganKitaTheme.emphasisFontFamily,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-      ),
+      const _RegisterButton(),
+      const SizedBox(height: 10),
       Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -123,10 +152,77 @@ class _WelcomeActions extends StatelessWidget {
           const I18nText('Sudah punya akun?'),
           TextButton(
             onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
-            child: const I18nText('Login'),
+            child: const I18nText('Masuk'),
           ),
         ],
       ),
+      TextButton(
+        onPressed: () =>
+            Navigator.pushReplacementNamed(context, AppRoutes.home),
+        child: Text(
+          context.i18n?.welcomeExploreStores ?? 'Lewati untuk jelajahi toko',
+          style: const TextStyle(color: _muted, fontWeight: FontWeight.w400),
+        ),
+      ),
     ],
   );
+}
+
+class _RegisterButton extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    height: _primaryButtonHeight,
+    child: FilledButton(
+      onPressed: () => Navigator.pushNamed(context, AppRoutes.register),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Text(
+            context.i18n?.welcomeRegisterNow ?? 'Daftar Sekarang',
+            style: const TextStyle(
+              fontFamily: PanganKitaTheme.emphasisFontFamily,
+              fontWeight: FontWeight.w700,
+              fontSize: 18,
+            ),
+          ),
+          const Align(
+            alignment: Alignment.centerRight,
+            child: ExcludeSemantics(
+              child: CustomPaint(
+                size: Size(18, 24),
+                painter: _ChevronPainter(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ChevronPainter extends CustomPainter {
+  const new();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width * .25, size.height * .2)
+      ..lineTo(size.width * .75, size.height * .5)
+      ..lineTo(size.width * .25, size.height * .8);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white
+        ..strokeWidth = _chevronStrokeWidth
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ChevronPainter oldDelegate) => false;
 }
