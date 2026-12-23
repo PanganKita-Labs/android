@@ -266,6 +266,10 @@
   "discoveryUnknown": "Ingredients and allergens unknown",
   "discoveryQuantity": "Quantity",
   "discoveryExtras": "Optional extras",
+  "discoveryPackageNumber": "Package {number}",
+  "@discoveryPackageNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
   "discoveryTotal": "Order total",
   "discoveryCart": "Add to cart",
   "discoveryLocal": "Preview only. Changing the quantity does not reserve stock or create an order.",

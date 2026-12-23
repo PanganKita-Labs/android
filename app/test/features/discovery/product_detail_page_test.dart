@@ -122,16 +122,57 @@ void _registerProductCartTest() {
     expect(find.text(DemoFood.garlicBread.price), findsOneWidget);
     expect(find.text('Rp42.000'), findsOneWidget);
     await _verifyQuantityBounds(tester);
-    expect(find.text('Rp378.000'), findsOneWidget);
+    expect(find.text('Rp298.000'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Tambah ke keranjang'), 100);
     await tester.tap(find.text('Tambah ke keranjang'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(find.byType(CartPage), findsOneWidget);
-    expect(cart.lines.single.food, DemoFood.garlicBread);
-    expect(cart.lines.single.quantity, 9);
-    expect(cart.lines.single.addons, [DemoAddon.cheese]);
-    expect(cart.subtotal, 378000);
+    expect(cart.lines, hasLength(2));
+    expect(cart.itemCount, 9);
+    expect(cart.lines.first.addons, [DemoAddon.cheese]);
+    expect(cart.lines.first.quantity, 1);
+    expect(cart.lines.last.addons, isEmpty);
+    expect(cart.lines.last.quantity, 8);
+    expect(cart.subtotal, 298000);
+  });
+
+  testWidgets('each package keeps its own extras in the cart', (tester) async {
+    final cart = DemoCart();
+    addTearDown(cart.dispose);
+    final food = DemoFood.examples.last;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: PanganKitaTheme.light,
+        home: ProductDetailPage(food: food, cart: cart),
+        routes: {AppRoutes.cart: (context) => CartPage(cart: cart)},
+      ),
+    );
+    await tester.pumpAndSettle();
+    final chili = find.widgetWithText(CheckboxListTile, 'Chili powder');
+    await tester.ensureVisible(chili);
+    await tester.tap(chili);
+    await tester.ensureVisible(find.byTooltip('Tambah jumlah'));
+    await tester.tap(find.byTooltip('Tambah jumlah'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paket 1'), findsOneWidget);
+    expect(find.text('Paket 2'), findsOneWidget);
+    final cheese = find.widgetWithText(CheckboxListTile, 'Keju ekstra');
+    await tester.ensureVisible(cheese.at(1));
+    await tester.tap(cheese.at(1));
+    await tester.pumpAndSettle();
+    expect(tester.widget<CheckboxListTile>(chili.first).value, isTrue);
+    expect(tester.widget<CheckboxListTile>(chili.at(1)).value, isFalse);
+    expect(tester.widget<CheckboxListTile>(cheese.first).value, isFalse);
+    expect(tester.widget<CheckboxListTile>(cheese.at(1)).value, isTrue);
+    expect(find.text('Rp70.400'), findsOneWidget);
+    await tester.tap(find.text('Tambah ke keranjang'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CartPage), findsOneWidget);
+    expect(cart.lines, hasLength(2));
+    expect(cart.lines.first.addons, [DemoAddon.chili]);
+    expect(cart.lines.last.addons, [DemoAddon.cheese]);
+    expect(cart.subtotal, 70400);
   });
 }
 

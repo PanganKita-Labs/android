@@ -284,6 +284,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryExtras => 'Optional extras';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return 'Package $number';
+  }
+
+  @override
   String get discoveryTotal => 'Order total';
 
   @override

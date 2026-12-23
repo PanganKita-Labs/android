@@ -593,6 +593,12 @@ abstract class AppLocalizations {
   /// **'Optional extras'**
   String get discoveryExtras;
 
+  /// No description provided for @discoveryPackageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Package {number}'**
+  String discoveryPackageNumber(int number);
+
   /// No description provided for @discoveryTotal.
   ///
   /// In en, this message translates to:
