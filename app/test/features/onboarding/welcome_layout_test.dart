@@ -21,14 +21,23 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadBrandFonts);
 
-  for (final size in const [Size(320, 640), Size(360, 640), Size(390, 700)]) {
+  for (final size in const [
+    Size(320, 640),
+    Size(360, 640),
+    Size(390, 700),
+    Size(412, 844),
+  ]) {
     testWidgets('welcome actions are initially visible at $size', (
       tester,
     ) async {
       await _openWelcome(tester, size);
-      final register = find.widgetWithText(FilledButton, 'Daftar');
-      final login = find.widgetWithText(TextButton, 'Login');
-      for (final action in [register, login]) {
+      final register = find.widgetWithText(FilledButton, 'Daftar Sekarang');
+      final login = find.widgetWithText(TextButton, 'Masuk');
+      final explore = find.widgetWithText(
+        TextButton,
+        'Lewati untuk jelajahi toko',
+      );
+      for (final action in [register, login, explore]) {
         expect(action.hitTestable(), findsOneWidget);
         expect(tester.getRect(action).top, greaterThanOrEqualTo(24));
         expect(
@@ -47,7 +56,7 @@ void main() {
     tester,
   ) async {
     await _openWelcome(tester, const Size(360, 640));
-    await tester.tap(find.widgetWithText(FilledButton, 'Daftar'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Daftar Sekarang'));
     await tester.pumpAndSettle();
     expect(find.text('Daftar sebagai siapa?'), findsOneWidget);
     expect(find.text('Pembeli').hitTestable(), findsOneWidget);
@@ -59,13 +68,20 @@ void main() {
     expect(find.byType(OutlinedButton), findsNWidgets(3));
   });
 
+  testWidgets('explore action opens the home page', (tester) async {
+    await _openWelcome(tester, const Size(390, 700));
+    await tester.tap(find.text('Lewati untuk jelajahi toko'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kategori'), findsOneWidget);
+  });
+
   testWidgets('welcome remains scrollable in a constrained large-text window', (
     tester,
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.6;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await _openWelcome(tester, const Size(320, 480));
-    final login = find.widgetWithText(TextButton, 'Login');
+    final login = find.widgetWithText(TextButton, 'Masuk');
     await tester.scrollUntilVisible(login, 150);
     await tester.pumpAndSettle();
     expect(login.hitTestable(), findsOneWidget);

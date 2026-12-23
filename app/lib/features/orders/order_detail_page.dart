@@ -5,6 +5,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/features/orders/order_help_sheet.dart';
+import 'package:pangankita/features/shopping/payment/payment_method_mark.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
@@ -327,7 +328,6 @@ class _PickupLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
     spacing: PanganKitaSpacing.sm,
     children: [
       Icon(icon, color: _green, size: _pickupIconSize),
@@ -360,12 +360,13 @@ class _PaymentInfoCard extends StatelessWidget {
         const SizedBox(height: 12),
         _InfoRow(label: 'Subtotal', value: formatRupiah(order.total)),
         const SizedBox(height: 8),
-        _InfoRow(
-          label: 'Metode pembayaran',
-          value: order.id == 'HF-025'
-              ? 'Belum ada pembayaran'
-              : order.paymentMethod,
-        ),
+        if (order.id == 'HF-025')
+          const _InfoRow(
+            label: 'Metode pembayaran',
+            value: 'Belum ada pembayaran',
+          )
+        else
+          _PaymentMethodRow(value: order.paymentMethod),
         const Divider(height: 24),
         _InfoRow(
           label: 'Total',
@@ -495,6 +496,43 @@ class _DetailCard extends StatelessWidget {
     margin: EdgeInsets.zero,
     child: Padding(padding: const EdgeInsets.all(16), child: child),
   );
+}
+
+/// Shows the selected demo method with its available visual mark.
+class _PaymentMethodRow extends StatelessWidget {
+  const new({required this.value});
+
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final method = MockPaymentMethod.values
+        .where((candidate) => candidate.label == value)
+        .firstOrNull;
+    if (method == null) {
+      return _InfoRow(label: 'Metode pembayaran', value: value);
+    }
+
+    return Row(
+      children: [
+        const Expanded(child: I18nText('Metode pembayaran')),
+        const SizedBox(width: PanganKitaSpacing.sm),
+        Flexible(
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: PanganKitaSpacing.xs,
+            children: [
+              PaymentMethodMark(method, iconOnly: true),
+              if (method == MockPaymentMethod.qris ||
+                  method == MockPaymentMethod.bank)
+                I18nText(method.label),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// Formats a label-value pair in the order preview.

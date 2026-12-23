@@ -31,7 +31,7 @@
   ],
   "test/app/widget_test.dart": [
     "login validates input and opens the local feed",
-    "opening logo stays visible then fades to Daftar",
+    "opening logo stays visible then fades to Daftar Sekarang",
     "password recovery verifies OTP and returns to login",
     "registration requires matching passwords and the demo OTP",
     "screens fit width 320.0 at text scale 1.0",
@@ -550,9 +550,11 @@
     "social artwork matches the reference and stays demo-only"
   ],
   "test/features/onboarding/welcome_layout_test.dart": [
+    "explore action opens the home page",
     "welcome actions are initially visible at Size(320.0, 640.0)",
     "welcome actions are initially visible at Size(360.0, 640.0)",
     "welcome actions are initially visible at Size(390.0, 700.0)",
+    "welcome actions are initially visible at Size(412.0, 844.0)",
     "welcome registration is reachable without scrolling",
     "welcome remains scrollable in a constrained large-text window"
   ],

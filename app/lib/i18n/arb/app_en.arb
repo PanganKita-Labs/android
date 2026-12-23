@@ -4676,6 +4676,10 @@
   "uiReadAllChats": "You’re all caught up.",
   "uiFindFood": "Find food",
   "uiHandoffHint": "Your order is complete once the store checks your code and hands it over.",
+  "welcomeHeadline": "Save More with\nSurplus Food",
+  "welcomeDescription": "Choose good food from nearby stores.\nPick it up at the scheduled time.",
+  "welcomeRegisterNow": "Register Now",
+  "welcomeExploreStores": "Skip to explore stores",
   "uiDistanceUpTo": "Distance ≤ {arg0}",
   "@uiDistanceUpTo": {
     "description": "Localized text with values supplied by the current screen.",

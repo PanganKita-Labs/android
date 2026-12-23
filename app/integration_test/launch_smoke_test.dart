@@ -23,8 +23,8 @@ void main() {
     );
 
     expect(find.byType(WelcomePage), findsOneWidget);
-    expect(find.text('Daftar'), findsOneWidget);
-    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Daftar Sekarang'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
     expect(tester.takeException(), isNull);
     binding.reportData = {'welcomeAssertionsComplete': true};
   });

@@ -4728,6 +4728,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your order is complete once the store checks your code and hands it over.';
 
   @override
+  String get welcomeHeadline => 'Save More with\nSurplus Food';
+
+  @override
+  String get welcomeDescription =>
+      'Choose good food from nearby stores.\nPick it up at the scheduled time.';
+
+  @override
+  String get welcomeRegisterNow => 'Register Now';
+
+  @override
+  String get welcomeExploreStores => 'Skip to explore stores';
+
+  @override
   String uiDistanceUpTo(String arg0) {
     return 'Distance ≤ $arg0';
   }
