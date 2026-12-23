@@ -4,6 +4,7 @@ import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/order_detail_page.dart';
 import 'package:pangankita/features/orders/orders_page.dart';
+import 'package:pangankita/features/shopping/payment/payment_method_mark.dart';
 import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
 import 'package:pangankita/shared/models/mock_order.dart';
@@ -49,7 +50,18 @@ void main() {
       final location = find.text('Lokasi toko');
       final pickup = find.text('Batas pickup');
       expect(tester.getTopLeft(location).dx, tester.getTopLeft(pickup).dx);
+      final locationValue = find.text('Mandala by Pass, Medan').last;
+      final locationIcon = find.byIcon(Icons.location_on_outlined);
+      final blockCenter =
+          (tester.getTopLeft(location).dy +
+              tester.getBottomLeft(locationValue).dy) /
+          2;
+      expect(tester.getCenter(locationIcon).dy, closeTo(blockCenter, 3));
       expect(find.text('MWR-028 · Siap diambil'), findsOneWidget);
+      await tester.ensureVisible(find.text('Rincian pembayaran'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PaymentMethodMark), findsOneWidget);
+      expect(find.text('QRIS'), findsOneWidget);
       await tester.tap(find.byTooltip('Buka Bantuan Pesanan'));
       await tester.pumpAndSettle();
       expect(find.text('Bantuan Pesanan'), findsWidgets);
