@@ -201,11 +201,14 @@ Every PR must disclose its AI involvement in the
 [PR template](.github/PULL_REQUEST_TEMPLATE.md): **none**, **AI-assisted**,
 or **mostly/fully agent-generated**.
 
-If you used AI, list each tool, the model name and version it displayed,
-and what that model helped with. If you selected **Auto**, say so. Write
-**not shown** for any model name or version the tool hides. Describe what
-you personally reviewed and which checks you ran. Keep prompts, transcripts,
-credentials and personal information private.
+If you used AI, report the tool, **exact model ID or full versioned name**,
+**reasoning effort** and what each combination helped with. Copy the settings
+from the session. For example, a disclosure might read “Codex ·
+`gpt-6.3-astra` · `high` · drafted widget tests.” Record **Auto** where
+selected and **not shown** for details the tool hides. Do not guess.
+
+Describe what you personally reviewed and which checks you ran. Keep
+prompts, transcripts, credentials and personal information private.
 
 A responsible human must understand the change, provide a meaningful rationale,
 review the complete diff, report real validation results and limitations, and
