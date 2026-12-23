@@ -65,6 +65,7 @@ flutter:
     - assets/prototype/store-croissants.webp
     - assets/prototype/support-coconut-buns.webp
     - assets/prototype/welcome.webp
+    - assets/prototype/welcome-food.png
     - assets/fonts/Geist-OFL.txt
     - assets/fonts/Satoshi-FFL.txt
   fonts:

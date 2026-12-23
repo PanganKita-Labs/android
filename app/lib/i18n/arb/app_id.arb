@@ -4287,6 +4287,10 @@
   "uiReadAllChats": "Semua pesan sudah dibaca.",
   "uiFindFood": "Cari makanan",
   "uiHandoffHint": "Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan.",
+  "welcomeHeadline": "Lebih Hemat dengan\nMakanan Surplus",
+  "welcomeDescription": "Pilih makanan layak dari toko terdekat.\nAmbil sendiri sesuai jadwal yang ditentukan.",
+  "welcomeRegisterNow": "Daftar Sekarang",
+  "welcomeExploreStores": "Lewati untuk jelajahi toko",
   "uiDistanceUpTo": "Jarak ≤ {arg0}",
   "@uiDistanceUpTo": {
     "description": "Localized text with values supplied by the current screen.",

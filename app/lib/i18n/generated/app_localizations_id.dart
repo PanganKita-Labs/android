@@ -4739,6 +4739,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan.';
 
   @override
+  String get welcomeHeadline => 'Lebih Hemat dengan\nMakanan Surplus';
+
+  @override
+  String get welcomeDescription =>
+      'Pilih makanan layak dari toko terdekat.\nAmbil sendiri sesuai jadwal yang ditentukan.';
+
+  @override
+  String get welcomeRegisterNow => 'Daftar Sekarang';
+
+  @override
+  String get welcomeExploreStores => 'Lewati untuk jelajahi toko';
+
+  @override
   String uiDistanceUpTo(String arg0) {
     return 'Jarak ≤ $arg0';
   }
