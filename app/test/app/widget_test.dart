@@ -60,7 +60,7 @@ void main() {
     expect(app.theme?.colorScheme.primary, PanganKitaColors.brandPrimary);
   });
 
-  testWidgets('opening logo stays visible then fades to Daftar', (
+  testWidgets('opening logo stays visible then fades to Daftar Sekarang', (
     tester,
   ) async {
     const channel = MethodChannel('com.pangankitalabs.pangankita/intro');
@@ -93,16 +93,16 @@ void main() {
     expect(fade.opacity.value, closeTo(.5, .05));
     await tester.pumpAndSettle();
     expect(find.byType(SplashPage), findsNothing);
-    expect(find.text('Daftar'), findsOneWidget);
-    final registerLabel = tester.widget<Text>(find.text('Daftar'));
+    expect(find.text('Daftar Sekarang'), findsOneWidget);
+    final registerLabel = tester.widget<Text>(find.text('Daftar Sekarang'));
     expect(registerLabel.style?.fontFamily, 'Geist');
     expect(registerLabel.style?.fontWeight, FontWeight.w700);
   });
 
   testWidgets('login validates input and opens the local feed', (tester) async {
     await welcome(tester);
-    await tester.ensureVisible(find.text('Login'));
-    await tester.tap(find.text('Login'));
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
@@ -122,8 +122,8 @@ void main() {
     tester,
   ) async {
     await welcome(tester);
-    await tester.ensureVisible(find.text('Daftar'));
-    await tester.tap(find.text('Daftar'));
+    await tester.ensureVisible(find.text('Daftar Sekarang'));
+    await tester.tap(find.text('Daftar Sekarang'));
     await tester.pumpAndSettle();
     expect(find.text('Daftar sebagai siapa?'), findsOneWidget);
     await tester.tap(find.text('Pembeli'));
@@ -158,8 +158,8 @@ void main() {
     tester,
   ) async {
     await welcome(tester);
-    await tester.ensureVisible(find.text('Login'));
-    await tester.tap(find.text('Login'));
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lupa kata sandi?'));
     await tester.pumpAndSettle();
