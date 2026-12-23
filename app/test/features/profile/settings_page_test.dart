@@ -30,7 +30,10 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byTooltip('Buka Pengaturan'));
+    expect(find.byTooltip('Buka Pengaturan'), findsNothing);
+    await tester.ensureVisible(find.text('Pengaturan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pengaturan'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
     expect(
@@ -57,7 +60,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Kembali ke Profil Saya'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Buka Pengaturan'));
+    await tester.ensureVisible(find.text('Pengaturan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pengaturan'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).at(2)).value,
