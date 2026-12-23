@@ -199,9 +199,13 @@ licensing, and maintainability.
 
 Every PR must disclose its AI involvement in the
 [PR template](.github/PULL_REQUEST_TEMPLATE.md): **none**, **AI-assisted**,
-or **mostly/fully agent-generated**. When AI was used, briefly identify the
-tool(s), affected areas, what the human reviewed, and verification actually
-performed. Do not paste private prompts, credentials, or chat transcripts.
+or **mostly/fully agent-generated**.
+
+If you used AI, list each tool, the model name and version it displayed,
+and what that model helped with. If you selected **Auto**, say so. Write
+**not shown** for any model name or version the tool hides. Describe what
+you personally reviewed and which checks you ran. Keep prompts, transcripts,
+credentials and personal information private.
 
 A responsible human must understand the change, provide a meaningful rationale,
 review the complete diff, report real validation results and limitations, and
