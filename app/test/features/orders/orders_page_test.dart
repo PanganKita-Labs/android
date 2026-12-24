@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
@@ -65,6 +66,27 @@ void main() {
     expect(find.text('Pesanan aktif'), findsOneWidget);
     expect(find.text('482 631'), findsWidgets);
     expect(find.text('Siap diambil'), findsWidgets);
+    expect(find.byIcon(Icons.chat_bubble_outline), findsWidgets);
+    String? copiedCode;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copiedCode =
+              (call.arguments as Map<String, dynamic>)['text'] as String;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.tap(find.byTooltip('Salin kode pengambilan').first);
+    await tester.pump();
+    expect(copiedCode, '482 631');
     expect(find.text('MWR-28'), findsNothing);
     await tester.tap(find.text('Selesai'));
     await tester.pumpAndSettle();

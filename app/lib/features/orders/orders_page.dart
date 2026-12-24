@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
@@ -12,7 +13,6 @@ import 'package:pangankita/shared/models/mock_order.dart';
 import 'package:pangankita/shared/paired_actions.dart';
 
 const Color _ink = PanganKitaColors.inkCool;
-const Color _orange = PanganKitaColors.referenceOrange;
 const _chipGap = 8.0;
 const _chipRunGap = 10.0;
 const _cardGap = 8.0;
@@ -201,7 +201,7 @@ class _OrderMerchantRow extends StatelessWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
-      _StatusBadge(label: order.stageLabel(context)),
+      _StatusBadge(label: order.stageLabel(context), stage: order.status),
     ],
   );
 }
@@ -213,26 +213,46 @@ class _OrderPickupCode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       color: PanganKitaColors.positiveSurfaceMuted,
-      borderRadius: BorderRadius.all(Radius.circular(_codeRadius)),
+      border: Border.all(color: PanganKitaColors.borderNeutral),
+      borderRadius: const BorderRadius.all(Radius.circular(_codeRadius)),
     ),
-    child: Padding(
-      padding: const EdgeInsets.all(8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const I18nText('Kode pengambilan'),
-          I18nText(
-            code,
-            style: const TextStyle(
-              fontFamily: PanganKitaTheme.emphasisFontFamily,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
+    child: Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const I18nText('Kode pengambilan'),
+                I18nText(
+                  code,
+                  style: const TextStyle(
+                    fontFamily: PanganKitaTheme.emphasisFontFamily,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(
+          height: 56,
+          child: VerticalDivider(
+            width: 1,
+            color: PanganKitaColors.borderNeutral,
+          ),
+        ),
+        IconButton(
+          tooltip: translateDisplayText(context, 'Salin kode pengambilan'),
+          onPressed: () =>
+              Clipboard.setData(ClipboardData(text: code)).ignore(),
+          icon: const Icon(Icons.content_copy_outlined),
+        ),
+      ],
     ),
   );
 }
@@ -301,17 +321,17 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: _cardGap,
         children: [
           _OrderMerchantRow(order: order),
           for (final line in order.lines) _OrderItemSummary(line: line),
-          const Divider(height: 1),
+          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
           Row(
             children: [
-              const Icon(Icons.schedule_outlined, color: _orange, size: 18),
+              const Icon(Icons.schedule_outlined, color: _ink, size: 18),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -388,7 +408,15 @@ class _OrderCardActions extends StatelessWidget {
                 AppRoutes.merchantChat,
                 arguments: (food: food, message: null),
               ),
-              child: const I18nText('Chat Toko'),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.chat_bubble_outline, size: 18),
+                  SizedBox(width: 8),
+                  Flexible(child: I18nText('Chat Toko')),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -413,20 +441,27 @@ class _OrderCardActions extends StatelessWidget {
 
 /// Labels the current preparation or pickup state.
 class _StatusBadge extends StatelessWidget {
-  const new({required this.label});
+  const new({required this.label, required this.stage});
   final String label;
+  final OrderStage stage;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: PanganKitaColors.positiveSurfaceMuted,
-      borderRadius: BorderRadius.all(Radius.circular(20)),
+    decoration: BoxDecoration(
+      color: stage == OrderStage.preparing
+          ? PanganKitaColors.urgencySurface
+          : PanganKitaColors.positiveSurfaceMuted,
+      borderRadius: const BorderRadius.all(Radius.circular(20)),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: I18nText(
         label,
-        style: const TextStyle(color: PanganKitaColors.brandPrimary),
+        style: TextStyle(
+          color: stage == OrderStage.preparing
+              ? PanganKitaColors.attentionText
+              : PanganKitaColors.brandPrimary,
+        ),
       ),
     ),
   );
