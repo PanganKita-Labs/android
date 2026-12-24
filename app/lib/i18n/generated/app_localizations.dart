@@ -2424,6 +2424,12 @@ abstract class AppLocalizations {
   /// **'Copy store name'**
   String get uiCopyStoreName;
 
+  /// Labels the copy action on a ready order's pickup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy pickup code'**
+  String get uiCopyPickupCode;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:

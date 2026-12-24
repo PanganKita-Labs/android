@@ -618,6 +618,7 @@ String translateI18nPresentation(AppLocalizations? strings, String value) {
     "Mobil" => strings.uiCar,
     "Kembali ke peta toko" => strings.uiBackToStoreMap,
     "Salin nama toko" => strings.uiCopyStoreName,
+    "Salin kode pengambilan" => strings.uiCopyPickupCode,
     "Tambah produk contoh ke keranjang" => strings.uiAddSampleProductToCart,
     "Tentang pratinjau pembayaran" => strings.uiAboutThePaymentPreview,
     "Logo QRIS, metode pembayaran contoh" =>

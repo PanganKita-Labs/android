@@ -1300,6 +1300,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiCopyStoreName => 'Salin nama toko';
 
   @override
+  String get uiCopyPickupCode => 'Salin kode pengambilan';
+
+  @override
   String get uiAddSampleProductToCart => 'Tambah produk contoh ke keranjang';
 
   @override

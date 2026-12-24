@@ -432,6 +432,7 @@
     "uiCar",
     "uiBackToStoreMap",
     "uiCopyStoreName",
+    "uiCopyPickupCode",
     "uiAddSampleProductToCart",
     "uiAboutThePaymentPreview",
     "uiQRISLogoSamplePaymentMethod",
