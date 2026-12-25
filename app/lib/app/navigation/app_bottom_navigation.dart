@@ -4,10 +4,6 @@ import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/reference_icon.dart';
 
-const _navigationHeight = 54.0;
-const _navigationFontSize = 12.0;
-const _navigationLineHeight = 1.2;
-
 /// App-wide navigation for Home, Orders, Chat, and the store map.
 ///
 /// Switching destinations replaces the current named route rather
@@ -50,27 +46,12 @@ class AppBottomNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final i18n = context.i18n;
     return NavigationBar(
-      height: MediaQuery.textScalerOf(context).scale(_navigationHeight),
+      height: PanganKitaTheme.navigationHeight(context),
       selectedIndex: selectedIndex,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontFamily: PanganKitaTheme.emphasisFontFamily,
-          fontSize: _navigationFontSize,
-          height: _navigationLineHeight,
-          color: states.contains(WidgetState.selected)
-              ? PanganKitaColors.highlightGreen
-              : PanganKitaColors.navigationInactive,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
       onDestinationSelected: (index) => _selectDestination(context, index),
       destinations: [
         NavigationDestination(
           icon: const ReferenceIcon('home'),
-          selectedIcon: const ReferenceIcon(
-            'home-filled',
-            color: PanganKitaColors.highlightGreen,
-          ),
           label: i18n?.navHome ?? 'Beranda',
         ),
         NavigationDestination(
@@ -83,11 +64,6 @@ class AppBottomNavigation extends StatelessWidget {
         ),
         NavigationDestination(
           icon: const Icon(Icons.map_outlined, size: 23),
-          selectedIcon: const Icon(
-            Icons.map,
-            size: 23,
-            color: PanganKitaColors.highlightGreen,
-          ),
           label: i18n?.navMap ?? 'Peta',
         ),
       ],

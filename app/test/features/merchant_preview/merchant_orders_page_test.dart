@@ -34,7 +34,7 @@ void main() {
       await _openSurplus(tester, const Locale('id'));
       expect(find.text('2 pesanan perlu disiapkan'), findsOneWidget);
       expect(find.text('3 paket · Batas terdekat 19.00 WIB'), findsOneWidget);
-      expect(_cubeIs(tester, selected: true), isTrue);
+      _expectCube(selected: true);
       await _tap(tester, find.text('2 pesanan perlu disiapkan'));
       final page = find.byType(MerchantOrdersPage);
       expect(page, findsOneWidget);
@@ -54,7 +54,7 @@ void main() {
         tester.getSemantics(tab).getSemanticsData().flagsCollection.isSelected,
         Tristate.isTrue,
       );
-      expect(_cubeIs(tester, selected: false), isTrue);
+      _expectCube(selected: false);
       for (final order in _orders) {
         final card = find.byKey(ValueKey(order.reference));
         await _show(tester, card);
@@ -86,10 +86,10 @@ void main() {
       await _openSurplus(tester, const Locale('id'));
       await _tap(tester, find.text('Pesanan'));
       expect(find.byType(MerchantOrdersPage), findsOneWidget);
-      expect(_cubeIs(tester, selected: false), isTrue);
+      _expectCube(selected: false);
       await _tap(tester, find.text('Surplus'));
       expect(find.byType(SurplusPage), findsOneWidget);
-      expect(_cubeIs(tester, selected: true), isTrue);
+      _expectCube(selected: true);
     },
   );
 
@@ -113,40 +113,32 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final cube = find.byType(MerchantSurplusIcon);
+      _expectCube(selected: !orders);
+      final bag = find.byIcon(Icons.shopping_bag_outlined);
+      expect(bag, findsOneWidget);
       expect(
-        cube,
-        paints..path(
-          color: orders ? const Color(0xFF388D65) : const Color(0xFF108D47),
-          style: PaintingStyle.fill,
-          includes: const [Offset(13, 5), Offset(5, 15), Offset(21, 15)],
-          excludes: const [Offset(13, 19), Offset(13, 12)],
-        ),
+        IconTheme.of(tester.element(bag)).color,
+        orders ? PanganKitaColors.brandPrimary : PanganKitaColors.textPrimary,
       );
       final icons = find.byType(MerchantDestinationIcon);
-      expect(icons, findsNWidgets(3));
-      final style = orders ? PaintingStyle.fill : PaintingStyle.stroke;
+      expect(icons, findsNWidgets(2));
+      const style = PaintingStyle.stroke;
       expect(
-        icons.at(0),
+        icons.first,
         paints
-          ..path(style: PaintingStyle.stroke)
-          ..rrect(
+          ..rrect(style: style, color: PanganKitaColors.textPrimary)
+          ..rrect(style: style, color: PanganKitaColors.textPrimary)
+          ..rrect(style: style, color: PanganKitaColors.textPrimary),
+      );
+      expect(
+        icons.last,
+        paints
+          ..path(style: style, color: PanganKitaColors.textPrimary)
+          ..path(
             style: style,
-            color: orders ? const Color(0xFF0C5933) : const Color(0xFF4F5C6C),
+            color: PanganKitaColors.textPrimary,
+            includes: const [Offset(13, 6)],
           ),
-      );
-      expect(
-        icons.at(1),
-        paints
-          ..rrect(style: style)
-          ..rrect(style: style)
-          ..rrect(style: style),
-      );
-      expect(
-        icons.at(2),
-        paints
-          ..path(style: PaintingStyle.stroke)
-          ..path(style: style, includes: const [Offset(13, 6)]),
       );
       final items = find.byType(NavigationDestination);
       expect(items, findsNWidgets(4));
@@ -165,6 +157,13 @@ void main() {
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         2,
+      );
+      expect(
+        icons.first,
+        paints
+          ..rrect(style: style, color: PanganKitaColors.brandPrimary)
+          ..rrect(style: style, color: PanganKitaColors.brandPrimary)
+          ..rrect(style: style, color: PanganKitaColors.brandPrimary),
       );
       expect(find.text('Halaman toko ini belum tersedia.'), findsNothing);
     });
@@ -283,9 +282,19 @@ void main() {
   }
 }
 
-bool _cubeIs(WidgetTester tester, {required bool selected}) => tester
-    .widgetList<MerchantSurplusIcon>(find.byType(MerchantSurplusIcon))
-    .any((icon) => icon.selected == selected);
+void _expectCube({required bool selected}) {
+  expect(
+    find.byType(MerchantSurplusIcon),
+    paints..path(
+      color: selected
+          ? PanganKitaColors.brandPrimary
+          : PanganKitaColors.textPrimary,
+      style: PaintingStyle.stroke,
+      includes: const [Offset(12, 6), Offset(5, 12), Offset(18, 14)],
+      excludes: const [Offset(2, 2), Offset(22, 22)],
+    ),
+  );
+}
 
 Future<void> _openSurplus(WidgetTester tester, Locale locale) async {
   await tester.pumpWidget(PanganKitaApp(initialLocale: locale));

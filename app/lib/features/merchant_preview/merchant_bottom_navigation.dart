@@ -19,28 +19,6 @@ class MerchantBottomNavigation extends StatelessWidget {
   /// Keeps local sample changes across merchant tabs.
   final MerchantPreviewSession session;
 
-  static const _labelSize = 14.0;
-  static const _ink = Color(0xFF4F5C6C);
-  static const _ordersGreen = Color(0xFF0C5933);
-  static const _surplusGreen = Color(0xFF0A8040);
-  static const _surplusHeight = 72.0;
-  static const _ordersHeight = 66.0;
-
-  IconThemeData _icon(Set<WidgetState> states) => IconThemeData(
-    color: states.contains(WidgetState.selected) ? _ordersGreen : _ink,
-  );
-
-  TextStyle _label(Set<WidgetState> states) {
-    final active = states.contains(WidgetState.selected);
-    final green = selectedIndex == 0 ? _surplusGreen : _ordersGreen;
-    return TextStyle(
-      fontFamily: PanganKitaTheme.emphasisFontFamily,
-      color: active ? green : _ink,
-      fontWeight: active ? FontWeight.w700 : FontWeight.w600,
-      fontSize: _labelSize,
-    );
-  }
-
   AppLocalizations _labels(BuildContext context) =>
       context.i18n ?? lookupAppLocalizations(const Locale('id'));
 
@@ -76,46 +54,28 @@ class MerchantBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labels = _labels(context);
-    final orders = selectedIndex == 1;
-    return DecoratedBox(
-      position: DecorationPosition.foreground,
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: PanganKitaColors.borderNeutral)),
-      ),
-      child: NavigationBarTheme(
-        data: NavigationBarTheme.of(context)
-            .copyWith(iconTheme: WidgetStateProperty.resolveWith(_icon)),
-        child: NavigationBar(
-          height: orders ? _ordersHeight : _surplusHeight,
-          labelPadding: EdgeInsets.zero,
-          labelTextStyle: WidgetStateProperty.resolveWith(_label),
-          selectedIndex: selectedIndex,
-          onDestinationSelected: (index) => _selectDestination(context, index),
-          destinations: [
-            NavigationDestination(
-              icon: MerchantSurplusIcon(
-                selected: false,
-                neutral: selectedIndex == _resultsDestination,
-              ),
-              selectedIcon: const MerchantSurplusIcon(selected: true),
-              label: labels.merchantSurplusNav,
-            ),
-            NavigationDestination(
-              icon: MerchantDestinationIcon.bag(filled: orders),
-              label: labels.navOrders,
-            ),
-            NavigationDestination(
-              icon: MerchantDestinationIcon.chart(filled: orders),
-              selectedIcon: const MerchantDestinationIcon.chart(filled: true),
-              label: labels.merchantSurplusResultsNav,
-            ),
-            NavigationDestination(
-              icon: MerchantDestinationIcon.store(filled: orders),
-              label: labels.uiStores,
-            ),
-          ],
+    return NavigationBar(
+      height: PanganKitaTheme.navigationHeight(context),
+      selectedIndex: selectedIndex,
+      onDestinationSelected: (index) => _selectDestination(context, index),
+      destinations: [
+        NavigationDestination(
+          icon: const MerchantSurplusIcon(),
+          label: labels.merchantSurplusNav,
         ),
-      ),
+        NavigationDestination(
+          icon: const Icon(Icons.shopping_bag_outlined),
+          label: labels.navOrders,
+        ),
+        NavigationDestination(
+          icon: const MerchantDestinationIcon.chart(),
+          label: labels.merchantSurplusResultsNav,
+        ),
+        NavigationDestination(
+          icon: const MerchantDestinationIcon.store(),
+          label: labels.uiStores,
+        ),
+      ],
     );
   }
 }

@@ -8,6 +8,14 @@ abstract final class PanganKitaTheme {
   /// Satoshi owns body copy, metadata, inputs, captions, and badge labels.
   static const bodyFontFamily = 'Satoshi';
 
+  static const _navigationHeight = 54.0;
+
+  /// Buyer and merchant tabs grow with text and keep a full-size tap target.
+  static double navigationHeight(BuildContext context) =>
+      MediaQuery.textScalerOf(context)
+          .clamp(minScaleFactor: 1)
+          .scale(_navigationHeight);
+
   /// The light prototype theme with the approved two-family typography roles.
   static final light = ThemeData(
     useMaterial3: true,
@@ -118,19 +126,21 @@ abstract final class PanganKitaTheme {
       indicatorColor: Colors.transparent,
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
+          size: 24,
           color: states.contains(WidgetState.selected)
               ? PanganKitaColors.brandPrimary
               : PanganKitaColors.textPrimary,
-          fill: states.contains(WidgetState.selected) ? 1 : 0,
-          weight: states.contains(WidgetState.selected) ? 600 : 400,
+          fill: 0,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontFamily: emphasisFontFamily,
+          fontSize: 12,
+          height: 1.2,
           color: states.contains(WidgetState.selected)
               ? PanganKitaColors.brandPrimary
-              : PanganKitaColors.textPrimary,
+              : PanganKitaColors.navigationInactive,
           fontWeight: states.contains(WidgetState.selected)
               ? FontWeight.w700
               : FontWeight.w600,
@@ -222,10 +232,10 @@ abstract final class PanganKitaColors {
   /// Reference-screen orange, distinct from the official brand accent.
   static const referenceOrange = Color(0xFFE98412);
 
-  /// Green highlight used in hero and navigation details.
+  /// Green highlight used in hero details.
   static const highlightGreen = Color(0xFF52A963);
 
-  /// Inactive bottom-navigation icon tint.
+  /// Inactive bottom-navigation label tint.
   static const navigationInactive = Color(0xFF8D8F90);
 
   /// Muted positive/order-context surface.

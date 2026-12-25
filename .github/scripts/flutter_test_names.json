@@ -1,4 +1,8 @@
 {
+  "test/app/bottom_navigation_test.dart": [
+    "buyer and merchant tabs match at each text scale and inset",
+    "buyer tabs keep the same outlines when selected"
+  ],
   "test/app/demo_session_test.dart": [
     "buyer and merchant see the same handoff with a single use code",
     "drafts, chats, balances and order controls are scoped to each account",
