@@ -1303,6 +1303,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get uiCopyPickupCode => 'Salin kode pengambilan';
 
   @override
+  String get uiPickupCodeCopied => 'Kode pengambilan disalin.';
+
+  @override
   String get uiAddSampleProductToCart => 'Tambah produk contoh ke keranjang';
 
   @override

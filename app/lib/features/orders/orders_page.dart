@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/navigation/app_bottom_navigation.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/orders/buyer_orders.dart';
 import 'package:pangankita/features/orders/history/canceled_orders_section.dart';
 import 'package:pangankita/features/orders/history/completed_orders_section.dart';
+import 'package:pangankita/features/orders/order_pickup_ticket.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/format_rupiah.dart';
 import 'package:pangankita/shared/models/demo_food.dart';
@@ -15,11 +15,10 @@ import 'package:pangankita/shared/paired_actions.dart';
 const Color _ink = PanganKitaColors.inkCool;
 const _chipGap = 8.0;
 const _chipRunGap = 10.0;
-const _cardGap = 8.0;
-const _merchantRadius = 18.0;
-const _photoSize = 72.0;
+const _cardGap = 7.0;
+const _merchantRadius = 17.0;
+const _photoSize = 68.0;
 const _photoRadius = 10.0;
-const _codeRadius = 12.0;
 
 /// Orders tab based on the supplied active-orders design, using demo examples.
 class OrdersPage extends StatefulWidget {
@@ -178,82 +177,43 @@ class _OrderMerchantRow extends StatelessWidget {
   const new({required this.order});
   final MockOrder order;
   DemoFood get food => order.food;
+  bool get _hasLogo => food.merchant == 'Mawar Bakery & Cake';
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      CircleAvatar(
-        radius: _merchantRadius,
-        backgroundColor: PanganKitaColors.savingsSurface,
-        backgroundImage: food.merchant == 'Mawar Bakery & Cake'
-            ? const AssetImage('assets/prototype/mawar-mark.webp')
-            : null,
-        child: food.merchant == 'Mawar Bakery & Cake'
-            ? null
-            : I18nText(food.merchant.substring(0, 1)),
+      DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: _hasLogo ? Border.all(color: Colors.black12) : null,
+        ),
+        child: CircleAvatar(
+          radius: _merchantRadius,
+          backgroundColor: PanganKitaColors.savingsSurface,
+          backgroundImage: _hasLogo
+              ? const AssetImage('assets/prototype/mawar-mark.webp')
+              : null,
+          child: _hasLogo ? null : I18nText(food.merchant.substring(0, 1)),
+        ),
       ),
       const SizedBox(width: 8),
       Expanded(
-        child: I18nText(
-          food.merchant,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleSmall,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: PanganKitaSpacing.sm,
+          runSpacing: PanganKitaSpacing.xs,
+          children: [
+            I18nText(
+              food.merchant,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            _StatusBadge(label: order.stageLabel(context), stage: order.status),
+          ],
         ),
       ),
-      _StatusBadge(label: order.stageLabel(context), stage: order.status),
     ],
-  );
-}
-
-/// Displays a ready order’s single-use code.
-class _OrderPickupCode extends StatelessWidget {
-  const new({required this.code});
-  final String code;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: PanganKitaColors.positiveSurfaceMuted,
-      border: Border.all(color: PanganKitaColors.borderNeutral),
-      borderRadius: const BorderRadius.all(Radius.circular(_codeRadius)),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const I18nText('Kode pengambilan'),
-                I18nText(
-                  code,
-                  style: const TextStyle(
-                    fontFamily: PanganKitaTheme.emphasisFontFamily,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(
-          height: 56,
-          child: VerticalDivider(
-            width: 1,
-            color: PanganKitaColors.borderNeutral,
-          ),
-        ),
-        IconButton(
-          tooltip: translateDisplayText(context, 'Salin kode pengambilan'),
-          onPressed: () =>
-              Clipboard.setData(ClipboardData(text: code)).ignore(),
-          icon: const Icon(Icons.content_copy_outlined),
-        ),
-      ],
-    ),
   );
 }
 
@@ -321,17 +281,21 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: _cardGap,
         children: [
           _OrderMerchantRow(order: order),
           for (final line in order.lines) _OrderItemSummary(line: line),
-          const Divider(height: 1, color: PanganKitaColors.borderNeutral),
+          const Divider(height: 1, color: Colors.black12),
           Row(
             children: [
-              const Icon(Icons.schedule_outlined, color: _ink, size: 18),
+              const Icon(
+                Icons.schedule_outlined,
+                color: PanganKitaColors.textSecondaryCool,
+                size: 17,
+              ),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -342,7 +306,7 @@ class _OrderCard extends StatelessWidget {
             ],
           ),
           if (order.status == OrderStage.ready)
-            _OrderPickupCode(code: order.displayCode),
+            OrderPickupTicket(code: order.displayCode),
           Row(
             children: [
               const Expanded(child: I18nText('Total pembayaran')),
@@ -412,9 +376,14 @@ class _OrderCardActions extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.chat_bubble_outline, size: 18),
+                  CustomPaint(
+                    size: Size.square(19),
+                    painter: _ChatBubblePainter(),
+                  ),
                   SizedBox(width: 8),
-                  Flexible(child: I18nText('Chat Toko')),
+                  Flexible(
+                    child: I18nText('Chat Toko', textAlign: TextAlign.center),
+                  ),
                 ],
               ),
             ),
@@ -439,6 +408,39 @@ class _OrderCardActions extends StatelessWidget {
   );
 }
 
+/// Small round chat bubble drawn in the action's 19-pixel icon box.
+class _ChatBubblePainter extends CustomPainter {
+  const new();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const tail = Offset(1.5, 17.5);
+    const start = Offset(2.5, 14);
+    const end = Offset(5, 16.5);
+    const radius = Radius.circular(8.25);
+    const dotRadius = 1.0;
+    const strokeWidth = 1.5;
+    final bubble = Path()
+      ..moveTo(start.dx, start.dy)
+      ..arcToPoint(end, radius: radius, largeArc: true)
+      ..lineTo(tail.dx, tail.dy)
+      ..close();
+    final ink = Paint()
+      ..color = PanganKitaColors.brandPrimary
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+    canvas.drawPath(bubble, ink);
+    ink.style = PaintingStyle.fill;
+    for (final x in const [6.0, 9.5, 13.0]) {
+      canvas.drawCircle(Offset(x, size.height / 2), dotRadius, ink);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ChatBubblePainter oldDelegate) => false;
+}
+
 /// Labels the current preparation or pickup state.
 class _StatusBadge extends StatelessWidget {
   const new({required this.label, required this.stage});
@@ -449,17 +451,17 @@ class _StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: stage == OrderStage.preparing
-          ? PanganKitaColors.urgencySurface
+          ? const Color(0xFFFFF3CC)
           : PanganKitaColors.positiveSurfaceMuted,
       borderRadius: const BorderRadius.all(Radius.circular(20)),
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       child: I18nText(
         label,
         style: TextStyle(
           color: stage == OrderStage.preparing
-              ? PanganKitaColors.attentionText
+              ? const Color(0xFF896000)
               : PanganKitaColors.brandPrimary,
         ),
       ),

@@ -433,6 +433,7 @@
     "uiBackToStoreMap",
     "uiCopyStoreName",
     "uiCopyPickupCode",
+    "uiPickupCodeCopied",
     "uiAddSampleProductToCart",
     "uiAboutThePaymentPreview",
     "uiQRISLogoSamplePaymentMethod",

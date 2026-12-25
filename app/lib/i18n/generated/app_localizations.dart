@@ -2430,6 +2430,12 @@ abstract class AppLocalizations {
   /// **'Copy pickup code'**
   String get uiCopyPickupCode;
 
+  /// Confirms that the clipboard accepted the pickup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup code copied.'**
+  String get uiPickupCodeCopied;
+
   /// Localizes a previously hard-coded UI message.
   ///
   /// In en, this message translates to:

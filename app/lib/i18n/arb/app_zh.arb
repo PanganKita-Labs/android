@@ -1501,6 +1501,10 @@
   "@uiCopyPickupCode": {
     "description": "Labels the copy action on a ready order's pickup code."
   },
+  "uiPickupCodeCopied": "取货码已复制。",
+  "@uiPickupCodeCopied": {
+    "description": "Confirms that the clipboard accepted the pickup code."
+  },
   "uiAddSampleProductToCart": "将示例商品加入购物车",
   "@uiAddSampleProductToCart": {
     "description": "Localizes a previously hard-coded UI message."

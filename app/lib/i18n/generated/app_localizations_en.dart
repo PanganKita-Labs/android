@@ -1295,6 +1295,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiCopyPickupCode => 'Copy pickup code';
 
   @override
+  String get uiPickupCodeCopied => 'Pickup code copied.';
+
+  @override
   String get uiAddSampleProductToCart => 'Add sample product to cart';
 
   @override
