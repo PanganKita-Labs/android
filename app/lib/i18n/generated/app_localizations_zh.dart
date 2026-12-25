@@ -272,6 +272,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get discoveryExtras => '可选配料';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
+
+  @override
   String get discoveryTotal => '总计';
 
   @override
@@ -1236,6 +1241,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiCopyStoreName => '复制商家名称';
+
+  @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
 
   @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';
@@ -4769,6 +4780,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get discoveryExtras => '可选配料';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
+
+  @override
   String get discoveryTotal => '总计';
 
   @override
@@ -5733,6 +5749,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiCopyStoreName => '复制商家名称';
+
+  @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
 
   @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';

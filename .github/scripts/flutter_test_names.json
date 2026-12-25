@@ -111,6 +111,7 @@
     "detail fits 390.0 at scale 1.6",
     "detail fits 412.0 at scale 1.0",
     "detail fits 412.0 at scale 1.6",
+    "each package keeps its own extras in the cart",
     "favorite, add-ons and quantity carry into the local cart",
     "product quantity respects units already in the cart"
   ],
@@ -621,6 +622,7 @@
   "test/features/orders/orders_page_test.dart": [
     "Cari pesanan filters local order examples",
     "new buyer sees a dedicated empty state for each tab",
+    "only ready orders expose a ticket and copy failures are safe",
     "order cards use merchant logos or fallback initials",
     "orders fit 320.0 at text scale 1.0",
     "orders fit 320.0 at text scale 1.6",
@@ -630,7 +632,8 @@
     "orders fit 390.0 at text scale 1.6",
     "orders fit 412.0 at text scale 1.0",
     "orders fit 412.0 at text scale 1.6",
-    "orders tab supports all three states"
+    "orders tab supports all three states",
+    "pickup ticket has four cutouts and dashed perforations"
   ],
   "test/features/orders/pickup_page_test.dart": [
     "completed example opens pickup and returns to orders",
@@ -732,6 +735,7 @@
   "test/features/shopping/demo_cart_test.dart": [
     "a shortage affects only its store and can be corrected in steps",
     "all add-ons consume one product balance without reserving stock",
+    "configured packages reject a full line without partial additions",
     "listeners fire only for actual cart mutations",
     "payment choices end when their merchant leaves the cart",
     "preview limits reject invalid amounts without mutating the cart",

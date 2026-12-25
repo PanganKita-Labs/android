@@ -593,6 +593,12 @@ abstract class AppLocalizations {
   /// **'Optional extras'**
   String get discoveryExtras;
 
+  /// No description provided for @discoveryPackageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Package {number}'**
+  String discoveryPackageNumber(int number);
+
   /// No description provided for @discoveryTotal.
   ///
   /// In en, this message translates to:
@@ -2423,6 +2429,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy store name'**
   String get uiCopyStoreName;
+
+  /// Labels the copy action on a ready order's pickup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy pickup code'**
+  String get uiCopyPickupCode;
+
+  /// Confirms that the clipboard accepted the pickup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup code copied.'**
+  String get uiPickupCodeCopied;
 
   /// Localizes a previously hard-coded UI message.
   ///

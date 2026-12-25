@@ -284,6 +284,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryExtras => 'Optional extras';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return 'Package $number';
+  }
+
+  @override
   String get discoveryTotal => 'Order total';
 
   @override
@@ -1290,6 +1295,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiCopyStoreName => 'Copy store name';
+
+  @override
+  String get uiCopyPickupCode => 'Copy pickup code';
+
+  @override
+  String get uiPickupCodeCopied => 'Pickup code copied.';
 
   @override
   String get uiAddSampleProductToCart => 'Add sample product to cart';
