@@ -1243,6 +1243,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uiCopyStoreName => '复制商家名称';
 
   @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
+
+  @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';
 
   @override
@@ -5743,6 +5749,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiCopyStoreName => '复制商家名称';
+
+  @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
 
   @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';

@@ -26,6 +26,10 @@ class CartLineCard extends StatelessWidget {
     'Jumlah melebihi stok yang tersedia.',
     style: TextStyle(color: PanganKitaColors.danger),
   );
+  static const _deleteIcon = Icon(
+    Icons.delete_outline,
+    color: PanganKitaColors.danger,
+  );
 
   /// Local cart state owner.
   final DemoCart cart;
@@ -74,7 +78,7 @@ class CartLineCard extends StatelessWidget {
         IconButton(
           tooltip: translateDisplayText(context, 'Hapus ${line.food.title}'),
           onPressed: () => cart.remove(line.id),
-          icon: const Icon(Icons.delete_outline),
+          icon: _deleteIcon,
         ),
       ],
     ),

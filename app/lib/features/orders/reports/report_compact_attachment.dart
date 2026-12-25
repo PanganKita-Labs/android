@@ -3,6 +3,7 @@ part of 'order_report_preview_page.dart';
 const _sampleAttachmentWidth = 104.0;
 const _sampleAttachmentHeight = 56.0;
 const _sampleAttachmentTouchSize = 48.0;
+const _deleteSurface = Color(0xFFFCEAE6);
 
 class _ReportCompactAttachment extends StatelessWidget {
   const new({
@@ -138,7 +139,17 @@ class _ReportAttachmentThumbnail extends StatelessWidget {
             IconButton(
               tooltip: translateDisplayText(context, 'Hapus foto'),
               style: IconButton.styleFrom(
-                minimumSize: const Size.square(_sampleAttachmentTouchSize),
+                minimumSize: const Size(
+                  _sampleAttachmentTouchSize,
+                  _sampleAttachmentHeight,
+                ),
+                backgroundColor: _deleteSurface,
+                foregroundColor: PanganKitaColors.danger,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.horizontal(
+                    right: Radius.circular(PanganKitaRadii.control),
+                  ),
+                ),
               ),
               onPressed: onRemove,
               icon: const Icon(Icons.delete_outline),

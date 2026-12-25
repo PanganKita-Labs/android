@@ -127,6 +127,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Cart, checkout and payment previews
 
 - [cart-widget-render.png](cart-checkout/cart-widget-render.png)
+- [Cart with red item-delete icon](cart-checkout/cart-delete-icon-red.png)
 - [checkout-widget-render.png](cart-checkout/checkout-widget-render.png)
 - [payment-method-selection.png](cart-checkout/payment-method-selection.png)
 - [Payment outcome picker](cart-checkout/payment-status-widget-render.png)
@@ -137,6 +138,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Order previews, pickup and review
 
 - [active-orders-widget-render.png](orders/active-orders-widget-render.png)
+- [Active order card redesign](orders/active-orders-card-redesign.png)
 - [completed-orders-widget-render.png](orders/completed-orders-widget-render.png)
 - [canceled-orders-widget-render.png](orders/canceled-orders-widget-render.png)
 - [order-search-preview.png](orders/order-search-preview.png)
@@ -152,6 +154,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [report-closed.png](orders/report-closed.png)
 - [report-status-large-text.png](orders/report-status-large-text.png)
 - [report-form.png](orders/report-form.png)
+- [Report form with soft-red photo delete button](orders/report-photo-delete-soft-red.png)
 - [report-form-large-text.png](orders/report-form-large-text.png)
 - [report-sending.png](orders/report-sending.png)
 - [report-failed.png](orders/report-failed.png)
