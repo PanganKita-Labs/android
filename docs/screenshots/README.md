@@ -126,6 +126,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Cart, checkout and payment previews
 
 - [cart-widget-render.png](cart-checkout/cart-widget-render.png)
+- [Cart with red item-delete icon](cart-checkout/cart-delete-icon-red.png)
 - [checkout-widget-render.png](cart-checkout/checkout-widget-render.png)
 - [payment-method-selection.png](cart-checkout/payment-method-selection.png)
 - [Payment outcome picker](cart-checkout/payment-status-widget-render.png)
@@ -136,6 +137,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Order previews, pickup and review
 
 - [active-orders-widget-render.png](orders/active-orders-widget-render.png)
+- [Active order card redesign](orders/active-orders-card-redesign.png)
 - [completed-orders-widget-render.png](orders/completed-orders-widget-render.png)
 - [canceled-orders-widget-render.png](orders/canceled-orders-widget-render.png)
 - [order-search-preview.png](orders/order-search-preview.png)
