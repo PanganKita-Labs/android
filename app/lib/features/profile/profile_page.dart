@@ -94,7 +94,7 @@ class ProfilePage extends StatelessWidget {
   );
 }
 
-/// Shows profile navigation, title, and settings shortcut.
+/// Shows profile navigation and title.
 class _ProfileHeader extends StatelessWidget {
   const new();
 
@@ -113,12 +113,6 @@ class _ProfileHeader extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(color: _profileInk),
         ),
-      ),
-      IconButton(
-        tooltip: translateDisplayText(context, 'Buka Pengaturan'),
-        onPressed: () =>
-            Navigator.pushNamed(context, AppRoutes.settings).ignore(),
-        icon: const Icon(Icons.settings_outlined, color: _profileInk),
       ),
     ],
   );

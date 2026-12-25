@@ -266,6 +266,10 @@
   "discoveryUnknown": "配料和过敏原信息未知",
   "discoveryQuantity": "数量",
   "discoveryExtras": "可选配料",
+  "discoveryPackageNumber": "第{number}份",
+  "@discoveryPackageNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
   "discoveryTotal": "总计",
   "discoveryCart": "加入购物车",
   "discoveryLocal": "仅供演示。修改数量不会预留库存或创建订单。",
@@ -1496,6 +1500,14 @@
   "uiCopyStoreName": "复制商家名称",
   "@uiCopyStoreName": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiCopyPickupCode": "复制取货码",
+  "@uiCopyPickupCode": {
+    "description": "Labels the copy action on a ready order's pickup code."
+  },
+  "uiPickupCodeCopied": "取货码已复制。",
+  "@uiPickupCodeCopied": {
+    "description": "Confirms that the clipboard accepted the pickup code."
   },
   "uiAddSampleProductToCart": "将示例商品加入购物车",
   "@uiAddSampleProductToCart": {
@@ -4287,6 +4299,10 @@
   "uiReadAllChats": "所有消息均已读。",
   "uiFindFood": "查找餐品",
   "uiHandoffHint": "店铺核对取餐码并交付餐品后，订单即完成。",
+  "welcomeHeadline": "更省钱地享用\n余量美食",
+  "welcomeDescription": "挑选附近店铺的美食。\n按约定时间自行取餐。",
+  "welcomeRegisterNow": "立即注册",
+  "welcomeExploreStores": "跳过并浏览店铺",
   "uiDistanceUpTo": "距离 ≤ {arg0}",
   "@uiDistanceUpTo": {
     "description": "Localized text with values supplied by the current screen.",

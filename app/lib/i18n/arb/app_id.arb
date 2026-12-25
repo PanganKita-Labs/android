@@ -266,6 +266,10 @@
   "discoveryUnknown": "Bahan dan alergen belum diketahui",
   "discoveryQuantity": "Jumlah",
   "discoveryExtras": "Tambahan opsional",
+  "discoveryPackageNumber": "Paket {number}",
+  "@discoveryPackageNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
   "discoveryTotal": "Total",
   "discoveryCart": "Tambah ke keranjang",
   "discoveryLocal": "Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.",
@@ -1496,6 +1500,14 @@
   "uiCopyStoreName": "Salin nama toko",
   "@uiCopyStoreName": {
     "description": "Localizes a previously hard-coded UI message."
+  },
+  "uiCopyPickupCode": "Salin kode pengambilan",
+  "@uiCopyPickupCode": {
+    "description": "Labels the copy action on a ready order's pickup code."
+  },
+  "uiPickupCodeCopied": "Kode pengambilan disalin.",
+  "@uiPickupCodeCopied": {
+    "description": "Confirms that the clipboard accepted the pickup code."
   },
   "uiAddSampleProductToCart": "Tambah produk contoh ke keranjang",
   "@uiAddSampleProductToCart": {
@@ -4287,6 +4299,10 @@
   "uiReadAllChats": "Semua pesan sudah dibaca.",
   "uiFindFood": "Cari makanan",
   "uiHandoffHint": "Pesanan selesai setelah toko memeriksa kode dan menyerahkan pesanan.",
+  "welcomeHeadline": "Lebih Hemat dengan\nMakanan Surplus",
+  "welcomeDescription": "Pilih makanan layak dari toko terdekat.\nAmbil sendiri sesuai jadwal yang ditentukan.",
+  "welcomeRegisterNow": "Daftar Sekarang",
+  "welcomeExploreStores": "Lewati untuk jelajahi toko",
   "uiDistanceUpTo": "Jarak ≤ {arg0}",
   "@uiDistanceUpTo": {
     "description": "Localized text with values supplied by the current screen.",

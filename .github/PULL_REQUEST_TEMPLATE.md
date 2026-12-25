@@ -61,13 +61,20 @@ See CONTRIBUTING.md for the policy.
 - [ ] AI-assisted contribution, reviewed and verified by a human
 - [ ] Mostly or fully agent-generated contribution, reviewed and verified by a human
 
-<!-- If AI was used: tool(s) and affected parts; what you personally reviewed;
-     tests/checks actually performed; remaining uncertainties. Do not disclose
-     private transcripts, secrets, or personal information. -->
+<!-- If you used AI, repeat the first three fields for each combination.
+     Copy the exact model ID or full versioned name and reasoning effort
+     from the session. Record "Auto" where selected and "not shown" for
+     details the tool hides. Do not guess.
+     Describe what you personally reviewed and which checks you ran.
+     Keep prompts, transcripts, secrets and personal information private. -->
 
-**AI tools and scope (if applicable):**
+**AI tool and what it helped with (if used)**
 
-**Human review, validation, and outstanding limitations:**
+**Exact model ID or full versioned name**
+
+**Reasoning effort**
+
+**Human review, validation, and outstanding limitations**
 
 ## Verification
 

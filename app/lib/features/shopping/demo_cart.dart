@@ -151,6 +151,37 @@ class DemoCart extends ChangeNotifier {
     return true;
   }
 
+  /// Adds individually configured packages as one local cart change.
+  ///
+  /// Identical add-on sets combine into a line. If stock or any line limit
+  /// would be exceeded, no package is added and listeners are not notified.
+  bool addConfigured(DemoFood food, List<Set<DemoAddon>> packages) {
+    _checkQuantity(packages.length);
+    if (packages.length > remaining(food)) return false;
+
+    final additions = <String, DemoCartLine>{};
+    for (final selected in packages) {
+      final options = List<DemoAddon>.unmodifiable(
+        DemoAddon.values.where(selected.contains),
+      );
+      final candidate = DemoCartLine(food: food, quantity: 1, addons: options);
+      final id = candidate.id;
+      final previous = _lines[id];
+      if (previous != null && previous.food != food) return false;
+      final combined =
+          (previous?.quantity ?? 0) + (additions[id]?.quantity ?? 0) + 1;
+      if (combined > quantityLimit) return false;
+      additions[id] = DemoCartLine(
+        food: food,
+        quantity: combined,
+        addons: options,
+      );
+    }
+    _lines.addAll(additions);
+    notifyListeners();
+    return true;
+  }
+
   /// Replaces the quantity of the existing line identified by [id].
   ///
   /// An unknown [id], unchanged quantity or excess increase is ignored,

@@ -141,6 +141,30 @@ void main() {
     );
   });
 
+  test('configured packages reject a full line without partial additions', () {
+    final session = DemoSession();
+    addTearDown(session.dispose);
+    final food = session.listings.first.food;
+    expect(session.setStock(food.id, 12), isTrue);
+    final cart = DemoCart(session: session);
+    addTearDown(cart.dispose);
+    expect(cart.add(food, quantity: 10, addons: {DemoAddon.chili}), isTrue);
+    var changes = 0;
+    cart.addListener(() => changes++);
+    final originalTotal = cart.subtotal;
+
+    expect(
+      cart.addConfigured(food, [
+        {DemoAddon.cheese},
+        {DemoAddon.chili},
+      ]),
+      isFalse,
+    );
+    expect(cart.lines, hasLength(1));
+    expect(cart.subtotal, originalTotal);
+    expect(changes, 0);
+  });
+
   test('listeners fire only for actual cart mutations', () {
     final session = DemoSession();
     addTearDown(session.dispose);

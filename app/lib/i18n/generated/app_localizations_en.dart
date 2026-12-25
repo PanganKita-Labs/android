@@ -284,6 +284,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryExtras => 'Optional extras';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return 'Package $number';
+  }
+
+  @override
   String get discoveryTotal => 'Order total';
 
   @override
@@ -1290,6 +1295,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiCopyStoreName => 'Copy store name';
+
+  @override
+  String get uiCopyPickupCode => 'Copy pickup code';
+
+  @override
+  String get uiPickupCodeCopied => 'Pickup code copied.';
 
   @override
   String get uiAddSampleProductToCart => 'Add sample product to cart';
@@ -4726,6 +4737,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uiHandoffHint =>
       'Your order is complete once the store checks your code and hands it over.';
+
+  @override
+  String get welcomeHeadline => 'Save More with\nSurplus Food';
+
+  @override
+  String get welcomeDescription =>
+      'Choose good food from nearby stores.\nPick it up at the scheduled time.';
+
+  @override
+  String get welcomeRegisterNow => 'Register Now';
+
+  @override
+  String get welcomeExploreStores => 'Skip to explore stores';
 
   @override
   String uiDistanceUpTo(String arg0) {

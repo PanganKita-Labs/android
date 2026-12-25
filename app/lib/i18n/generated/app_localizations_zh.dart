@@ -272,6 +272,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get discoveryExtras => '可选配料';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
+
+  @override
   String get discoveryTotal => '总计';
 
   @override
@@ -1236,6 +1241,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiCopyStoreName => '复制商家名称';
+
+  @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
 
   @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';
@@ -4483,6 +4494,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uiHandoffHint => '店铺核对取餐码并交付餐品后，订单即完成。';
+
+  @override
+  String get welcomeHeadline => '更省钱地享用\n余量美食';
+
+  @override
+  String get welcomeDescription => '挑选附近店铺的美食。\n按约定时间自行取餐。';
+
+  @override
+  String get welcomeRegisterNow => '立即注册';
+
+  @override
+  String get welcomeExploreStores => '跳过并浏览店铺';
 
   @override
   String uiDistanceUpTo(String arg0) {
@@ -4757,6 +4780,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get discoveryExtras => '可选配料';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
+
+  @override
   String get discoveryTotal => '总计';
 
   @override
@@ -5721,6 +5749,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiCopyStoreName => '复制商家名称';
+
+  @override
+  String get uiCopyPickupCode => '复制取货码';
+
+  @override
+  String get uiPickupCodeCopied => '取货码已复制。';
 
   @override
   String get uiAddSampleProductToCart => '将示例商品加入购物车';
@@ -8968,6 +9002,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uiHandoffHint => '店铺核对取餐码并交付餐品后，订单即完成。';
+
+  @override
+  String get welcomeHeadline => '更省钱地享用\n余量美食';
+
+  @override
+  String get welcomeDescription => '挑选附近店铺的美食。\n按约定时间自行取餐。';
+
+  @override
+  String get welcomeRegisterNow => '立即注册';
+
+  @override
+  String get welcomeExploreStores => '跳过并浏览店铺';
 
   @override
   String uiDistanceUpTo(String arg0) {

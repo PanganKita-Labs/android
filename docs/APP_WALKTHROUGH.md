@@ -28,7 +28,7 @@ Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-prev
 
 <img src="screenshots/onboarding/welcome-preview.png" alt="Welcome" width="270" />
 
-Launch PanganKita and continue past the splash screen. Choose **Daftar** for the local registration preview or **Login** for the sign-in form.
+After the splash screen, tap **Daftar Sekarang** to preview registration or **Masuk** to open the sign-in form. To browse without signing in, tap **Lewati untuk jelajahi toko** to go straight to **Beranda**.
 
 <img src="screenshots/onboarding/sign-in-preview.png" alt="Sign-in form with sample email hint" width="250" />
 <img src="screenshots/onboarding/register-preview.png" alt="Registration with password requirements and confirmation" width="250" />
