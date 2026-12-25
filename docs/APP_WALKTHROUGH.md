@@ -5,9 +5,9 @@
 
 **[Consumer journey](#consumer-journey)** · **[Seller journey](#seller-journey)** · [Screenshot catalog](screenshots/README.md)
 
-Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-preview) as a customer. To try the seller tools, scroll down on **Beranda** and tap **Lihat pratinjau untuk toko**. From there you can [create an offer](#create-an-offer) or [check a pickup code](#pickup-verification).
+Start on **Beranda** to [find food](#home-feed). To follow one order from checkout to collection, use the Vincent demo profile and [switch roles](#seller-journey) in the same session. You can also [try a ready-made pickup](#pickup-verification).
 
-> **Flutter demo** · Stores, listings, orders and pickup codes are examples. The app does not create accounts, reserve stock, charge payments, deliver messages or confirm real pickups. Opening the seller preview leaves account permissions unchanged.
+> **Flutter demo** · The app shares example orders and stock between buyer and seller screens on this device. Payments, messages and pickups stay local. Use fictional details throughout.
 
 ## Consumer journey
 
@@ -28,22 +28,24 @@ Start on **Beranda** to [find food](#home-feed) or [check a pickup](#pickup-prev
 
 <img src="screenshots/onboarding/welcome-preview.png" alt="Welcome" width="270" />
 
-After the splash screen, tap **Daftar Sekarang** to preview registration or **Masuk** to open the sign-in form. To browse without signing in, tap **Lewati untuk jelajahi toko** to go straight to **Beranda**.
+Tap **Daftar Sekarang** to choose **Pembeli** or **Mitra Toko** before registration. Choose **Masuk** for an existing demo profile or **Lewati untuk jelajahi toko** to browse immediately.
+
+<img src="screenshots/onboarding/choose-role.png" alt="Registration role choices for buyers and stores" width="250" />
 
 <img src="screenshots/onboarding/sign-in-preview.png" alt="Sign-in form with sample email hint" width="250" />
 <img src="screenshots/onboarding/register-preview.png" alt="Registration with password requirements and confirmation" width="250" />
 
-Use example details. The forms validate entries locally. Facebook, Google and Apple buttons show a demo notice. No account is created.
+The Facebook, Google and Apple buttons open a local [account picker](screenshots/onboarding/account-picker.png). Choose Vincent to try both roles. No provider credentials are requested. During registration the buyer confirms an area and the seller proceeds to store setup.
 
 #### Password recovery
 
 <img src="screenshots/onboarding/recovery-preview.png" alt="Password recovery" width="270" />
 
-From Login, choose the password-recovery action. Enter an example email and choose **Kirim Kode OTP** to proceed to the demonstration verification flow.
+On **Masuk**, tap **Lupa kata sandi?** and enter an example email. Choose **Kirim Kode OTP**.
 
 <img src="screenshots/onboarding/new-password-preview.png" alt="New password simulation" width="270" />
 
-After the example code, enter a matching sample password twice and choose **Selesaikan simulasi**. No email, SMS or password-reset request is sent.
+Enter the demo code `5102`, type matching passwords and tap **Simpan kata sandi**. The demo sends no email or SMS.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -53,9 +55,10 @@ After the example code, enter a matching sample password twice and choose **Sele
 
 #### Home feed
 
-<img src="screenshots/home-page/homepage-widget-render.png" alt="Home feed" width="270" />
+<img src="screenshots/home-page/empty-cart-home.png" alt="Home with an empty cart and outlined Beranda icon" width="250" />
+<img src="screenshots/home-page/homepage-widget-render.png" alt="The same Home header with two packages in the cart" width="250" />
 
-On **Beranda**, swipe through the offers and tap **Pesan sekarang** to open the featured food. Search, choose a category or browse nearby stores. Scroll to **Lihat pratinjau untuk toko** for the [seller dashboard](#seller-dashboard).
+Swipe through featured offers on **Beranda**. Tap **Pesan Sekarang** or browse by category. The cart badge counts packages and disappears when the cart is empty. The bell opens notifications.
 
 Inventory, pickup deadlines, ratings, and locations are illustrative.
 
@@ -71,32 +74,33 @@ Search uses a local catalog.
 
 <img src="screenshots/search/search-filter-preview.png" alt="Search filters" width="270" />
 
-On Search, select the **Filter pencarian** control. Adjust supported category/price and sort options, then select **Tampilkan Hasil**. **Reset** clears local filters.
+Tap the filter icon. Set **Jarak maksimal**, toggle **Buka sekarang**, choose a sort order or expand **Rentang harga (Rp)**. Tap **Tampilkan 3 penawaran** to apply the example selection. The count changes as you filter.
 
-Actual distance and merchant opening-hours filters are unavailable.
+**Atur ulang** clears the filters. Distances and hours use local examples.
 
 #### No search results
 
 <img src="screenshots/search/search-empty-preview.png" alt="No search results" width="270" />
 
-Search for a term with no matching sample foods, such as **Sushi**. Use **Ubah Pencarian**, **Reset Filter**, or a sample recommendation to recover.
+Search for **Sushi**. Choose **Ubah Pencarian** or tap a suggested product. If filters hide the matches, use **Reset Filter**.
 
 An empty result reflects only the local demonstration catalog.
 
 #### Product details
 
-<img src="screenshots/products/product-detail-widget-render.png" alt="Product details" width="270" />
+<img src="screenshots/products/product-detail-widget-render.png" alt="Rendang meal with the quantity selector and optional extras" width="250" />
+<img src="screenshots/products/per-package-addons.png" alt="Two packages with chili powder on the first and extra cheese on the second" width="250" />
 
-Tap a food card in Home, Search or a store listing. Check the example pickup deadline. Choose add-ons and quantity to see the total, then tap **Tambah ke keranjang**.
+**Jumlah paket** sets the number of meals. Choose two to configure each separately. Here **Paket 1** has chili powder and **Paket 2** has extra cheese. Two meals at Rp26.700 plus Rp7.000 and Rp10.000 bring the total to **Rp70.400**. Tap **Tambah ke keranjang**.
 
 Favorites, stock, ratings and prices are illustrative. Adding to cart does not reserve inventory.
 
 #### Food information
 
-<img src="screenshots/products/food-unknown.png" alt="Food details with no verified allergen information" width="250" />
-<img src="screenshots/products/food-example.png" alt="Separate example of seller-provided food information" width="250" />
+<img src="screenshots/products/food-buns.png" alt="Mawar Coconut Buns with store details, ingredients and allergens" width="250" />
+<img src="screenshots/products/food-example.png" alt="Rendang meal with its own pickup and storage information" width="250" />
 
-Open **Informasi makanan** on a product. Check the allergen notice first. The menu offers a separate example with store details, plus [loading](screenshots/products/food-loading.png) and [offline](screenshots/products/food-offline.png) states. The example lists **Batas konsumsi** below pickup. Missing details stay unknown.
+Open **Informasi makanan** to see the selected listing’s allergen notice, preparation time, pickup window, **Batas konsumsi**, ingredients and handling details. **Tanya Toko** opens an editable chat draft. The screenshots show illustrative seller entries.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -108,7 +112,7 @@ Open **Informasi makanan** on a product. Check the allergen notice first. The me
 
 <img src="screenshots/merchants/nearby-stores-preview.png" alt="Nearby merchant list" width="270" />
 
-Tap **Lihat daftar** on the **Peta** tab or open nearby stores from Home. Search example merchants, select a store card to view its details, or press **Lihat Peta**.
+Tap **Lihat daftar** from **Peta**, or open nearby stores from Home. Switch between **Terdekat**, **Buka Sekarang** and **Diskon Terbesar**. Tap a store or choose **Lihat Peta**.
 
 The list is not ranked using live geolocation or live merchant data.
 
@@ -140,7 +144,7 @@ Merchant information, pickup times and ratings are sample data.
 
 <img src="screenshots/merchants/store-tab-ulasan.png" alt="Store reviews tab" width="270" />
 
-On Store Detail, select **Ulasan**. View the sample rating and the empty local review state. Switch tabs to continue browsing.
+Select **Ulasan** for the example rating and comments. The Mawar Bakery & Cake capture shows Vincent’s five-star review.
 
 No real customer reviews are fetched.
 
@@ -170,23 +174,24 @@ The app does not request or use live device location and the area is not persist
 
 <img src="screenshots/cart-checkout/cart-widget-render.png" alt="Cart" width="270" />
 
-Add an item from Product Details or tap the cart button on Home. Modify quantities, remove items, clear the example cart or continue to Checkout.
+For the checkout example, add **two Mawar Coconut Buns** at Rp32.000 each. Select the store, adjust the quantity or use the [red bin](screenshots/cart-checkout/cart-delete-icon-red.png) to remove a line. Tap **Lanjut Checkout**.
 
-The cart lasts for this session. It creates no order or reservation.
+The cart belongs to the current demo profile. Adding items alone leaves stock unchanged.
 
 #### Checkout
 
-<img src="screenshots/cart-checkout/checkout-widget-render.png" alt="Checkout" width="270" />
+<img src="screenshots/cart-checkout/checkout-widget-render.png" alt="Checkout for two packages from Mawar Bakery and Cake" width="250" />
+<img src="screenshots/cart-checkout/checkout-confirm.png" alt="Pickup terms checked and the Rp64.000 payment action enabled" width="250" />
 
-Continue from a non-empty demo cart. Review line items, amounts and sample pickup details. Select **Ubah** to inspect the payment-method sheet. After acknowledging the demo terms, **Bayar Sekarang** opens the payment-status preview.
+Review the pickup location, person collecting, items and total. Use **Ubah** beside the payment method. Scroll to the pickup terms, check the box and tap **Bayar Sekarang**.
 
-No charge, reservation, payment request or actual order is created.
+The example total is **Rp64.000**. The demo never charges a payment account.
 
 #### Payment-method sheet
 
 <img src="screenshots/cart-checkout/payment-method-selection.png" alt="Payment-method sheet" width="270" />
 
-On Checkout, select **Ubah** next to the illustrative QRIS method. Inspect the QRIS-only example, then choose **Gunakan QRIS (contoh)** to dismiss the sheet.
+Select **QRIS**, **OVO**, **DANA** or **Transfer bank**, then tap **Gunakan metode ini**. Dismissing the sheet keeps your previous choice.
 
 No payment token, account, or scannable payment request is generated.
 
@@ -194,25 +199,25 @@ No payment token, account, or scannable payment request is generated.
 
 <img src="screenshots/cart-checkout/payment-status-widget-render.png" alt="Payment status" width="270" />
 
-After **Bayar Sekarang**, choose **Berhasil** or **Belum berhasil** to see either sample outcome. Return to checkout or **Beranda** without changing the cart.
+Tap **Periksa status** to complete a valid local checkout. Long-press the same button to preview the unsuccessful path.
 
-The QR code, countdown, transaction ID and payment confirmation are unavailable.
+Success creates a local order, updates available stock and removes the purchased lines from the cart.
 
 #### Success layout preview
 
 <img src="screenshots/cart-checkout/payment-success-preview.png" alt="Success layout preview" width="270" />
 
-Choose **Berhasil**. Check pickup deadlines above the order details. The receipt icon toggles [fictional payment details](screenshots/cart-checkout/payment-receipt-example.png). Return to Home or open the sample orders.
+Tap the receipt icon to inspect [Bukti pembayaran](screenshots/cart-checkout/payment-receipt-example.png). **Lihat pesanan** opens Orders. This example created **PK-029** for two packages at Mawar Bakery & Cake.
 
-This is a sample state. A real payment has not succeeded.
+Follow [PK-029 through pickup](#follow-one-order-across-roles). Later orders get their own numbers and codes.
 
 #### Unsuccessful payment layout preview
 
 <img src="screenshots/cart-checkout/payment-failed-preview.png" alt="Unsuccessful payment layout preview" width="270" />
 
-Choose **Belum berhasil** to review example next steps or the payment method.
+Choose **Coba Bayar Lagi** to retry or **Ganti Metode Pembayaran** to review the method.
 
-No failed transaction has actually been recorded.
+A declined attempt leaves the basket available for another try.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -224,9 +229,9 @@ No failed transaction has actually been recorded.
 
 <img src="screenshots/orders/active-orders-widget-render.png" alt="Active order examples" width="270" />
 
-Select **Pesanan** in the bottom navigation. Use **Aktif**, **Selesai**, and **Dibatalkan** to switch examples. On an active example, **Detail Pesanan** opens order details and **Chat Toko** opens a sample conversation.
+Open **Pesanan → Aktif**. A green **Siap diambil** badge means the code is available. Tap the copy icon on the ticket, **Chat Toko** for the conversation or **Detail Pesanan** for pickup details.
 
-These cards are demonstrations and are not connected to checkout.
+The [full cards](screenshots/orders/active-orders-card-redesign.png) show a ready order and a second order still marked **Disiapkan**. This screen includes existing examples as well as orders placed during the session.
 
 #### Completed order examples
 
@@ -234,15 +239,15 @@ These cards are demonstrations and are not connected to checkout.
 
 On Orders, select **Selesai**. Explore the example completed cards and their **Lihat Detail** / **Beri Ulasan** actions when visible.
 
-Completion and pickup times are illustrative. The snapshot may be scrolled below the page title.
+The illustrated completed order is Roti Abon Ayam from Raihan Bakery & Cake.
 
 #### Canceled order examples
 
 <img src="screenshots/orders/canceled-orders-widget-render.png" alt="Canceled order examples" width="270" />
 
-On Orders, select **Dibatalkan**. Review the cancellation example and use **Cari Menu Lain** to return to discovery.
+Open **Dibatalkan** for the red status badge and neutral reason panel. **Cari Menu Lain** returns to discovery.
 
-No cancellation or inventory restoration occurred.
+Canceling a preparing order restores its stock in the demo. [Compare the history after cancellation](screenshots/orders/canceled-order-reason-neutral.png).
 
 #### Search order examples
 
@@ -256,7 +261,7 @@ Search does not query real order history.
 
 <img src="screenshots/orders/order-detail-preview.png" alt="Order detail" width="270" />
 
-From an active example, select **Detail Pesanan**. Review the sample product, merchant and timeline and select **Bantuan Pesanan** for offline guidance.
+The sample order **MWR-028** has two packages, a QRIS mark and the same Rp64.000 total as its active card.
 
 Real order IDs, payments, codes and pickup confirmations are unavailable.
 
@@ -270,25 +275,27 @@ This is not a live support channel.
 
 #### Report a problem
 
-<img src="screenshots/orders/report-form.png" alt="Example order report with a choice of requested outcome" width="250" />
-<img src="screenshots/orders/report-photo-failed.png" alt="Simulated photo failure on the order report" width="250" />
+<img src="screenshots/orders/report-form.png" alt="Report form for two packages in order MWR-028" width="250" />
+<img src="screenshots/orders/report-photo-delete-soft-red.png" alt="Attached example photo with its soft red delete control" width="250" />
 
-From an active order, open **Detail Pesanan → Laporkan masalah (contoh)**. Use the menu to try [sending](screenshots/orders/report-sending.png), a [failed submission](screenshots/orders/report-failed.png) or a photo failure. The draft lasts until you leave the form. The app uploads no files.
+Open **Detail Pesanan → Laporkan masalah**. Choose a problem, describe it, optionally add the sample photo and select a resolution. Tap **Periksa isian**, then **Kirim laporan**. This creates a report for that order in the local session.
+
+Under **Opsi laporan**, choose **Pengiriman tertunda** to see [sending](screenshots/orders/report-sending.png) and [retry](screenshots/orders/report-failed.png), or **Lampiran bermasalah** for a [failed attachment](screenshots/orders/report-photo-failed.png). The demo uploads no files.
 
 #### Report status
 
 <img src="screenshots/orders/report-status.png" alt="Example report status in order help" width="250" />
 <img src="screenshots/orders/report-needs-information.png" alt="Example follow-up asking for more information" width="250" />
 
-In **Bantuan Pesanan**, expand **Pesanan tidak sesuai** and tap **Lihat contoh status laporan**. Use the menu to try a request for more information or a [closed report](screenshots/orders/report-closed.png). These examples are independent of the form.
+The submitted report opens **Status laporan**. Use **Opsi laporan → Perlu informasi tambahan** to try a follow-up. **Konfirmasi penerimaan → Konfirmasi** shows the [closed report](screenshots/orders/report-closed.png). These screens simulate resolution without transferring funds.
 
 #### Pickup preview
 
 <img src="screenshots/orders/pickup-preview.png" alt="Pickup preview" width="270" />
 
-On completed-order examples, select **Lihat Detail** to open a pickup illustration. Inspect the placeholder pickup details and use **Beri Ulasan** to open the review form.
+Choose **Lihat Detail** under **Selesai** to see collection time, total and a used pickup code. **Beri Ulasan** opens the review form.
 
-No usable pickup code or confirmed pickup exists.
+The demo rejects a second handoff with the same code.
 
 #### Review form preview
 
@@ -296,7 +303,7 @@ No usable pickup code or confirmed pickup exists.
 
 From an example completed order or pickup page, choose **Beri Ulasan**. Adjust rating, tags and draft text. Inspect the photo and submission controls.
 
-The review is not uploaded or saved.
+A rating enables submission for an eligible completed order. The review stays in the local session.
 
 [Consumer index](#consumer-journey) · [Seller index](#seller-journey)
 
@@ -310,7 +317,7 @@ The review is not uploaded or saved.
 
 Select **Chat** from bottom navigation. Search sample conversations and tap a merchant row to enter the example thread.
 
-Conversations, unread counts and timestamps are static examples.
+Opening a conversation updates its unread state for that demo profile.
 
 #### Merchant chat example
 
@@ -318,7 +325,7 @@ Conversations, unread counts and timestamps are static examples.
 
 Select a chat row or choose **Chat Toko** from an active order example. Type messages into the temporary local conversation preview.
 
-Messages are not delivered to a merchant, synced or persisted.
+The app keeps chat history in the current session. It sends nothing to a real merchant.
 
 #### Notifications
 
@@ -338,7 +345,7 @@ There is no push delivery or persisted notification history.
 
 <img src="screenshots/profile/profile-preview.png" alt="Example profile" width="270" />
 
-Tap the Home avatar. Choose **Edit Profil**, **Favorit Saya**, **Pengaturan**, **Pusat Bantuan**, or the example area selector.
+Tap the Home avatar to open **Profil Saya**. Vincent’s profile includes **Ganti peran** for [switching to the store](#seller-journey).
 
 The profile shows sample identity and account information.
 
@@ -348,7 +355,7 @@ The profile shows sample identity and account information.
 
 From Profile, choose **Edit Profil**. Inspect and edit the illustrative fields.
 
-Profile changes are not saved to an account.
+Saved edits update the current demo profile for this session.
 
 #### Favorites preview
 
@@ -356,23 +363,23 @@ Profile changes are not saved to an account.
 
 From Profile, choose **Favorit Saya**. Switch between sample food and store favorites. Remove local examples if offered.
 
-These are not persisted account favorites.
+Favorite selections belong to the current local profile.
 
 #### Settings
 
 <img src="screenshots/profile/settings-preview.png" alt="Settings" width="270" />
 
-From Profile, choose **Pengaturan**. The account section links to password recovery and language settings. The notification switches reset when you reopen the screen. Open the terms, privacy or support sections below.
+Choose **Pengaturan** for password recovery, language and notification switches. Open **Syarat & Ketentuan**, **Kebijakan Privasi** or support below.
 
-Preferences and notification switches are not saved to an account.
+The app can remember language and notification preferences on this device.
 
 #### Terms status
 
 <img src="screenshots/profile/settings-terms-preview.png" alt="Terms status" width="270" />
 
-From Settings, select **Syarat & Ketentuan**. Read the status of the currently unpublished formal terms and navigate back.
+Tap **Syarat & Ketentuan** to read the in-app summary of accounts, orders, payments and food information.
 
-This is not a published legal agreement or a production policy.
+This summary describes the demo.
 
 #### Support conversation preview
 
@@ -388,7 +395,9 @@ No message, attachment, or support request is submitted.
 
 ## Seller journey
 
-On **Beranda**, scroll to **Lihat pratinjau untuk toko** and tap it to open **Surplus**. Use Android Back from the dashboard to return to the [consumer home feed](#home-feed).
+With Vincent’s demo profile, tap the avatar on **Beranda**, then **Profil Saya → Ganti peran → Mitra Toko**. To return to the [buyer home feed](#home-feed), open **Opsi toko → Ganti peran → Pembeli**. Keep the app open between switches.
+
+<img src="screenshots/onboarding/switch-role.png" alt="Role picker for switching between buyer and store views" width="250" />
 
 | Task | Jump to a screen |
 | --- | --- |
@@ -399,11 +408,32 @@ On **Beranda**, scroll to **Lihat pratinjau untuk toko** and tap it to open **Su
 | Prepare orders | [Orders](#store-orders) · [Empty pickup queue](#empty-pickup-queue) · [Camera access](#camera-access) |
 | Verify pickup | [Check a code](#pickup-verification) · [Unmatched or uncertain](#code-problems) · [Handoff](#simulated-handoff) · [Used code](#used-pickup-code) |
 
+### Follow one order across roles
+
+Start with the [paid order](#success-layout-preview) for two packages of Mawar Coconut Buns at Rp32.000 each. In this session the first checkout produced **PK-029** for **Rp64.000** via QRIS. Use the reference on your own receipt if it differs.
+
+1. As **Mitra Toko**, open **Pesanan → Disiapkan** and scroll to **PK-029**. Tap **Tandai siap diambil** and check **Siap Diambil**.
+
+<img src="screenshots/merchants/checkout-in-queue.png" alt="PK-029 in the preparation queue" width="250" />
+<img src="screenshots/merchants/checkout-ready.png" alt="PK-029 ready for pickup" width="250" />
+
+2. Switch to **Pembeli** and open **Pesanan → Aktif**. Read the code on the ticket. Switch back to **Mitra Toko**, open the ready order and tap **Cek kode**. Enter `580029` for this example and tap **Periksa kode**.
+
+<img src="screenshots/orders/checkout-code.png" alt="Buyer ticket with pickup code 580 029" width="250" />
+<img src="screenshots/merchants/checkout-verify.png" alt="Merchant checking the two packages for PK-029" width="250" />
+
+3. Tick both checks and tap **Konfirmasi penyerahan**. Switch back to **Pembeli → Pesanan → Selesai** to find the completed order.
+
+<img src="screenshots/merchants/checkout-collected.png" alt="Store confirmation of collection" width="250" />
+<img src="screenshots/orders/checkout-completed.png" alt="Completed PK-029 in the buyer order history" width="250" />
+
+The demo queue header says **Toko Roti Sore** while the receipt names **Mawar Bakery & Cake**. Follow the order reference across screens. The examples below start from separate demo sessions.
+
 ### Seller dashboard
 
 <img src="screenshots/merchants/surplus-id.png" alt="Surplus dashboard with active offers and a preparation alert" width="270" />
 
-Use **Tambah makanan** to start a draft. Select **Pesanan** or the preparation alert to see [store orders](#store-orders). **Toko** opens pickup settings and **Hasil** opens store results. Some earlier captures omit the top-right menu used for simulations.
+Use **Tambah makanan** to start a draft. **Pesanan** opens [store orders](#store-orders), **Toko** opens pickup settings and **Hasil** opens store results. The three-dot menu opens **Opsi toko**.
 
 ### Create an offer
 
@@ -411,7 +441,7 @@ Use **Tambah makanan** to start a draft. Select **Pesanan** or the preparation a
 
 <img src="screenshots/merchants/offer-editor.png" alt="Offer editor for the food, package contents, prices and quantity" width="270" />
 
-From **Surplus → Tambah makanan**, enter the product details, prices and quantity. **Simpan draf** lets you reopen your work in this session. **Tinjau draf contoh** opens an [early read-only preview](#preview-a-draft-from-step-1).
+From **Surplus → Tambah makanan**, enter the product details, prices and quantity. **Simpan draf** lets you reopen your work in this session. **Tinjau draf** opens an [early read-only preview](#preview-a-draft-from-step-1).
 
 #### Step 2. Pickup and storage
 
@@ -427,7 +457,7 @@ Tap **Lanjut ke waktu & penyimpanan**. Set pickup to end before the store’s ex
 <img src="screenshots/merchants/merchant-offer-ingredients-normal.png" alt="Ingredients and allergen choices" width="250" />
 <img src="screenshots/merchants/merchant-offer-ingredients-declaration.png" alt="Optional cross-contact choices in the ingredients form" width="250" />
 
-Tap **Lanjut ke bahan & alergen**. Enter ingredients and select allergens or explicitly choose none. Check **Saya sudah memeriksa isian contoh ini.** These are seller entries and carry no safety guarantee.
+Tap **Lanjut ke bahan & alergen**. Enter the ingredients, select allergens or explicitly choose none, and choose a cross-contact option. Add the customer note and check **Saya sudah memeriksa informasi ini.** The information comes from the seller.
 
 **Simpan draf** saves all three sections for this session. **Tinjau penawaran** continues without saving.
 
@@ -435,9 +465,9 @@ Tap **Lanjut ke bahan & alergen**. Enter ingredients and select allergens or exp
 
 <img src="screenshots/merchants/merchant-offer-ingredients-review.png" alt="Customer card and editable summaries in the final offer review" width="270" />
 
-Check the customer card, remaining stock and the three summaries. Tap **Lihat detail** to [expand all three sections](screenshots/merchants/merchant-offer-review-expanded.png). Choose **Ringkas** to collapse them. In the compact view, tap the pickup time to see preparation time and the store’s limit.
+Review the customer card, stock and [expanded sections](screenshots/merchants/merchant-offer-review-expanded.png). Scroll to **Ringkas** to see the compact view above. **Lihat detail** expands the sections again.
 
-Use **Edit** to revisit a section. Changing the food name, category or package contents clears the previous ingredient answers. Back returns to Step 3 with your entries intact. **Simpan Draf** saves all three sections and returns to Step 3. **Terbitkan Penawaran** stays disabled. The [publication preview](#publication-preview) uses a separate sample offer.
+Use **Edit** or **Kembali ke draf** to revise the offer. Once the required entries are complete, check **Harga, stok dan informasi makanan sudah benar.** Tap **Terbitkan penawaran** to add the offer to the local buyer catalog and open the [published offer](#publication-preview).
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -448,13 +478,13 @@ Use **Edit** to revisit a section. Changing the food name, category or package c
 <img src="screenshots/merchants/merchant-offer-management-active.png" alt="Active croissant offer with sample stock" width="250" />
 <img src="screenshots/merchants/merchant-offer-management-paused.png" alt="Paused offer with the option to resume" width="250" />
 
-In **Surplus → Aktif**, tap **Kelola** on the croissant and choose **Kelola penawaran**. Tap **Jeda penawaran contoh** to open the [confirmation sheet](screenshots/merchants/merchant-offer-management-confirmation.png). Cancel or go back to keep the offer active. Confirm to pause it, then tap **Aktifkan kembali contoh** to resume. The pause lasts across tabs until you leave the seller preview.
+In **Surplus → Aktif**, tap **Kelola** on the croissant and choose **Kelola penawaran → Jeda penawaran**. In the [confirmation sheet](screenshots/merchants/merchant-offer-management-confirmation.png), cancel to keep selling or confirm to pause. **Aktifkan kembali** resumes the offer.
 
 #### Publication preview
 
 <img src="screenshots/merchants/merchant-offer-published.png" alt="Simulated publication with a sample quantity and customer preview" width="270" />
 
-From **Kelola penawaran**, choose **Simulasi penawaran terbit**. Change the local quantity or inspect the customer view. This publishes nothing and sends no message.
+After [Step 4](#step-4-final-offer-review), use the quantity controls to adjust stock. **Ubah penawaran** opens the editor and **Lihat tampilan pembeli** shows the buyer view. Publication stays within this demo session.
 
 #### Closed offers
 
@@ -466,7 +496,7 @@ Open **Ditutup** to compare sold-out bread with a croissant whose pickup window 
 
 <img src="screenshots/merchants/merchant-copy-draft-widget-render.png" alt="Copy of a closed offer awaiting a new quantity and pickup schedule" width="270" />
 
-Choose **Tawarkan roti lagi** or **Tawarkan lagi**. The copied name and prices stay fixed. Enter a new quantity and schedule. **Simpan draf** keeps a separate copy for each item during the session. **Periksa draf** checks the entries without publishing.
+Choose **Tawarkan lagi**. The copied name and prices stay fixed. Enter a new quantity and schedule. **Simpan draf** keeps a separate copy for each item during the session. **Periksa draf** checks the entries without publishing.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -474,19 +504,19 @@ Choose **Tawarkan roti lagi** or **Tawarkan lagi**. The copied name and prices s
 
 <img src="screenshots/merchants/merchant-offer-review-widget-render.png" alt="Read-only preview of a partially completed draft" width="270" />
 
-From **Home → Lihat pratinjau untuk toko → Tambah makanan**, fill the editor fields and tap **Tinjau draf contoh**. This early preview is read-only. It shows the current offer and any matching timing, storage and ingredient entries. Missing values stay unavailable. **Kembali ke draf** returns to your form without saving. For [Step 4](#step-4-final-offer-review), continue through timing and ingredients.
+From **Surplus → Tambah makanan**, fill the editor fields and tap **Tinjau draf**. Publishing is disabled in this early preview. **Kembali ke draf** returns to the form. Continue through timing and ingredients to reach [Step 4](#step-4-final-offer-review).
 
 ### Loading offers
 
 <img src="screenshots/merchants/surplus-loading.png" alt="Progress bar and three placeholder rows while sample offers load" width="270" />
 
-On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi memuat penawaran**. Wait four seconds to return to **Aktif**, or use Back to cancel and return to the previous tab.
+Open **Opsi toko → Muat ulang** on the dashboard. Wait for the active offers to reload.
 
 ### Offline offers
 
 <img src="screenshots/merchants/surplus-offline.png" alt="Two offline sample offers with last known quantities, locked stock and a retry button" width="270" />
 
-On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi offline**. **Coba lagi** simulates a retry. **Buat draf offline** opens an empty editor. Only an explicit save replaces the session draft. Nothing is uploaded.
+Choose **Opsi toko → Offline**. **Coba lagi** retries locally. **Buat draf offline** opens an empty editor. Only saving replaces the session draft.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -494,13 +524,13 @@ On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi offline**. **Coba
 
 <img src="screenshots/merchants/surplus-empty-widget-render.png" alt="Empty active list with an action to add food" width="270" />
 
-On **Kelola surplus**, open **Opsi pratinjau toko** at the top right and choose **Simulasi surplus kosong**. **Tambah makanan** opens a blank editor. Going back keeps the previous draft. Only **Simpan draf** replaces it. The sample listings, stock and orders stay unchanged.
+Choose **Opsi toko → Surplus kosong**. **Tambah makanan** opens a blank editor. Go back to keep the previous draft or tap **Simpan draf** to replace it.
 
 ### Simulate Surplus load failure
 
 <img src="screenshots/merchants/surplus-load-failure-widget-render.png" alt="Failed Surplus preview with retry and saved draft actions" width="270" />
 
-On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi gagal memuat**. **Coba lagi** returns to **Aktif** after a local retry. Back cancels the retry and restores the previous tab. **Buka draf tersimpan** can reopen a draft saved in this session. The support simulation contacts no one.
+Choose **Opsi toko → Gagal memuat**. **Coba lagi** retries locally. Use **Buka draf** to reopen a draft saved in this session.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -508,47 +538,48 @@ On **Kelola surplus**, open **Opsi pratinjau toko → Simulasi gagal memuat**. *
 
 <img src="screenshots/orders/merchant-orders-id.png" alt="Seller order queue with preparation and pickup tabs" width="270" />
 
-Open **Pesanan** from the dashboard or tap the preparation alert. Use **Surplus** to return. These sample orders are independent of the consumer checkout.
+Open **Pesanan** from the dashboard. The queue includes seeded examples and [orders paid for in this session](#follow-one-order-across-roles).
 
 #### Empty pickup queue
 
 <img src="screenshots/merchants/merchant-pickup-queue-empty.png" alt="Empty ready-for-pickup tab with shortcuts to completed orders and Surplus" width="270" />
 
-Choose **Siap Diambil**. Tap **Lihat pesanan selesai** to see completed orders or **Kelola penawaran** to return to **Surplus**. Use **Cek kode** in **Pesanan** for manual entry or the QR preview.
+Open **Siap Diambil** when there are no ready orders. After marking an order ready, choose **Cek kode** to verify pickup.
 
 #### Camera access
 
 <img src="screenshots/merchants/merchant-pickup-verification-camera.png" alt="QR preview with a manual entry option" width="250" />
 <img src="screenshots/merchants/merchant-pickup-permission-denied.png" alt="Manual entry remains available after simulated camera permission denial" width="250" />
 
-Choose **Cek kode → Pratinjau pindai QR → Simulasikan izin ditolak**. **Buka pengaturan** explains the simulation. The app never opens the camera or changes system settings.
+When the scan target is no longer ready, open **Pindai kode → Bantuan kamera → Buka pengaturan** to inspect the fallback. With an eligible target the simulated scan can fill in the code. The app uses no device camera or system permission dialog here.
 
 ### Pickup verification
 
+<img src="screenshots/merchants/pickup-entry.png" alt="Six-digit pickup code entry" width="270" />
 <img src="screenshots/merchants/merchant-pickup-verification.png" alt="Matching pickup order with both handoff checks selected" width="270" />
 
-Open **Pesanan → Cek kode**. Enter exactly six digits. Use `000000` for a [matching order](#simulated-handoff) or try one of the cases below.
+Open **Pesanan → Cek kode**. Enter six digits. The existing order **MWR-028** uses `482631`. For a [new checkout](#follow-one-order-across-roles), use its own ticket.
 
 #### Code problems
 
 <img src="screenshots/merchants/merchant-pickup-verification-mismatch.png" alt="Correction hint for an unknown pickup code" width="250" />
 <img src="screenshots/merchants/merchant-pickup-verification-uncertain.png" alt="Uncertain pickup status blocks handoff" width="250" />
 
-Try `483291` for an unknown code or `000001` for an uncertain status. Neither permits a handoff.
+From the general code entry screen, try `483291` for an unknown code or `000001` for an uncertain status. Neither permits a handoff.
 
 #### Simulated handoff
 
 <img src="screenshots/merchants/merchant-pickup-verification-completion.png" alt="Completion screen for the simulated pickup" width="270" />
 
-Enter `000000` and tap **Periksa kode**. Tick both checks and tap **Simulasikan penyerahan**. The example queue and stock stay unchanged.
+Enter `482631` for **MWR-028** and tap **Periksa kode**. Tick both checks and tap **Konfirmasi penyerahan**. The order moves to the completed list.
 
 #### Used pickup code
 
 <img src="screenshots/merchants/merchant-pickup-verification-used.png" alt="Already-used code with the sample customer, pickup time and product card" width="270" />
 
-After the simulated handoff, choose **Lihat rincian → Periksa kode lain**. Enter `000000` again during the same visit. **Kode sudah digunakan** shows the sample customer and pickup time. Tap the product for order details.
+Choose **Lihat rincian → Periksa kode lain** and enter `482631` again. **Kode sudah digunakan** shows the pickup details and prevents a second handoff.
 
-**Bersihkan** clears the field. **Pindai QR** opens the camera fallback. Neither permits a second handoff during this visit.
+**Bersihkan** clears the field. **Pindai QR** opens the simulated scanner.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -556,14 +587,14 @@ After the simulated handoff, choose **Lihat rincian → Periksa kode lain**. Ent
 
 <img src="screenshots/merchants/merchant-store-setup-preview.png" alt="Store pickup hours and editable pickup instructions" width="270" />
 
-Tap **Toko** from **Surplus** or **Pesanan**, or use the storefront icon on the dashboard. Edit the example pickup hours and instructions. Tap **Simpan dan lanjutkan**. You can reopen the settings across tabs until you leave the seller preview. No account changes are saved.
+Tap **Toko** on the bottom bar. Edit the example pickup hours and instructions. Tap **Simpan dan lanjutkan** to keep the settings in this demo session.
 
 ### Store results
 
 <img src="screenshots/merchants/merchant-results-empty.png" alt="Store results without available metrics" width="250" />
 <img src="screenshots/merchants/merchant-results-week.png" alt="Illustrative weekly results with daily bars" width="250" />
 
-Open **Hasil** from **Surplus** or **Pesanan**. Choose **Kustom** and select a [custom date range](screenshots/merchants/merchant-results-custom.png). Default and custom results are unavailable. **Minggu** shows sample figures. **Tinjau penawaran** returns to **Surplus**.
+Open **Hasil**. The default **Minggu** view shows illustrative weekly figures. **Hari** and **Kustom** show empty results in this demo. For **Kustom**, select a [date range](screenshots/merchants/merchant-results-custom.png) and tap **Simpan**.
 
 [Seller index](#seller-journey) · [Consumer index](#consumer-journey)
 
@@ -571,6 +602,6 @@ Open **Hasil** from **Surplus** or **Pesanan**. Choose **Kustom** and select a [
 
 **About these screenshots**
 
-The [screenshot catalog](screenshots/README.md) includes Android emulator captures and Flutter widget renders, including large-text examples. Device insets vary. Some captures start on a test route. They illustrate the demo and do not establish backend behavior or device coverage.
+The [screenshot catalog](screenshots/README.md) includes Flutter widget captures of app routes with demo data and large-text examples. Only the linked PK-029 sequence follows a single checkout across roles. These screens illustrate local behavior and do not establish backend or device coverage.
 
 When a screen changes, refresh the affected image and update this guide and the catalog. See the [repository README](../README.md) and [Flutter app guide](../app/README.md) for setup and checks.
