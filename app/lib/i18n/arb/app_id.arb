@@ -1497,6 +1497,14 @@
   "@uiCopyStoreName": {
     "description": "Localizes a previously hard-coded UI message."
   },
+  "uiCopyPickupCode": "Salin kode pengambilan",
+  "@uiCopyPickupCode": {
+    "description": "Labels the copy action on a ready order's pickup code."
+  },
+  "uiPickupCodeCopied": "Kode pengambilan disalin.",
+  "@uiPickupCodeCopied": {
+    "description": "Confirms that the clipboard accepted the pickup code."
+  },
   "uiAddSampleProductToCart": "Tambah produk contoh ke keranjang",
   "@uiAddSampleProductToCart": {
     "description": "Localizes a previously hard-coded UI message."
