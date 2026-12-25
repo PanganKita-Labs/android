@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
+import 'package:pangankita/features/discovery/home_cart_badge_scope.dart';
 import 'package:pangankita/i18n/i18n.dart';
 import 'package:pangankita/shared/demo_session.dart';
 import 'package:pangankita/shared/reference_icon.dart';
@@ -42,7 +43,12 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         onPressed: () => Navigator.pushNamed<void>(context, AppRoutes.cart),
-        icon: const ReferenceIcon('cart', size: 23),
+        icon: Badge.count(
+          count: HomeCartBadgeScope.countOf(context),
+          isLabelVisible: HomeCartBadgeScope.countOf(context) > 0,
+          backgroundColor: const Color(0xFFAF0014),
+          child: const ReferenceIcon('cart', size: 23),
+        ),
       ),
       IconButton.filledTonal(
         tooltip: translateDisplayText(context, 'Notifikasi'),
