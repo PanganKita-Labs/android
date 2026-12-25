@@ -11,6 +11,8 @@ import 'package:pangankita/shared/paired_actions.dart';
 const Color _ink = PanganKitaColors.inkCool;
 const _red = Color(0xFFD94B42);
 const _redPale = Color(0xFFFCEAE6);
+const _reasonSurface = Color(0xFFF1F2F1);
+const Color _reasonText = PanganKitaColors.textSecondaryCool;
 const Color _greenPale = PanganKitaColors.positiveSurfaceMuted;
 const _gap = 12.0;
 const _photoSize = 76.0;
@@ -187,14 +189,14 @@ class _CanceledProduct extends StatelessWidget {
             const SizedBox(height: 6),
             const DecoratedBox(
               decoration: BoxDecoration(
-                color: _redPale,
+                color: _reasonSurface,
                 borderRadius: BorderRadius.all(Radius.circular(9)),
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 child: I18nText(
                   'Alasan pembatalan: Jadwal berubah',
-                  style: TextStyle(color: _red),
+                  style: TextStyle(color: _reasonText),
                 ),
               ),
             ),

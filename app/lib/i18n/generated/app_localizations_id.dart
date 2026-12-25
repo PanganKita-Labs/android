@@ -285,6 +285,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get discoveryExtras => 'Tambahan opsional';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return 'Paket $number';
+  }
+
+  @override
   String get discoveryTotal => 'Total';
 
   @override

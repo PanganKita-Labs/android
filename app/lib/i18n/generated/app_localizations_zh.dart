@@ -272,6 +272,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get discoveryExtras => '可选配料';
 
   @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
+
+  @override
   String get discoveryTotal => '总计';
 
   @override
@@ -4773,6 +4778,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get discoveryExtras => '可选配料';
+
+  @override
+  String discoveryPackageNumber(int number) {
+    return '第$number份';
+  }
 
   @override
   String get discoveryTotal => '总计';

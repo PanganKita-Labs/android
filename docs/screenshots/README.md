@@ -64,6 +64,7 @@ These Flutter captures show each selected tab at 360 logical pixels wide and
 ### Product details
 
 - [product-detail-widget-render.png](products/product-detail-widget-render.png)
+- [Per-package optional extras preview](products/per-package-addons.png)
 - [food-example.png](products/food-example.png)
 - [food-unknown.png](products/food-unknown.png)
 - [food-loading.png](products/food-loading.png)
@@ -135,6 +136,7 @@ These Flutter captures show each selected tab at 360 logical pixels wide and
 ### Cart, checkout and payment previews
 
 - [cart-widget-render.png](cart-checkout/cart-widget-render.png)
+- [Cart with red item-delete icon](cart-checkout/cart-delete-icon-red.png)
 - [checkout-widget-render.png](cart-checkout/checkout-widget-render.png)
 - [payment-method-selection.png](cart-checkout/payment-method-selection.png)
 - [Payment outcome picker](cart-checkout/payment-status-widget-render.png)
@@ -148,6 +150,7 @@ These Flutter captures show each selected tab at 360 logical pixels wide and
 - [Active order card redesign](orders/active-orders-card-redesign.png)
 - [completed-orders-widget-render.png](orders/completed-orders-widget-render.png)
 - [canceled-orders-widget-render.png](orders/canceled-orders-widget-render.png)
+- [Canceled order with neutral reason chip](orders/canceled-order-reason-neutral.png)
 - [order-search-preview.png](orders/order-search-preview.png)
 - [order-detail-preview.png](orders/order-detail-preview.png)
 - [order-help-preview.png](orders/order-help-preview.png)
@@ -161,6 +164,7 @@ These Flutter captures show each selected tab at 360 logical pixels wide and
 - [report-closed.png](orders/report-closed.png)
 - [report-status-large-text.png](orders/report-status-large-text.png)
 - [report-form.png](orders/report-form.png)
+- [Report form with soft-red photo delete button](orders/report-photo-delete-soft-red.png)
 - [report-form-large-text.png](orders/report-form-large-text.png)
 - [report-sending.png](orders/report-sending.png)
 - [report-failed.png](orders/report-failed.png)

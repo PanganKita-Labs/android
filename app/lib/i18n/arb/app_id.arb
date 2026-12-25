@@ -266,6 +266,10 @@
   "discoveryUnknown": "Bahan dan alergen belum diketahui",
   "discoveryQuantity": "Jumlah",
   "discoveryExtras": "Tambahan opsional",
+  "discoveryPackageNumber": "Paket {number}",
+  "@discoveryPackageNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
   "discoveryTotal": "Total",
   "discoveryCart": "Tambah ke keranjang",
   "discoveryLocal": "Contoh saja. Jumlah tidak mengubah stok atau membuat pesanan.",

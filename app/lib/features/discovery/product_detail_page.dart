@@ -50,28 +50,32 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   bool get _canIncrease =>
       _quantity < DemoCart.quantityLimit && _quantity < _remaining;
 
-  int _quantity = 1;
-  Set<DemoAddon> _addons = {};
+  final List<Set<DemoAddon>> _packageAddons = [{}];
+  int get _quantity => _packageAddons.length;
+  int get _total => _packageAddons.fold<int>(
+    0,
+    (sum, addons) =>
+        sum +
+        widget.food.priceRupiah +
+        addons.fold<int>(0, (price, addon) => price + addon.priceRupiah),
+  );
 
-  /// Replaces page-local add-on choices with [addons].
+  /// Replaces page-local add-on choices for one package.
   ///
-  /// The selection is sent to [DemoCart.add] only on an add-to-cart action.
-  void _selectAddons(Set<DemoAddon> addons) => setState(() => _addons = addons);
+  /// The selection is sent to [DemoCart.addConfigured] on add-to-cart.
+  void _selectAddons(int index, Set<DemoAddon> addons) =>
+      setState(() => _packageAddons[index] = addons);
 
   /// Adds the chosen quantity and add-ons to the app-session cart.
   ///
-  /// If [DemoCart.add] rejects the combined line limit, a local notice
+  /// If [DemoCart.addConfigured] rejects a stock or line limit, a local notice
   /// appears. Otherwise, the cart route opens; no inventory is reserved.
   void _addToCart() {
     if (_remaining < _quantity) {
       DemoNotice.show(context, 'Jumlah melebihi stok yang tersedia.');
       return;
     }
-    final added = widget.cart.add(
-      widget.food,
-      quantity: _quantity,
-      addons: _addons,
-    );
+    final added = widget.cart.addConfigured(widget.food, _packageAddons);
     if (!added) {
       DemoNotice.show(
         context,
@@ -91,19 +95,12 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     owner.account.toggleFavorite(widget.food);
   }
 
-  void _decrease() => setState(() => _quantity--);
-  void _increase() => setState(() => _quantity++);
+  void _decrease() => setState(_packageAddons.removeLast);
+  void _increase() => setState(() => _packageAddons.add({}));
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    bottomNavigationBar: _CartAction(
-      onAdd: _addToCart,
-      total: DemoCartLine(
-        food: widget.food,
-        quantity: _quantity,
-        addons: _addons.toList(),
-      ).total,
-    ),
+    bottomNavigationBar: _CartAction(onAdd: _addToCart, total: _total),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: _pageGutter)
@@ -137,7 +134,10 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             if (widget.food != DemoFood.buns &&
                 (DemoFood.examples.contains(widget.food) ||
                     widget.food == DemoFood.garlicBread))
-              _ProductAddons(selected: _addons, onChanged: _selectAddons),
+              _ProductAddons(
+                selectedByPackage: _packageAddons,
+                onChanged: _selectAddons,
+              ),
           ],
         ),
       ),
@@ -286,20 +286,21 @@ class _ProductPhoto extends StatelessWidget {
   );
 }
 
-/// Displays local add-on choices and reports selected options.
+/// Displays add-on choices separately for each package.
 class _ProductAddons extends StatelessWidget {
-  const new({required this.selected, required this.onChanged});
-  final Set<DemoAddon> selected;
-  final ValueChanged<Set<DemoAddon>> onChanged;
+  const new({required this.selectedByPackage, required this.onChanged});
+  final List<Set<DemoAddon>> selectedByPackage;
+  final void Function(int, Set<DemoAddon>) onChanged;
 
-  /// Reports a new add-on set after toggling [option] to [value].
-  ///
-  /// The caller owns the selection; this widget creates a replacement set.
-  void _select(DemoAddon option, bool value) => onChanged(
-    value
-        ? {...selected, option}
-        : selected.where((item) => item != option).toSet(),
-  );
+  void _select(int index, DemoAddon option, bool value) {
+    final selected = selectedByPackage[index];
+    onChanged(
+      index,
+      value
+          ? {...selected, option}
+          : selected.where((item) => item != option).toSet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -310,20 +311,30 @@ class _ProductAddons extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 10),
-      for (final option in DemoAddon.values)
-        CheckboxListTile(
-          value: selected.contains(option),
-          onChanged: (value) => _select(option, value ?? false),
-          controlAffinity: ListTileControlAffinity.leading,
-          activeColor: PanganKitaColors.brandAccent,
-          dense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-          title: I18nText(option.label, style: const TextStyle(fontSize: 12)),
-          secondary: I18nText(
-            '+${formatRupiah(option.priceRupiah)}',
-            style: const TextStyle(fontSize: 12, color: Colors.black54),
+      for (var index = 0; index < selectedByPackage.length; index++) ...[
+        if (selectedByPackage.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(
+              _copy(context).discoveryPackageNumber(index + 1),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
           ),
-        ),
+        for (final option in DemoAddon.values)
+          CheckboxListTile(
+            value: selectedByPackage[index].contains(option),
+            onChanged: (value) => _select(index, option, value ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            activeColor: PanganKitaColors.brandAccent,
+            dense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+            title: I18nText(option.label, style: const TextStyle(fontSize: 12)),
+            secondary: I18nText(
+              '+${formatRupiah(option.priceRupiah)}',
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ),
+      ],
     ],
   );
 }
