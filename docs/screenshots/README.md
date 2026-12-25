@@ -136,6 +136,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Order previews, pickup and review
 
 - [active-orders-widget-render.png](orders/active-orders-widget-render.png)
+- [Active order card redesign](orders/active-orders-card-redesign.png)
 - [completed-orders-widget-render.png](orders/completed-orders-widget-render.png)
 - [canceled-orders-widget-render.png](orders/canceled-orders-widget-render.png)
 - [order-search-preview.png](orders/order-search-preview.png)

@@ -621,6 +621,7 @@
   "test/features/orders/orders_page_test.dart": [
     "Cari pesanan filters local order examples",
     "new buyer sees a dedicated empty state for each tab",
+    "only ready orders expose a ticket and copy failures are safe",
     "order cards use merchant logos or fallback initials",
     "orders fit 320.0 at text scale 1.0",
     "orders fit 320.0 at text scale 1.6",
@@ -630,7 +631,8 @@
     "orders fit 390.0 at text scale 1.6",
     "orders fit 412.0 at text scale 1.0",
     "orders fit 412.0 at text scale 1.6",
-    "orders tab supports all three states"
+    "orders tab supports all three states",
+    "pickup ticket has four cutouts and dashed perforations"
   ],
   "test/features/orders/pickup_page_test.dart": [
     "completed example opens pickup and returns to orders",
