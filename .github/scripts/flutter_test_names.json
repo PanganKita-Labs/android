@@ -71,6 +71,9 @@
     "beta artwork links to the local croissant and its real saving",
     "swipe, wrap, and open the displayed food without ordering"
   ],
+  "test/features/discovery/home_header_badge_test.dart": [
+    "Home cart badge follows item quantities and hides when empty"
+  ],
   "test/features/discovery/homepage_reference_test.dart": [
     "all four larger category labels fit one row at 320.0",
     "all four larger category labels fit one row at 360.0",

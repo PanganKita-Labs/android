@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pangankita/app/app_routes.dart';
 import 'package:pangankita/app/pangan_kita_theme.dart';
 import 'package:pangankita/features/discovery/food_information_page.dart';
+import 'package:pangankita/features/discovery/home_cart_badge_scope.dart';
 import 'package:pangankita/features/discovery/home_page.dart';
 import 'package:pangankita/features/discovery/location_selection_page.dart';
 import 'package:pangankita/features/discovery/product_detail_page.dart';
@@ -205,9 +206,12 @@ class _PanganKitaAppState extends State<PanganKitaApp> {
 
   /// Builds profile, search, and settings routes using app-owned state.
   Map<String, WidgetBuilder> get _accountRoutes => {
-    AppRoutes.home: (context) => HomePage(
-      initialLocation: DemoSession.of(context).area,
-      onLocationChanged: _session.setArea,
+    AppRoutes.home: (context) => HomeCartBadgeScope(
+      cart: _cart,
+      child: HomePage(
+        initialLocation: DemoSession.of(context).area,
+        onLocationChanged: _session.setArea,
+      ),
     ),
     AppRoutes.profile: (context) => ProfilePage(
       readLocation: () => _session.area,
