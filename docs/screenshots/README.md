@@ -153,6 +153,7 @@ Keep those design references outside the repository unless explicitly approved.
 - [report-closed.png](orders/report-closed.png)
 - [report-status-large-text.png](orders/report-status-large-text.png)
 - [report-form.png](orders/report-form.png)
+- [Report form with soft-red photo delete button](orders/report-photo-delete-soft-red.png)
 - [report-form-large-text.png](orders/report-form-large-text.png)
 - [report-sending.png](orders/report-sending.png)
 - [report-failed.png](orders/report-failed.png)
