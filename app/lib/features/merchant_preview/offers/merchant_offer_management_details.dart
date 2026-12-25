@@ -93,7 +93,7 @@ class _OfferCounters extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _OfferCount(
-          icon: const MerchantSurplusIcon(selected: false),
+          icon: const MerchantSurplusIcon.filled(),
           label: labels.merchantManageAvailable,
           count: available,
         ),

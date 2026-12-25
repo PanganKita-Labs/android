@@ -1,40 +1,37 @@
 import 'package:flutter/material.dart';
 
-/// Isometric package symbol for the merchant surplus destination.
+/// Isometric package used for Surplus navigation and the offer counter.
 class MerchantSurplusIcon extends StatelessWidget {
-  /// Uses the active or inactive package artwork for a merchant tab.
-  const new({required this.selected, this.neutral = false, super.key});
+  /// Outlined destination tinted by the navigation bar.
+  const new({super.key}) : _filled = false;
 
-  /// Whether this destination is selected.
-  final bool selected;
+  /// Filled package for the available-offer count.
+  const new filled({super.key}) : _filled = true;
 
-  /// Neutral outline on the results screen.
-  final bool neutral;
+  static const _counterSize = 24.0;
+  static const _navigationSize = 22.0;
 
-  static const _activeSize = 26.0;
-  static const _inactiveSize = 24.0;
+  final bool _filled;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    size: Size.square(selected ? _activeSize : _inactiveSize),
-    painter: neutral
-        ? const _NeutralPackagePainter()
-        : _MerchantSurplusIconPainter(selected: selected),
+    size: Size.square(_filled ? _counterSize : _navigationSize),
+    painter: _filled
+        ? const _FilledPackagePainter()
+        : _OutlinedPackagePainter(IconTheme.of(context).color ?? Colors.black),
   );
 }
 
-class _MerchantSurplusIconPainter extends CustomPainter {
-  const new({required this.selected});
+class _FilledPackagePainter extends CustomPainter {
+  const new();
 
-  final bool selected;
-
-  static const _active = Color(0xFF108D47);
+  static const _viewBox = 26.0;
   static const _muted = Color(0xFF388D65);
   static const _seam = 2.25;
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Leave the face seams transparent over the white navigation surface.
+    // Leave the face seams transparent over the counter surface.
     final faces = Path()
       ..addPolygon(const [
         Offset(13, 0),
@@ -56,20 +53,22 @@ class _MerchantSurplusIconPainter extends CustomPainter {
       ], true);
     canvas
       ..save()
-      ..scale(size.width / MerchantSurplusIcon._activeSize)
-      ..drawPath(faces, Paint()..color = selected ? _active : _muted)
+      ..scale(size.width / _viewBox)
+      ..drawPath(faces, Paint()..color = _muted)
       ..restore();
   }
 
   @override
-  bool shouldRepaint(_MerchantSurplusIconPainter oldDelegate) =>
-      selected != oldDelegate.selected;
+  bool shouldRepaint(_FilledPackagePainter oldDelegate) => false;
 }
 
-class _NeutralPackagePainter extends CustomPainter {
-  const new();
+class _OutlinedPackagePainter extends CustomPainter {
+  const new(this.color);
 
-  static const _outlineWidth = 1.7;
+  final Color color;
+
+  static const _viewBox = 24.0;
+  static const _outlineWidth = 2.1;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -84,16 +83,21 @@ class _NeutralPackagePainter extends CustomPainter {
       ], true)
       ..addPolygon(const [Offset(2, 7), Offset(12, 12), Offset(22, 7)], false)
       ..addPolygon(const [Offset(12, 12), Offset(12, 22)], false);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = const Color(0xFF657181)
-        ..strokeWidth = _outlineWidth
-        ..strokeJoin = StrokeJoin.round
-        ..style = PaintingStyle.stroke,
-    );
+    canvas
+      ..save()
+      ..scale(size.width / _viewBox)
+      ..drawPath(
+        path,
+        Paint()
+          ..color = color
+          ..strokeWidth = _outlineWidth
+          ..strokeJoin = StrokeJoin.round
+          ..style = PaintingStyle.stroke,
+      )
+      ..restore();
   }
 
   @override
-  bool shouldRepaint(_NeutralPackagePainter oldDelegate) => false;
+  bool shouldRepaint(_OutlinedPackagePainter oldDelegate) =>
+      color != oldDelegate.color;
 }

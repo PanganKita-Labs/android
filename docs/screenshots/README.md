@@ -20,6 +20,7 @@ Keep those design references outside the repository unless explicitly approved.
 
 ## Browse by flow
 
+- [Bottom navigation](#bottom-navigation)
 - [Home page](#home-page)
 - [Welcome and account recovery](#welcome-and-account-recovery)
 - [Search and filters](#search-and-filters)
@@ -33,6 +34,14 @@ Keep those design references outside the repository unless explicitly approved.
 - [Location selection](#location-selection)
 
 ## Screenshot inventory
+
+### Bottom navigation
+
+These Flutter captures show each selected tab at 360 logical pixels wide and
+3× resolution. The buyer and Mitra bars are stacked for comparison.
+
+- [Before alignment](navigation/navigation-before.png)
+- [Matching outlines and bar heights](navigation/navigation-after.png)
 
 ### Home page
 

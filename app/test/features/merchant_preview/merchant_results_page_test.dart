@@ -46,10 +46,11 @@ void main() {
         lessThan(tester.getTopLeft(find.byType(NavigationBar)).dy),
       );
       expect(
-        tester
-            .widget<MerchantSurplusIcon>(find.byType(MerchantSurplusIcon))
-            .neutral,
-        isTrue,
+        find.byType(MerchantSurplusIcon),
+        paints..path(
+          style: PaintingStyle.stroke,
+          color: PanganKitaColors.textPrimary,
+        ),
       );
       await _tapText(tester, labels.merchantResultsCustom);
       expect(find.byType(DateRangePickerDialog), findsOneWidget);

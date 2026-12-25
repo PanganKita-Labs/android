@@ -21,6 +21,7 @@ void main() {
       '${_assets}preview-food-grid.png',
       '${_assets}support-coconut-buns.png',
       '${_assets}icon-back.png',
+      '${_assets}icon-home-filled.png',
       '${_assets}icon-truck.png',
     ]) {
       expect(assets, isNot(contains(source)), reason: source);
