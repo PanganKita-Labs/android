@@ -55,6 +55,7 @@ Keep those design references outside the repository unless explicitly approved.
 ### Product details
 
 - [product-detail-widget-render.png](products/product-detail-widget-render.png)
+- [Per-package optional extras preview](products/per-package-addons.png)
 - [food-example.png](products/food-example.png)
 - [food-unknown.png](products/food-unknown.png)
 - [food-loading.png](products/food-loading.png)

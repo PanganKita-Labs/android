@@ -111,6 +111,7 @@
     "detail fits 390.0 at scale 1.6",
     "detail fits 412.0 at scale 1.0",
     "detail fits 412.0 at scale 1.6",
+    "each package keeps its own extras in the cart",
     "favorite, add-ons and quantity carry into the local cart",
     "product quantity respects units already in the cart"
   ],
@@ -734,6 +735,7 @@
   "test/features/shopping/demo_cart_test.dart": [
     "a shortage affects only its store and can be corrected in steps",
     "all add-ons consume one product balance without reserving stock",
+    "configured packages reject a full line without partial additions",
     "listeners fire only for actual cart mutations",
     "payment choices end when their merchant leaves the cart",
     "preview limits reject invalid amounts without mutating the cart",
