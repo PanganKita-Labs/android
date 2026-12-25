@@ -6,7 +6,26 @@ versions use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### [0.1.1-beta.1](docs/releases/0.1.1-beta.1.md) · Android build 3
+### [0.1.2-beta.1](docs/releases/0.1.2-beta.1.md) · Android build 4
+
+#### Added
+
+- Choose different optional extras for each package of the same meal.
+- See the package count on the Home cart icon when the cart has items.
+
+#### Changed
+
+- Updated the welcome illustration and navigation. Buyer and merchant
+  tabs now use matching outlined icons and bar heights.
+- Refined the pickup code ticket, payment method marks, pickup details,
+  cancellation reasons and delete actions. Removed the duplicate settings
+  shortcut from the profile.
+- Refreshed the walkthrough and screenshot catalog, including one checkout
+  followed through merchant handoff and buyer order history.
+
+## [0.1.1-beta.1](https://github.com/PanganKita-Labs/android/releases/tag/v0.1.1-beta.1) · 2026-12-22
+
+Android build 3 · [Tester notes](docs/releases/0.1.1-beta.1.md)
 
 #### Added
 

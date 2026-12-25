@@ -2,7 +2,7 @@
 
 This is the maintained release checklist, not a version history.
 Use [CHANGELOG.md](../CHANGELOG.md) to record noteworthy changes and
-[version-specific notes](releases/0.1.1-beta.1.md) to describe a particular APK.
+[version-specific notes](releases/0.1.2-beta.1.md) to describe a particular APK.
 Update this guide when release controls change.
 
 **Current distribution:** The repository has a manual Android **beta**
@@ -95,8 +95,8 @@ active. This variable is a release gate, not legal verification.
    published before it actually is.
 2. Once the checklist is satisfied and the preparation PR is merged,
    dispatch **Actions → Android beta release (manual)** from `main`
-   with the matching tag (for example, `v0.1.1-beta.1`,
-   matching `0.1.1-beta.1+3`).
+   with the matching tag (for example, `v0.1.2-beta.1`,
+   matching `0.1.2-beta.1+4`).
 3. The workflow rejects the example application ID, missing approval
    variable or signing secrets, duplicate tags, and version mismatches.
    It builds a signed APK, checks signature validity, and creates a **draft**
